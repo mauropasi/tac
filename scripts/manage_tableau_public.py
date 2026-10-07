@@ -55,14 +55,17 @@ def find_capability_folder(cap_id: str) -> Optional[tuple[str, str]]:
     """Find category and folder for capability ID e.g. CAT-02-01."""
     if not os.path.exists(CAPABILITIES_BASE):
         return None
+    parts = cap_id.split("-")
+    target_cat_prefix = f"{parts[0]}-{parts[1]}" if len(parts) >= 2 else ""
+    sub_id = parts[-1] if len(parts) >= 3 else cap_id
+
     for cat in sorted(os.listdir(CAPABILITIES_BASE)):
+        if target_cat_prefix and not cat.startswith(target_cat_prefix):
+            continue
         cat_path = os.path.join(CAPABILITIES_BASE, cat)
         if not os.path.isdir(cat_path):
             continue
         for sf in sorted(os.listdir(cat_path)):
-            # ID match e.g. 01 matches CAT-02-01
-            parts = cap_id.split("-")
-            sub_id = parts[-1] if len(parts) >= 3 else cap_id
             if sf.startswith(sub_id) or cap_id in sf:
                 return cat, os.path.join(cat_path, sf)
     return None

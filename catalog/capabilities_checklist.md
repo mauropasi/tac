@@ -14,11 +14,11 @@
 | Category | Total Capabilities | Verified | In Progress | Pending Download |
 | :--- | :---: | :---: | :---: | :---: |
 | **CAT-01: Data Source & Connectivity** | 8 | 0 | 0 | 8 |
-| **CAT-02: Modeling & Calculations** | 6 | 0 | 0 | 6 |
+| **CAT-02: Modeling & Calculations** | 6 | 1 | 0 | 5 |
 | **CAT-03: Worksheets & Visuals** | 7 | 0 | 0 | 7 |
-| **CAT-04: Dashboards & Layouts** | 6 | 0 | 0 | 6 |
-| **CAT-05: Packaging & Assets** | 4 | 0 | 0 | 4 |
-| **Total** | **31** | **0** | **0** | **31** |
+| **CAT-04: Dashboards & Layouts** | 6 | 1 | 0 | 5 |
+| **CAT-05: Packaging & Assets** | 4 | 2 | 0 | 2 |
+| **Total** | **31** | **4** | **0** | **27** |
 
 ---
 
@@ -55,7 +55,7 @@
 | ID | Capability | Target Folder | Expected File Type | Source / Provenance | Engine Status | Desktop Verified |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
 | **`CAT-02-01`** | Level of Detail (LODs) | `catalog/capabilities/CAT-02-MODELING-CALCULATIONS/01-lod-expressions` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
-| **`CAT-02-02`** | Table Calculations | `catalog/capabilities/CAT-02-MODELING-CALCULATIONS/02-table-calculations` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
+| **`CAT-02-02`** | Table Calculations | `catalog/capabilities/CAT-02-MODELING-CALCULATIONS/02-table-calculations` | `.twbx` | `Tableau-Public` | 🟢 PASS | ⏳ Pending |
 | **`CAT-02-03`** | Dynamic Parameters | `catalog/capabilities/CAT-02-MODELING-CALCULATIONS/03-parameters-dynamic` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
 | **`CAT-02-04`** | Sets and Groups | `catalog/capabilities/CAT-02-MODELING-CALCULATIONS/04-sets-and-groups` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
 | **`CAT-02-05`** | Bins and Drilldown Hierarchies | `catalog/capabilities/CAT-02-MODELING-CALCULATIONS/05-bins-and-hierarchies` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
@@ -85,7 +85,7 @@
 | **`CAT-04-02`** | Floating Containers & Z-Ordering | `catalog/capabilities/CAT-04-DASHBOARDS-LAYOUT/02-floating-objects` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
 | **`CAT-04-03`** | Dynamic Zone Visibility (DZV) | `catalog/capabilities/CAT-04-DASHBOARDS-LAYOUT/03-dynamic-zone-visibility` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
 | **`CAT-04-04`** | Device Designer (Phone / Tablet) | `catalog/capabilities/CAT-04-DASHBOARDS-LAYOUT/04-device-layouts` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
-| **`CAT-04-05`** | Dashboard Actions | `catalog/capabilities/CAT-04-DASHBOARDS-LAYOUT/05-dashboard-actions` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
+| **`CAT-04-05`** | Dashboard Actions | `catalog/capabilities/CAT-04-DASHBOARDS-LAYOUT/05-dashboard-actions` | `.twbx` | `Tableau-Public` | 🟢 PASS | ⏳ Pending |
 | **`CAT-04-06`** | Interactive Dashboard Widgets | `catalog/capabilities/CAT-04-DASHBOARDS-LAYOUT/06-interactive-widgets` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
 
 ---
@@ -94,7 +94,7 @@
 
 | ID | Capability | Target Folder | Expected File Type | Source / Provenance | Engine Status | Desktop Verified |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| **`CAT-05-01`** | Packaged Workbook with Hyper (`.twbx`) | `catalog/capabilities/CAT-05-PACKAGING-ASSETS/01-twbx-hyper-extract` | `.twbx` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
-| **`CAT-05-02`** | Custom Shapes & Images (`.twbx`) | `catalog/capabilities/CAT-05-PACKAGING-ASSETS/02-twbx-custom-shapes-images` | `.twbx` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
+| **`CAT-05-01`** | Packaged Workbook with Hyper (`.twbx`) | `catalog/capabilities/CAT-05-PACKAGING-ASSETS/01-twbx-hyper-extract` | `.twbx` | `Tableau-Public` | 🟢 PASS | ⏳ Pending |
+| **`CAT-05-02`** | Custom Shapes & Images (`.twbx`) | `catalog/capabilities/CAT-05-PACKAGING-ASSETS/02-twbx-custom-shapes-images` | `.twbx` | `Tableau-Public` | 🟢 PASS | ⏳ Pending |
 | **`CAT-05-03`** | Preferences & Color Palettes | `catalog/capabilities/CAT-05-PACKAGING-ASSETS/03-preferences-color-palettes` | `.twb` | ⏳ Pending Desktop Export | ⚪ Pending | ⏳ Pending |
 | **`CAT-05-04`** | Format Change Manifest Flags | `catalog/capabilities/CAT-05-PACKAGING-ASSETS/04-change-manifest-feature-flags` | `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |

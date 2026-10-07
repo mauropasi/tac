@@ -98,7 +98,8 @@ def _dump_string(s: str, indent_level: int) -> str:
         not s or
         s in ("true", "false", "null", "~", "yes", "no", "on", "off") or
         re.match(r"^[-+]?[0-9]+(\.[0-9]+)?$", s) or
-        any(c in s for c in [":", "#", "[", "]", "{", "}", ",", "&", "*", "?", "|", ">", "!", "%", "@", "`"]) or
+        s.startswith('"') or s.startswith("'") or s.endswith('"') or s.endswith("'") or
+        any(c in s for c in ['"', "'", ":", "#", "[", "]", "{", "}", ",", "&", "*", "?", "|", ">", "!", "%", "@", "`", "^"]) or
         s.startswith(" ") or s.endswith(" ")
     )
     if needs_quotes:
@@ -184,9 +185,17 @@ def _parse_yaml_lines(lines: List[str], current_indent: int) -> tuple[Any, int]:
                         i += 1
                     item_dict[k] = "\n".join(block_lines)
                 elif not v:
-                    sub_val, consumed = _parse_yaml_lines(lines[i:], indent + 2)
-                    item_dict[k] = sub_val
-                    i += consumed
+                    next_indent = None
+                    for line in lines[i:]:
+                        if line.strip() and not line.strip().startswith("#"):
+                            next_indent = len(line) - len(line.lstrip(" "))
+                            break
+                    if next_indent is not None and next_indent > indent:
+                        sub_val, consumed = _parse_yaml_lines(lines[i:], next_indent)
+                        item_dict[k] = sub_val
+                        i += consumed
+                    else:
+                        item_dict[k] = None
                 else:
                     item_dict[k] = _parse_scalar(v)
 
@@ -245,10 +254,20 @@ def _parse_yaml_lines(lines: List[str], current_indent: int) -> tuple[Any, int]:
                 continue
             elif not val_part:
                 # Nested dict or list
-                sub_val, consumed = _parse_yaml_lines(lines[i+1:], indent + 2)
-                result_dict[key] = sub_val
-                i += 1 + consumed
-                continue
+                next_indent = None
+                for line in lines[i+1:]:
+                    if line.strip() and not line.strip().startswith("#"):
+                        next_indent = len(line) - len(line.lstrip(" "))
+                        break
+                if next_indent is not None and next_indent > indent:
+                    sub_val, consumed = _parse_yaml_lines(lines[i+1:], next_indent)
+                    result_dict[key] = sub_val
+                    i += 1 + consumed
+                    continue
+                else:
+                    result_dict[key] = None
+                    i += 1
+                    continue
             else:
                 result_dict[key] = _parse_scalar(val_part)
                 i += 1

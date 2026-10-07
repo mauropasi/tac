@@ -63,7 +63,15 @@ def format_xml(elem: ET.Element, level: int = 0) -> str:
     # Format sorted attributes
     attrs = []
     for k in sorted(elem.attrib.keys()):
-        v = elem.attrib[k].replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
+        v = (
+            str(elem.attrib[k])
+            .replace("&", "&amp;")
+            .replace('"', "&quot;")
+            .replace("<", "&lt;")
+            .replace(">", "&gt;")
+            .replace("\r", "&#13;")
+            .replace("\n", "&#10;")
+        )
         attrs.append(f'{k}="{v}"')
     attr_str = f" {' '.join(attrs)}" if attrs else ""
 
