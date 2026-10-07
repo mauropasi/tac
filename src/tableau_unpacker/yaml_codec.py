@@ -1,0 +1,296 @@
+"""YAML serialization and deserialization engine.
+
+Designed to output clean, deterministic, human-readable YAML with support
+for multiline literal block scalars (e.g. for calculated field formulas)
+without requiring external third-party dependencies (zero-dependency).
+"""
+
+import json
+import re
+from typing import Any, Dict, List, Union
+
+
+def dump_yaml(data: Any, indent_level: int = 0) -> str:
+    """Deterministically dump a Python object into formatted, human-readable YAML."""
+    indent = "  " * indent_level
+
+    if data is None:
+        return "null"
+    elif isinstance(data, bool):
+        return "true" if data else "false"
+    elif isinstance(data, (int, float)):
+        return str(data)
+    elif isinstance(data, str):
+        return _dump_string(data, indent_level)
+    elif isinstance(data, list):
+        if not data:
+            return "[]"
+        lines = []
+        for item in data:
+            if isinstance(item, (dict, list)):
+                child_dump = dump_yaml(item, indent_level + 1)
+                # If child is a dict, we can inline the first key after '- '
+                if isinstance(item, dict) and child_dump.startswith("  " * (indent_level + 1)):
+                    first_line, *rest = child_dump[len("  " * (indent_level + 1)):].split("\n")
+                    lines.append(f"{indent}- {first_line}")
+                    for r in rest:
+                        lines.append(f"  {indent}{r}")
+                else:
+                    lines.append(f"{indent}-\n{child_dump}")
+            else:
+                lines.append(f"{indent}- {dump_yaml(item, indent_level + 1)}")
+        return "\n".join(lines)
+    elif isinstance(data, dict):
+        if not data:
+            return "{}"
+        lines = []
+        # Sort keys deterministically while giving priority to standard identifier keys
+        sorted_keys = _sort_dict_keys(list(data.keys()))
+        for key in sorted_keys:
+            val = data[key]
+            key_str = _format_key(str(key))
+            if isinstance(val, (dict, list)):
+                if not val:
+                    val_str = "{}" if isinstance(val, dict) else "[]"
+                    lines.append(f"{indent}{key_str}: {val_str}")
+                else:
+                    child_dump = dump_yaml(val, indent_level + 1)
+                    lines.append(f"{indent}{key_str}:\n{child_dump}")
+            elif isinstance(val, str) and "\n" in val:
+                lines.append(f"{indent}{key_str}: {_dump_string(val, indent_level)}")
+            else:
+                lines.append(f"{indent}{key_str}: {dump_yaml(val, indent_level + 1)}")
+        return "\n".join(lines)
+    else:
+        return str(data)
+
+
+def _sort_dict_keys(keys: List[str]) -> List[str]:
+    """Sort dictionary keys putting primary metadata keys at top for readability."""
+    priority_order = [
+        "name", "caption", "id", "type", "role", "datatype", "formula", 
+        "version", "original_version", "source_build", "connection", "datasources"
+    ]
+    def key_rank(k: str):
+        if k in priority_order:
+            return (0, priority_order.index(k), k)
+        return (1, 0, k)
+    return sorted(keys, key=key_rank)
+
+
+def _format_key(key: str) -> str:
+    """Format dictionary key, adding quotes if necessary."""
+    if re.match(r"^[a-zA-Z0-9_-]+$", key):
+        return key
+    return json.dumps(key)
+
+
+def _dump_string(s: str, indent_level: int) -> str:
+    """Format string, using literal block scalar '|' for multiline strings."""
+    if "\n" in s:
+        child_indent = "  " * (indent_level + 1)
+        cleaned = s.rstrip("\n")
+        indented_lines = [f"{child_indent}{line}" if line else "" for line in cleaned.split("\n")]
+        return "|\n" + "\n".join(indented_lines)
+    
+    # Escape if special YAML characters are present or string looks like a number/bool
+    needs_quotes = (
+        not s or
+        s in ("true", "false", "null", "~", "yes", "no", "on", "off") or
+        re.match(r"^[-+]?[0-9]+(\.[0-9]+)?$", s) or
+        any(c in s for c in [":", "#", "[", "]", "{", "}", ",", "&", "*", "?", "|", ">", "!", "%", "@", "`"]) or
+        s.startswith(" ") or s.endswith(" ")
+    )
+    if needs_quotes:
+        return json.dumps(s)
+    return s
+
+
+def load_yaml(yaml_str: str) -> Any:
+    """Parse YAML / JSON string into Python objects.
+    
+    Handles JSON (which is valid YAML 1.2) as well as common indented YAML
+    with lists, dicts, strings, numbers, and block scalars (|).
+    """
+    cleaned = yaml_str.strip()
+    if not cleaned:
+        return None
+    
+    # Fast-path: try standard JSON
+    try:
+        return json.loads(yaml_str)
+    except Exception:
+        pass
+
+    # Simple line-by-line YAML parser
+    lines = yaml_str.split("\n")
+    return _parse_yaml_lines(lines, 0)[0]
+
+
+def _parse_yaml_lines(lines: List[str], current_indent: int) -> tuple[Any, int]:
+    """Recursive line parser for standard YAML structures."""
+    i = 0
+    result_dict: Dict[str, Any] = {}
+    result_list: List[Any] = []
+    mode = None  # 'dict' or 'list'
+
+    while i < len(lines):
+        raw_line = lines[i]
+        stripped = raw_line.strip()
+        
+        # Skip empty lines and comments
+        if not stripped or stripped.startswith("#"):
+            i += 1
+            continue
+
+        indent = len(raw_line) - len(raw_line.lstrip(" "))
+        if indent < current_indent:
+            break
+
+        if stripped.startswith("- "):
+            if mode is None:
+                mode = "list"
+            val_part = stripped[2:].strip()
+            if not val_part:
+                # Sub-block under list item
+                sub_val, consumed = _parse_yaml_lines(lines[i+1:], indent + 2)
+                result_list.append(sub_val)
+                i += 1 + consumed
+                continue
+            elif ":" in val_part and not (val_part.startswith('"') or val_part.startswith("'")):
+                # Inline dict starting on list item
+                k, v = val_part.split(":", 1)
+                k = _clean_key(k.strip())
+                v = v.strip()
+                item_dict = {}
+                i += 1
+                if v == "|":
+                    block_lines = []
+                    block_indent = None
+                    while i < len(lines):
+                        next_raw = lines[i]
+                        if not next_raw.strip():
+                            block_lines.append("")
+                            i += 1
+                            continue
+                        next_indent = len(next_raw) - len(next_raw.lstrip(" "))
+                        if block_indent is None:
+                            if next_indent <= indent:
+                                break
+                            block_indent = next_indent
+                        elif next_indent < block_indent:
+                            break
+                        block_lines.append(next_raw[block_indent:])
+                        i += 1
+                    item_dict[k] = "\n".join(block_lines)
+                elif not v:
+                    sub_val, consumed = _parse_yaml_lines(lines[i:], indent + 2)
+                    item_dict[k] = sub_val
+                    i += consumed
+                else:
+                    item_dict[k] = _parse_scalar(v)
+
+                # Parse subsequent sibling keys belonging to this dict item
+                while i < len(lines):
+                    next_raw = lines[i]
+                    next_stripped = next_raw.strip()
+                    if not next_stripped or next_stripped.startswith("#"):
+                        i += 1
+                        continue
+                    next_indent = len(next_raw) - len(next_raw.lstrip(" "))
+                    if next_indent <= indent or next_stripped.startswith("- "):
+                        break
+                    # Parse next keys
+                    sub_dict, consumed = _parse_yaml_lines(lines[i:], next_indent)
+                    if isinstance(sub_dict, dict):
+                        item_dict.update(sub_dict)
+                    i += consumed
+
+                result_list.append(item_dict)
+                continue
+            else:
+                result_list.append(_parse_scalar(val_part))
+                i += 1
+                continue
+        elif ":" in stripped:
+            if mode is None:
+                mode = "dict"
+            # Key-value pair
+            key_part, val_part = stripped.split(":", 1)
+            key = _clean_key(key_part.strip())
+            val_part = val_part.strip()
+            
+            if val_part == "|":
+                # Multiline block scalar
+                block_lines = []
+                block_indent = None
+                j = i + 1
+                while j < len(lines):
+                    next_raw = lines[j]
+                    if not next_raw.strip():
+                        block_lines.append("")
+                        j += 1
+                        continue
+                    next_indent = len(next_raw) - len(next_raw.lstrip(" "))
+                    if block_indent is None:
+                        if next_indent <= indent:
+                            break
+                        block_indent = next_indent
+                    elif next_indent < block_indent:
+                        break
+                    block_lines.append(next_raw[block_indent:])
+                    j += 1
+                result_dict[key] = "\n".join(block_lines)
+                i = j
+                continue
+            elif not val_part:
+                # Nested dict or list
+                sub_val, consumed = _parse_yaml_lines(lines[i+1:], indent + 2)
+                result_dict[key] = sub_val
+                i += 1 + consumed
+                continue
+            else:
+                result_dict[key] = _parse_scalar(val_part)
+                i += 1
+                continue
+        else:
+            i += 1
+
+    if mode == "list":
+        return result_list, i
+    return result_dict, i
+
+
+def _clean_key(k: str) -> str:
+    k = k.strip()
+    if (k.startswith('"') and k.endswith('"')) or (k.startswith("'") and k.endswith("'")):
+        try:
+            return json.loads(k) if k.startswith('"') else k[1:-1]
+        except Exception:
+            return k[1:-1]
+    return k
+
+
+def _parse_scalar(val: str) -> Any:
+    val = val.strip()
+    if val == "null" or val == "~":
+        return None
+    elif val == "true":
+        return True
+    elif val == "false":
+        return False
+    elif (val.startswith('"') and val.endswith('"')) or (val.startswith("'") and val.endswith("'")):
+        try:
+            return json.loads(val) if val.startswith('"') else val[1:-1]
+        except Exception:
+            return val[1:-1]
+    elif val == "[]":
+        return []
+    elif val == "{}":
+        return {}
+    try:
+        if "." in val:
+            return float(val)
+        return int(val)
+    except ValueError:
+        return val

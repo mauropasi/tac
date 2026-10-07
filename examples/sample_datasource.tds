@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<datasource formatted-name='Snowflake Revenue Model' inline='true' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <connection authentication='oauth' class='federated' dbname='FINANCE_DB' server='acme.snowflakecomputing.com' username='dbt_user'>
+    <named-connections>
+      <named-connection caption='Snowflake Prod' name='snowflake.prod'>
+        <connection class='snowflake' dbname='FINANCE_DB' schema='ANALYTICS' server='acme.snowflakecomputing.com' warehouse='REPORTING_WH' />
+      </named-connection>
+    </named-connections>
+    <relation connection='snowflake.prod' name='fct_mrr' table='[ANALYTICS].[fct_monthly_recurring_revenue]' type='table' />
+    <cols>
+      <map key='[customer_id]' value='[fct_mrr].[customer_id]' />
+      <map key='[mrr_amount]' value='[fct_mrr].[mrr]' />
+      <map key='[arr_amount]' value='[fct_mrr].[arr]' />
+      <map key='[plan_tier]' value='[fct_mrr].[plan_tier]' />
+    </cols>
+  </connection>
+  <column caption='Customer ID' datatype='string' name='[customer_id]' role='dimension' type='nominal' />
+  <column caption='Monthly Recurring Revenue' datatype='real' name='[mrr_amount]' role='measure' type='quantitative' />
+  <column caption='Annual Recurring Revenue' datatype='real' name='[arr_amount]' role='measure' type='quantitative' />
+  <column caption='Plan Tier' datatype='string' name='[plan_tier]' role='dimension' type='nominal'>
+    <aliases>
+      <alias key='&quot;ENT&quot;' value='Enterprise Tier' />
+      <alias key='&quot;SMB&quot;' value='Small &amp; Medium Business' />
+    </aliases>
+  </column>
+  <column caption='ARR to MRR Ratio' datatype='real' name='[Calculation_ArrRatio]' role='measure' type='quantitative'>
+    <calculation class='tableau' formula='SUM([arr_amount]) / SUM([mrr_amount])' />
+  </column>
+</datasource>

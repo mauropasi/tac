@@ -1,0 +1,140 @@
+"""Capabilities Goal Checker & Round-Trip Verification Harness.
+
+Scans catalog/capabilities/ for test files, runs full two-way round-trip
+unpacker and packer cycles, verifies idempotence, and outputs progress.
+"""
+
+import os
+import shutil
+import tempfile
+import json
+import xml.etree.ElementTree as ET
+from typing import Dict, Any, List
+
+import sys
+sys.path.insert(0, os.path.abspath("src"))
+
+from tableau_unpacker.unpacker import TableauUnpacker
+from tableau_unpacker.packer import TableauPacker
+from tableau_unpacker.yaml_codec import load_yaml
+
+
+def verify_file(filepath: str) -> Dict[str, Any]:
+    """Test a single .twb or .tds file for full round-trip idempotence."""
+    temp_dir = tempfile.mkdtemp()
+    try:
+        dir_1 = os.path.join(temp_dir, "cycle_1")
+        packed_file = os.path.join(temp_dir, "recompiled.twb" if filepath.endswith(".twb") else "recompiled.tds")
+        dir_2 = os.path.join(temp_dir, "cycle_2")
+
+        # 1. Unpack source
+        u1 = TableauUnpacker.from_file(filepath)
+        res1 = u1.unpack(dir_1)
+
+        # 2. Pack to XML
+        p = TableauPacker(dir_1)
+        packed_xml = p.pack()
+        with open(packed_file, "w", encoding="utf-8") as f:
+            f.write(packed_xml)
+
+        # 3. Unpack recompiled
+        u2 = TableauUnpacker.from_file(packed_file)
+        res2 = u2.unpack(dir_2)
+
+        # 4. Compare all YAML files between dir_1 and dir_2
+        discrepancies = []
+        files_checked = 0
+        for root_dir, dirs, files in os.walk(dir_1):
+            rel_dir = os.path.relpath(root_dir, dir_1)
+            target_dir = os.path.join(dir_2, rel_dir)
+            for fname in files:
+                if not fname.endswith(".yaml"):
+                    continue
+                files_checked += 1
+                f1_path = os.path.join(root_dir, fname)
+                f2_path = os.path.join(target_dir, fname)
+                if not os.path.exists(f2_path):
+                    discrepancies.append(f"Missing file in cycle 2: {fname}")
+                    continue
+                with open(f1_path, "r", encoding="utf-8") as f1, open(f2_path, "r", encoding="utf-8") as f2:
+                    c1 = f1.read()
+                    c2 = f2.read()
+                    if c1 != c2:
+                        discrepancies.append(f"Content diff in {rel_dir}/{fname}")
+
+        # 5. Check thumbnails stripped
+        root_elem = ET.fromstring(packed_xml)
+        has_thumbnails = root_elem.find("thumbnails") is not None
+
+        return {
+            "status": "PASS" if not discrepancies and not has_thumbnails else "FAIL",
+            "files_checked": files_checked,
+            "discrepancies": discrepancies,
+            "thumbnails_stripped": not has_thumbnails,
+            "bytes_original": os.path.getsize(filepath),
+            "bytes_packed": len(packed_xml.encode("utf-8")),
+        }
+    except Exception as e:
+        return {
+            "status": "ERROR",
+            "error": str(e),
+        }
+    finally:
+        shutil.rmtree(temp_dir, ignore_errors=True)
+
+
+def scan_and_verify_capabilities(capabilities_base: str = "catalog/capabilities") -> Dict[str, Any]:
+    categories = sorted([c for c in os.listdir(capabilities_base) if c.startswith("CAT-")])
+    results = {}
+    total_caps = 0
+    passed_caps = 0
+    missing_caps = 0
+    failed_caps = 0
+
+    print("=" * 80)
+    print("Tableau Capabilities Goal Checker & Test Harness")
+    print("=" * 80)
+
+    for cat in categories:
+        cat_path = os.path.join(capabilities_base, cat)
+        subfolders = sorted([sf for sf in os.listdir(cat_path) if os.path.isdir(os.path.join(cat_path, sf))])
+        print(f"\n📂 [{cat}] ({len(subfolders)} capabilities)")
+
+        for sf in subfolders:
+            total_caps += 1
+            sf_path = os.path.join(cat_path, sf)
+            # Find test files
+            test_files = [f for f in os.listdir(sf_path) if f.endswith((".twb", ".tds", ".twbx", ".tdsx"))]
+
+            if not test_files:
+                missing_caps += 1
+                status_str = "⚪ PENDING (No test file)"
+                results[f"{cat}/{sf}"] = {"status": "PENDING"}
+            else:
+                test_file = os.path.join(sf_path, test_files[0])
+                res = verify_file(test_file)
+                results[f"{cat}/{sf}"] = res
+                if res["status"] == "PASS":
+                    passed_caps += 1
+                    status_str = f"🟢 PASS ({res['files_checked']} YAMLs verified, Idempotent)"
+                else:
+                    failed_caps += 1
+                    status_str = f"🔴 {res.get('status')} ({res.get('error') or res.get('discrepancies')})"
+
+            print(f"  [{sf}] -> {status_str}")
+
+    print("\n" + "=" * 80)
+    print(f"Goal Checker Summary: {passed_caps}/{total_caps} Verified | {missing_caps} Pending | {failed_caps} Failed")
+    print("=" * 80)
+
+    return {
+        "total": total_caps,
+        "passed": passed_caps,
+        "pending": missing_caps,
+        "failed": failed_caps,
+        "details": results,
+    }
+
+
+if __name__ == "__main__":
+    scan_and_verify_capabilities()

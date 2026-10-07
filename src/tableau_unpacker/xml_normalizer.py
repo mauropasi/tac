@@ -1,0 +1,94 @@
+"""XML normalization and noise suppression for Tableau files.
+
+Strips volatile non-functional noise such as:
+- Embedded base64 thumbnails (<thumbnails>)
+- Screen coordinate jitter and transient window state (<windows>)
+- Unstable XML attribute ordering
+"""
+
+import xml.etree.ElementTree as ET
+from typing import Optional
+
+
+def strip_thumbnails(root: ET.Element) -> bool:
+    """Remove <thumbnails> container element if present."""
+    thumbnails = root.find("thumbnails")
+    if thumbnails is not None:
+        root.remove(thumbnails)
+        return True
+    return False
+
+
+def normalize_windows(root: ET.Element) -> None:
+    """Normalize <windows> section to retain sheet/dashboard tabs while stripping transient UI coordinates."""
+    windows = root.find("windows")
+    if windows is None:
+        return
+    
+    # Iterate through child window elements
+    for window in list(windows):
+        # Retain name and class, but strip volatile active coordinates and selection IDs
+        win_class = window.get("class", "worksheet")
+        name = window.get("name")
+        
+        # Clear volatile child tags like viewpoints, active selection, cards sizing
+        window.clear()
+        window.set("class", win_class)
+        if name:
+            window.set("name", name)
+
+
+def canonicalize_element(elem: ET.Element) -> None:
+    """Recursively sort attributes and normalize children order for deterministic serialization."""
+    # Sort attributes alphabetically
+    sorted_attrib = {k: elem.attrib[k] for k in sorted(elem.attrib.keys())}
+    elem.attrib.clear()
+    elem.attrib.update(sorted_attrib)
+
+    # Clean text whitespace if element only contains whitespace
+    if elem.text and not elem.text.strip():
+        elem.text = None
+    if elem.tail and not elem.tail.strip():
+        elem.tail = None
+
+    for child in elem:
+        canonicalize_element(child)
+
+
+def format_xml(elem: ET.Element, level: int = 0) -> str:
+    """Format an XML element tree into clean, deterministic indented text."""
+    indent = "  " * level
+    tag = elem.tag
+    
+    # Format sorted attributes
+    attrs = []
+    for k in sorted(elem.attrib.keys()):
+        v = elem.attrib[k].replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
+        attrs.append(f'{k}="{v}"')
+    attr_str = f" {' '.join(attrs)}" if attrs else ""
+
+    children = list(elem)
+    text = elem.text.strip() if elem.text and elem.text.strip() else None
+
+    if not children and not text:
+        return f"{indent}<{tag}{attr_str} />\n"
+    elif not children and text:
+        # Escape text content
+        escaped_text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        return f"{indent}<{tag}{attr_str}>{escaped_text}</{tag}>\n"
+    else:
+        out = f"{indent}<{tag}{attr_str}>\n"
+        if text:
+            escaped_text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            out += f"{indent}  {escaped_text}\n"
+        for child in children:
+            out += format_xml(child, level + 1)
+        out += f"{indent}</{tag}>\n"
+        return out
+
+
+def to_canonical_xml_string(root: ET.Element) -> str:
+    """Return complete XML document string with canonical declaration and indentation."""
+    canonicalize_element(root)
+    declaration = "<?xml version='1.0' encoding='utf-8' ?>\n"
+    return declaration + format_xml(root, 0)
