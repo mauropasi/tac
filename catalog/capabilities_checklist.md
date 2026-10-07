@@ -13,12 +13,12 @@
 
 | Category | Total Capabilities | Verified | In Progress | Pending Download |
 | :--- | :---: | :---: | :---: | :---: |
-| **CAT-01: Data Source & Connectivity** | 8 | 0 | 0 | 8 |
-| **CAT-02: Modeling & Calculations** | 6 | 1 | 0 | 5 |
+| **CAT-01: Data Source & Connectivity** | 8 | 2 | 0 | 6 |
+| **CAT-02: Modeling & Calculations** | 6 | 2 | 0 | 4 |
 | **CAT-03: Worksheets & Visuals** | 7 | 0 | 0 | 7 |
 | **CAT-04: Dashboards & Layouts** | 6 | 1 | 0 | 5 |
 | **CAT-05: Packaging & Assets** | 4 | 2 | 0 | 2 |
-| **Total** | **31** | **4** | **0** | **27** |
+| **Total** | **31** | **7** | **0** | **24** |
 
 ---
 
@@ -41,12 +41,12 @@
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
 | **`CAT-01-01`** | Local Flatfile (Excel / CSV) | `catalog/capabilities/CAT-01-DATASOURCES/01-local-flatfile` | `.tds` / `.twbx` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
 | **`CAT-01-02`** | Custom SQL with Parameters | `catalog/capabilities/CAT-01-DATASOURCES/02-custom-sql-with-param` | `.tds` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
-| **`CAT-01-03`** | Multi-Table Physical Joins | `catalog/capabilities/CAT-01-DATASOURCES/03-multi-table-physical-joins` | `.tds` / `.twbx` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
+| **`CAT-01-03`** | Multi-Table Physical Joins | `catalog/capabilities/CAT-01-DATASOURCES/03-multi-table-physical-joins` | `.tds` / `.twbx` | `Tableau-Public` | 🟢 PASS | ⏳ Pending |
 | **`CAT-01-04`** | Modern Logical "Noodle" (2020.2+) | `catalog/capabilities/CAT-01-DATASOURCES/04-logical-noodle-relationships` | `.tds` / `.twbx` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
 | **`CAT-01-05`** | Table Unions | `catalog/capabilities/CAT-01-DATASOURCES/05-unions` | `.tds` / `.twbx` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
 | **`CAT-01-06`** | Published Datasource Stub (`sqlproxy`) | `catalog/capabilities/CAT-01-DATASOURCES/06-published-sqlproxy` | `.tds` / `.twb` | ⏳ Pending Desktop Export | ⚪ Pending | ⏳ Pending |
 | **`CAT-01-07`** | Cloud Warehouse (Snowflake/Postgres) | `catalog/capabilities/CAT-01-DATASOURCES/07-cloud-warehouse` | `.tds` | ⏳ Pending Desktop Export | ⚪ Pending | ⏳ Pending |
-| **`CAT-01-08`** | Extract Definitions & Filters | `catalog/capabilities/CAT-01-DATASOURCES/08-extract-definition` | `.tds` / `.tdsx` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
+| **`CAT-01-08`** | Extract Definitions & Filters | `catalog/capabilities/CAT-01-DATASOURCES/08-extract-definition` | `.tds` / `.tdsx` | `Tableau-Public` | 🟢 PASS | ⏳ Pending |
 
 ---
 
@@ -56,7 +56,7 @@
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
 | **`CAT-02-01`** | Level of Detail (LODs) | `catalog/capabilities/CAT-02-MODELING-CALCULATIONS/01-lod-expressions` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
 | **`CAT-02-02`** | Table Calculations | `catalog/capabilities/CAT-02-MODELING-CALCULATIONS/02-table-calculations` | `.twbx` | `Tableau-Public` | 🟢 PASS | ⏳ Pending |
-| **`CAT-02-03`** | Dynamic Parameters | `catalog/capabilities/CAT-02-MODELING-CALCULATIONS/03-parameters-dynamic` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
+| **`CAT-02-03`** | Dynamic Parameters | `catalog/capabilities/CAT-02-MODELING-CALCULATIONS/03-parameters-dynamic` | `.twbx` / `.twb` | `Tableau-Public` | 🟢 PASS | ⏳ Pending |
 | **`CAT-02-04`** | Sets and Groups | `catalog/capabilities/CAT-02-MODELING-CALCULATIONS/04-sets-and-groups` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
 | **`CAT-02-05`** | Bins and Drilldown Hierarchies | `catalog/capabilities/CAT-02-MODELING-CALCULATIONS/05-bins-and-hierarchies` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
 | **`CAT-02-06`** | Formatting & Aliases | `catalog/capabilities/CAT-02-MODELING-CALCULATIONS/06-aliases-and-formatting` | `.twbx` / `.twb` | ⏳ Pending Download | ⚪ Pending | ⏳ Pending |
