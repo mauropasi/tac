@@ -13,5 +13,6 @@ catalog/unpacked/
 ._*
 .Spotlight-V100
 .Trashes
-ehthumbs.db
-Thumbs.db
+# External reference repositories (read-only)
+external/*
+!external/README.md
