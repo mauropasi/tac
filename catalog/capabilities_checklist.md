@@ -30,7 +30,7 @@
 | **`Tableau-Public`** | Downloaded directly from Tableau Public (link documented in folder `README.md`). |
 | **`Human-Desktop`** | Authored or exported directly by you using Tableau Desktop GUI. |
 | **`Adapted-Public`** | Downloaded from Tableau Public and adjusted to isolate a feature (documented in folder `README.md`). |
-| 🟢 **`Engine: PASS`** | Automated round-trip unpack/pack verification passed with 100% YAML idempotence across 3 cycles. |
+| 🟢 **`Engine: PASS`** | Automated round-trip unpack/pack verification passed with 100% YAML idempotence across 3 cycles AND 100% valid against official Salesforce/Tableau 2026.1 & 2026.2 XSD schemas. |
 | ⏳ **`Desktop: Pending`** | Awaiting verification in Tableau Desktop by human user. |
 | ✅ **`Desktop: Verified`** | Verified in Tableau Desktop by human user (no errors, visual layout intact). |
 
