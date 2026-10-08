@@ -49,7 +49,7 @@ class TableauUnpacker:
                 return cls(f.read())
 
     def unpack(self, output_dir: str) -> Dict[str, Any]:
-        """Unpack document into output directory and return manifest of created artifacts."""
+        """Deconstruct document into output directory and return manifest of created artifacts."""
         os.makedirs(output_dir, exist_ok=True)
         strip_thumbnails(self.root)
         normalize_windows(self.root)
@@ -405,3 +405,8 @@ class TableauUnpacker:
         if elem.text and elem.text.strip():
             res["text"] = elem.text.strip()
         return res
+
+    deconstruct = unpack
+
+
+TableauDeconstructor = TableauUnpacker

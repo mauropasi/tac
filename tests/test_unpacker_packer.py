@@ -159,6 +159,30 @@ class TestTableauUnpackerPacker(unittest.TestCase):
         ret = cli_main(["diff", cli_out_dir, cli_out_dir])
         self.assertEqual(ret, 0)
 
+        # CLI deconstruct & reconstruct
+        cli_spec_dir = os.path.join(self.test_dir, "cli_spec")
+        cli_recon = os.path.join(self.test_dir, "cli_recon.twb")
+        self.assertEqual(cli_main(["deconstruct", self.sample_twb, cli_spec_dir]), 0)
+        self.assertTrue(os.path.exists(os.path.join(cli_spec_dir, "workbook.yaml")))
+        self.assertEqual(cli_main(["reconstruct", cli_spec_dir, cli_recon]), 0)
+        self.assertTrue(os.path.exists(cli_recon))
+
+    def test_archive_helper_unbundle_bundle(self):
+        """Verify ArchiveHelper unbundle and bundle operations."""
+        from tableau_unpacker.archive_helper import ArchiveHelper
+
+        # 1. Bundle sample into a temporary .twbx
+        test_archive = os.path.join(self.test_dir, "test_bundle.twbx")
+        ArchiveHelper.bundle(self.sample_twb, test_archive)
+        self.assertTrue(ArchiveHelper.is_packaged(test_archive))
+
+        # 2. Unbundle the .twbx
+        extract_dir = os.path.join(self.test_dir, "extracted_archive")
+        res = ArchiveHelper.unbundle(test_archive, extract_dir, save_as_original=True)
+        self.assertEqual(res["xml_type"], "twb")
+        self.assertTrue(os.path.exists(res["xml_path"]))
+        self.assertTrue(res["xml_path"].endswith("original.twb"))
+
 
 if __name__ == "__main__":
     unittest.main()

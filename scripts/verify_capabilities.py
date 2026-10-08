@@ -117,15 +117,24 @@ def scan_and_verify_capabilities(capabilities_base: str = "catalog/capabilities"
             for sf in subfolders:
                 total_caps += 1
                 sf_path = os.path.join(cat_path, sf)
-                # Find test files
-                test_files = [f for f in os.listdir(sf_path) if f.endswith((".twb", ".tds", ".twbx", ".tdsx"))]
+                # Find test files (prefer original.twb/tds, ignore reconstructed.*)
+                test_candidates = [
+                    f for f in os.listdir(sf_path)
+                    if f.endswith((".twb", ".tds", ".twbx", ".tdsx")) and not f.startswith("reconstructed.")
+                ]
 
-                if not test_files:
+                if not test_candidates:
                     missing_caps += 1
                     status_str = "⚪ PENDING (No test file)"
                     results[f"{cat}/{sf}"] = {"status": "PENDING"}
                 else:
-                    test_file = os.path.join(sf_path, test_files[0])
+                    if "original.twb" in test_candidates:
+                        chosen_file = "original.twb"
+                    elif "original.tds" in test_candidates:
+                        chosen_file = "original.tds"
+                    else:
+                        chosen_file = test_candidates[0]
+                    test_file = os.path.join(sf_path, chosen_file)
                     res = verify_file(test_file, validator=validator)
                     results[f"{cat}/{sf}"] = res
                     if res["status"] == "PASS":

@@ -360,3 +360,8 @@ class TableauPacker:
         for child in d.get("children", []):
             c_elem = ET.SubElement(parent, child.get("tag", "item"))
             self._dict_to_elem(child, c_elem)
+
+    reconstruct = pack
+
+
+TableauReconstructor = TableauPacker
