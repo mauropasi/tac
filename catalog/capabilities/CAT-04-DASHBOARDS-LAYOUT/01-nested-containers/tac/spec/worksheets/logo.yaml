@@ -1,5 +1,109 @@
 name: Logo
+datasources:
+  - attrib:
+          name: federated.01gv8yi1npnk2m120q6m00drusfc
+          caption: Sheet1 (SuperStore 2020.4)
+        tag: datasource
+  - attrib:
+          name: Parameters
+        tag: datasource
 cols: "[federated.01gv8yi1npnk2m120q6m00drusfc].[avg:Discount:qk]"
+datasource_dependencies:
+  - attrib:
+          datasource: Parameters
+        children:
+          - attrib:
+                      name: "[Sub-Category Parameter]"
+                      caption: p.Sub-Category
+                      type: nominal
+                      role: measure
+                      datatype: string
+                      alias: Amazon
+                      param-domain-type: list
+                      value: "\"Art\""
+                    children:
+                      - attrib:
+                                      formula: "\"Art\""
+                                      class: tableau
+                                    tag: calculation
+                      - attrib: {}
+                                    children:
+                                      - attrib:
+                                                          key: "\"Art\""
+                                                          value: Amazon
+                                                        tag: alias
+                                      - attrib:
+                                                          key: "\"Chairs\""
+                                                          value: The Home Depot
+                                                        tag: alias
+                                      - attrib:
+                                                          key: "\"Labels\""
+                                                          value: Kroger
+                                                        tag: alias
+                                      - attrib:
+                                                          key: "\"Paper\""
+                                                          value: Target
+                                                        tag: alias
+                                      - attrib:
+                                                          key: "\"Phones\""
+                                                          value: Publix
+                                                        tag: alias
+                                      - attrib:
+                                                          key: "\"Tables\""
+                                                          value: Best Buy
+                                                        tag: alias
+                                    tag: aliases
+                    tag: column
+        tag: datasource-dependencies
+  - attrib:
+          datasource: federated.01gv8yi1npnk2m120q6m00drusfc
+        children:
+          - attrib:
+                      name: "[Calculation_2466565284575404044]"
+                      caption: 4.Sub-Category Filter
+                      type: nominal
+                      role: dimension
+                      datatype: boolean
+                    children:
+                      - attrib:
+                                      formula: "[Sub-Category]=[Parameters].[Sub-Category Parameter]"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Discount]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                    tag: column
+          - attrib:
+                      name: "[Sub-Category]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[avg:Discount:qk]"
+                      type: quantitative
+                      column: "[Discount]"
+                      derivation: Avg
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_2466565284575404044:nk]"
+                      type: nominal
+                      column: "[Calculation_2466565284575404044]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Sub-Category:nk]"
+                      type: nominal
+                      column: "[Sub-Category]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 filters:
   - class: categorical
         column: "[federated.01gv8yi1npnk2m120q6m00drusfc].[none:Calculation_2466565284575404044:nk]"
@@ -8,3 +112,5 @@ filters:
 mark: Circle
 rows: "([federated.01gv8yi1npnk2m120q6m00drusfc].[none:Sub-Category:nk] * [federated.01gv8yi1npnk2m120q6m00drusfc].[avg:Discount:qk])"
 simple_id: "{B78F50D9-A439-4762-AEB7-B1C8E216F274}"
+slices:
+  - "[federated.01gv8yi1npnk2m120q6m00drusfc].[none:Calculation_2466565284575404044:nk]"

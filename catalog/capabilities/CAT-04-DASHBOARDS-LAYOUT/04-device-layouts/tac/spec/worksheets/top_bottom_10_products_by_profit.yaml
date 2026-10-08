@@ -1,5 +1,78 @@
 name: "Top & Bottom 10 Products by Profit"
+datasources:
+  - attrib:
+          name: federated.1vj50ys1fu9fum12bg3fy1ulg9qa
+          caption: Orders (Sample - Superstore)
+        tag: datasource
 cols: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[sum:Profit:qk]"
+datasource_dependencies:
+  - attrib:
+          datasource: federated.1vj50ys1fu9fum12bg3fy1ulg9qa
+        children:
+          - attrib:
+                      name: "[Calculation_332422002560135175]"
+                      caption: Top Bottom Label
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    children:
+                      - attrib:
+                                      formula: |
+                                        IF [Top 10 Sales (copy)]
+                                        THEN "Top 10"
+                                        ELSE "Bottom 10"
+                                        END
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Order Date]"
+                      type: ordinal
+                      role: dimension
+                      datatype: date
+                    tag: column
+          - attrib:
+                      name: "[Product Name]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[Profit]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      default-format: "*\"$\"#,##0;-\"$\"#,##0"
+                    tag: column
+          - attrib:
+                      name: "[none:Calculation_332422002560135175:nk]"
+                      type: nominal
+                      column: "[Calculation_332422002560135175]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Product Name:nk]"
+                      type: nominal
+                      column: "[Product Name]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:Profit:qk]"
+                      type: quantitative
+                      column: "[Profit]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[yr:Order Date:ok]"
+                      type: ordinal
+                      column: "[Order Date]"
+                      derivation: Year
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 filters:
   - class: categorical
         column: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[Set 1]"
@@ -9,3 +82,6 @@ filters:
 mark: Automatic
 rows: "([federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[none:Calculation_332422002560135175:nk] / [federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[none:Product Name:nk])"
 simple_id: "{3A2A5556-187F-4A8C-A43E-E25504C0770F}"
+slices:
+  - "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
+  - "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[Set 1]"

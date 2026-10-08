@@ -292,4 +292,2050 @@ columns:
         type: ordinal
         role: dimension
         datatype: integer
+extract:
+  attrib:
+    count: "-1"
+    enabled: "true"
+    object-id: ""
+    units: records
+  children:
+    - attrib:
+              access_mode: readonly
+              authentication: auth-none
+              author-locale: en_US
+              class: hyper
+              dbname: Data/temp/1-million-dogs.hyper
+              default-settings: "yes"
+              schema: Extract
+              sslmode: ""
+              tablename: Extract
+              update-time: "07/15/2021 08:49:38 PM"
+            children:
+              - attrib:
+                            type: collection
+                          children:
+                            - attrib:
+                                              name: fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23
+                                              type: table
+                                              table: "[Extract].[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                            tag: relation
+                            - attrib:
+                                              name: dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9
+                                              type: table
+                                              table: "[Extract].[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: relation
+                            - attrib:
+                                              name: dim_dog_location_0937BD146573415DAB3377142DEC0C0D
+                                              type: table
+                                              table: "[Extract].[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: relation
+                          tag: relation
+              - attrib: {}
+                          children:
+                            - attrib:
+                                              key: "[AKC_RANK]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[AKC_RANK]"
+                                            tag: map
+                            - attrib:
+                                              key: "[BARKING_LEVEL]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[BARKING_LEVEL]"
+                                            tag: map
+                            - attrib:
+                                              key: "[BREED_NAME]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[BREED_NAME]"
+                                            tag: map
+                            - attrib:
+                                              key: "[CITY_NAME]"
+                                              value: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D].[CITY_NAME]"
+                                            tag: map
+                            - attrib:
+                                              key: "[CONTINENT_NAME]"
+                                              value: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D].[CONTINENT_NAME]"
+                                            tag: map
+                            - attrib:
+                                              key: "[COUNTRY_NAME]"
+                                              value: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D].[COUNTRY_NAME]"
+                                            tag: map
+                            - attrib:
+                                              key: "[DOB]"
+                                              value: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23].[DOB]"
+                                            tag: map
+                            - attrib:
+                                              key: "[DOG_BREED_ID]"
+                                              value: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23].[DOG_BREED_ID]"
+                                            tag: map
+                            - attrib:
+                                              key: "[DOG_GROUP]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[DOG_GROUP]"
+                                            tag: map
+                            - attrib:
+                                              key: "[DOG_LOCATION_ID]"
+                                              value: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23].[DOG_LOCATION_ID]"
+                                            tag: map
+                            - attrib:
+                                              key: "[DOG_SIZE]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[DOG_SIZE]"
+                                            tag: map
+                            - attrib:
+                                              key: "[ENERGY_LEVEL]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[ENERGY_LEVEL]"
+                                            tag: map
+                            - attrib:
+                                              key: "[GENDER_CODE]"
+                                              value: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23].[GENDER_CODE]"
+                                            tag: map
+                            - attrib:
+                                              key: "[GOOD_WITH_CHILDREN]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[GOOD_WITH_CHILDREN]"
+                                            tag: map
+                            - attrib:
+                                              key: "[GOOD_WITH_DOGS]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[GOOD_WITH_DOGS]"
+                                            tag: map
+                            - attrib:
+                                              key: "[GROOMING]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[GROOMING]"
+                                            tag: map
+                            - attrib:
+                                              key: "[HEIGHT]"
+                                              value: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23].[HEIGHT]"
+                                            tag: map
+                            - attrib:
+                                              key: "[HEIGHT_FEMALE_MEDIAN]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[HEIGHT_FEMALE_MEDIAN]"
+                                            tag: map
+                            - attrib:
+                                              key: "[HEIGHT_MALE_MEDIAN]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[HEIGHT_MALE_MEDIAN]"
+                                            tag: map
+                            - attrib:
+                                              key: "[ID (dim_dog_location)]"
+                                              value: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D].[ID]"
+                                            tag: map
+                            - attrib:
+                                              key: "[ID]"
+                                              value: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23].[ID]"
+                                            tag: map
+                            - attrib:
+                                              key: "[IMAGE_URL]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[IMAGE_URL]"
+                                            tag: map
+                            - attrib:
+                                              key: "[ISO_COUNTRY_CODE]"
+                                              value: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D].[ISO_COUNTRY_CODE]"
+                                            tag: map
+                            - attrib:
+                                              key: "[LATITUDE]"
+                                              value: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D].[LATITUDE]"
+                                            tag: map
+                            - attrib:
+                                              key: "[LIFE_EXPECTANCY]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[LIFE_EXPECTANCY]"
+                                            tag: map
+                            - attrib:
+                                              key: "[LONGITUDE]"
+                                              value: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D].[LONGITUDE]"
+                                            tag: map
+                            - attrib:
+                                              key: "[MY_RANK]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[MY_RANK]"
+                                            tag: map
+                            - attrib:
+                                              key: "[PERSON1_ID]"
+                                              value: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23].[PERSON1_ID]"
+                                            tag: map
+                            - attrib:
+                                              key: "[POPULATION]"
+                                              value: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D].[POPULATION]"
+                                            tag: map
+                            - attrib:
+                                              key: "[SHEDDING]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[SHEDDING]"
+                                            tag: map
+                            - attrib:
+                                              key: "[STATE_CODE]"
+                                              value: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D].[STATE_CODE]"
+                                            tag: map
+                            - attrib:
+                                              key: "[STATE_NAME]"
+                                              value: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D].[STATE_NAME]"
+                                            tag: map
+                            - attrib:
+                                              key: "[STREET_NAME]"
+                                              value: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D].[STREET_NAME]"
+                                            tag: map
+                            - attrib:
+                                              key: "[STREET_NUMBER]"
+                                              value: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D].[STREET_NUMBER]"
+                                            tag: map
+                            - attrib:
+                                              key: "[TIMEZONE]"
+                                              value: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D].[TIMEZONE]"
+                                            tag: map
+                            - attrib:
+                                              key: "[TRAINABILITY]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[TRAINABILITY]"
+                                            tag: map
+                            - attrib:
+                                              key: "[TRAIT1]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[TRAIT1]"
+                                            tag: map
+                            - attrib:
+                                              key: "[TRAIT2]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[TRAIT2]"
+                                            tag: map
+                            - attrib:
+                                              key: "[TRAIT3]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[TRAIT3]"
+                                            tag: map
+                            - attrib:
+                                              key: "[WEIGHT]"
+                                              value: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23].[WEIGHT]"
+                                            tag: map
+                            - attrib:
+                                              key: "[WEIGHT_FEMALE_MEDIAN]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[WEIGHT_FEMALE_MEDIAN]"
+                                            tag: map
+                            - attrib:
+                                              key: "[WEIGHT_MALE_MEDIAN]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[WEIGHT_MALE_MEDIAN]"
+                                            tag: map
+                            - attrib:
+                                              key: "[id]"
+                                              value: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9].[id]"
+                                            tag: map
+                          tag: cols
+              - attrib:
+                            increment-key: ""
+                            incremental-updates: "false"
+                          children:
+                            - attrib:
+                                              add-from-file-path: fact dogs relationships demo
+                                              increment-value: "%null%"
+                                              refresh-type: create
+                                              rows-inserted: "52872"
+                                              timestamp-start: "2021-07-15 20:49:38.644"
+                                            tag: refresh-event
+                          tag: refresh
+              - attrib: {}
+                          children:
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: ID
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[ID]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: ID
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "0"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: fact_dogs_tiny
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "21"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: DOB
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "133"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[DOB]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: DOB
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "1"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: fact_dogs_tiny
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: date
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Year
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "14"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: DOG_BREED_ID
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[DOG_BREED_ID]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: DOG_BREED_ID
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "2"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: fact_dogs_tiny
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "7"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: DOG_LOCATION_ID
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[DOG_LOCATION_ID]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: DOG_LOCATION_ID
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "3"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: fact_dogs_tiny
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "21"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: PERSON1_ID
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[PERSON1_ID]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: PERSON1_ID
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "4"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: fact_dogs_tiny
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "1"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: HEIGHT
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[HEIGHT]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: HEIGHT
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: fact_dogs_tiny
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "18"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: WEIGHT
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[WEIGHT]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: WEIGHT
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "6"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: fact_dogs_tiny
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: GENDER_CODE
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[GENDER_CODE]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: GENDER_CODE
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "7"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: fact_dogs_tiny
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "2"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LROOT
+                                                                    flag: "0"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: id
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[id]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: id
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "8"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "11"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: MY_RANK
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[MY_RANK]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: MY_RANK
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "9"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "11"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: BREED_NAME
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[BREED_NAME]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: BREED_NAME
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "10"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "11"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: IMAGE_URL
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[IMAGE_URL]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: IMAGE_URL
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "11"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "11"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: LIFE_EXPECTANCY
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[LIFE_EXPECTANCY]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: LIFE_EXPECTANCY
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "12"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "9"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: TRAIT1
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[TRAIT1]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: TRAIT1
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "13"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "8"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: TRAIT2
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[TRAIT2]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: TRAIT2
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "14"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "8"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: TRAIT3
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[TRAIT3]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: TRAIT3
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "15"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "10"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: ENERGY_LEVEL
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[ENERGY_LEVEL]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: ENERGY_LEVEL
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "16"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "3"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: DOG_SIZE
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[DOG_SIZE]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: DOG_SIZE
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "17"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "4"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: AKC_RANK
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[AKC_RANK]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: AKC_RANK
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "18"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "11"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: GOOD_WITH_CHILDREN
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[GOOD_WITH_CHILDREN]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: GOOD_WITH_CHILDREN
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "19"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "3"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: GOOD_WITH_DOGS
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[GOOD_WITH_DOGS]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: GOOD_WITH_DOGS
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "3"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: SHEDDING
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[SHEDDING]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: SHEDDING
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "21"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "4"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: GROOMING
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[GROOMING]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: GROOMING
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "22"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: TRAINABILITY
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[TRAINABILITY]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: TRAINABILITY
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "23"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: HEIGHT_MALE_MEDIAN
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[HEIGHT_MALE_MEDIAN]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: HEIGHT_MALE_MEDIAN
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "24"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "9"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: HEIGHT_FEMALE_MEDIAN
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[HEIGHT_FEMALE_MEDIAN]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: HEIGHT_FEMALE_MEDIAN
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "25"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "8"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: WEIGHT_MALE_MEDIAN
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[WEIGHT_MALE_MEDIAN]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: WEIGHT_MALE_MEDIAN
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "26"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "10"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: WEIGHT_FEMALE_MEDIAN
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[WEIGHT_FEMALE_MEDIAN]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: WEIGHT_FEMALE_MEDIAN
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "27"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "10"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: BARKING_LEVEL
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[BARKING_LEVEL]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: BARKING_LEVEL
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "28"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "4"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: DOG_GROUP
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[DOG_GROUP]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: DOG_GROUP
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "29"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_breed
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "7"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: ID
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[ID (dim_dog_location)]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: ID
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "30"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_location
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "52840"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: STREET_NUMBER
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[STREET_NUMBER]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: STREET_NUMBER
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "31"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_location
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "910"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: STREET_NAME
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[STREET_NAME]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: STREET_NAME
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "32"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_location
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: CITY_NAME
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[CITY_NAME]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: CITY_NAME
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "33"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_location
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "6272"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: STATE_NAME
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[STATE_NAME]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: STATE_NAME
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "34"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_location
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "1696"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: STATE_CODE
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[STATE_CODE]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: STATE_CODE
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "35"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_location
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "317"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: COUNTRY_NAME
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[COUNTRY_NAME]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: COUNTRY_NAME
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "36"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_location
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "40"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: ISO_COUNTRY_CODE
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[ISO_COUNTRY_CODE]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: ISO_COUNTRY_CODE
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "37"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_location
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "40"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: LATITUDE
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[LATITUDE]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: LATITUDE
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "38"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_location
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "6312"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: LONGITUDE
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[LONGITUDE]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: LONGITUDE
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "39"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_location
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "6339"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: CONTINENT_NAME
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[CONTINENT_NAME]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: CONTINENT_NAME
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "40"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_location
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "6"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: TIMEZONE
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[TIMEZONE]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: TIMEZONE
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "41"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_location
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "207"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: POPULATION
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[POPULATION]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: POPULATION
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "42"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: dim_dog_location
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "6442"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+                                            tag: metadata-record
+                          tag: metadata-records
+            tag: connection
+  tag: extract
 inline: true

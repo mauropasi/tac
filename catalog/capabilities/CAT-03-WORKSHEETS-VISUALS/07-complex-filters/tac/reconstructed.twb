@@ -52,6 +52,64 @@
       <column caption="Rank Filter" datatype="string" name="[Index Filter (copy)_376613573025316869]" role="measure" type="nominal">
         <calculation class="tableau" formula="// Filter Top N using RANK&#10;IF RANK(SUM([Sales])) &lt;= [Parameters].[Parameter 1] THEN&#10;    &quot;Show&quot;&#10;ELSE&#10;    &quot;Hide&quot;&#10;END" />
       </column>
+      <group caption="Customer Name Set" name="[Customer Name Set]" name-style="unqualified" user:ui-builder="filter-group">
+        <groupfilter count="[Parameters].[Parameter 1]" end="top" function="end" units="records" user:ui-marker="end" user:ui-top-by-field="true">
+          <groupfilter direction="DESC" expression="SUM([Sales])" function="order" user:ui-marker="order">
+            <groupfilter function="level-members" level="[Customer Name]" user:ui-enumeration="all" user:ui-marker="enumerate" />
+          </groupfilter>
+        </groupfilter>
+      </group>
+      <extract count="-1" enabled="true" object-id="" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="Data/TableauTemp/TEMP_0rz7iea1m37ck617301ll08qb4dt.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="07/13/2022 07:01:13 PM" updated-database="C:/Users/krf008/AppData/Local/Temp/TableauTemp/3967321506/Top N.twb Files/Sales.hyper">
+          <relation name="Extract" table="[Extract].[Extract]" type="table" />
+          <refresh>
+            <refresh-event add-from-file-path="Sales" increment-value="%null%" refresh-type="create" rows-inserted="15" timestamp-start="2022-07-13 19:01:13.423" />
+          </refresh>
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>Customer Name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Customer Name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Customer Name</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Customers</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>15</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Region</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Region]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Region</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Customers</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Sales</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Sales]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Sales</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Customers</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>14</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
     </datasource>
     <datasource name="Parameters">
       <column caption="Top Customers" datatype="integer" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="10">
@@ -63,6 +121,40 @@
     <worksheet name="All CustomersX">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sales" name="federated.1nu54aq0s6n92b1d4lf190hh3evf" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1nu54aq0s6n92b1d4lf190hh3evf">
+            <column caption="Max" datatype="integer" name="[Calculation_376613573027307526]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="// Max customer sales.&#10;{FIXED : MAX(&#10;    {FIXED [Customer Name]: SUM([Sales])}&#10;)}" />
+            </column>
+            <column caption="&quot;&quot;" datatype="string" name="[Calculation_376613573029203976]" role="dimension" type="nominal" user:unnamed="Rank">
+              <calculation class="tableau" formula="&quot;&quot;" />
+            </column>
+            <column caption="Rank" datatype="integer" name="[Calculation_376613573030809609]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="// Rank of sales.&#10;RANK(SUM([Sales]))">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Calculation_376613573029203976]" derivation="None" name="[none:Calculation_376613573029203976:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_376613573027307526]" derivation="Sum" name="[sum:Calculation_376613573027307526:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_376613573030809609]" derivation="User" name="[usr:Calculation_376613573030809609:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Columns" />
+            </column-instance>
+            <style>
+              <style-rule element="mark">
+                <encoding attr="color" field="[none:Calculation_376613573029203976:nk]" type="palette">
+                  <map to="#444c5c">
+                    <bucket>""</bucket>
+                  </map>
+                </encoding>
+              </style-rule>
+            </style>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -82,9 +174,43 @@
     <worksheet name="Index Alphabetical CorrectedX">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sales" name="federated.1nu54aq0s6n92b1d4lf190hh3evf" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Top Customers" datatype="integer" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="10">
+              <calculation class="tableau" formula="10" />
+              <range granularity="5" max="20" min="5" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.1nu54aq0s6n92b1d4lf190hh3evf">
+            <column caption="Index Filter" datatype="string" name="[Calculation_376613573024980996]" role="measure" type="nominal">
+              <calculation class="tableau" formula="// Filter Top N using INDEX&#10;IF INDEX() &lt;= [Parameters].[Parameter 1] THEN&#10;    &quot;Show&quot;&#10;ELSE&#10;    &quot;Hide&quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Max" datatype="integer" name="[Calculation_376613573027307526]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="// Max customer sales.&#10;{FIXED : MAX(&#10;    {FIXED [Customer Name]: SUM([Sales])}&#10;)}" />
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_376613573027307526]" derivation="Sum" name="[sum:Calculation_376613573027307526:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_376613573024980996]" derivation="User" name="[usr:Calculation_376613573024980996:nk:6]" pivot="key" type="nominal">
+              <table-calc ordering-type="Field">
+                <order field="[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk]" />
+                <sort direction="DESC" using="[federated.1nu54aq0s6n92b1d4lf190hh3evf].[sum:Sales:qk]" />
+              </table-calc>
+            </column-instance>
+          </datasource-dependencies>
           <filter class="categorical" column="[federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Calculation_376613573024980996:nk:6]">
             <groupfilter function="member" member="&quot;Show&quot;" />
           </filter>
+          <slices>
+            <column>[federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Calculation_376613573024980996:nk:6]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style />
@@ -104,9 +230,53 @@
     <worksheet name="Index AlphabeticalX">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sales" name="federated.1nu54aq0s6n92b1d4lf190hh3evf" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Top Customers" datatype="integer" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="10">
+              <calculation class="tableau" formula="10" />
+              <range granularity="5" max="20" min="5" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.1nu54aq0s6n92b1d4lf190hh3evf">
+            <column caption="Index Filter" datatype="string" name="[Calculation_376613573024980996]" role="measure" type="nominal">
+              <calculation class="tableau" formula="// Filter Top N using INDEX&#10;IF INDEX() &lt;= [Parameters].[Parameter 1] THEN&#10;    &quot;Show&quot;&#10;ELSE&#10;    &quot;Hide&quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Max" datatype="integer" name="[Calculation_376613573027307526]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="// Max customer sales.&#10;{FIXED : MAX(&#10;    {FIXED [Customer Name]: SUM([Sales])}&#10;)}" />
+            </column>
+            <column caption="&quot;&quot;" datatype="string" name="[Calculation_376613573029203976]" role="dimension" type="nominal" user:unnamed="Rank">
+              <calculation class="tableau" formula="&quot;&quot;" />
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Calculation_376613573029203976]" derivation="None" name="[none:Calculation_376613573029203976:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_376613573027307526]" derivation="Sum" name="[sum:Calculation_376613573027307526:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_376613573024980996]" derivation="User" name="[usr:Calculation_376613573024980996:nk:7]" pivot="key" type="nominal">
+              <table-calc ordering-field="[federated.1nu54aq0s6n92b1d4lf190hh3evf].[Customer Name]" ordering-type="Field" />
+            </column-instance>
+            <style>
+              <style-rule element="mark">
+                <encoding attr="color" field="[none:Calculation_376613573029203976:nk]" type="palette">
+                  <map to="#444c5c">
+                    <bucket>""</bucket>
+                  </map>
+                </encoding>
+              </style-rule>
+            </style>
+          </datasource-dependencies>
           <filter class="categorical" column="[federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Calculation_376613573024980996:nk:7]">
             <groupfilter function="member" member="&quot;Show&quot;" />
           </filter>
+          <slices>
+            <column>[federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Calculation_376613573024980996:nk:7]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style />
@@ -126,9 +296,61 @@
     <worksheet name="IndexX">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sales" name="federated.1nu54aq0s6n92b1d4lf190hh3evf" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Top Customers" datatype="integer" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="10">
+              <calculation class="tableau" formula="10" />
+              <range granularity="5" max="20" min="5" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.1nu54aq0s6n92b1d4lf190hh3evf">
+            <column caption="Index Filter" datatype="string" name="[Calculation_376613573024980996]" role="measure" type="nominal">
+              <calculation class="tableau" formula="// Filter Top N using INDEX&#10;IF INDEX() &lt;= [Parameters].[Parameter 1] THEN&#10;    &quot;Show&quot;&#10;ELSE&#10;    &quot;Hide&quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Max" datatype="integer" name="[Calculation_376613573027307526]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="// Max customer sales.&#10;{FIXED : MAX(&#10;    {FIXED [Customer Name]: SUM([Sales])}&#10;)}" />
+            </column>
+            <column caption="&quot;&quot;" datatype="string" name="[Calculation_376613573029203976]" role="dimension" type="nominal" user:unnamed="Rank">
+              <calculation class="tableau" formula="&quot;&quot;" />
+            </column>
+            <column caption="Rank" datatype="integer" name="[Calculation_376613573030809609]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="// Rank of sales.&#10;RANK(SUM([Sales]))">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Calculation_376613573029203976]" derivation="None" name="[none:Calculation_376613573029203976:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_376613573027307526]" derivation="Sum" name="[sum:Calculation_376613573027307526:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_376613573024980996]" derivation="User" name="[usr:Calculation_376613573024980996:nk]" pivot="key" type="nominal">
+              <table-calc ordering-type="Columns" />
+            </column-instance>
+            <column-instance column="[Calculation_376613573030809609]" derivation="User" name="[usr:Calculation_376613573030809609:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Columns" />
+            </column-instance>
+            <style>
+              <style-rule element="mark">
+                <encoding attr="color" field="[none:Calculation_376613573029203976:nk]" type="palette">
+                  <map to="#444c5c">
+                    <bucket>""</bucket>
+                  </map>
+                </encoding>
+              </style-rule>
+            </style>
+          </datasource-dependencies>
           <filter class="categorical" column="[federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Calculation_376613573024980996:nk]">
             <groupfilter function="member" member="&quot;Show&quot;" />
           </filter>
+          <slices>
+            <column>[federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Calculation_376613573024980996:nk]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style />
@@ -148,9 +370,61 @@
     <worksheet name="RankX">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sales" name="federated.1nu54aq0s6n92b1d4lf190hh3evf" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Top Customers" datatype="integer" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="10">
+              <calculation class="tableau" formula="10" />
+              <range granularity="5" max="20" min="5" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.1nu54aq0s6n92b1d4lf190hh3evf">
+            <column caption="Max" datatype="integer" name="[Calculation_376613573027307526]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="// Max customer sales.&#10;{FIXED : MAX(&#10;    {FIXED [Customer Name]: SUM([Sales])}&#10;)}" />
+            </column>
+            <column caption="&quot;&quot;" datatype="string" name="[Calculation_376613573029203976]" role="dimension" type="nominal" user:unnamed="Rank">
+              <calculation class="tableau" formula="&quot;&quot;" />
+            </column>
+            <column caption="Rank" datatype="integer" name="[Calculation_376613573030809609]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="// Rank of sales.&#10;RANK(SUM([Sales]))">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column caption="Rank Filter" datatype="string" name="[Index Filter (copy)_376613573025316869]" role="measure" type="nominal">
+              <calculation class="tableau" formula="// Filter Top N using RANK&#10;IF RANK(SUM([Sales])) &lt;= [Parameters].[Parameter 1] THEN&#10;    &quot;Show&quot;&#10;ELSE&#10;    &quot;Hide&quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Calculation_376613573029203976]" derivation="None" name="[none:Calculation_376613573029203976:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_376613573027307526]" derivation="Sum" name="[sum:Calculation_376613573027307526:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_376613573030809609]" derivation="User" name="[usr:Calculation_376613573030809609:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Columns" />
+            </column-instance>
+            <column-instance column="[Index Filter (copy)_376613573025316869]" derivation="User" name="[usr:Index Filter (copy)_376613573025316869:nk]" pivot="key" type="nominal">
+              <table-calc ordering-type="Columns" />
+            </column-instance>
+            <style>
+              <style-rule element="mark">
+                <encoding attr="color" field="[none:Calculation_376613573029203976:nk]" type="palette">
+                  <map to="#444c5c">
+                    <bucket>""</bucket>
+                  </map>
+                </encoding>
+              </style-rule>
+            </style>
+          </datasource-dependencies>
           <filter class="categorical" column="[federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Index Filter (copy)_376613573025316869:nk]">
             <groupfilter function="member" member="&quot;Show&quot;" />
           </filter>
+          <slices>
+            <column>[federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Index Filter (copy)_376613573025316869:nk]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style />
@@ -170,9 +444,54 @@
     <worksheet name="SetX">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sales" name="federated.1nu54aq0s6n92b1d4lf190hh3evf" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Top Customers" datatype="integer" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="10">
+              <calculation class="tableau" formula="10" />
+              <range granularity="5" max="20" min="5" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.1nu54aq0s6n92b1d4lf190hh3evf">
+            <column caption="Max" datatype="integer" name="[Calculation_376613573027307526]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="// Max customer sales.&#10;{FIXED : MAX(&#10;    {FIXED [Customer Name]: SUM([Sales])}&#10;)}" />
+            </column>
+            <column caption="&quot;&quot;" datatype="string" name="[Calculation_376613573029203976]" role="dimension" type="nominal" user:unnamed="Rank">
+              <calculation class="tableau" formula="&quot;&quot;" />
+            </column>
+            <column caption="Rank" datatype="integer" name="[Calculation_376613573030809609]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="// Rank of sales.&#10;RANK(SUM([Sales]))">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name Set]" derivation="InOut" name="[io:Customer Name Set:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_376613573029203976]" derivation="None" name="[none:Calculation_376613573029203976:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_376613573027307526]" derivation="Sum" name="[sum:Calculation_376613573027307526:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_376613573030809609]" derivation="User" name="[usr:Calculation_376613573030809609:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Columns" />
+            </column-instance>
+            <style>
+              <style-rule element="mark">
+                <encoding attr="color" field="[none:Calculation_376613573029203976:nk]" type="palette">
+                  <map to="#444c5c">
+                    <bucket>""</bucket>
+                  </map>
+                </encoding>
+              </style-rule>
+            </style>
+          </datasource-dependencies>
           <filter class="categorical" column="[federated.1nu54aq0s6n92b1d4lf190hh3evf].[io:Customer Name Set:nk]">
             <groupfilter function="member" member="&quot;true&quot;" />
           </filter>
+          <slices>
+            <column>[federated.1nu54aq0s6n92b1d4lf190hh3evf].[io:Customer Name Set:nk]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style />
@@ -192,12 +511,59 @@
     <worksheet name="Top N Filtered ContextX">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sales" name="federated.1nu54aq0s6n92b1d4lf190hh3evf" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Top Customers" datatype="integer" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="10">
+              <calculation class="tableau" formula="10" />
+              <range granularity="5" max="20" min="5" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.1nu54aq0s6n92b1d4lf190hh3evf">
+            <column caption="Max" datatype="integer" name="[Calculation_376613573027307526]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="// Max customer sales.&#10;{FIXED : MAX(&#10;    {FIXED [Customer Name]: SUM([Sales])}&#10;)}" />
+            </column>
+            <column caption="&quot;&quot;" datatype="string" name="[Calculation_376613573029203976]" role="dimension" type="nominal" user:unnamed="Rank">
+              <calculation class="tableau" formula="&quot;&quot;" />
+            </column>
+            <column caption="Rank" datatype="integer" name="[Calculation_376613573030809609]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="// Rank of sales.&#10;RANK(SUM([Sales]))">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Region]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Calculation_376613573029203976]" derivation="None" name="[none:Calculation_376613573029203976:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Region]" derivation="None" name="[none:Region:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_376613573027307526]" derivation="Sum" name="[sum:Calculation_376613573027307526:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_376613573030809609]" derivation="User" name="[usr:Calculation_376613573030809609:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Columns" />
+            </column-instance>
+            <style>
+              <style-rule element="mark">
+                <encoding attr="color" field="[none:Calculation_376613573029203976:nk]" type="palette">
+                  <map to="#444c5c">
+                    <bucket>""</bucket>
+                  </map>
+                </encoding>
+              </style-rule>
+            </style>
+          </datasource-dependencies>
           <filter class="categorical" column="[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk]">
             <groupfilter function="end" />
           </filter>
           <filter class="categorical" column="[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Region:nk]">
             <groupfilter function="member" member="&quot;East&quot;" />
           </filter>
+          <slices>
+            <column>[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Region:nk]</column>
+            <column>[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style />
@@ -217,12 +583,59 @@
     <worksheet name="Top N FilteredX">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sales" name="federated.1nu54aq0s6n92b1d4lf190hh3evf" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Top Customers" datatype="integer" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="10">
+              <calculation class="tableau" formula="10" />
+              <range granularity="5" max="20" min="5" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.1nu54aq0s6n92b1d4lf190hh3evf">
+            <column caption="Max" datatype="integer" name="[Calculation_376613573027307526]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="// Max customer sales.&#10;{FIXED : MAX(&#10;    {FIXED [Customer Name]: SUM([Sales])}&#10;)}" />
+            </column>
+            <column caption="&quot;&quot;" datatype="string" name="[Calculation_376613573029203976]" role="dimension" type="nominal" user:unnamed="Rank">
+              <calculation class="tableau" formula="&quot;&quot;" />
+            </column>
+            <column caption="Rank" datatype="integer" name="[Calculation_376613573030809609]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="// Rank of sales.&#10;RANK(SUM([Sales]))">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Region]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Calculation_376613573029203976]" derivation="None" name="[none:Calculation_376613573029203976:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Region]" derivation="None" name="[none:Region:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_376613573027307526]" derivation="Sum" name="[sum:Calculation_376613573027307526:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_376613573030809609]" derivation="User" name="[usr:Calculation_376613573030809609:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Columns" />
+            </column-instance>
+            <style>
+              <style-rule element="mark">
+                <encoding attr="color" field="[none:Calculation_376613573029203976:nk]" type="palette">
+                  <map to="#444c5c">
+                    <bucket>""</bucket>
+                  </map>
+                </encoding>
+              </style-rule>
+            </style>
+          </datasource-dependencies>
           <filter class="categorical" column="[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk]">
             <groupfilter function="end" />
           </filter>
           <filter class="categorical" column="[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Region:nk]">
             <groupfilter function="member" member="&quot;East&quot;" />
           </filter>
+          <slices>
+            <column>[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk]</column>
+            <column>[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Region:nk]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style />
@@ -242,9 +655,53 @@
     <worksheet name="Top NX">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sales" name="federated.1nu54aq0s6n92b1d4lf190hh3evf" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Top Customers" datatype="integer" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="10">
+              <calculation class="tableau" formula="10" />
+              <range granularity="5" max="20" min="5" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.1nu54aq0s6n92b1d4lf190hh3evf">
+            <column caption="Max" datatype="integer" name="[Calculation_376613573027307526]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="// Max customer sales.&#10;{FIXED : MAX(&#10;    {FIXED [Customer Name]: SUM([Sales])}&#10;)}" />
+            </column>
+            <column caption="&quot;&quot;" datatype="string" name="[Calculation_376613573029203976]" role="dimension" type="nominal" user:unnamed="Rank">
+              <calculation class="tableau" formula="&quot;&quot;" />
+            </column>
+            <column caption="Rank" datatype="integer" name="[Calculation_376613573030809609]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="// Rank of sales.&#10;RANK(SUM([Sales]))">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Calculation_376613573029203976]" derivation="None" name="[none:Calculation_376613573029203976:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_376613573027307526]" derivation="Sum" name="[sum:Calculation_376613573027307526:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_376613573030809609]" derivation="User" name="[usr:Calculation_376613573030809609:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Columns" />
+            </column-instance>
+            <style>
+              <style-rule element="mark">
+                <encoding attr="color" field="[none:Calculation_376613573029203976:nk]" type="palette">
+                  <map to="#444c5c">
+                    <bucket>""</bucket>
+                  </map>
+                </encoding>
+              </style-rule>
+            </style>
+          </datasource-dependencies>
           <filter class="categorical" column="[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk]">
             <groupfilter function="end" />
           </filter>
+          <slices>
+            <column>[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style />

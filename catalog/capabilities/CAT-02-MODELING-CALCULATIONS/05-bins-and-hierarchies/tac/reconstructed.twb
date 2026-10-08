@@ -59,6 +59,314 @@
       <column datatype="integer" name="[Number of Records]" role="measure" type="quantitative">
         <calculation class="tableau" formula="1" />
       </column>
+      <extract count="-1" enabled="true" object-id="" units="records">
+        <connection class="dataengine" dbname="Data/Extracts/federated_1y4sj9g1qycvdz0zm927s1.hyper" schema="Extract" tablename="Extract" update-time="06/24/2018 09:22:32 AM">
+          <relation name="Extract" table="[Extract].[Extract]" type="table" />
+          <refresh increment-key="" incremental-updates="false">
+            <refresh-event add-from-file-path="" increment-value="%null%" refresh-type="create" rows-inserted="9994" timestamp-start="2018-06-24 09:22:32.721" />
+          </refresh>
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>Category</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Category]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Category</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>City</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[City]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>City</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>531</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Country</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Country]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Country</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Customer ID</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Customer ID]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Customer ID</remote-alias>
+              <ordinal>3</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>793</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Customer Name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Customer Name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Customer Name</remote-alias>
+              <ordinal>4</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>793</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Discount</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Discount]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Discount</remote-alias>
+              <ordinal>5</ordinal>
+              <family>Orders</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>12</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Number of Records</remote-name>
+              <remote-type>2</remote-type>
+              <local-name>[Number of Records]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Number of Records</remote-alias>
+              <ordinal>6</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Order Date</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[Order Date]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Order Date</remote-alias>
+              <ordinal>7</ordinal>
+              <family>Orders</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>1237</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Order ID</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Order ID]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Order ID</remote-alias>
+              <ordinal>8</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5009</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Postal Code</remote-name>
+              <remote-type>3</remote-type>
+              <local-name>[Postal Code]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Postal Code</remote-alias>
+              <ordinal>9</ordinal>
+              <family>Orders</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>631</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Product ID</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Product ID]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Product ID</remote-alias>
+              <ordinal>10</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1862</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Product Name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Product Name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Product Name</remote-alias>
+              <ordinal>11</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1850</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Profit</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Profit]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Profit</remote-alias>
+              <ordinal>12</ordinal>
+              <family>Orders</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>7545</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Quantity</remote-name>
+              <remote-type>2</remote-type>
+              <local-name>[Quantity]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Quantity</remote-alias>
+              <ordinal>13</ordinal>
+              <family>Orders</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>14</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Region</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Region]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Region</remote-alias>
+              <ordinal>14</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Row ID</remote-name>
+              <remote-type>2</remote-type>
+              <local-name>[Row ID]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Row ID</remote-alias>
+              <ordinal>15</ordinal>
+              <family>Orders</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>9994</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Sales</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Sales]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Sales</remote-alias>
+              <ordinal>16</ordinal>
+              <family>Orders</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>6144</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Segment</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Segment]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Segment</remote-alias>
+              <ordinal>17</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Ship Date</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[Ship Date]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Ship Date</remote-alias>
+              <ordinal>18</ordinal>
+              <family>Orders</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>1334</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Ship Mode</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Ship Mode]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Ship Mode</remote-alias>
+              <ordinal>19</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>State</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[State]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>State</remote-alias>
+              <ordinal>20</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>49</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Sub-Category</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Sub-Category]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Sub-Category</remote-alias>
+              <ordinal>21</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>17</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
     </datasource>
     <datasource name="Parameters">
       <column caption="Select Metric:" datatype="string" name="[Parameter 7]" param-domain-type="list" role="measure" type="nominal" value="&quot;Sales&quot;">
@@ -74,6 +382,43 @@
     <worksheet name="Dynamic Histogram Bin">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Sample - Superstore)" name="federated.1y4sj9g1qycvdz0zm927s1y8p61r" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Select Metric:" datatype="string" name="[Parameter 7]" param-domain-type="list" role="measure" type="nominal" value="&quot;Sales&quot;">
+              <calculation class="tableau" formula="&quot;Sales&quot;" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.1y4sj9g1qycvdz0zm927s1y8p61r">
+            <column caption="Difference Max and Min Sales" datatype="integer" name="[Calculation_0681113141845140]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="[Calculation_1901113141811390] - [Calculation_4271113141820609]" />
+            </column>
+            <column caption="Max Measure" datatype="integer" name="[Calculation_1901113141811390]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="INT(MAX([Calculation_691302610182397952]))" />
+            </column>
+            <column caption="Min Measure" datatype="integer" name="[Calculation_4271113141820609]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="INT(MIN([Calculation_691302610182397952]))" />
+            </column>
+            <column caption="Set Bin Size" datatype="integer" name="[Calculation_613615461890478080]" role="dimension" type="ordinal">
+              <calculation class="tableau" formula="//Tableau Calculation for Optimal Bin Size&#10;INT({&#10;    FLOOR(INT([Calculation_0681113141845140] / [Calculation_7781113141909217] ) / POWER(10, FLOOR(LOG(INT([Calculation_0681113141845140] / [Calculation_7781113141909217] )))))&#10;    *&#10;    POWER(10, FLOOR(LOG(INT([Calculation_0681113141845140] / [Calculation_7781113141909217] ))))})" />
+            </column>
+            <column caption="Dynamic Histogram Bin" datatype="integer" name="[Calculation_613615461890916353]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="//Used to set bin&#10;FLOOR([Calculation_691302610182397952] / [Calculation_613615461890478080]) * [Calculation_613615461890478080]" />
+            </column>
+            <column caption="Measure Selector Value" datatype="real" name="[Calculation_691302610182397952]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Parameters].[Parameter 7]=&quot;Sales&quot; THEN [Sales]&#10;ELSEIF [Parameters].[Parameter 7]=&quot;Profit&quot; THEN [Profit]&#10;ELSEIF [Parameters].[Parameter 7]=&quot;Quantity&quot; THEN [Quantity]&#10;END" />
+            </column>
+            <column caption="Number of Bins" datatype="integer" name="[Calculation_7781113141909217]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="INT(3 + LOG(COUNTD([Calculation_691302610182397952]), 2) * LOG(COUNTD([Calculation_691302610182397952])))" />
+            </column>
+            <column datatype="real" name="[Profit]" role="measure" type="quantitative" />
+            <column datatype="integer" name="[Quantity]" role="measure" type="quantitative" />
+            <column datatype="real" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Calculation_691302610182397952]" derivation="Count" name="[cnt:Calculation_691302610182397952:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_613615461890916353]" derivation="None" name="[none:Calculation_613615461890916353:ok]" pivot="key" type="ordinal" />
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />

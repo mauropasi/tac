@@ -211,4 +211,1916 @@ columns:
         type: quantitative
         role: measure
         datatype: table
+extract:
+  attrib:
+    count: "-1"
+    enabled: "true"
+    object-id: ""
+    units: records
+    user-specific: "false"
+  children:
+    - attrib:
+              authentication: auth-none
+              author-locale: en_US
+              class: hyper
+              dbname: Data/Extracts/federated_10nnk8d1vgmw8q17yu76u0.hyper
+              default-settings: "yes"
+              schema: Extract
+              tablename: Extract
+              update-time: "12/06/2023 04:24:35 PM"
+            children:
+              - attrib:
+                            type: collection
+                          children:
+                            - attrib:
+                                              name: Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9
+                                              type: table
+                                              table: "[Extract].[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: relation
+                            - attrib:
+                                              name: People_37AF7429D04E4916914EED91681E5975
+                                              type: table
+                                              table: "[Extract].[People_37AF7429D04E4916914EED91681E5975]"
+                                            tag: relation
+                            - attrib:
+                                              name: Returns_11818460B7524AB795D23E763C65D6BC
+                                              type: table
+                                              table: "[Extract].[Returns_11818460B7524AB795D23E763C65D6BC]"
+                                            tag: relation
+                          tag: relation
+              - attrib: {}
+                          children:
+                            - attrib:
+                                              key: "[Category]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Category]"
+                                            tag: map
+                            - attrib:
+                                              key: "[City]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[City]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Country/Region]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Country/Region]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Customer ID]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Customer ID]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Customer Name]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Customer Name]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Discount]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Discount]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Order Date]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Order Date]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Order ID (Returns)]"
+                                              value: "[Returns_11818460B7524AB795D23E763C65D6BC].[Order ID]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Order ID]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Order ID]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Postal Code]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Postal Code]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Product ID]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Product ID]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Product Name]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Product Name]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Profit]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Profit]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Quantity]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Quantity]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Region (People)]"
+                                              value: "[People_37AF7429D04E4916914EED91681E5975].[Region]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Region]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Region]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Regional Manager]"
+                                              value: "[People_37AF7429D04E4916914EED91681E5975].[Regional Manager]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Returned]"
+                                              value: "[Returns_11818460B7524AB795D23E763C65D6BC].[Returned]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Row ID]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Row ID]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Sales]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Sales]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Segment]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Segment]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Ship Date]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Ship Date]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Ship Mode]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Ship Mode]"
+                                            tag: map
+                            - attrib:
+                                              key: "[State/Province]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[State/Province]"
+                                            tag: map
+                            - attrib:
+                                              key: "[Sub-Category]"
+                                              value: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9].[Sub-Category]"
+                                            tag: map
+                          tag: cols
+              - attrib: {}
+                          children:
+                            - attrib:
+                                              add-from-file-path: Sample - Superstore
+                                              increment-value: "%null%"
+                                              refresh-type: create
+                                              rows-inserted: "10998"
+                                              timestamp-start: "2023-12-06 16:24:30.608"
+                                            tag: refresh-event
+                          tag: refresh
+              - attrib: {}
+                          children:
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Row ID
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Row ID]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Row ID
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "0"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "10194"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Order ID
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Order ID]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Order ID
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "1"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "3384"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Order Date
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "133"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Order Date]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Order Date
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "2"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: date
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Year
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "1478"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Ship Date
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "133"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Ship Date]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Ship Date
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "3"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: date
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Year
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "1399"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Ship Mode
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Ship Mode]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Ship Mode
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "4"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "4"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Customer ID
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Customer ID]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Customer ID
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "1175"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Customer Name
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Customer Name]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Customer Name
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "6"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "1175"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Segment
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Segment]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Segment
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "7"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "3"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Country/Region
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Country/Region]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Country/Region
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "8"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "2"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: City
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[City]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: City
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "9"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "592"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: State/Province
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[State/Province]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: State/Province
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "10"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "62"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Postal Code
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Postal Code]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Postal Code
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "11"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "711"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Region
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Region]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Region
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "12"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "4"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Product ID
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Product ID]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Product ID
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "13"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "2138"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Category
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Category]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Category
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "14"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "3"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Sub-Category
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Sub-Category]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Sub-Category
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "15"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "17"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Product Name
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Product Name]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Product Name
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "16"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "2094"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Sales
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Sales]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Sales
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "17"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "3373"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Quantity
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Quantity]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Quantity
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "18"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "16"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Discount
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Discount]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Discount
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "19"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "12"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Profit
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Profit]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Profit
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "3856"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Regional Manager
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Regional Manager]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[People_37AF7429D04E4916914EED91681E5975]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Regional Manager
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "21"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: People
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "4"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[People_37AF7429D04E4916914EED91681E5975]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Region
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Region (People)]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[People_37AF7429D04E4916914EED91681E5975]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Region
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "22"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: People
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "4"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[People_37AF7429D04E4916914EED91681E5975]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Returned
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Returned]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Returns_11818460B7524AB795D23E763C65D6BC]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Returned
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "23"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Returns
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "1"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Returns_11818460B7524AB795D23E763C65D6BC]"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Order ID
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Order ID (Returns)]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Returns_11818460B7524AB795D23E763C65D6BC]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Order ID
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "24"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Returns
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "296"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                              - attrib: {}
+                                                                  tag: object-id
+                                                                  text: "[Returns_11818460B7524AB795D23E763C65D6BC]"
+                                            tag: metadata-record
+                          tag: metadata-records
+            tag: connection
+  tag: extract
+groups:
+  - attrib:
+          name: "[Action (Category)]"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Category]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Category,MONTH(Order Date))]"
+          caption: "Action (Category,MONTH(Order Date))"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Category]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[tmn:Order Date:ok]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Category,YEAR(Order Date),MONTH(Order Date))]"
+          caption: "Action (Category,YEAR(Order Date),MONTH(Order Date))"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Category]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[yr:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[mn:Order Date:ok]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Customer Segment)]"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Segment:nk]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Delayed?)]"
+          caption: "Action (Delayed?)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Calculation_6401103171259723]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (MONTH(Order Date),Product Category)]"
+          caption: "Action (MONTH(Order Date),Product Category)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[tmn:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Category:nk]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (MONTH(Order Date),Product Category,ProductSub-Category)]"
+          caption: "Action (MONTH(Order Date),Product Category,ProductSub-Category)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[mn:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Category:nk]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Sub-Category:nk]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (MONTH(Order Date),Product Category,Segment) 1]"
+          caption: "Action (MONTH(Order Date),Product Category,Segment) 1"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[mn:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Category:nk]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Segment]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (MONTH(Order Date),Product Category,Segment)]"
+          caption: "Action (MONTH(Order Date),Product Category,Segment)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[tmn:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Category:nk]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Segment]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (MONTH(Order Date),ProductSub-Category)]"
+          caption: "Action (MONTH(Order Date),ProductSub-Category)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[mn:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Sub-Category:nk]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (MONTH(Order Date),Segment)]"
+          caption: "Action (MONTH(Order Date),Segment)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[tmn:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Segment]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Order Profitable?,Category,MONTH(Order Date))]"
+          caption: "Action (Order Profitable?,Category,MONTH(Order Date))"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Calculation_9060122104947471]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Category]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[tmn:Order Date:ok]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Order Profitable?,MONTH(Order Date),Segment)]"
+          caption: "Action (Order Profitable?,MONTH(Order Date),Segment)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Calculation_9060122104947471]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[tmn:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Segment]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Postal Code,State/Province) 1]"
+          caption: "Action (Postal Code,State/Province) 1"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Postal Code]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[State/Province]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Postal Code,State/Province)]"
+          caption: "Action (Postal Code,State/Province)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Postal Code:nk]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[State/Province]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Product Category,ProductSub-Category,Segment)]"
+          caption: "Action (Product Category,ProductSub-Category,Segment)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Category:nk]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Sub-Category:nk]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Segment]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (ProductSub-Category,Region,Segment)]"
+          caption: "Action (ProductSub-Category,Region,Segment)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Sub-Category:nk]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Region]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Segment]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (ProductSub-Category,State/Province)]"
+          caption: "Action (ProductSub-Category,State/Province)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Sub-Category:nk]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[State/Province]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (QUARTER(Order Date),MONTH(Order Date),Product Category,ProductSub-Category)]"
+          caption: "Action (QUARTER(Order Date),MONTH(Order Date),Product Category,ProductSub-Category)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[qr:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[mn:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Category:nk]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Sub-Category:nk]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (QUARTER(Order Date),MONTH(Order Date),ProductSub-Category)]"
+          caption: "Action (QUARTER(Order Date),MONTH(Order Date),ProductSub-Category)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[qr:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[mn:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Sub-Category:nk]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Region)]"
+          caption: Action (Region)
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Region]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Segment)]"
+          caption: Action (Segment)
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Segment]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Ship Status)]"
+          caption: Action (Ship Status)
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Calculation_6401103171259723]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Ship Status,Customer Name,Order Date,Order ID,Product Name,Ship Mode)]"
+          caption: "Action (Ship Status,Customer Name,Order Date,Order ID,Product Name,Ship Mode)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Calculation_6401103171259723]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Customer Name]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Order Date]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Order ID]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Product Name]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Ship Mode]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Ship Status,YEAR(Order Date),WEEK(Order Date))]"
+          caption: "Action (Ship Status,YEAR(Order Date),WEEK(Order Date))"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Calculation_6401103171259723]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[yr:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[twk:Order Date:ok]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (State/Province)]"
+          caption: Action (State/Province)
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[State/Province]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (Transaction Profit,MONTH(Order Date),Segment)]"
+          caption: "Action (Transaction Profit,MONTH(Order Date),Segment)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Calculation_9060122104947471]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[tmn:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Segment]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (YEAR(Order Date),MONTH(Order Date))]"
+          caption: "Action (YEAR(Order Date),MONTH(Order Date))"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[yr:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[mn:Order Date:ok]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (YEAR(Order Date),MONTH(Order Date),Product Category)]"
+          caption: "Action (YEAR(Order Date),MONTH(Order Date),Product Category)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[yr:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[mn:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[none:Category:nk]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Action (YEAR(Order Date),MONTH(Order Date),Segment)]"
+          caption: "Action (YEAR(Order Date),MONTH(Order Date),Segment)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[yr:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[tmn:Order Date:ok]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[Segment]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Tooltip (Country/Region,State/Province)]"
+          caption: "Tooltip (Country/Region,State/Province)"
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+          "{http://www.tableausoftware.com/xml/user}ui-vit-column": "true"
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[Country/Region]"
+                                    tag: groupfilter
+                      - attrib:
+                                      function: level-members
+                                      level: "[State/Province]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
+  - attrib:
+          name: "[Tooltip (State/Province)]"
+          caption: Tooltip (State/Province)
+          hidden: "true"
+          name-style: unqualified
+          "{http://www.tableausoftware.com/xml/user}auto-column": sheet_link
+          "{http://www.tableausoftware.com/xml/user}ui-vit-column": "true"
+        children:
+          - attrib:
+                      function: crossjoin
+                    children:
+                      - attrib:
+                                      function: level-members
+                                      level: "[State/Province]"
+                                    tag: groupfilter
+                    tag: groupfilter
+        tag: group
 inline: true

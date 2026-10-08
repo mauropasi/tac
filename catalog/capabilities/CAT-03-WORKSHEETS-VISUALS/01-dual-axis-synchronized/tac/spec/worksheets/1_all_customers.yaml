@@ -1,5 +1,42 @@
 name: 1. All Customers
+datasources:
+  - attrib:
+          name: excel-direct.42110.461293819448
+          caption: Orders (Superstore - Sales)
+        tag: datasource
 cols: "[excel-direct.42110.461293819448].[none:Customer Name:nk]"
+datasource_dependencies:
+  - attrib:
+          datasource: excel-direct.42110.461293819448
+        children:
+          - attrib:
+                      name: "[Customer Name]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[Sales]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      default-format: "c\"$\"#,##0.00;-\"$\"#,##0.00"
+                    tag: column
+          - attrib:
+                      name: "[none:Customer Name:nk]"
+                      type: nominal
+                      column: "[Customer Name]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:Sales:qk]"
+                      type: quantitative
+                      column: "[Sales]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 mark: Automatic
 rows: "[excel-direct.42110.461293819448].[sum:Sales:qk]"
 simple_id: "{5D702EB2-35E0-41D0-AD82-4598C874BB34}"

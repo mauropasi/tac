@@ -78,6 +78,351 @@
       <column datatype="integer" name="[Number of Records]" role="measure" type="quantitative">
         <calculation class="tableau" formula="1" />
       </column>
+      <extract count="-1" enabled="true" object-id="" units="records">
+        <connection authentication="auth-none" author-locale="en_US" class="hyper" dbname="Data/Extracts/excel_direct_42110_461293819448.hyper" schema="Extract" tablename="Extract" update-time="09/15/2015 06:54:30 AM">
+          <relation name="Extract" table="[Extract].[Extract]" type="table" />
+          <refresh increment-key="" incremental-updates="false">
+            <refresh-event add-from-file-path="" increment-value="%null%" refresh-type="create" rows-inserted="9426" timestamp-start="2015-09-15 06:54:29.992" />
+          </refresh>
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>City</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[City]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>City</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Orders$</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1424</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Customer ID</remote-name>
+              <remote-type>2</remote-type>
+              <local-name>[Customer ID]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Customer ID</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Orders$</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2703</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Customer Name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Customer Name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Customer Name</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Orders$</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2703</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Customer Segment</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Customer Segment]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Customer Segment</remote-alias>
+              <ordinal>3</ordinal>
+              <family>Orders$</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Discount</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Discount]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Discount</remote-alias>
+              <ordinal>4</ordinal>
+              <family>Orders$</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>16</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Number of Records</remote-name>
+              <remote-type>2</remote-type>
+              <local-name>[Number of Records]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Number of Records</remote-alias>
+              <ordinal>5</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Order Date</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[Order Date]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Order Date</remote-alias>
+              <ordinal>6</ordinal>
+              <family>Orders$</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>1419</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Order ID</remote-name>
+              <remote-type>3</remote-type>
+              <local-name>[Order ID]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Order ID</remote-alias>
+              <ordinal>7</ordinal>
+              <family>Orders$</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>6455</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Order Priority</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Order Priority]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Order Priority</remote-alias>
+              <ordinal>8</ordinal>
+              <family>Orders$</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Postal Code</remote-name>
+              <remote-type>3</remote-type>
+              <local-name>[Postal Code]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Postal Code</remote-alias>
+              <ordinal>9</ordinal>
+              <family>Orders$</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1697</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Product Base Margin</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Product Base Margin]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Product Base Margin</remote-alias>
+              <ordinal>10</ordinal>
+              <family>Orders$</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>52</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Product Category</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Product Category]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Product Category</remote-alias>
+              <ordinal>11</ordinal>
+              <family>Orders$</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Product Container</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Product Container]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Product Container</remote-alias>
+              <ordinal>12</ordinal>
+              <family>Orders$</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>7</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Product Name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Product Name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Product Name</remote-alias>
+              <ordinal>13</ordinal>
+              <family>Orders$</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1263</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Product Sub-Category</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Product Sub-Category]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Product Sub-Category</remote-alias>
+              <ordinal>14</ordinal>
+              <family>Orders$</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>17</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Profit</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Profit]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Profit</remote-alias>
+              <ordinal>15</ordinal>
+              <family>Orders$</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>8984</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Quantity ordered new</remote-name>
+              <remote-type>2</remote-type>
+              <local-name>[Quantity ordered new]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Quantity ordered new</remote-alias>
+              <ordinal>16</ordinal>
+              <family>Orders$</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>112</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Region</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Region]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Region</remote-alias>
+              <ordinal>17</ordinal>
+              <family>Orders$</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Row ID</remote-name>
+              <remote-type>2</remote-type>
+              <local-name>[Row ID]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Row ID</remote-alias>
+              <ordinal>18</ordinal>
+              <family>Orders$</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>9426</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Sales</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Sales]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Sales</remote-alias>
+              <ordinal>19</ordinal>
+              <family>Orders$</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>8674</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Ship Date</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[Ship Date]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Ship Date</remote-alias>
+              <ordinal>20</ordinal>
+              <family>Orders$</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>1450</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Ship Mode</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Ship Mode]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Ship Mode</remote-alias>
+              <ordinal>21</ordinal>
+              <family>Orders$</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Shipping Cost</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Shipping Cost]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Shipping Cost</remote-alias>
+              <ordinal>22</ordinal>
+              <family>Orders$</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>652</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>State or Province</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[State or Province]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>State or Province</remote-alias>
+              <ordinal>23</ordinal>
+              <family>Orders$</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>49</approx-count>
+              <contains-null>false</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Unit Price</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Unit Price]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Unit Price</remote-alias>
+              <ordinal>24</ordinal>
+              <family>Orders$</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>751</approx-count>
+              <contains-null>false</contains-null>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
     </datasource>
     <datasource name="Parameters">
       <column caption="Effects Threshold" datatype="real" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="0.79999999999999982">
@@ -92,6 +437,106 @@
     <worksheet name="10. Add Vertical Line">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Effects Threshold" datatype="real" default-format="p0%" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="0.79999999999999982">
+              <calculation class="tableau" formula="0.79999999999999982" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+            <column caption="Causes Threshold" datatype="real" default-format="p0%" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="0.20000000000000001">
+              <calculation class="tableau" formula="0.20000000000000001" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="% of Running Total" datatype="real" default-format="p0%" name="[Calculation1]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Causes" datatype="string" name="[Calculation_1016687632079679488]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    &quot;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  &quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Crosses Causes Threshold Index" datatype="real" name="[Calculation_1016687632081211393]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="ROUND( [Calculation_5470416121001966] * [Parameters].[Parameter 2], 0 )">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Crosses Effects Threshold Index" datatype="integer" name="[Calculation_1898267307938168832]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="WINDOW_MAX( IIF( [Calculation1] &lt;= [Parameters].[Parameter 1], [Calculation_8710416125905485], 0 ))">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="% of Customer Count" datatype="real" default-format="p0.0%" name="[Calculation_4180416125549047]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="[Calculation_8710416125905485] / [Calculation_5470416121001966]" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Customer Count" datatype="integer" name="[Calculation_5470416121001966]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="TOTAL( COUNTD( [Customer ID] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Customer Index" datatype="integer" name="[Calculation_8710416125905485]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="INDEX()" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="integer" name="[Customer ID]" role="dimension" type="ordinal" />
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column caption="Label - Vertical Line Label Causes" datatype="real" default-format="p0.0%" name="[Label - Vertical Line Causes (copy)_1105633773544407043]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    [Parameters].[Parameter 2]&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Effects" datatype="string" name="[Label - Vertical Line Causes (copy)_1105633773546385412]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    &quot;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  &quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Label Effects" datatype="real" default-format="p0.0%" name="[Label - Vertical Line Effects (copy)_1105633773544099842]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    [Calculation_4180416125549047]&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation1]" derivation="User" name="[usr:Calculation1:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_1016687632079679488]" derivation="User" name="[usr:Calculation_1016687632079679488:nk]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Causes (copy)_1105633773544407043]" derivation="User" name="[usr:Label - Vertical Line Causes (copy)_1105633773544407043:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Causes (copy)_1105633773546385412]" derivation="User" name="[usr:Label - Vertical Line Causes (copy)_1105633773546385412:nk:1]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Effects (copy)_1105633773544099842]" derivation="User" name="[usr:Label - Vertical Line Effects (copy)_1105633773544099842:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_4180416125549047]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -114,6 +559,119 @@
     <worksheet name="11. Set Mark Coloring">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Effects Threshold" datatype="real" default-format="p0%" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="0.79999999999999982">
+              <calculation class="tableau" formula="0.79999999999999982" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+            <column caption="Causes Threshold" datatype="real" default-format="p0%" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="0.20000000000000001">
+              <calculation class="tableau" formula="0.20000000000000001" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="% of Running Total" datatype="real" default-format="p0%" name="[Calculation1]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Causes" datatype="string" name="[Calculation_1016687632079679488]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    &quot;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  &quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Crosses Causes Threshold Index" datatype="real" name="[Calculation_1016687632081211393]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="ROUND( [Calculation_5470416121001966] * [Parameters].[Parameter 2], 0 )">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Sales Running % Thresholds" datatype="string" name="[Calculation_1480416110845355]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_1898267307938168832] &lt; [Calculation_1016687632081211393] THEN&#10;    IF [Calculation_8710416125905485] &lt; [Calculation_1898267307938168832] THEN&#10;        &quot;Below Effects&quot;&#10;    ELSEIF [Calculation_8710416125905485] &gt;= [Calculation_1898267307938168832] AND [Calculation_8710416125905485] &lt; [Calculation_1016687632081211393] THEN&#10;        &quot;Between&quot;&#10;    ELSE&#10;        &quot;Above Causes&quot;&#10;    END&#10;ELSE&#10;    IF [Calculation_8710416125905485] &lt; [Calculation_1016687632081211393] THEN&#10;        &quot;Below Causes&quot;&#10;    ELSEIF [Calculation_8710416125905485] &gt;= [Calculation_1016687632081211393] AND [Calculation_8710416125905485] &lt; [Calculation_1898267307938168832] THEN&#10;        &quot;Between&quot;&#10;    ELSE&#10;        &quot;Above Effects&quot;&#10;    END&#10;END" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Crosses Effects Threshold Index" datatype="integer" name="[Calculation_1898267307938168832]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="WINDOW_MAX( IIF( [Calculation1] &lt;= [Parameters].[Parameter 1], [Calculation_8710416125905485], 0 ))">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="% of Customer Count" datatype="real" default-format="p0.0%" name="[Calculation_4180416125549047]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="[Calculation_8710416125905485] / [Calculation_5470416121001966]" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Customer Count" datatype="integer" name="[Calculation_5470416121001966]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="TOTAL( COUNTD( [Customer ID] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Customer Index" datatype="integer" name="[Calculation_8710416125905485]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="INDEX()" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="integer" name="[Customer ID]" role="dimension" type="ordinal" />
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column caption="Label - Vertical Line Label Causes" datatype="real" default-format="p0.0%" name="[Label - Vertical Line Causes (copy)_1105633773544407043]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    [Parameters].[Parameter 2]&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Effects" datatype="string" name="[Label - Vertical Line Causes (copy)_1105633773546385412]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    &quot;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  &quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Label Effects" datatype="real" default-format="p0.0%" name="[Label - Vertical Line Effects (copy)_1105633773544099842]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    [Calculation_4180416125549047]&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation1]" derivation="User" name="[usr:Calculation1:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_1016687632079679488]" derivation="User" name="[usr:Calculation_1016687632079679488:nk]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_1480416110845355]" derivation="User" name="[usr:Calculation_1480416110845355:nk:1]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Causes (copy)_1105633773544407043]" derivation="User" name="[usr:Label - Vertical Line Causes (copy)_1105633773544407043:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Causes (copy)_1105633773546385412]" derivation="User" name="[usr:Label - Vertical Line Causes (copy)_1105633773546385412:nk:1]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Effects (copy)_1105633773544099842]" derivation="User" name="[usr:Label - Vertical Line Effects (copy)_1105633773544099842:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_4180416125549047]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -136,6 +694,132 @@
     <worksheet name="12. Add Labels &amp; Fit">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Effects Threshold" datatype="real" default-format="p0%" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="0.79999999999999982">
+              <calculation class="tableau" formula="0.79999999999999982" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+            <column caption="Causes Threshold" datatype="real" default-format="p0%" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="0.20000000000000001">
+              <calculation class="tableau" formula="0.20000000000000001" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="% of Running Total" datatype="real" default-format="p0%" name="[Calculation1]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Causes" datatype="string" name="[Calculation_1016687632079679488]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    &quot;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  &quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Crosses Causes Threshold Index" datatype="real" name="[Calculation_1016687632081211393]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="ROUND( [Calculation_5470416121001966] * [Parameters].[Parameter 2], 0 )">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Sales Running % Thresholds" datatype="string" name="[Calculation_1480416110845355]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_1898267307938168832] &lt; [Calculation_1016687632081211393] THEN&#10;    IF [Calculation_8710416125905485] &lt; [Calculation_1898267307938168832] THEN&#10;        &quot;Below Effects&quot;&#10;    ELSEIF [Calculation_8710416125905485] &gt;= [Calculation_1898267307938168832] AND [Calculation_8710416125905485] &lt; [Calculation_1016687632081211393] THEN&#10;        &quot;Between&quot;&#10;    ELSE&#10;        &quot;Above Causes&quot;&#10;    END&#10;ELSE&#10;    IF [Calculation_8710416125905485] &lt; [Calculation_1016687632081211393] THEN&#10;        &quot;Below Causes&quot;&#10;    ELSEIF [Calculation_8710416125905485] &gt;= [Calculation_1016687632081211393] AND [Calculation_8710416125905485] &lt; [Calculation_1898267307938168832] THEN&#10;        &quot;Between&quot;&#10;    ELSE&#10;        &quot;Above Effects&quot;&#10;    END&#10;END" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Crosses Effects Threshold Index" datatype="integer" name="[Calculation_1898267307938168832]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="WINDOW_MAX( IIF( [Calculation1] &lt;= [Parameters].[Parameter 1], [Calculation_8710416125905485], 0 ))">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="% of Customer Count" datatype="real" default-format="p0.0%" name="[Calculation_4180416125549047]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="[Calculation_8710416125905485] / [Calculation_5470416121001966]" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Customer Count" datatype="integer" name="[Calculation_5470416121001966]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="TOTAL( COUNTD( [Customer ID] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Customer Index" datatype="integer" name="[Calculation_8710416125905485]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="INDEX()" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Effects Threshold Indexes" datatype="integer" name="[Calculation_9110416111358866]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    [Calculation_8710416125905485]&#10;ELSEIF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    [Calculation_8710416125905485]&#10;END" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="integer" name="[Customer ID]" role="dimension" type="ordinal" />
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column caption="Label - Vertical Line Label Causes" datatype="real" default-format="p0.0%" name="[Label - Vertical Line Causes (copy)_1105633773544407043]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    [Parameters].[Parameter 2]&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Effects" datatype="string" name="[Label - Vertical Line Causes (copy)_1105633773546385412]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    &quot;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  &quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Label Effects" datatype="real" default-format="p0.0%" name="[Label - Vertical Line Effects (copy)_1105633773544099842]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    [Calculation_4180416125549047]&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation1]" derivation="User" name="[usr:Calculation1:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_1016687632079679488]" derivation="User" name="[usr:Calculation_1016687632079679488:nk]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_1480416110845355]" derivation="User" name="[usr:Calculation_1480416110845355:nk:1]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_9110416111358866]" derivation="User" name="[usr:Calculation_9110416111358866:qk:1]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Causes (copy)_1105633773544407043]" derivation="User" name="[usr:Label - Vertical Line Causes (copy)_1105633773544407043:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Causes (copy)_1105633773546385412]" derivation="User" name="[usr:Label - Vertical Line Causes (copy)_1105633773546385412:nk:1]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Effects (copy)_1105633773544099842]" derivation="User" name="[usr:Label - Vertical Line Effects (copy)_1105633773544099842:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_4180416125549047]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -158,6 +842,143 @@
     <worksheet name="12. Configure Tooltips">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Effects Threshold" datatype="real" default-format="p0%" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="0.79999999999999982">
+              <calculation class="tableau" formula="0.79999999999999982" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+            <column caption="Causes Threshold" datatype="real" default-format="p0%" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="0.20000000000000001">
+              <calculation class="tableau" formula="0.20000000000000001" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="% of Running Total" datatype="real" default-format="p0%" name="[Calculation1]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Causes" datatype="string" name="[Calculation_1016687632079679488]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    &quot;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  &quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Crosses Causes Threshold Index" datatype="real" name="[Calculation_1016687632081211393]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="ROUND( [Calculation_5470416121001966] * [Parameters].[Parameter 2], 0 )">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Sales Running % Thresholds" datatype="string" name="[Calculation_1480416110845355]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_1898267307938168832] &lt; [Calculation_1016687632081211393] THEN&#10;    IF [Calculation_8710416125905485] &lt; [Calculation_1898267307938168832] THEN&#10;        &quot;Below Effects&quot;&#10;    ELSEIF [Calculation_8710416125905485] &gt;= [Calculation_1898267307938168832] AND [Calculation_8710416125905485] &lt; [Calculation_1016687632081211393] THEN&#10;        &quot;Between&quot;&#10;    ELSE&#10;        &quot;Above Causes&quot;&#10;    END&#10;ELSE&#10;    IF [Calculation_8710416125905485] &lt; [Calculation_1016687632081211393] THEN&#10;        &quot;Below Causes&quot;&#10;    ELSEIF [Calculation_8710416125905485] &gt;= [Calculation_1016687632081211393] AND [Calculation_8710416125905485] &lt; [Calculation_1898267307938168832] THEN&#10;        &quot;Between&quot;&#10;    ELSE&#10;        &quot;Above Effects&quot;&#10;    END&#10;END" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Crosses Effects Threshold Index" datatype="integer" name="[Calculation_1898267307938168832]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="WINDOW_MAX( IIF( [Calculation1] &lt;= [Parameters].[Parameter 1], [Calculation_8710416125905485], 0 ))">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="% of Customer Count" datatype="real" default-format="p0.0%" name="[Calculation_4180416125549047]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="[Calculation_8710416125905485] / [Calculation_5470416121001966]" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Customer Count" datatype="integer" name="[Calculation_5470416121001966]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="TOTAL( COUNTD( [Customer ID] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Customer Index" datatype="integer" name="[Calculation_8710416125905485]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="INDEX()" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Effects Threshold Indexes" datatype="integer" name="[Calculation_9110416111358866]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    [Calculation_8710416125905485]&#10;ELSEIF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    [Calculation_8710416125905485]&#10;END" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="integer" name="[Customer ID]" role="dimension" type="ordinal" />
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column caption="Label - Vertical Line Label Causes" datatype="real" default-format="p0.0%" name="[Label - Vertical Line Causes (copy)_1105633773544407043]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    [Parameters].[Parameter 2]&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Effects" datatype="string" name="[Label - Vertical Line Causes (copy)_1105633773546385412]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    &quot;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  &quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Label Effects" datatype="real" default-format="p0.0%" name="[Label - Vertical Line Effects (copy)_1105633773544099842]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    [Calculation_4180416125549047]&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation1]" derivation="User" name="[usr:Calculation1:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_1016687632079679488]" derivation="User" name="[usr:Calculation_1016687632079679488:nk]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_1480416110845355]" derivation="User" name="[usr:Calculation_1480416110845355:nk:1]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_4180416125549047]" derivation="User" name="[usr:Calculation_4180416125549047:qk:1]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_5470416121001966]" derivation="User" name="[usr:Calculation_5470416121001966:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_8710416125905485]" derivation="User" name="[usr:Calculation_8710416125905485:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_9110416111358866]" derivation="User" name="[usr:Calculation_9110416111358866:qk:1]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Causes (copy)_1105633773544407043]" derivation="User" name="[usr:Label - Vertical Line Causes (copy)_1105633773544407043:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Causes (copy)_1105633773546385412]" derivation="User" name="[usr:Label - Vertical Line Causes (copy)_1105633773546385412:nk:1]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Effects (copy)_1105633773544099842]" derivation="User" name="[usr:Label - Vertical Line Effects (copy)_1105633773544099842:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_4180416125549047]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -181,6 +1002,143 @@
     <worksheet name="12. Final Cleanup">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Effects Threshold" datatype="real" default-format="p0%" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="0.79999999999999982">
+              <calculation class="tableau" formula="0.79999999999999982" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+            <column caption="Causes Threshold" datatype="real" default-format="p0%" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="0.20000000000000001">
+              <calculation class="tableau" formula="0.20000000000000001" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="% of Running Total" datatype="real" default-format="p0%" name="[Calculation1]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Causes" datatype="string" name="[Calculation_1016687632079679488]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    &quot;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  &quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Crosses Causes Threshold Index" datatype="real" name="[Calculation_1016687632081211393]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="ROUND( [Calculation_5470416121001966] * [Parameters].[Parameter 2], 0 )">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Sales Running % Thresholds" datatype="string" name="[Calculation_1480416110845355]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_1898267307938168832] &lt; [Calculation_1016687632081211393] THEN&#10;    IF [Calculation_8710416125905485] &lt; [Calculation_1898267307938168832] THEN&#10;        &quot;Below Effects&quot;&#10;    ELSEIF [Calculation_8710416125905485] &gt;= [Calculation_1898267307938168832] AND [Calculation_8710416125905485] &lt; [Calculation_1016687632081211393] THEN&#10;        &quot;Between&quot;&#10;    ELSE&#10;        &quot;Above Causes&quot;&#10;    END&#10;ELSE&#10;    IF [Calculation_8710416125905485] &lt; [Calculation_1016687632081211393] THEN&#10;        &quot;Below Causes&quot;&#10;    ELSEIF [Calculation_8710416125905485] &gt;= [Calculation_1016687632081211393] AND [Calculation_8710416125905485] &lt; [Calculation_1898267307938168832] THEN&#10;        &quot;Between&quot;&#10;    ELSE&#10;        &quot;Above Effects&quot;&#10;    END&#10;END" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Crosses Effects Threshold Index" datatype="integer" name="[Calculation_1898267307938168832]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="WINDOW_MAX( IIF( [Calculation1] &lt;= [Parameters].[Parameter 1], [Calculation_8710416125905485], 0 ))">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="% of Customer Count" datatype="real" default-format="p0.0%" name="[Calculation_4180416125549047]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="[Calculation_8710416125905485] / [Calculation_5470416121001966]" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Customer Count" datatype="integer" name="[Calculation_5470416121001966]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="TOTAL( COUNTD( [Customer ID] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Customer Index" datatype="integer" name="[Calculation_8710416125905485]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="INDEX()" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Effects Threshold Indexes" datatype="integer" name="[Calculation_9110416111358866]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    [Calculation_8710416125905485]&#10;ELSEIF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    [Calculation_8710416125905485]&#10;END" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="integer" name="[Customer ID]" role="dimension" type="ordinal" />
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column caption="Label - Vertical Line Label Causes" datatype="real" default-format="p0.0%" name="[Label - Vertical Line Causes (copy)_1105633773544407043]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    [Parameters].[Parameter 2]&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Effects" datatype="string" name="[Label - Vertical Line Causes (copy)_1105633773546385412]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    &quot;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  &quot;&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column caption="Label - Vertical Line Label Effects" datatype="real" default-format="p0.0%" name="[Label - Vertical Line Effects (copy)_1105633773544099842]" role="measure" type="ordinal">
+              <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    [Calculation_4180416125549047]&#10;END">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation1]" derivation="User" name="[usr:Calculation1:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_1016687632079679488]" derivation="User" name="[usr:Calculation_1016687632079679488:nk]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_1480416110845355]" derivation="User" name="[usr:Calculation_1480416110845355:nk:1]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_4180416125549047]" derivation="User" name="[usr:Calculation_4180416125549047:qk:1]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_5470416121001966]" derivation="User" name="[usr:Calculation_5470416121001966:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_8710416125905485]" derivation="User" name="[usr:Calculation_8710416125905485:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Calculation_9110416111358866]" derivation="User" name="[usr:Calculation_9110416111358866:qk:1]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Causes (copy)_1105633773544407043]" derivation="User" name="[usr:Label - Vertical Line Causes (copy)_1105633773544407043:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1016687632081211393]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Causes (copy)_1105633773546385412]" derivation="User" name="[usr:Label - Vertical Line Causes (copy)_1105633773546385412:nk:1]" pivot="key" type="nominal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+            </column-instance>
+            <column-instance column="[Label - Vertical Line Effects (copy)_1105633773544099842]" derivation="User" name="[usr:Label - Vertical Line Effects (copy)_1105633773544099842:ok]" pivot="key" type="ordinal">
+              <table-calc ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_4180416125549047]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_8710416125905485]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_1898267307938168832]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation_5470416121001966]" ordering-type="Rows" />
+              <table-calc field="[excel-direct.42110.461293819448].[Calculation1]" ordering-type="Rows" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -204,9 +1162,27 @@
     <worksheet name="13. Create Customer Name List">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+          </datasources>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="Customer Index" datatype="integer" name="[Calculation_8710416125905485]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="INDEX()" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_8710416125905485]" derivation="User" name="[usr:Calculation_8710416125905485:qk:2]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Columns" />
+            </column-instance>
+          </datasource-dependencies>
           <filter class="categorical" column="[excel-direct.42110.461293819448].[none:Customer Name:nk]">
             <groupfilter function="level-members" />
           </filter>
+          <slices>
+            <column>[excel-direct.42110.461293819448].[none:Customer Name:nk]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style />
@@ -229,6 +1205,15 @@
     <worksheet name="1. All Customers">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+          </datasources>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -248,6 +1233,23 @@
     <worksheet name="2. Sales Running Total">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+          </datasources>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="% of Running Total" datatype="real" default-format="p0%" name="[Calculation1]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation1]" derivation="User" name="[usr:Calculation1:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -267,6 +1269,23 @@
     <worksheet name="3. Dual Axis">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+          </datasources>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="% of Running Total" datatype="real" default-format="p0%" name="[Calculation1]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation1]" derivation="User" name="[usr:Calculation1:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -289,6 +1308,23 @@
     <worksheet name="4. Set Mark Types">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+          </datasources>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="% of Running Total" datatype="real" default-format="p0%" name="[Calculation1]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation1]" derivation="User" name="[usr:Calculation1:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -311,6 +1347,30 @@
     <worksheet name="5. Add Effects Line">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Effects Threshold" datatype="real" default-format="p0%" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="0.79999999999999982">
+              <calculation class="tableau" formula="0.79999999999999982" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="% of Running Total" datatype="real" default-format="p0%" name="[Calculation1]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation1]" derivation="User" name="[usr:Calculation1:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -333,6 +1393,30 @@
     <worksheet name="6. Add Computations">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Effects Threshold" datatype="real" default-format="p0%" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="0.79999999999999982">
+              <calculation class="tableau" formula="0.79999999999999982" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="% of Running Total" datatype="real" default-format="p0%" name="[Calculation1]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation1]" derivation="User" name="[usr:Calculation1:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -355,6 +1439,30 @@
     <worksheet name="7. Compute Customer Measures">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Effects Threshold" datatype="real" default-format="p0%" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="0.79999999999999982">
+              <calculation class="tableau" formula="0.79999999999999982" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="% of Running Total" datatype="real" default-format="p0%" name="[Calculation1]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation1]" derivation="User" name="[usr:Calculation1:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -377,6 +1485,30 @@
     <worksheet name="8. Compute Thresholds">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Effects Threshold" datatype="real" default-format="p0%" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="0.79999999999999982">
+              <calculation class="tableau" formula="0.79999999999999982" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="% of Running Total" datatype="real" default-format="p0%" name="[Calculation1]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation1]" derivation="User" name="[usr:Calculation1:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -399,6 +1531,30 @@
     <worksheet name="9. Create Vertical Line Calculations">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Effects Threshold" datatype="real" default-format="p0%" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="0.79999999999999982">
+              <calculation class="tableau" formula="0.79999999999999982" />
+              <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="excel-direct.42110.461293819448">
+            <column caption="% of Running Total" datatype="real" default-format="p0%" name="[Calculation1]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" scope-isolation="false">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+            <column datatype="real" default-format="c&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Customer Name]" derivation="None" name="[none:Customer Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation1]" derivation="User" name="[usr:Calculation1:qk]" pivot="key" type="quantitative">
+              <table-calc ordering-type="Rows" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />

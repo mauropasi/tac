@@ -1,5 +1,53 @@
 name: Sheet 1
+datasources:
+  - attrib:
+          name: Sample - Superstore
+        tag: datasource
 cols: "([Sample - Superstore].[sum:Sales:qk] + [Sample - Superstore].[sum:Sales:qk])"
+datasource_dependencies:
+  - attrib:
+          datasource: Sample - Superstore
+        children:
+          - attrib:
+                      name: "[Order Date]"
+                      type: ordinal
+                      role: dimension
+                      datatype: date
+                    tag: column
+          - attrib:
+                      name: "[Sales]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                    tag: column
+          - attrib:
+                      name: "[Sub-Category]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[none:Sub-Category:nk]"
+                      type: nominal
+                      column: "[Sub-Category]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:Sales:qk]"
+                      type: quantitative
+                      column: "[Sales]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[yr:Order Date:ok]"
+                      type: ordinal
+                      column: "[Order Date]"
+                      derivation: Year
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 filters:
   - class: categorical
         column: "[Sample - Superstore].[yr:Order Date:ok]"
@@ -7,3 +55,5 @@ filters:
 mark: Circle
 rows: "[Sample - Superstore].[none:Sub-Category:nk]"
 simple_id: "{7AB41C3E-E007-4BBD-ADC9-C1FD0339FBD4}"
+slices:
+  - "[Sample - Superstore].[yr:Order Date:ok]"

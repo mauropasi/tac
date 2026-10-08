@@ -1,5 +1,55 @@
 name: Top 10 Products by Sales
+datasources:
+  - attrib:
+          name: federated.1vj50ys1fu9fum12bg3fy1ulg9qa
+          caption: Orders (Sample - Superstore)
+        tag: datasource
 cols: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[sum:Sales:qk]"
+datasource_dependencies:
+  - attrib:
+          datasource: federated.1vj50ys1fu9fum12bg3fy1ulg9qa
+        children:
+          - attrib:
+                      name: "[Order Date]"
+                      type: ordinal
+                      role: dimension
+                      datatype: date
+                    tag: column
+          - attrib:
+                      name: "[Product Name]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[Sales]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      default-format: "c\"$\"#,##0;(\"$\"#,##0)"
+                    tag: column
+          - attrib:
+                      name: "[none:Product Name:nk]"
+                      type: nominal
+                      column: "[Product Name]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:Sales:qk]"
+                      type: quantitative
+                      column: "[Sales]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[yr:Order Date:ok]"
+                      type: ordinal
+                      column: "[Order Date]"
+                      derivation: Year
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 filters:
   - class: categorical
         column: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[Top 10 Sales]"
@@ -9,3 +59,6 @@ filters:
 mark: Automatic
 rows: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[none:Product Name:nk]"
 simple_id: "{DD393727-3ACB-45B4-8D0D-B257586A8D32}"
+slices:
+  - "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
+  - "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[Top 10 Sales]"

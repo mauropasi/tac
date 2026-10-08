@@ -1,5 +1,165 @@
 name: Index AlphabeticalX
+datasources:
+  - attrib:
+          name: federated.1nu54aq0s6n92b1d4lf190hh3evf
+          caption: Sales
+        tag: datasource
+  - attrib:
+          name: Parameters
+        tag: datasource
 cols: "([federated.1nu54aq0s6n92b1d4lf190hh3evf].[sum:Calculation_376613573027307526:qk] + [federated.1nu54aq0s6n92b1d4lf190hh3evf].[sum:Sales:qk])"
+datasource_dependencies:
+  - attrib:
+          datasource: Parameters
+        children:
+          - attrib:
+                      name: "[Parameter 1]"
+                      caption: Top Customers
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                      param-domain-type: range
+                      value: "10"
+                    children:
+                      - attrib:
+                                      formula: "10"
+                                      class: tableau
+                                    tag: calculation
+                      - attrib:
+                                      granularity: "5"
+                                      max: "20"
+                                      min: "5"
+                                    tag: range
+                    tag: column
+        tag: datasource-dependencies
+  - attrib:
+          datasource: federated.1nu54aq0s6n92b1d4lf190hh3evf
+        children:
+          - attrib:
+                      name: "[Calculation_376613573024980996]"
+                      caption: Index Filter
+                      type: nominal
+                      role: measure
+                      datatype: string
+                    children:
+                      - attrib:
+                                      formula: |
+                                        // Filter Top N using INDEX
+                                        IF INDEX() <= [Parameters].[Parameter 1] THEN
+                                            "Show"
+                                        ELSE
+                                            "Hide"
+                                        END
+                                      class: tableau
+                                    children:
+                                      - attrib:
+                                                          ordering-type: Rows
+                                                        tag: table-calc
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_376613573027307526]"
+                      caption: Max
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                    children:
+                      - attrib:
+                                      formula: |
+                                        // Max customer sales.
+                                        {FIXED : MAX(
+                                            {FIXED [Customer Name]: SUM([Sales])}
+                                        )}
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_376613573029203976]"
+                      caption: "\"\""
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                      "{http://www.tableausoftware.com/xml/user}unnamed": Rank
+                    children:
+                      - attrib:
+                                      formula: "\"\""
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Customer Name]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[Sales]"
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                      default-format: "c\"$\"#,##0;(\"$\"#,##0)"
+                    tag: column
+          - attrib:
+                      name: "[none:Calculation_376613573029203976:nk]"
+                      type: nominal
+                      column: "[Calculation_376613573029203976]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Customer Name:nk]"
+                      type: nominal
+                      column: "[Customer Name]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:Calculation_376613573027307526:qk]"
+                      type: quantitative
+                      column: "[Calculation_376613573027307526]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:Sales:qk]"
+                      type: quantitative
+                      column: "[Sales]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_376613573024980996:nk:7]"
+                      type: nominal
+                      column: "[Calculation_376613573024980996]"
+                      derivation: User
+                      pivot: key
+                    children:
+                      - attrib:
+                                      ordering-field: "[federated.1nu54aq0s6n92b1d4lf190hh3evf].[Customer Name]"
+                                      ordering-type: Field
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib: {}
+                    children:
+                      - attrib:
+                                      element: mark
+                                    children:
+                                      - attrib:
+                                                          type: palette
+                                                          attr: color
+                                                          field: "[none:Calculation_376613573029203976:nk]"
+                                                        children:
+                                                          - attrib:
+                                                                                  to: "#444c5c"
+                                                                                children:
+                                                                                  - attrib: {}
+                                                                                                            tag: bucket
+                                                                                                            text: "\"\""
+                                                                                tag: map
+                                                        tag: encoding
+                                    tag: style-rule
+                    tag: style
+        tag: datasource-dependencies
 filters:
   - class: categorical
         column: "[federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Calculation_376613573024980996:nk:7]"
@@ -8,3 +168,5 @@ filters:
 mark: Bar
 rows: "[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk]"
 simple_id: "{4BC7EEA0-E022-48BD-ABC8-BE40EF9A8F19}"
+slices:
+  - "[federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Calculation_376613573024980996:nk:7]"

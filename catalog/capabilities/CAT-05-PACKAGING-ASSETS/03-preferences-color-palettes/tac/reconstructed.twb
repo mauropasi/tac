@@ -226,6 +226,357 @@
       <column caption="Text3" datatype="spatial" name="[Text2 (copy)_6572018555525156866]" role="measure" type="nominal">
         <calculation class="tableau" formula="MAKEPOINT(&#10;    0.42,&#10;    2&#10;)" />
       </column>
+      <group caption="Action (FALSE)" hidden="true" name="[Action (FALSE)]" name-style="unqualified" user:auto-column="sheet_link">
+        <groupfilter function="crossjoin">
+          <groupfilter function="level-members" level="[Calculation_6572018555575443549]" />
+        </groupfilter>
+      </group>
+      <group name="[Top Customers by Profit]" name-style="unqualified" user:ui-builder="filter-group">
+        <groupfilter count="[Parameters].[Parameter 1]" end="top" function="end" units="records" user:ui-marker="end" user:ui-top-by-field="true">
+          <groupfilter direction="DESC" expression="SUM([Profit])" function="order" user:ui-marker="order">
+            <groupfilter function="level-members" level="[Customer Name]" user:ui-enumeration="all" user:ui-marker="enumerate" />
+          </groupfilter>
+        </groupfilter>
+      </group>
+      <extract count="-1" enabled="true" object-id="" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="Data/tableau-temp/TEMP_0img1rh1l3jhei1bywpo51cu8mni.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/25/2020 10:24:52 PM" updated-database="/var/folders/4v/c4pfb77j52g5c94bm3vfz_080000gn/T/tableau-temp/TEMP_0n5fc0k1hnb0hi10lljde0xe8e92.hyper">
+          <relation type="collection">
+            <relation name="Orders_ECFCA1FB690A41FE803BC071773BA862" table="[Extract].[Orders_ECFCA1FB690A41FE803BC071773BA862]" type="table" />
+            <relation name="People_D73023733B004CC1B3CB1ACF62F4A965" table="[Extract].[People_D73023733B004CC1B3CB1ACF62F4A965]" type="table" />
+            <relation name="Returns_2AA0FE4D737A4F63970131D0E7480A03" table="[Extract].[Returns_2AA0FE4D737A4F63970131D0E7480A03]" type="table" />
+          </relation>
+          <cols>
+            <map key="[Category]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Category]" />
+            <map key="[City]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[City]" />
+            <map key="[Country/Region]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Country/Region]" />
+            <map key="[Customer Name]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Customer Name]" />
+            <map key="[Discount]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Discount]" />
+            <map key="[Order Date]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Order Date]" />
+            <map key="[Order ID (Returns)]" value="[Returns_2AA0FE4D737A4F63970131D0E7480A03].[Order ID]" />
+            <map key="[Order ID]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Order ID]" />
+            <map key="[Person]" value="[People_D73023733B004CC1B3CB1ACF62F4A965].[Person]" />
+            <map key="[Postal Code]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Postal Code]" />
+            <map key="[Product Name]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Product Name]" />
+            <map key="[Profit]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Profit]" />
+            <map key="[Quantity]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Quantity]" />
+            <map key="[Region (People)]" value="[People_D73023733B004CC1B3CB1ACF62F4A965].[Region]" />
+            <map key="[Region]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Region]" />
+            <map key="[Returned]" value="[Returns_2AA0FE4D737A4F63970131D0E7480A03].[Returned]" />
+            <map key="[Sales]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Sales]" />
+            <map key="[Segment]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Segment]" />
+            <map key="[Ship Date]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Ship Date]" />
+            <map key="[Ship Mode]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Ship Mode]" />
+            <map key="[State]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[State]" />
+            <map key="[Sub-Category]" value="[Orders_ECFCA1FB690A41FE803BC071773BA862].[Sub-Category]" />
+          </cols>
+          <refresh increment-key="" incremental-updates="false">
+            <refresh-event add-from-file-path="Sample - Superstore" increment-value="%null%" refresh-type="create" rows-inserted="10798" timestamp-start="2020-12-25 22:24:52.235" />
+          </refresh>
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>Order ID</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Order ID]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Order ID</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3173</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Order Date</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[Order Date]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Order Date</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Orders</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>1392</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Ship Date</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[Ship Date]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Ship Date</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Orders</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>1493</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Ship Mode</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Ship Mode]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Ship Mode</remote-alias>
+              <ordinal>3</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Customer Name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Customer Name]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Customer Name</remote-alias>
+              <ordinal>4</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1046</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Segment</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Segment]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Segment</remote-alias>
+              <ordinal>5</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Country/Region</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Country/Region]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Country/Region</remote-alias>
+              <ordinal>6</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>City</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[City]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>City</remote-alias>
+              <ordinal>7</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>500</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>State</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[State]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>State</remote-alias>
+              <ordinal>8</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>51</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Postal Code</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Postal Code]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Postal Code</remote-alias>
+              <ordinal>9</ordinal>
+              <family>Orders</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>610</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Region</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Region]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Region</remote-alias>
+              <ordinal>10</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Category</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Category]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Category</remote-alias>
+              <ordinal>11</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Sub-Category</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Sub-Category]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Sub-Category</remote-alias>
+              <ordinal>12</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>17</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Product Name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Product Name]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Product Name</remote-alias>
+              <ordinal>13</ordinal>
+              <family>Orders</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2025</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Sales</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Sales]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Sales</remote-alias>
+              <ordinal>14</ordinal>
+              <family>Orders</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3481</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Quantity</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Quantity]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Quantity</remote-alias>
+              <ordinal>15</ordinal>
+              <family>Orders</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>14</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Discount</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Discount]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Discount</remote-alias>
+              <ordinal>16</ordinal>
+              <family>Orders</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>11</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Profit</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Profit]</local-name>
+              <parent-name>[Orders_ECFCA1FB690A41FE803BC071773BA862]</parent-name>
+              <remote-alias>Profit</remote-alias>
+              <ordinal>17</ordinal>
+              <family>Orders</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3859</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Person</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Person]</local-name>
+              <parent-name>[People_D73023733B004CC1B3CB1ACF62F4A965]</parent-name>
+              <remote-alias>Person</remote-alias>
+              <ordinal>18</ordinal>
+              <family>People</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Region</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Region (People)]</local-name>
+              <parent-name>[People_D73023733B004CC1B3CB1ACF62F4A965]</parent-name>
+              <remote-alias>Region</remote-alias>
+              <ordinal>19</ordinal>
+              <family>People</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Returned</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Returned]</local-name>
+              <parent-name>[Returns_2AA0FE4D737A4F63970131D0E7480A03]</parent-name>
+              <remote-alias>Returned</remote-alias>
+              <ordinal>20</ordinal>
+              <family>Returns</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Order ID</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Order ID (Returns)]</local-name>
+              <parent-name>[Returns_2AA0FE4D737A4F63970131D0E7480A03]</parent-name>
+              <remote-alias>Order ID</remote-alias>
+              <ordinal>21</ordinal>
+              <family>Returns</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>296</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
     </datasource>
     <datasource name="Parameters">
       <column caption="Top Customers" datatype="integer" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="5">
@@ -243,6 +594,155 @@
     <worksheet name="Sheet 1">
       <table>
         <view>
+          <datasources>
+            <datasource name="Sample - Superstore" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Col" datatype="real" name="[Parameter 4]" param-domain-type="any" role="measure" type="quantitative" value="-0.29999998386076798">
+              <calculation class="tableau" formula="-0.29999998386076798" />
+            </column>
+            <column caption="Arrow" datatype="real" name="[Parameter 5]" param-domain-type="any" role="measure" type="quantitative" value="-0.29999998394983984">
+              <calculation class="tableau" formula="-0.29999998394983984" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="Sample - Superstore">
+            <column caption="Profit Ratio" datatype="real" name="[Calculation_1368249927221915648]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Profit])/SUM([Sales])" />
+            </column>
+            <column caption="Text1" datatype="spatial" name="[Calculation_6572018555524775936]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    0.15,&#10;    0.37&#10;)" />
+            </column>
+            <column caption="Sales | Max Year" datatype="real" name="[Calculation_6572018555525296131]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF YEAR([Order Date]) = [Calculation_6572018555525382148]&#10;THEN [Sales]&#10;END" />
+            </column>
+            <column caption="Max Year" datatype="integer" name="[Calculation_6572018555525382148]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="{MAX(YEAR([Order Date]))}" />
+            </column>
+            <column caption="Year" datatype="integer" name="[Calculation_6572018555525709829]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="// Year&#10;DATEPART('year', [Order Date])" />
+            </column>
+            <column caption="Profit | Max Year" datatype="real" name="[Calculation_6572018555525890054]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Calculation_6572018555525709829] = [Calculation_6572018555525382148]&#10;THEN [Profit]&#10;END" />
+            </column>
+            <column caption="Sales | Delta" datatype="real" name="[Calculation_6572018555526610955]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="(SUM([Calculation_6572018555525296131]) - SUM([Sales | Max Year (copy)_6572018555526254600]))&#10;/&#10;SUM([Sales | Max Year (copy)_6572018555526254600])" />
+            </column>
+            <column caption="Pr Bg" datatype="spatial" name="[Calculation_6572018555527372814]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    -.5,&#10;    CASE [Region]&#10;    WHEN 'West' THEN 1.85&#10;    WHEN 'East' THEN 2.15&#10;    END&#10;)" />
+            </column>
+            <column caption="Profit Ratio | Color" datatype="string" name="[Calculation_6572018555528073231]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="IF {FIXED [Sub-Category] : [Sales | Delta (copy) (copy)_6572018555526737933]} &gt; 0&#10;THEN &quot;Green&quot;&#10;ELSEIF {FIXED [Sub-Category] : [Sales | Delta (copy) (copy)_6572018555526737933]} = 0&#10;THEN &quot;Gray&quot;&#10;ELSE &quot;Red&quot;&#10;END" />
+            </column>
+            <column caption="Order Date | Max Month" datatype="datetime" name="[Calculation_6572018555528548369]" role="dimension" type="ordinal">
+              <calculation class="tableau" formula="DATETRUNC(&quot;month&quot;, {MAX([Order Date])})" />
+            </column>
+            <column caption="Month Dots (Centered)" datatype="integer" name="[Calculation_6572018555529256982]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF 12 - DATEDIFF(&quot;month&quot;, DATETRUNC(&quot;month&quot;, [Order Date]), [Calculation_6572018555528548369]) &gt; 0&#10;THEN 6 - DATEDIFF(&quot;month&quot;, DATETRUNC(&quot;month&quot;, [Order Date]), [Calculation_6572018555528548369])&#10;END" />
+            </column>
+            <column caption="Month Dots | Sales" datatype="spatial" name="[Calculation_6572018555529449495]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    -.7,&#10;    [Calculation_6572018555529256982]/18&#10;)" />
+            </column>
+            <column caption="Profit | Delta | Month, Sub-Category" datatype="real" name="[Calculation_6572018555541340190]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="{ FIXED [Sub-Category], MONTH([Order Date]) : [Sales | Delta (copy)_6572018555526729740]}" />
+            </column>
+            <column caption="Profit | Delta | Month, Sub-Category | Normalized" datatype="real" name="[Calculation_6572018555541553183]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="([Calculation_6572018555541340190] - {FIXED [Sub-Category] : MIN([Calculation_6572018555541340190])})&#10;/&#10;({FIXED [Sub-Category] : MAX([Calculation_6572018555541340190])} - {FIXED [Sub-Category] : MIN([Calculation_6572018555541340190])})" />
+            </column>
+            <column caption="LEFT([Category], 1)" datatype="string" name="[Calculation_6572018555562811431]" role="dimension" type="nominal" user:unnamed="Sheet 1">
+              <calculation class="tableau" formula="LEFT([Category], 1)" />
+            </column>
+            <column caption="Sort" datatype="real" name="[Calculation_6572018555574063195]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="CASE FLOOR([Parameters].[Parameter 4])&#10;WHEN -1 THEN SUM([Sales])&#10;WHEN 0 THEN SUM([Profit])&#10;WHEN 1 THEN [Calculation_1368249927221915648]&#10;END *&#10;SIGN([Parameters].[Parameter 5])" />
+            </column>
+            <column datatype="string" name="[Category]" role="dimension" type="nominal" />
+            <column caption="Month Dots | Profit" datatype="spatial" name="[Month Dots | Sales (copy)_6572018555540025372]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    -0.9 + ([Calculation_6572018555541553183]*.4),&#10;    1 + ([Calculation_6572018555529256982]/18)&#10;)" />
+            </column>
+            <column datatype="date" name="[Order Date (Months)]" role="dimension" type="quantitative" user:agg-type="Month-Trunc" user:base-field="Order Date" user:ui-builder="date-bin-builder">
+              <calculation class="tableau" formula="DATE(DATETRUNC('month', [Order Date]))" />
+            </column>
+            <column datatype="date" name="[Order Date]" role="dimension" type="ordinal" />
+            <column caption="Pr Bg Label" datatype="spatial" name="[Pr Bg (copy)_6572018555531178011]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    -.5,&#10;    2&#10;)" />
+            </column>
+            <column caption="Profit Ratio | Color (copy)" datatype="string" name="[Profit Ratio | Color (copy)_6572018555549032480]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="IF {FIXED [Sub-Category] : [Sales | Delta (copy) (copy)_6572018555526737933]} &gt; 0&#10;THEN &quot;Green&quot;&#10;ELSEIF {FIXED [Sub-Category] : [Sales | Delta (copy) (copy)_6572018555526737933]} = 0&#10;THEN &quot;Gray&quot;&#10;ELSE &quot;Red&quot;&#10;END" />
+            </column>
+            <column caption="Profit Ratio | PriorYear" datatype="real" name="[Profit Ratio | Max Year (copy)_6572018555526402058]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Profit | Max Year (copy)_6572018555526336521])&#10;/&#10;SUM([Sales | Max Year (copy)_6572018555526254600])" />
+            </column>
+            <column caption="Profit | Prior Year" datatype="real" name="[Profit | Max Year (copy)_6572018555526336521]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Calculation_6572018555525709829] = [Calculation_6572018555525382148] - 1&#10;THEN [Profit]&#10;END" />
+            </column>
+            <column datatype="real" name="[Profit]" role="measure" type="quantitative" />
+            <column aggregate-role-from="[State]" datatype="string" name="[Region]" role="dimension" type="nominal" />
+            <column caption="Profit Ratio | Delta" datatype="real" default-format="*↑0%;↓0%;0%" name="[Sales | Delta (copy) (copy)_6572018555526737933]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="([Sales | Max Year (copy)_6572018555526012935] - [Profit Ratio | Max Year (copy)_6572018555526402058])&#10;/&#10;[Profit Ratio | Max Year (copy)_6572018555526402058]" />
+            </column>
+            <column caption="Profit | Delta" datatype="real" name="[Sales | Delta (copy)_6572018555526729740]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="(SUM([Calculation_6572018555525890054]) - SUM([Profit | Max Year (copy)_6572018555526336521]))&#10;/&#10;ABS(SUM([Profit | Max Year (copy)_6572018555526336521]))" />
+            </column>
+            <column caption="Sales | Delta | Month, Category | &gt;0" datatype="boolean" name="[Sales | Delta (copy)_6572018555530317849]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="{FIXED MONTH([Order Date]), [Sub-Category]: [Calculation_6572018555526610955]} &gt; 0" />
+            </column>
+            <column caption="Profit Ratio | Max Year" datatype="real" name="[Sales | Max Year (copy)_6572018555526012935]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Calculation_6572018555525890054])&#10;/&#10;SUM([Calculation_6572018555525296131])" />
+            </column>
+            <column caption="Sales | Prior Year" datatype="real" name="[Sales | Max Year (copy)_6572018555526254600]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF YEAR([Order Date]) = [Calculation_6572018555525382148] - 1&#10;THEN [Sales]&#10;END" />
+            </column>
+            <column datatype="real" name="[Sales]" role="measure" type="quantitative" />
+            <column caption="Category Label" datatype="spatial" name="[Sub-Category Label (copy)_6572018555550879778]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;0               ,&#10;-1.4&#10;)" />
+            </column>
+            <column datatype="string" name="[Sub-Category]" role="dimension" type="nominal" />
+            <column caption="Text2" datatype="spatial" name="[Text1 (copy)_6572018555524968449]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    0.15,&#10;    01.37&#10;)" />
+            </column>
+            <column caption="Text3" datatype="spatial" name="[Text2 (copy)_6572018555525156866]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    0.42,&#10;    2&#10;)" />
+            </column>
+            <column-instance column="[Calculation_6572018555524775936]" derivation="Collect" name="[clct:Calculation_6572018555524775936:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555527372814]" derivation="Collect" name="[clct:Calculation_6572018555527372814:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555529449495]" derivation="Collect" name="[clct:Calculation_6572018555529449495:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Month Dots | Sales (copy)_6572018555540025372]" derivation="Collect" name="[clct:Month Dots | Sales (copy)_6572018555540025372:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Pr Bg (copy)_6572018555531178011]" derivation="Collect" name="[clct:Pr Bg (copy)_6572018555531178011:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sub-Category Label (copy)_6572018555550879778]" derivation="Collect" name="[clct:Sub-Category Label (copy)_6572018555550879778:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Text1 (copy)_6572018555524968449]" derivation="Collect" name="[clct:Text1 (copy)_6572018555524968449:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Text2 (copy)_6572018555525156866]" derivation="Collect" name="[clct:Text2 (copy)_6572018555525156866:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555528073231]" derivation="None" name="[none:Calculation_6572018555528073231:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555562811431]" derivation="None" name="[none:Calculation_6572018555562811431:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Category]" derivation="None" name="[none:Category:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Order Date (Months)]" derivation="None" name="[none:Order Date (Months):qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Profit Ratio | Color (copy)_6572018555549032480]" derivation="None" name="[none:Profit Ratio | Color (copy)_6572018555549032480:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Region]" derivation="None" name="[none:Region:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales | Delta (copy)_6572018555530317849]" derivation="None" name="[none:Sales | Delta (copy)_6572018555530317849:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sub-Category]" derivation="None" name="[none:Sub-Category:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555525890054]" derivation="Sum" name="[sum:Calculation_6572018555525890054:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Order Date]" derivation="Month-Trunc" name="[tmn:Order Date:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_6572018555526610955]" derivation="User" name="[usr:Calculation_6572018555526610955:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_6572018555574063195]" derivation="User" name="[usr:Calculation_6572018555574063195:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales | Delta (copy) (copy)_6572018555526737933]" derivation="User" name="[usr:Sales | Delta (copy) (copy)_6572018555526737933:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales | Delta (copy)_6572018555526729740]" derivation="User" name="[usr:Sales | Delta (copy)_6572018555526729740:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales | Max Year (copy)_6572018555526012935]" derivation="User" name="[usr:Sales | Max Year (copy)_6572018555526012935:qk]" pivot="key" type="quantitative" />
+            <style>
+              <style-rule element="mark">
+                <encoding attr="color" field="[none:Calculation_6572018555562811431:nk]" palette="miller_stone_10_0" type="palette">
+                  <map to="#849db1">
+                    <bucket>"F"</bucket>
+                  </map>
+                  <map to="#a2ceaa">
+                    <bucket>"T"</bucket>
+                  </map>
+                  <map to="#fbb04e">
+                    <bucket>"O"</bucket>
+                  </map>
+                </encoding>
+              </style-rule>
+            </style>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -262,6 +762,38 @@
     <worksheet name="Sheet 2">
       <table>
         <view>
+          <datasources>
+            <datasource name="Sample - Superstore" />
+          </datasources>
+          <datasource-dependencies datasource="Sample - Superstore">
+            <column caption="Max Year" datatype="integer" name="[Calculation_6572018555525382148]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="{MAX(YEAR([Order Date]))}" />
+            </column>
+            <column caption="Year" datatype="integer" name="[Calculation_6572018555525709829]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="// Year&#10;DATEPART('year', [Order Date])" />
+            </column>
+            <column caption="Profit | Max Year" datatype="real" name="[Calculation_6572018555525890054]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Calculation_6572018555525709829] = [Calculation_6572018555525382148]&#10;THEN [Profit]&#10;END" />
+            </column>
+            <column caption="Profit | Delta | Month, Sub-Category" datatype="real" name="[Calculation_6572018555541340190]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="{ FIXED [Sub-Category], MONTH([Order Date]) : [Sales | Delta (copy)_6572018555526729740]}" />
+            </column>
+            <column caption="Profit | Delta | Month, Sub-Category | Normalized" datatype="real" name="[Calculation_6572018555541553183]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="([Calculation_6572018555541340190] - {FIXED [Sub-Category] : MIN([Calculation_6572018555541340190])})&#10;/&#10;({FIXED [Sub-Category] : MAX([Calculation_6572018555541340190])} - {FIXED [Sub-Category] : MIN([Calculation_6572018555541340190])})" />
+            </column>
+            <column datatype="date" name="[Order Date]" role="dimension" type="ordinal" />
+            <column caption="Profit | Prior Year" datatype="real" name="[Profit | Max Year (copy)_6572018555526336521]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Calculation_6572018555525709829] = [Calculation_6572018555525382148] - 1&#10;THEN [Profit]&#10;END" />
+            </column>
+            <column datatype="real" name="[Profit]" role="measure" type="quantitative" />
+            <column caption="Profit | Delta" datatype="real" name="[Sales | Delta (copy)_6572018555526729740]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="(SUM([Calculation_6572018555525890054]) - SUM([Profit | Max Year (copy)_6572018555526336521]))&#10;/&#10;ABS(SUM([Profit | Max Year (copy)_6572018555526336521]))" />
+            </column>
+            <column datatype="string" name="[Sub-Category]" role="dimension" type="nominal" />
+            <column-instance column="[Sub-Category]" derivation="None" name="[none:Sub-Category:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555541553183]" derivation="Sum" name="[sum:Calculation_6572018555541553183:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Order Date]" derivation="Month-Trunc" name="[tmn:Order Date:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -285,9 +817,170 @@
     <worksheet name="Sheet 3">
       <table>
         <view>
+          <datasources>
+            <datasource name="Sample - Superstore" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Col" datatype="real" name="[Parameter 4]" param-domain-type="any" role="measure" type="quantitative" value="-0.29999998386076798">
+              <calculation class="tableau" formula="-0.29999998386076798" />
+            </column>
+            <column caption="Arrow" datatype="real" name="[Parameter 5]" param-domain-type="any" role="measure" type="quantitative" value="-0.29999998394983984">
+              <calculation class="tableau" formula="-0.29999998394983984" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="Sample - Superstore">
+            <column caption="Table Label 1t" datatype="spatial" name="[Calculation_6572018555563958314]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    -.3,&#10;    -.3&#10;)" />
+            </column>
+            <column caption="Table Label 0h" datatype="spatial" name="[Calculation_6572018555565445177]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(0, -1.5)" />
+            </column>
+            <column caption="&quot;Sub-Category&quot;" datatype="string" name="[Calculation_6572018555565641787]" role="dimension" type="nominal" user:unnamed="Sheet 3">
+              <calculation class="tableau" formula="&quot;Sub-Category&quot;" />
+            </column>
+            <column caption="&quot;Category&quot;" datatype="string" name="[Calculation_6572018555565813821]" role="dimension" type="nominal" user:unnamed="Sheet 3">
+              <calculation class="tableau" formula="&quot;Category&quot;" />
+            </column>
+            <column caption="Sales Label" datatype="string" name="[Calculation_6572018555568443459]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Sales&quot;" />
+            </column>
+            <column caption="Profit Label" datatype="string" name="[Calculation_6572018555568603204]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Profit&quot;" />
+            </column>
+            <column caption="Profit Ratio Label" datatype="string" name="[Calculation_6572018555568832581]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Profit Ratio&quot;" />
+            </column>
+            <column caption="SIGN([Arrow]) = -1 AND FLOOR([Col]) = -1" datatype="boolean" name="[Calculation_6572018555571535950]" role="dimension" type="nominal" user:unnamed="Sheet 3">
+              <calculation class="tableau" formula="SIGN([Parameters].[Parameter 5]) = -1&#10;AND FLOOR([Parameters].[Parameter 4]) = -1" />
+            </column>
+            <column caption="SIGN([Arrow]) = 1 AND FLOOR([Col]) = 0" datatype="boolean" name="[Calculation_6572018555571609680]" role="dimension" type="nominal" user:unnamed="Sheet 3">
+              <calculation class="tableau" formula="SIGN([Parameters].[Parameter 5]) = 1&#10;AND FLOOR([Parameters].[Parameter 4]) = 0" />
+            </column>
+            <column caption="SIGN([Arrow]) = -1 AND FLOOR([Col]) = 0" datatype="boolean" name="[Calculation_6572018555571638354]" role="dimension" type="nominal" user:unnamed="Sheet 3">
+              <calculation class="tableau" formula="SIGN([Parameters].[Parameter 5]) = -1&#10;AND FLOOR([Parameters].[Parameter 4]) = 0" />
+            </column>
+            <column caption="SIGN([Arrow]) = -1 AND FLOOR([Col]) = 1" datatype="boolean" name="[Calculation_6572018555571654740]" role="dimension" type="nominal" user:unnamed="Sheet 3">
+              <calculation class="tableau" formula="SIGN([Parameters].[Parameter 5]) = -1&#10;AND FLOOR([Parameters].[Parameter 4]) = 1" />
+            </column>
+            <column caption="SIGN([Arrow]) = 1 AND FLOOR([Col]) = 1" datatype="boolean" name="[Calculation_6572018555571880024]" role="dimension" type="nominal" user:unnamed="Sheet 3">
+              <calculation class="tableau" formula="SIGN([Parameters].[Parameter 5]) = 1&#10;AND FLOOR([Parameters].[Parameter 4]) = 1" />
+            </column>
+            <column caption="SIGN([Arrow]) = 1 AND FLOOR([Col]) = -1" datatype="boolean" name="[Calculation_6572018555573403738]" role="dimension" type="nominal" user:unnamed="Sheet 3">
+              <calculation class="tableau" formula="SIGN([Parameters].[Parameter 5]) = 1&#10;AND FLOOR([Parameters].[Parameter 4]) = -1" />
+            </column>
+            <column caption="TRUE" datatype="boolean" name="[Calculation_6572018555575390300]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="TRUE" />
+            </column>
+            <column caption="FALSE" datatype="boolean" name="[Calculation_6572018555575443549]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="FALSE" />
+            </column>
+            <column caption="Table Label 2b" datatype="spatial" name="[Table Label 1b (copy)_6572018555564507185]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    .3,&#10;    .7&#10;)" />
+            </column>
+            <column caption="Table Label 1v" datatype="spatial" name="[Table Label 1t (copy) (copy)_6572018555564159020]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    0,&#10;    -.3&#10;)" />
+            </column>
+            <column caption="Table Label 1b" datatype="spatial" name="[Table Label 1t (copy)_6572018555564150827]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    .3,&#10;    -.3&#10;)" />
+            </column>
+            <column caption="Table Label 2t" datatype="spatial" name="[Table Label 1t (copy)_6572018555564507183]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    -.3,&#10;    .7&#10;)" />
+            </column>
+            <column caption="Table Label 2v" datatype="spatial" name="[Table Label 1v (copy)_6572018555564507184]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    0,&#10;    .7&#10;)" />
+            </column>
+            <column caption="Table Label 3b" datatype="spatial" name="[Table Label 2b (copy)_6572018555564765234]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    .3,&#10;    1.7&#10;)" />
+            </column>
+            <column caption="Table Label 3t" datatype="spatial" name="[Table Label 2t (copy)_6572018555564765235]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    -.3,&#10;    1.7&#10;)" />
+            </column>
+            <column caption="Table Label 3v" datatype="spatial" name="[Table Label 2v (copy)_6572018555564765236]" role="measure" type="nominal">
+              <calculation class="tableau" formula="MAKEPOINT(&#10;    0,&#10;    1.7&#10;)" />
+            </column>
+            <column-instance column="[Calculation_6572018555563958314]" derivation="Collect" name="[clct:Calculation_6572018555563958314:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555565445177]" derivation="Collect" name="[clct:Calculation_6572018555565445177:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Table Label 1b (copy)_6572018555564507185]" derivation="Collect" name="[clct:Table Label 1b (copy)_6572018555564507185:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Table Label 1t (copy) (copy)_6572018555564159020]" derivation="Collect" name="[clct:Table Label 1t (copy) (copy)_6572018555564159020:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Table Label 1t (copy)_6572018555564150827]" derivation="Collect" name="[clct:Table Label 1t (copy)_6572018555564150827:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Table Label 1t (copy)_6572018555564507183]" derivation="Collect" name="[clct:Table Label 1t (copy)_6572018555564507183:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Table Label 1v (copy)_6572018555564507184]" derivation="Collect" name="[clct:Table Label 1v (copy)_6572018555564507184:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Table Label 2b (copy)_6572018555564765234]" derivation="Collect" name="[clct:Table Label 2b (copy)_6572018555564765234:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Table Label 2t (copy)_6572018555564765235]" derivation="Collect" name="[clct:Table Label 2t (copy)_6572018555564765235:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Table Label 2v (copy)_6572018555564765236]" derivation="Collect" name="[clct:Table Label 2v (copy)_6572018555564765236:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555565641787]" derivation="None" name="[none:Calculation_6572018555565641787:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555565813821]" derivation="None" name="[none:Calculation_6572018555565813821:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555568443459]" derivation="None" name="[none:Calculation_6572018555568443459:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555568603204]" derivation="None" name="[none:Calculation_6572018555568603204:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555568832581]" derivation="None" name="[none:Calculation_6572018555568832581:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555571535950]" derivation="None" name="[none:Calculation_6572018555571535950:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555571609680]" derivation="None" name="[none:Calculation_6572018555571609680:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555571638354]" derivation="None" name="[none:Calculation_6572018555571638354:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555571654740]" derivation="None" name="[none:Calculation_6572018555571654740:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555571880024]" derivation="None" name="[none:Calculation_6572018555571880024:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555573403738]" derivation="None" name="[none:Calculation_6572018555573403738:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555575390300]" derivation="None" name="[none:Calculation_6572018555575390300:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_6572018555575443549]" derivation="None" name="[none:Calculation_6572018555575443549:nk]" pivot="key" type="nominal" />
+            <style>
+              <style-rule element="mark">
+                <encoding attr="color" field="[none:Calculation_6572018555571535950:nk]" type="palette">
+                  <map to="#67737c">
+                    <bucket>true</bucket>
+                  </map>
+                  <map to="#d3d3d3">
+                    <bucket>false</bucket>
+                  </map>
+                </encoding>
+                <encoding attr="color" field="[none:Calculation_6572018555571609680:nk]" type="palette">
+                  <map to="#67737c">
+                    <bucket>true</bucket>
+                  </map>
+                  <map to="#d3d3d3">
+                    <bucket>false</bucket>
+                  </map>
+                </encoding>
+                <encoding attr="color" field="[none:Calculation_6572018555571638354:nk]" type="palette">
+                  <map to="#67737c">
+                    <bucket>true</bucket>
+                  </map>
+                  <map to="#d3d3d3">
+                    <bucket>false</bucket>
+                  </map>
+                </encoding>
+                <encoding attr="color" field="[none:Calculation_6572018555571654740:nk]" type="palette">
+                  <map to="#67737c">
+                    <bucket>true</bucket>
+                  </map>
+                  <map to="#d3d3d3">
+                    <bucket>false</bucket>
+                  </map>
+                </encoding>
+                <encoding attr="color" field="[none:Calculation_6572018555571880024:nk]" type="palette">
+                  <map to="#67737c">
+                    <bucket>true</bucket>
+                  </map>
+                  <map to="#d3d3d3">
+                    <bucket>false</bucket>
+                  </map>
+                </encoding>
+                <encoding attr="color" field="[none:Calculation_6572018555573403738:nk]" type="palette">
+                  <map to="#67737c">
+                    <bucket>true</bucket>
+                  </map>
+                  <map to="#d3d3d3">
+                    <bucket>false</bucket>
+                  </map>
+                </encoding>
+              </style-rule>
+            </style>
+          </datasource-dependencies>
           <filter class="categorical" column="[Sample - Superstore].[Action (FALSE)]">
             <groupfilter function="level-members" />
           </filter>
+          <slices>
+            <column>[Sample - Superstore].[Action (FALSE)]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style />

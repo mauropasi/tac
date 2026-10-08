@@ -1,5 +1,83 @@
 name: Sales YTD
+datasources:
+  - attrib:
+          name: federated.1vj50ys1fu9fum12bg3fy1ulg9qa
+          caption: Orders (Sample - Superstore)
+        tag: datasource
 cols: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[usr:Calculation_332422002547265536:qk]"
+datasource_dependencies:
+  - attrib:
+          datasource: federated.1vj50ys1fu9fum12bg3fy1ulg9qa
+        children:
+          - attrib:
+                      name: "[Calculation_332422002547265536]"
+                      caption: Placeholder
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                    children:
+                      - attrib:
+                                      formula: MIN(1)
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Order Date]"
+                      type: ordinal
+                      role: dimension
+                      datatype: date
+                    tag: column
+          - attrib:
+                      name: "[Sales]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      default-format: "c\"$\"#,##0;(\"$\"#,##0)"
+                    tag: column
+          - attrib:
+                      name: "[pcdf:sum:Sales:qk:1]"
+                      type: quantitative
+                      column: "[Sales]"
+                      derivation: Sum
+                      pivot: key
+                    children:
+                      - attrib:
+                                      type: PctDiff
+                                      diff-options: Relative
+                                      level-address: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
+                                      ordering-field: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[Order Date]"
+                                      ordering-type: Field
+                                    children:
+                                      - attrib: {}
+                                                        children:
+                                                          - attrib: {}
+                                                                                tag: value
+                                                                                text: "1"
+                                                        tag: address
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:Sales:qk]"
+                      type: quantitative
+                      column: "[Sales]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_332422002547265536:qk]"
+                      type: quantitative
+                      column: "[Calculation_332422002547265536]"
+                      derivation: User
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[yr:Order Date:ok]"
+                      type: ordinal
+                      column: "[Order Date]"
+                      derivation: Year
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 encodings:
   color: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
   text: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[pcdf:sum:Sales:qk:1]"
@@ -12,3 +90,6 @@ filters:
 mark: Text
 rows: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
 simple_id: "{E6338AD8-0386-4521-BF44-D37CFF732BE6}"
+slices:
+  - "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
+  - "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[pcdf:sum:Sales:qk:1]"

@@ -1,5 +1,669 @@
 name: Sheet 3
+datasources:
+  - attrib:
+          name: Sample - Superstore
+        tag: datasource
+  - attrib:
+          name: Parameters
+        tag: datasource
 cols: "[Sample - Superstore].[Longitude (generated)]"
+datasource_dependencies:
+  - attrib:
+          datasource: Parameters
+        children:
+          - attrib:
+                      name: "[Parameter 4]"
+                      caption: Col
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      param-domain-type: any
+                      value: "-0.29999998386076798"
+                    children:
+                      - attrib:
+                                      formula: "-0.29999998386076798"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Parameter 5]"
+                      caption: Arrow
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      param-domain-type: any
+                      value: "-0.29999998394983984"
+                    children:
+                      - attrib:
+                                      formula: "-0.29999998394983984"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+        tag: datasource-dependencies
+  - attrib:
+          datasource: Sample - Superstore
+        children:
+          - attrib:
+                      name: "[Calculation_6572018555563958314]"
+                      caption: Table Label 1t
+                      type: nominal
+                      role: measure
+                      datatype: spatial
+                    children:
+                      - attrib:
+                                      formula: |
+                                        MAKEPOINT(
+                                            -.3,
+                                            -.3
+                                        )
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555565445177]"
+                      caption: Table Label 0h
+                      type: nominal
+                      role: measure
+                      datatype: spatial
+                    children:
+                      - attrib:
+                                      formula: "MAKEPOINT(0, -1.5)"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555565641787]"
+                      caption: "\"Sub-Category\""
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                      "{http://www.tableausoftware.com/xml/user}unnamed": Sheet 3
+                    children:
+                      - attrib:
+                                      formula: "\"Sub-Category\""
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555565813821]"
+                      caption: "\"Category\""
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                      "{http://www.tableausoftware.com/xml/user}unnamed": Sheet 3
+                    children:
+                      - attrib:
+                                      formula: "\"Category\""
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555568443459]"
+                      caption: Sales Label
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    children:
+                      - attrib:
+                                      formula: "\"Sales\""
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555568603204]"
+                      caption: Profit Label
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    children:
+                      - attrib:
+                                      formula: "\"Profit\""
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555568832581]"
+                      caption: Profit Ratio Label
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    children:
+                      - attrib:
+                                      formula: "\"Profit Ratio\""
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555571535950]"
+                      caption: "SIGN([Arrow]) = -1 AND FLOOR([Col]) = -1"
+                      type: nominal
+                      role: dimension
+                      datatype: boolean
+                      "{http://www.tableausoftware.com/xml/user}unnamed": Sheet 3
+                    children:
+                      - attrib:
+                                      formula: |
+                                        SIGN([Parameters].[Parameter 5]) = -1
+                                        AND FLOOR([Parameters].[Parameter 4]) = -1
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555571609680]"
+                      caption: "SIGN([Arrow]) = 1 AND FLOOR([Col]) = 0"
+                      type: nominal
+                      role: dimension
+                      datatype: boolean
+                      "{http://www.tableausoftware.com/xml/user}unnamed": Sheet 3
+                    children:
+                      - attrib:
+                                      formula: |
+                                        SIGN([Parameters].[Parameter 5]) = 1
+                                        AND FLOOR([Parameters].[Parameter 4]) = 0
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555571638354]"
+                      caption: "SIGN([Arrow]) = -1 AND FLOOR([Col]) = 0"
+                      type: nominal
+                      role: dimension
+                      datatype: boolean
+                      "{http://www.tableausoftware.com/xml/user}unnamed": Sheet 3
+                    children:
+                      - attrib:
+                                      formula: |
+                                        SIGN([Parameters].[Parameter 5]) = -1
+                                        AND FLOOR([Parameters].[Parameter 4]) = 0
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555571654740]"
+                      caption: "SIGN([Arrow]) = -1 AND FLOOR([Col]) = 1"
+                      type: nominal
+                      role: dimension
+                      datatype: boolean
+                      "{http://www.tableausoftware.com/xml/user}unnamed": Sheet 3
+                    children:
+                      - attrib:
+                                      formula: |
+                                        SIGN([Parameters].[Parameter 5]) = -1
+                                        AND FLOOR([Parameters].[Parameter 4]) = 1
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555571880024]"
+                      caption: "SIGN([Arrow]) = 1 AND FLOOR([Col]) = 1"
+                      type: nominal
+                      role: dimension
+                      datatype: boolean
+                      "{http://www.tableausoftware.com/xml/user}unnamed": Sheet 3
+                    children:
+                      - attrib:
+                                      formula: |
+                                        SIGN([Parameters].[Parameter 5]) = 1
+                                        AND FLOOR([Parameters].[Parameter 4]) = 1
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555573403738]"
+                      caption: "SIGN([Arrow]) = 1 AND FLOOR([Col]) = -1"
+                      type: nominal
+                      role: dimension
+                      datatype: boolean
+                      "{http://www.tableausoftware.com/xml/user}unnamed": Sheet 3
+                    children:
+                      - attrib:
+                                      formula: |
+                                        SIGN([Parameters].[Parameter 5]) = 1
+                                        AND FLOOR([Parameters].[Parameter 4]) = -1
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555575390300]"
+                      caption: TRUE
+                      type: nominal
+                      role: dimension
+                      datatype: boolean
+                    children:
+                      - attrib:
+                                      formula: TRUE
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_6572018555575443549]"
+                      caption: FALSE
+                      type: nominal
+                      role: dimension
+                      datatype: boolean
+                    children:
+                      - attrib:
+                                      formula: FALSE
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Table Label 1b (copy)_6572018555564507185]"
+                      caption: Table Label 2b
+                      type: nominal
+                      role: measure
+                      datatype: spatial
+                    children:
+                      - attrib:
+                                      formula: |
+                                        MAKEPOINT(
+                                            .3,
+                                            .7
+                                        )
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Table Label 1t (copy) (copy)_6572018555564159020]"
+                      caption: Table Label 1v
+                      type: nominal
+                      role: measure
+                      datatype: spatial
+                    children:
+                      - attrib:
+                                      formula: |
+                                        MAKEPOINT(
+                                            0,
+                                            -.3
+                                        )
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Table Label 1t (copy)_6572018555564150827]"
+                      caption: Table Label 1b
+                      type: nominal
+                      role: measure
+                      datatype: spatial
+                    children:
+                      - attrib:
+                                      formula: |
+                                        MAKEPOINT(
+                                            .3,
+                                            -.3
+                                        )
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Table Label 1t (copy)_6572018555564507183]"
+                      caption: Table Label 2t
+                      type: nominal
+                      role: measure
+                      datatype: spatial
+                    children:
+                      - attrib:
+                                      formula: |
+                                        MAKEPOINT(
+                                            -.3,
+                                            .7
+                                        )
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Table Label 1v (copy)_6572018555564507184]"
+                      caption: Table Label 2v
+                      type: nominal
+                      role: measure
+                      datatype: spatial
+                    children:
+                      - attrib:
+                                      formula: |
+                                        MAKEPOINT(
+                                            0,
+                                            .7
+                                        )
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Table Label 2b (copy)_6572018555564765234]"
+                      caption: Table Label 3b
+                      type: nominal
+                      role: measure
+                      datatype: spatial
+                    children:
+                      - attrib:
+                                      formula: |
+                                        MAKEPOINT(
+                                            .3,
+                                            1.7
+                                        )
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Table Label 2t (copy)_6572018555564765235]"
+                      caption: Table Label 3t
+                      type: nominal
+                      role: measure
+                      datatype: spatial
+                    children:
+                      - attrib:
+                                      formula: |
+                                        MAKEPOINT(
+                                            -.3,
+                                            1.7
+                                        )
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Table Label 2v (copy)_6572018555564765236]"
+                      caption: Table Label 3v
+                      type: nominal
+                      role: measure
+                      datatype: spatial
+                    children:
+                      - attrib:
+                                      formula: |
+                                        MAKEPOINT(
+                                            0,
+                                            1.7
+                                        )
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[clct:Calculation_6572018555563958314:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555563958314]"
+                      derivation: Collect
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[clct:Calculation_6572018555565445177:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555565445177]"
+                      derivation: Collect
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[clct:Table Label 1b (copy)_6572018555564507185:nk]"
+                      type: nominal
+                      column: "[Table Label 1b (copy)_6572018555564507185]"
+                      derivation: Collect
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[clct:Table Label 1t (copy) (copy)_6572018555564159020:nk]"
+                      type: nominal
+                      column: "[Table Label 1t (copy) (copy)_6572018555564159020]"
+                      derivation: Collect
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[clct:Table Label 1t (copy)_6572018555564150827:nk]"
+                      type: nominal
+                      column: "[Table Label 1t (copy)_6572018555564150827]"
+                      derivation: Collect
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[clct:Table Label 1t (copy)_6572018555564507183:nk]"
+                      type: nominal
+                      column: "[Table Label 1t (copy)_6572018555564507183]"
+                      derivation: Collect
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[clct:Table Label 1v (copy)_6572018555564507184:nk]"
+                      type: nominal
+                      column: "[Table Label 1v (copy)_6572018555564507184]"
+                      derivation: Collect
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[clct:Table Label 2b (copy)_6572018555564765234:nk]"
+                      type: nominal
+                      column: "[Table Label 2b (copy)_6572018555564765234]"
+                      derivation: Collect
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[clct:Table Label 2t (copy)_6572018555564765235:nk]"
+                      type: nominal
+                      column: "[Table Label 2t (copy)_6572018555564765235]"
+                      derivation: Collect
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[clct:Table Label 2v (copy)_6572018555564765236:nk]"
+                      type: nominal
+                      column: "[Table Label 2v (copy)_6572018555564765236]"
+                      derivation: Collect
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_6572018555565641787:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555565641787]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_6572018555565813821:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555565813821]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_6572018555568443459:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555568443459]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_6572018555568603204:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555568603204]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_6572018555568832581:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555568832581]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_6572018555571535950:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555571535950]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_6572018555571609680:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555571609680]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_6572018555571638354:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555571638354]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_6572018555571654740:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555571654740]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_6572018555571880024:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555571880024]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_6572018555573403738:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555573403738]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_6572018555575390300:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555575390300]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Calculation_6572018555575443549:nk]"
+                      type: nominal
+                      column: "[Calculation_6572018555575443549]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib: {}
+                    children:
+                      - attrib:
+                                      element: mark
+                                    children:
+                                      - attrib:
+                                                          type: palette
+                                                          attr: color
+                                                          field: "[none:Calculation_6572018555571535950:nk]"
+                                                        children:
+                                                          - attrib:
+                                                                                  to: "#67737c"
+                                                                                children:
+                                                                                  - attrib: {}
+                                                                                                            tag: bucket
+                                                                                                            text: "true"
+                                                                                tag: map
+                                                          - attrib:
+                                                                                  to: "#d3d3d3"
+                                                                                children:
+                                                                                  - attrib: {}
+                                                                                                            tag: bucket
+                                                                                                            text: "false"
+                                                                                tag: map
+                                                        tag: encoding
+                                      - attrib:
+                                                          type: palette
+                                                          attr: color
+                                                          field: "[none:Calculation_6572018555571609680:nk]"
+                                                        children:
+                                                          - attrib:
+                                                                                  to: "#67737c"
+                                                                                children:
+                                                                                  - attrib: {}
+                                                                                                            tag: bucket
+                                                                                                            text: "true"
+                                                                                tag: map
+                                                          - attrib:
+                                                                                  to: "#d3d3d3"
+                                                                                children:
+                                                                                  - attrib: {}
+                                                                                                            tag: bucket
+                                                                                                            text: "false"
+                                                                                tag: map
+                                                        tag: encoding
+                                      - attrib:
+                                                          type: palette
+                                                          attr: color
+                                                          field: "[none:Calculation_6572018555571638354:nk]"
+                                                        children:
+                                                          - attrib:
+                                                                                  to: "#67737c"
+                                                                                children:
+                                                                                  - attrib: {}
+                                                                                                            tag: bucket
+                                                                                                            text: "true"
+                                                                                tag: map
+                                                          - attrib:
+                                                                                  to: "#d3d3d3"
+                                                                                children:
+                                                                                  - attrib: {}
+                                                                                                            tag: bucket
+                                                                                                            text: "false"
+                                                                                tag: map
+                                                        tag: encoding
+                                      - attrib:
+                                                          type: palette
+                                                          attr: color
+                                                          field: "[none:Calculation_6572018555571654740:nk]"
+                                                        children:
+                                                          - attrib:
+                                                                                  to: "#67737c"
+                                                                                children:
+                                                                                  - attrib: {}
+                                                                                                            tag: bucket
+                                                                                                            text: "true"
+                                                                                tag: map
+                                                          - attrib:
+                                                                                  to: "#d3d3d3"
+                                                                                children:
+                                                                                  - attrib: {}
+                                                                                                            tag: bucket
+                                                                                                            text: "false"
+                                                                                tag: map
+                                                        tag: encoding
+                                      - attrib:
+                                                          type: palette
+                                                          attr: color
+                                                          field: "[none:Calculation_6572018555571880024:nk]"
+                                                        children:
+                                                          - attrib:
+                                                                                  to: "#67737c"
+                                                                                children:
+                                                                                  - attrib: {}
+                                                                                                            tag: bucket
+                                                                                                            text: "true"
+                                                                                tag: map
+                                                          - attrib:
+                                                                                  to: "#d3d3d3"
+                                                                                children:
+                                                                                  - attrib: {}
+                                                                                                            tag: bucket
+                                                                                                            text: "false"
+                                                                                tag: map
+                                                        tag: encoding
+                                      - attrib:
+                                                          type: palette
+                                                          attr: color
+                                                          field: "[none:Calculation_6572018555573403738:nk]"
+                                                        children:
+                                                          - attrib:
+                                                                                  to: "#67737c"
+                                                                                children:
+                                                                                  - attrib: {}
+                                                                                                            tag: bucket
+                                                                                                            text: "true"
+                                                                                tag: map
+                                                          - attrib:
+                                                                                  to: "#d3d3d3"
+                                                                                children:
+                                                                                  - attrib: {}
+                                                                                                            tag: bucket
+                                                                                                            text: "false"
+                                                                                tag: map
+                                                        tag: encoding
+                                    tag: style-rule
+                    tag: style
+        tag: datasource-dependencies
 encodings:
   lod: "[Sample - Superstore].[none:Calculation_6572018555575443549:nk]"
 filters:
@@ -9,3 +673,5 @@ filters:
 mark: Automatic
 rows: "[Sample - Superstore].[Latitude (generated)]"
 simple_id: "{E9167B10-6EF0-402F-84AC-7BE3C7C0B91F}"
+slices:
+  - "[Sample - Superstore].[Action (FALSE)]"

@@ -221,6 +221,18 @@ class TableauUnpacker:
         if calculations:
             data["calculations"] = calculations
 
+        # Groups
+        groups = [self._elem_to_dict(g) for g in elem.findall("group")]
+        if groups:
+            data["groups"] = groups
+
+        # Extract
+        ext_elem = elem.find("extract")
+        if ext_elem is not None:
+            if "object-id" not in ext_elem.attrib:
+                ext_elem.set("object-id", "")
+            data["extract"] = self._elem_to_dict(ext_elem)
+
         return {k: v for k, v in data.items() if v is not None}
 
     def _parse_connection(self, conn: ET.Element) -> Dict[str, Any]:
@@ -313,6 +325,17 @@ class TableauUnpacker:
         # View dependencies & filters
         view = table.find("view")
         if view is not None:
+            # Datasources referenced by the view
+            datasources = [self._elem_to_dict(d) for d in view.findall("datasources/datasource")]
+            if datasources:
+                data["datasources"] = datasources
+
+            # Datasource dependencies (column instances and field bindings)
+            deps = [self._elem_to_dict(dep) for dep in view.findall("datasource-dependencies")]
+            if deps:
+                data["datasource_dependencies"] = deps
+
+            # Filters
             filters = []
             for f in view.findall("filter"):
                 f_data = {
@@ -329,6 +352,13 @@ class TableauUnpacker:
                 filters.append({k: v for k, v in f_data.items() if v is not None})
             if filters:
                 data["filters"] = filters
+
+            # Slices (active filter column references)
+            slices_elem = view.find("slices")
+            if slices_elem is not None:
+                slices = [c.text.strip() for c in slices_elem.findall("column") if c.text and c.text.strip()]
+                if slices:
+                    data["slices"] = slices
 
         # Panes & Mark type & Encodings
         panes = table.find("panes")

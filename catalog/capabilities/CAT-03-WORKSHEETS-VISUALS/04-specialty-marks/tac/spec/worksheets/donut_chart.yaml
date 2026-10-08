@@ -1,4 +1,65 @@
 name: Donut Chart
+datasources:
+  - attrib:
+          name: federated.1is9jzz0lfd68i1g0ozmc1klbdeo
+          caption: "Funnel & Donut Chart"
+        tag: datasource
+datasource_dependencies:
+  - attrib:
+          datasource: federated.1is9jzz0lfd68i1g0ozmc1klbdeo
+        children:
+          - attrib:
+                      name: "[Profit]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                    tag: column
+          - attrib:
+                      name: "[Quantity]"
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                    tag: column
+          - attrib:
+                      name: "[Sub-Category]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[min:Quantity:qk]"
+                      type: quantitative
+                      column: "[Quantity]"
+                      derivation: Min
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Sub-Category:nk]"
+                      type: nominal
+                      column: "[Sub-Category]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[pcto:sum:Profit:qk]"
+                      type: quantitative
+                      column: "[Profit]"
+                      derivation: Sum
+                      pivot: key
+                    children:
+                      - attrib:
+                                      type: PctTotal
+                                      ordering-type: Rows
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:Profit:qk]"
+                      type: quantitative
+                      column: "[Profit]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 mark: Pie
 rows: "([federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[min:Quantity:qk] + [federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[min:Quantity:qk])"
 simple_id: "{15045A2E-0026-4AB2-A721-71E3A9ECDBC7}"

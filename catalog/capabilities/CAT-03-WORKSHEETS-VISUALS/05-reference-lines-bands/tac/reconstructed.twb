@@ -89,6 +89,303 @@
       <column caption="Budget Sales Value or Percent" datatype="integer" name="[Sales Value or Percent (copy)_1671116996940365849]" role="measure" type="quantitative">
         <calculation class="tableau" formula="if [Parameters].[Parameter 1] = 'Value' then sum([Budget Sales])&#10;else 1&#10;end" />
       </column>
+      <extract count="-1" enabled="true" object-id="Migrated Data" units="records">
+        <connection authentication="auth-none" author-locale="en_US" class="hyper" dbname="Data/Extracts/federated_012tssb0c0x4hf1f0c8p40.hyper" default-settings="yes" schema="Extract" tablename="Extract" update-time="11/29/2019 03:58:20 AM">
+          <relation name="Extract" table="[Extract].[Extract]" type="table" />
+          <refresh increment-key="" incremental-updates="false">
+            <refresh-event add-from-file-path="Sample - Coffee" increment-value="%null%" refresh-type="create" rows-inserted="4248" timestamp-start="2019-11-29 03:58:20.225" />
+          </refresh>
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>Area Code</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Area Code]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Area Code</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>176</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Date</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Date]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Date</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>24</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Market</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Market]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Market</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Market Size</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Market Size]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Market Size</remote-alias>
+              <ordinal>3</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Product</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Product]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Product</remote-alias>
+              <ordinal>4</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>13</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Product Line</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Product Line]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Product Line</remote-alias>
+              <ordinal>5</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Product Type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Product Type]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Product Type</remote-alias>
+              <ordinal>6</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>State</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[State]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>State</remote-alias>
+              <ordinal>7</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>20</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Type]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Type</remote-alias>
+              <ordinal>8</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag="1" name="LEN_RUS_S2" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Budget COGS</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Budget COGS]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Budget COGS</remote-alias>
+              <ordinal>9</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>40</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Budget Margin</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Budget Margin]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Budget Margin</remote-alias>
+              <ordinal>10</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>68</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Budget Profit</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Budget Profit]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Budget Profit</remote-alias>
+              <ordinal>11</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>73</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Budget Sales</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Budget Sales]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Budget Sales</remote-alias>
+              <ordinal>12</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>83</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>COGS</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[COGS]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>COGS</remote-alias>
+              <ordinal>13</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>187</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Inventory</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Inventory]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Inventory</remote-alias>
+              <ordinal>14</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>611</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Margin</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Margin]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Margin</remote-alias>
+              <ordinal>15</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>282</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Marketing</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Marketing]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Marketing</remote-alias>
+              <ordinal>16</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>107</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Profit</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Profit]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Profit</remote-alias>
+              <ordinal>17</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>402</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Sales</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Sales]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Sales</remote-alias>
+              <ordinal>18</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>418</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Total Expenses</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Total Expenses]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Total Expenses</remote-alias>
+              <ordinal>19</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>154</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
     </datasource>
     <datasource name="Parameters">
       <column caption="Sales Value / Percent" datatype="string" name="[Parameter 1]" param-domain-type="list" role="measure" type="nominal" value="&quot;Value&quot;">
@@ -103,6 +400,21 @@
     <worksheet name="Bar Chart with Individual Target Line">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sample - Coffee" name="federated.012tssb0c0x4hf1f0c8p403c2w8c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.012tssb0c0x4hf1f0c8p403c2w8c">
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Budget Sales]" role="measure" type="quantitative" />
+            <column caption="Color Target Cell" datatype="boolean" name="[Calculation_1671116996774699008]" role="measure" type="nominal">
+              <calculation class="tableau" formula="SUM([Sales])&gt; sum([Budget Sales])" />
+            </column>
+            <column datatype="string" name="[Product Type]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Product Type]" derivation="None" name="[none:Product Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Budget Sales]" derivation="Sum" name="[sum:Budget Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_1671116996774699008]" derivation="User" name="[usr:Calculation_1671116996774699008:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -127,6 +439,25 @@
     <worksheet name="Bar Chart with Single Target Line">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sample - Coffee" name="federated.012tssb0c0x4hf1f0c8p403c2w8c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.012tssb0c0x4hf1f0c8p403c2w8c">
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Budget Sales]" role="measure" type="quantitative" />
+            <column caption="Color Target Pane" datatype="boolean" name="[Color Target Cell (copy)_1671116996776239105]" role="measure" type="nominal">
+              <calculation class="tableau" formula="SUM([Sales])&gt; WINDOW_avg(sum([Budget Sales]))">
+                <table-calc ordering-type="Rows" />
+              </calculation>
+            </column>
+            <column datatype="string" name="[Product Type]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Product Type]" derivation="None" name="[none:Product Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Budget Sales]" derivation="Sum" name="[sum:Budget Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Color Target Cell (copy)_1671116996776239105]" derivation="User" name="[usr:Color Target Cell (copy)_1671116996776239105:nk:2]" pivot="key" type="nominal">
+              <table-calc ordering-field="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]" ordering-type="Field" />
+            </column-instance>
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -151,6 +482,48 @@
     <worksheet name="Bar in Bar">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sample - Coffee" name="federated.012tssb0c0x4hf1f0c8p403c2w8c" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column alias="$" caption="Sales Value / Percent" datatype="string" name="[Parameter 1]" param-domain-type="list" role="measure" type="nominal" value="&quot;Value&quot;">
+              <calculation class="tableau" formula="&quot;Value&quot;" />
+              <aliases>
+                <alias key="&quot;Percent&quot;" value="%" />
+                <alias key="&quot;Value&quot;" value="$" />
+              </aliases>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.012tssb0c0x4hf1f0c8p403c2w8c">
+            <column caption="Budget Sales Value Label %" datatype="real" default-format="p0.0%" name="[Budget Sales Value Label (copy)_1671116996941230107]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="if [Parameters].[Parameter 1] = 'Percent' then [Calculation_1671116996787019784]&#10;else null&#10;end" />
+            </column>
+            <column caption="Budget Sales Value Label" datatype="integer" default-format="*&quot;$&quot;#,##0;(&quot;$&quot;#,##0); " name="[Budget Sales Value or Percent (copy)_1671116996940705818]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="if [Parameters].[Parameter 1] = 'Value' then sum([Budget Sales])&#10;else null&#10;end" />
+            </column>
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Budget Sales]" role="measure" type="quantitative" />
+            <column caption="% of Budget" datatype="real" default-format="p0%" name="[Calculation_1671116996787019784]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Sales]) / SUM([Budget Sales])" />
+            </column>
+            <column caption="Sales Value or Percent" datatype="real" name="[Calculation_1671116996939870232]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="if [Parameters].[Parameter 1] = 'Value' then sum([Sales])&#10;else [Calculation_1671116996787019784]&#10;end" />
+            </column>
+            <column caption="Color Bullet" datatype="boolean" name="[Color Target Cell (copy)_1671116996778938372]" role="measure" type="nominal">
+              <calculation class="tableau" formula="SUM([Sales])&gt; sum([Budget Sales])" />
+            </column>
+            <column datatype="string" name="[Product Type]" role="dimension" type="nominal" />
+            <column caption="Budget Sales Value or Percent" datatype="integer" name="[Sales Value or Percent (copy)_1671116996940365849]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="if [Parameters].[Parameter 1] = 'Value' then sum([Budget Sales])&#10;else 1&#10;end" />
+            </column>
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Product Type]" derivation="None" name="[none:Product Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Budget Sales Value Label (copy)_1671116996941230107]" derivation="User" name="[usr:Budget Sales Value Label (copy)_1671116996941230107:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Budget Sales Value or Percent (copy)_1671116996940705818]" derivation="User" name="[usr:Budget Sales Value or Percent (copy)_1671116996940705818:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_1671116996939870232]" derivation="User" name="[usr:Calculation_1671116996939870232:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Color Target Cell (copy)_1671116996778938372]" derivation="User" name="[usr:Color Target Cell (copy)_1671116996778938372:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales Value or Percent (copy)_1671116996940365849]" derivation="User" name="[usr:Sales Value or Percent (copy)_1671116996940365849:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -175,6 +548,21 @@
     <worksheet name="Bullet Graph">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sample - Coffee" name="federated.012tssb0c0x4hf1f0c8p403c2w8c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.012tssb0c0x4hf1f0c8p403c2w8c">
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Budget Sales]" role="measure" type="quantitative" />
+            <column caption="Color Bullet" datatype="boolean" name="[Color Target Cell (copy)_1671116996778938372]" role="measure" type="nominal">
+              <calculation class="tableau" formula="SUM([Sales])&gt; sum([Budget Sales])" />
+            </column>
+            <column datatype="string" name="[Product Type]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Product Type]" derivation="None" name="[none:Product Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Budget Sales]" derivation="Sum" name="[sum:Budget Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Color Target Cell (copy)_1671116996778938372]" derivation="User" name="[usr:Color Target Cell (copy)_1671116996778938372:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -199,9 +587,39 @@
     <worksheet name="Bullet Graph Classic">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sample - Coffee" name="federated.012tssb0c0x4hf1f0c8p403c2w8c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.012tssb0c0x4hf1f0c8p403c2w8c">
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Budget Sales]" role="measure" type="quantitative" />
+            <column caption="Ref Band 60%" datatype="real" name="[Calculation_1671116996781219845]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Budget Sales]) * .6" />
+            </column>
+            <column caption="Color Bullet" datatype="boolean" name="[Color Target Cell (copy)_1671116996778938372]" role="measure" type="nominal">
+              <calculation class="tableau" formula="SUM([Sales])&gt; sum([Budget Sales])" />
+            </column>
+            <column datatype="string" name="[Product Type]" role="dimension" type="nominal" />
+            <column caption="Ref Band 80%" datatype="real" name="[Ref Band 60% (copy)_1671116996781395974]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="(SUM([Budget Sales]) * .8) - (SUM([Budget Sales]) * .6)" />
+            </column>
+            <column caption="Ref Band 100%" datatype="real" name="[Ref Band 80% (copy)_1671116996781498375]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Budget Sales]) - (SUM([Budget Sales]) * .8)" />
+            </column>
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Product Type]" derivation="None" name="[none:Product Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Budget Sales]" derivation="Sum" name="[sum:Budget Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_1671116996781219845]" derivation="User" name="[usr:Calculation_1671116996781219845:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Color Target Cell (copy)_1671116996778938372]" derivation="User" name="[usr:Color Target Cell (copy)_1671116996778938372:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Ref Band 60% (copy)_1671116996781395974]" derivation="User" name="[usr:Ref Band 60% (copy)_1671116996781395974:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Ref Band 80% (copy)_1671116996781498375]" derivation="User" name="[usr:Ref Band 80% (copy)_1671116996781498375:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
           <filter class="categorical" column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]">
             <groupfilter function="union" />
           </filter>
+          <slices>
+            <column>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style />
@@ -224,6 +642,27 @@
     <worksheet name="Diverging Bar Chart % Difference">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sample - Coffee" name="federated.012tssb0c0x4hf1f0c8p403c2w8c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.012tssb0c0x4hf1f0c8p403c2w8c">
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Budget Sales]" role="measure" type="quantitative" />
+            <column caption="Color Target Cell" datatype="boolean" name="[Calculation_1671116996774699008]" role="measure" type="nominal">
+              <calculation class="tableau" formula="SUM([Sales])&gt; sum([Budget Sales])" />
+            </column>
+            <column caption="% of Budget" datatype="real" default-format="p0%" name="[Calculation_1671116996787019784]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Sales]) / SUM([Budget Sales])" />
+            </column>
+            <column caption="% Difference from Budget" datatype="real" default-format="p0.0%" name="[Calculation_1671116996850868238]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="[Calculation_1671116996787019784] -  1" />
+            </column>
+            <column datatype="string" name="[Product Type]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Product Type]" derivation="None" name="[none:Product Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_1671116996774699008]" derivation="User" name="[usr:Calculation_1671116996774699008:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_1671116996787019784]" derivation="User" name="[usr:Calculation_1671116996787019784:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_1671116996850868238]" derivation="User" name="[usr:Calculation_1671116996850868238:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -247,6 +686,23 @@
     <worksheet name="Dot Plot with Performance Bands (%)">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sample - Coffee" name="federated.012tssb0c0x4hf1f0c8p403c2w8c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.012tssb0c0x4hf1f0c8p403c2w8c">
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Budget Sales]" role="measure" type="quantitative" />
+            <column caption="% of Budget" datatype="real" default-format="p0%" name="[Calculation_1671116996787019784]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Sales]) / SUM([Budget Sales])" />
+            </column>
+            <column caption="Color Bullet" datatype="boolean" name="[Color Target Cell (copy)_1671116996778938372]" role="measure" type="nominal">
+              <calculation class="tableau" formula="SUM([Sales])&gt; sum([Budget Sales])" />
+            </column>
+            <column datatype="string" name="[Product Type]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Product Type]" derivation="None" name="[none:Product Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_1671116996787019784]" derivation="User" name="[usr:Calculation_1671116996787019784:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Color Target Cell (copy)_1671116996778938372]" derivation="User" name="[usr:Color Target Cell (copy)_1671116996778938372:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -269,6 +725,27 @@
     <worksheet name="Dot Plot with Target Line  ">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sample - Coffee" name="federated.012tssb0c0x4hf1f0c8p403c2w8c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.012tssb0c0x4hf1f0c8p403c2w8c">
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Budget Sales]" role="measure" type="quantitative" />
+            <column caption="Color Target Cell" datatype="boolean" name="[Calculation_1671116996774699008]" role="measure" type="nominal">
+              <calculation class="tableau" formula="SUM([Sales])&gt; sum([Budget Sales])" />
+            </column>
+            <column caption="% of Budget" datatype="real" default-format="p0%" name="[Calculation_1671116996787019784]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Sales]) / SUM([Budget Sales])" />
+            </column>
+            <column caption="avg(0)" datatype="real" name="[Calculation_1671116996859736084]" role="measure" type="quantitative" user:unnamed="Dot Plot with Target Line  ">
+              <calculation class="tableau" formula="avg(0)" />
+            </column>
+            <column datatype="string" name="[Product Type]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Product Type]" derivation="None" name="[none:Product Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_1671116996774699008]" derivation="User" name="[usr:Calculation_1671116996774699008:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_1671116996787019784]" derivation="User" name="[usr:Calculation_1671116996787019784:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_1671116996859736084]" derivation="User" name="[usr:Calculation_1671116996859736084:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -292,9 +769,31 @@
     <worksheet name="Dual Axis Bullet Graph">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sample - Coffee" name="federated.012tssb0c0x4hf1f0c8p403c2w8c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.012tssb0c0x4hf1f0c8p403c2w8c">
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Budget Sales]" role="measure" type="quantitative" />
+            <column caption="% of Budget" datatype="real" default-format="p0%" name="[Calculation_1671116996787019784]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Sales]) / SUM([Budget Sales])" />
+            </column>
+            <column caption="Color Bullet" datatype="boolean" name="[Color Target Cell (copy)_1671116996778938372]" role="measure" type="nominal">
+              <calculation class="tableau" formula="SUM([Sales])&gt; sum([Budget Sales])" />
+            </column>
+            <column datatype="string" name="[Product Type]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Product Type]" derivation="None" name="[none:Product Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Budget Sales]" derivation="Sum" name="[sum:Budget Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales]" derivation="Sum" name="[sum:Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_1671116996787019784]" derivation="User" name="[usr:Calculation_1671116996787019784:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Color Target Cell (copy)_1671116996778938372]" derivation="User" name="[usr:Color Target Cell (copy)_1671116996778938372:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
           <filter class="categorical" column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]">
             <groupfilter function="member" member="&quot;Coffee&quot;" />
           </filter>
+          <slices>
+            <column>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style />
@@ -318,6 +817,28 @@
     <worksheet name="Pace Chart">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sample - Coffee" name="federated.012tssb0c0x4hf1f0c8p403c2w8c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.012tssb0c0x4hf1f0c8p403c2w8c">
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Budget Sales]" role="measure" type="quantitative" />
+            <column caption="Color Target Cell" datatype="boolean" name="[Calculation_1671116996774699008]" role="measure" type="nominal">
+              <calculation class="tableau" formula="SUM([Sales])&gt; sum([Budget Sales])" />
+            </column>
+            <column caption="Pace Actuals" datatype="real" name="[Calculation_1671116996928188437]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="Case [Product Type]&#10;when 'Coffee' then [Sales] * .25&#10;when 'Espresso' then [Sales] * .23&#10;when 'Herbal Tea' then [Sales] * .27&#10;when 'Tea' then [Sales] * .24&#10;END" />
+            </column>
+            <column caption="Pace Budget" datatype="real" name="[Pace Actuals (copy)_1671116996928774166]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="Case [Product Type]&#10;when 'Coffee' then [Budget Sales] * .27&#10;when 'Espresso' then [Budget Sales] * .21&#10;when 'Herbal Tea' then [Budget Sales] * .25&#10;when 'Tea' then [Budget Sales] * .25&#10;END" />
+            </column>
+            <column datatype="string" name="[Product Type]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Product Type]" derivation="None" name="[none:Product Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Budget Sales]" derivation="Sum" name="[sum:Budget Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_1671116996928188437]" derivation="Sum" name="[sum:Calculation_1671116996928188437:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Pace Actuals (copy)_1671116996928774166]" derivation="Sum" name="[sum:Pace Actuals (copy)_1671116996928774166:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_1671116996774699008]" derivation="User" name="[usr:Calculation_1671116996774699008:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style />
@@ -341,9 +862,38 @@
     <worksheet name="Thin Progress Bar with Target Line">
       <table>
         <view>
+          <datasources>
+            <datasource caption="Sample - Coffee" name="federated.012tssb0c0x4hf1f0c8p403c2w8c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.012tssb0c0x4hf1f0c8p403c2w8c">
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Budget Sales]" role="measure" type="quantitative" />
+            <column caption="Color Target Cell" datatype="boolean" name="[Calculation_1671116996774699008]" role="measure" type="nominal">
+              <calculation class="tableau" formula="SUM([Sales])&gt; sum([Budget Sales])" />
+            </column>
+            <column caption="% of Budget" datatype="real" default-format="p0%" name="[Calculation_1671116996787019784]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Sales]) / SUM([Budget Sales])" />
+            </column>
+            <column caption="TargetMissed" datatype="real" name="[Calculation_1671116996795215884]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="if [Calculation_1671116996787019784] &lt; 1&#10;then 1 - [Calculation_1671116996787019784]&#10;end" />
+            </column>
+            <column caption="% of Budget Indicator" datatype="string" name="[Calculation_1671116996933050391]" role="measure" type="nominal">
+              <calculation class="tableau" formula="if [Calculation_1671116996787019784] &lt; 1&#10;then '⬤'&#10;else ''&#10;END" />
+            </column>
+            <column datatype="string" name="[Product Type]" role="dimension" type="nominal" />
+            <column datatype="integer" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Sales]" role="measure" type="quantitative" />
+            <column-instance column="[Product Type]" derivation="None" name="[none:Product Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_1671116996774699008]" derivation="User" name="[usr:Calculation_1671116996774699008:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_1671116996787019784]" derivation="User" name="[usr:Calculation_1671116996787019784:ok]" pivot="key" type="ordinal" />
+            <column-instance column="[Calculation_1671116996787019784]" derivation="User" name="[usr:Calculation_1671116996787019784:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_1671116996795215884]" derivation="User" name="[usr:Calculation_1671116996795215884:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_1671116996933050391]" derivation="User" name="[usr:Calculation_1671116996933050391:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
           <filter class="categorical" column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]">
             <groupfilter function="union" />
           </filter>
+          <slices>
+            <column>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style />

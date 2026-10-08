@@ -1,7 +1,91 @@
 name: Metric B - 3
+datasources:
+  - attrib:
+          name: Sample - Superstore
+        tag: datasource
 cols: "[Sample - Superstore].[usr:Calculation_1368249927221915648:qk]"
+datasource_dependencies:
+  - attrib:
+          datasource: Sample - Superstore
+        children:
+          - attrib:
+                      name: "[Calculation_1368249927221915648]"
+                      caption: Profit Ratio
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                    children:
+                      - attrib:
+                                      formula: "SUM([Profit])/SUM([Sales])"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Country/Region]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                      semantic-role: "[Country].[ISO3166_2]"
+                    tag: column
+          - attrib:
+                      name: "[Order Date]"
+                      type: ordinal
+                      role: dimension
+                      datatype: date
+                    tag: column
+          - attrib:
+                      name: "[Profit]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                    tag: column
+          - attrib:
+                      name: "[Sales]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      default-format: "c\"$\"#,##0;-\"$\"#,##0"
+                    tag: column
+          - attrib:
+                      name: "[Sub-Category]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[none:Country/Region:nk]"
+                      type: nominal
+                      column: "[Country/Region]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Sub-Category:nk]"
+                      type: nominal
+                      column: "[Sub-Category]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_1368249927221915648:qk]"
+                      type: quantitative
+                      column: "[Calculation_1368249927221915648]"
+                      derivation: User
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[yr:Order Date:ok]"
+                      type: ordinal
+                      column: "[Order Date]"
+                      derivation: Year
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 encodings:
   color: "[Sample - Superstore].[usr:Calculation_1368249927221915648:qk]"
 mark: Automatic
 rows: "[Sample - Superstore].[none:Sub-Category:nk]"
 simple_id: "{3FE6034F-9CA2-44A9-AF83-08BAC5212D9E}"
+slices:
+  - "[Sample - Superstore].[yr:Order Date:ok]"
+  - "[Sample - Superstore].[none:Country/Region:nk]"

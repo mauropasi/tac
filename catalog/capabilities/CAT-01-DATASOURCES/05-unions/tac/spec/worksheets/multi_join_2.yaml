@@ -1,5 +1,54 @@
 name: Multi join 2
+datasources:
+  - attrib:
+          name: federated.06h3alo09u0wvg10lmqph1nqd17f
+          caption: Master+Multijoin 2
+        tag: datasource
 cols: "[federated.06h3alo09u0wvg10lmqph1nqd17f].[sum:Quantity:qk]"
+datasource_dependencies:
+  - attrib:
+          datasource: federated.06h3alo09u0wvg10lmqph1nqd17f
+        children:
+          - attrib:
+                      name: "[Quantity]"
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                    tag: column
+          - attrib:
+                      name: "[Risk Level]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[Ship Status]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[none:Risk Level:nk]"
+                      type: nominal
+                      column: "[Risk Level]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Ship Status:nk]"
+                      type: nominal
+                      column: "[Ship Status]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:Quantity:qk]"
+                      type: quantitative
+                      column: "[Quantity]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 encodings:
   color: "[federated.06h3alo09u0wvg10lmqph1nqd17f].[none:Risk Level:nk]"
 mark: Automatic

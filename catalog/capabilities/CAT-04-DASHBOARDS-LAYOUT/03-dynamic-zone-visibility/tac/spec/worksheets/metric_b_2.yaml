@@ -1,4 +1,139 @@
 name: Metric B - 2
+datasources:
+  - attrib:
+          name: Sample - Superstore
+        tag: datasource
 cols: "([Sample - Superstore].[usr:Calculation_147985523327217673:qk] + [Sample - Superstore].[usr:Calculation_147985523327217673:qk])"
+datasource_dependencies:
+  - attrib:
+          datasource: Sample - Superstore
+        children:
+          - attrib:
+                      name: "[Calculation_147985523036528643]"
+                      caption: Order Count
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                    children:
+                      - attrib:
+                                      formula: "COUNTD([Order ID])"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_147985523327217673]"
+                      caption: MIN(0.0)
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      "{http://www.tableausoftware.com/xml/user}unnamed": Metric B - 2
+                    children:
+                      - attrib:
+                                      formula: MIN(0.0)
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Country/Region]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                      semantic-role: "[Country].[ISO3166_2]"
+                    tag: column
+          - attrib:
+                      name: "[Order Date]"
+                      type: ordinal
+                      role: dimension
+                      datatype: date
+                    tag: column
+          - attrib:
+                      name: "[Order ID]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[Profit]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                    tag: column
+          - attrib:
+                      name: "[Ship Mode]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[none:Country/Region:nk]"
+                      type: nominal
+                      column: "[Country/Region]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Ship Mode:nk]"
+                      type: nominal
+                      column: "[Ship Mode]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[pcto:sum:Profit:qk]"
+                      type: quantitative
+                      column: "[Profit]"
+                      derivation: Sum
+                      pivot: key
+                    children:
+                      - attrib:
+                                      type: PctTotal
+                                      ordering-type: Rows
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib:
+                      name: "[pcto:usr:Calculation_147985523036528643:qk:2]"
+                      type: quantitative
+                      column: "[Calculation_147985523036528643]"
+                      derivation: User
+                      pivot: key
+                    children:
+                      - attrib:
+                                      type: PctTotal
+                                      ordering-field: "[Sample - Superstore].[Ship Mode]"
+                                      ordering-type: Field
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:Profit:qk]"
+                      type: quantitative
+                      column: "[Profit]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_147985523036528643:qk]"
+                      type: quantitative
+                      column: "[Calculation_147985523036528643]"
+                      derivation: User
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_147985523327217673:qk]"
+                      type: quantitative
+                      column: "[Calculation_147985523327217673]"
+                      derivation: User
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[yr:Order Date:ok]"
+                      type: ordinal
+                      column: "[Order Date]"
+                      derivation: Year
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 mark: Pie
 simple_id: "{7EDFC8A0-821C-40EE-94F6-4A5BBCE0B8B9}"
+slices:
+  - "[Sample - Superstore].[yr:Order Date:ok]"
+  - "[Sample - Superstore].[none:Country/Region:nk]"

@@ -1,5 +1,81 @@
 name: "Dot Plot with Performance Bands (%)"
+datasources:
+  - attrib:
+          name: federated.012tssb0c0x4hf1f0c8p403c2w8c
+          caption: Sample - Coffee
+        tag: datasource
 cols: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]"
+datasource_dependencies:
+  - attrib:
+          datasource: federated.012tssb0c0x4hf1f0c8p403c2w8c
+        children:
+          - attrib:
+                      name: "[Budget Sales]"
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                      default-format: "c\"$\"#,##0;(\"$\"#,##0)"
+                    tag: column
+          - attrib:
+                      name: "[Calculation_1671116996787019784]"
+                      caption: "% of Budget"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      default-format: "p0%"
+                    children:
+                      - attrib:
+                                      formula: "SUM([Sales]) / SUM([Budget Sales])"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Color Target Cell (copy)_1671116996778938372]"
+                      caption: Color Bullet
+                      type: nominal
+                      role: measure
+                      datatype: boolean
+                    children:
+                      - attrib:
+                                      formula: "SUM([Sales])> sum([Budget Sales])"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Product Type]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[Sales]"
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                      default-format: "c\"$\"#,##0;(\"$\"#,##0)"
+                    tag: column
+          - attrib:
+                      name: "[none:Product Type:nk]"
+                      type: nominal
+                      column: "[Product Type]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_1671116996787019784:qk]"
+                      type: quantitative
+                      column: "[Calculation_1671116996787019784]"
+                      derivation: User
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Color Target Cell (copy)_1671116996778938372:nk]"
+                      type: nominal
+                      column: "[Color Target Cell (copy)_1671116996778938372]"
+                      derivation: User
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 encodings:
   color: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]"
 mark: Circle

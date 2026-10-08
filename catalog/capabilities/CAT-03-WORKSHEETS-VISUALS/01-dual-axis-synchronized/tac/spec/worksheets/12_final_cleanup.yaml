@@ -1,5 +1,545 @@
 name: 12. Final Cleanup
+datasources:
+  - attrib:
+          name: excel-direct.42110.461293819448
+          caption: Orders (Superstore - Sales)
+        tag: datasource
+  - attrib:
+          name: Parameters
+        tag: datasource
 cols: "[excel-direct.42110.461293819448].[none:Customer Name:nk]"
+datasource_dependencies:
+  - attrib:
+          datasource: Parameters
+        children:
+          - attrib:
+                      name: "[Parameter 1]"
+                      caption: Effects Threshold
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      default-format: "p0%"
+                      param-domain-type: range
+                      value: "0.79999999999999982"
+                    children:
+                      - attrib:
+                                      formula: "0.79999999999999982"
+                                      class: tableau
+                                    tag: calculation
+                      - attrib:
+                                      granularity: "0.050000000000000003"
+                                      max: "1.0"
+                                      min: "0.0"
+                                    tag: range
+                    tag: column
+          - attrib:
+                      name: "[Parameter 2]"
+                      caption: Causes Threshold
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      default-format: "p0%"
+                      param-domain-type: range
+                      value: "0.20000000000000001"
+                    children:
+                      - attrib:
+                                      formula: "0.20000000000000001"
+                                      class: tableau
+                                    tag: calculation
+                      - attrib:
+                                      granularity: "0.050000000000000003"
+                                      max: "1.0"
+                                      min: "0.0"
+                                    tag: range
+                    tag: column
+        tag: datasource-dependencies
+  - attrib:
+          datasource: excel-direct.42110.461293819448
+        children:
+          - attrib:
+                      name: "[Calculation1]"
+                      caption: "% of Running Total"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      default-format: "p0%"
+                    children:
+                      - attrib:
+                                      formula: "RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))"
+                                      class: tableau
+                                      scope-isolation: "false"
+                                    children:
+                                      - attrib:
+                                                          ordering-type: Rows
+                                                        tag: table-calc
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_1016687632079679488]"
+                      caption: Label - Vertical Line Causes
+                      type: nominal
+                      role: measure
+                      datatype: string
+                    children:
+                      - attrib:
+                                      formula: |
+                                        IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN
+                                            "- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  "
+                                        END
+                                      class: tableau
+                                    children:
+                                      - attrib:
+                                                          ordering-type: Rows
+                                                        tag: table-calc
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_1016687632081211393]"
+                      caption: Crosses Causes Threshold Index
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                    children:
+                      - attrib:
+                                      formula: "ROUND( [Calculation_5470416121001966] * [Parameters].[Parameter 2], 0 )"
+                                      class: tableau
+                                    children:
+                                      - attrib:
+                                                          ordering-type: Rows
+                                                        tag: table-calc
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_1480416110845355]"
+                      caption: "Sales Running % Thresholds"
+                      type: nominal
+                      role: measure
+                      datatype: string
+                    children:
+                      - attrib:
+                                      formula: |
+                                        IF [Calculation_1898267307938168832] < [Calculation_1016687632081211393] THEN
+                                            IF [Calculation_8710416125905485] < [Calculation_1898267307938168832] THEN
+                                                "Below Effects"
+                                            ELSEIF [Calculation_8710416125905485] >= [Calculation_1898267307938168832] AND [Calculation_8710416125905485] < [Calculation_1016687632081211393] THEN
+                                                "Between"
+                                            ELSE
+                                                "Above Causes"
+                                            END
+                                        ELSE
+                                            IF [Calculation_8710416125905485] < [Calculation_1016687632081211393] THEN
+                                                "Below Causes"
+                                            ELSEIF [Calculation_8710416125905485] >= [Calculation_1016687632081211393] AND [Calculation_8710416125905485] < [Calculation_1898267307938168832] THEN
+                                                "Between"
+                                            ELSE
+                                                "Above Effects"
+                                            END
+                                        END
+                                      class: tableau
+                                      scope-isolation: "false"
+                                    children:
+                                      - attrib:
+                                                          ordering-type: Rows
+                                                        tag: table-calc
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_1898267307938168832]"
+                      caption: Crosses Effects Threshold Index
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                    children:
+                      - attrib:
+                                      formula: "WINDOW_MAX( IIF( [Calculation1] <= [Parameters].[Parameter 1], [Calculation_8710416125905485], 0 ))"
+                                      class: tableau
+                                    children:
+                                      - attrib:
+                                                          ordering-type: Rows
+                                                        tag: table-calc
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_4180416125549047]"
+                      caption: "% of Customer Count"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      default-format: "p0.0%"
+                    children:
+                      - attrib:
+                                      formula: "[Calculation_8710416125905485] / [Calculation_5470416121001966]"
+                                      class: tableau
+                                      scope-isolation: "false"
+                                    children:
+                                      - attrib:
+                                                          ordering-type: Rows
+                                                        tag: table-calc
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_5470416121001966]"
+                      caption: Customer Count
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                    children:
+                      - attrib:
+                                      formula: "TOTAL( COUNTD( [Customer ID] ))"
+                                      class: tableau
+                                      scope-isolation: "false"
+                                    children:
+                                      - attrib:
+                                                          ordering-type: Rows
+                                                        tag: table-calc
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_8710416125905485]"
+                      caption: Customer Index
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                    children:
+                      - attrib:
+                                      formula: INDEX()
+                                      class: tableau
+                                      scope-isolation: "false"
+                                    children:
+                                      - attrib:
+                                                          ordering-type: Rows
+                                                        tag: table-calc
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_9110416111358866]"
+                      caption: Effects Threshold Indexes
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                    children:
+                      - attrib:
+                                      formula: |
+                                        IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN
+                                            [Calculation_8710416125905485]
+                                        ELSEIF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN
+                                            [Calculation_8710416125905485]
+                                        END
+                                      class: tableau
+                                      scope-isolation: "false"
+                                    children:
+                                      - attrib:
+                                                          ordering-type: Rows
+                                                        tag: table-calc
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Customer ID]"
+                      type: ordinal
+                      role: dimension
+                      datatype: integer
+                    tag: column
+          - attrib:
+                      name: "[Customer Name]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[Label - Vertical Line Causes (copy)_1105633773544407043]"
+                      caption: Label - Vertical Line Label Causes
+                      type: ordinal
+                      role: measure
+                      datatype: real
+                      default-format: "p0.0%"
+                    children:
+                      - attrib:
+                                      formula: |
+                                        IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN
+                                            [Parameters].[Parameter 2]
+                                        END
+                                      class: tableau
+                                    children:
+                                      - attrib:
+                                                          ordering-type: Rows
+                                                        tag: table-calc
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Label - Vertical Line Causes (copy)_1105633773546385412]"
+                      caption: Label - Vertical Line Effects
+                      type: nominal
+                      role: measure
+                      datatype: string
+                    children:
+                      - attrib:
+                                      formula: |
+                                        IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN
+                                            "- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  "
+                                        END
+                                      class: tableau
+                                    children:
+                                      - attrib:
+                                                          ordering-type: Rows
+                                                        tag: table-calc
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Label - Vertical Line Effects (copy)_1105633773544099842]"
+                      caption: Label - Vertical Line Label Effects
+                      type: ordinal
+                      role: measure
+                      datatype: real
+                      default-format: "p0.0%"
+                    children:
+                      - attrib:
+                                      formula: |
+                                        IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN
+                                            [Calculation_4180416125549047]
+                                        END
+                                      class: tableau
+                                    children:
+                                      - attrib:
+                                                          ordering-type: Rows
+                                                        tag: table-calc
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Sales]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      default-format: "c\"$\"#,##0.00;-\"$\"#,##0.00"
+                    tag: column
+          - attrib:
+                      name: "[none:Customer Name:nk]"
+                      type: nominal
+                      column: "[Customer Name]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:Sales:qk]"
+                      type: quantitative
+                      column: "[Sales]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation1:qk]"
+                      type: quantitative
+                      column: "[Calculation1]"
+                      derivation: User
+                      pivot: key
+                    children:
+                      - attrib:
+                                      ordering-type: Rows
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_1016687632079679488:nk]"
+                      type: nominal
+                      column: "[Calculation_1016687632079679488]"
+                      derivation: User
+                      pivot: key
+                    children:
+                      - attrib:
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_5470416121001966]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_1016687632081211393]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_8710416125905485]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_1480416110845355:nk:1]"
+                      type: nominal
+                      column: "[Calculation_1480416110845355]"
+                      derivation: User
+                      pivot: key
+                    children:
+                      - attrib:
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_5470416121001966]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation1]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_8710416125905485]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_1898267307938168832]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_1016687632081211393]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_4180416125549047:qk:1]"
+                      type: quantitative
+                      column: "[Calculation_4180416125549047]"
+                      derivation: User
+                      pivot: key
+                    children:
+                      - attrib:
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_8710416125905485]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_5470416121001966]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_5470416121001966:qk]"
+                      type: quantitative
+                      column: "[Calculation_5470416121001966]"
+                      derivation: User
+                      pivot: key
+                    children:
+                      - attrib:
+                                      ordering-type: Rows
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_8710416125905485:qk]"
+                      type: quantitative
+                      column: "[Calculation_8710416125905485]"
+                      derivation: User
+                      pivot: key
+                    children:
+                      - attrib:
+                                      ordering-type: Rows
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_9110416111358866:qk:1]"
+                      type: quantitative
+                      column: "[Calculation_9110416111358866]"
+                      derivation: User
+                      pivot: key
+                    children:
+                      - attrib:
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_5470416121001966]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation1]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_8710416125905485]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_1898267307938168832]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_1016687632081211393]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Label - Vertical Line Causes (copy)_1105633773544407043:ok]"
+                      type: ordinal
+                      column: "[Label - Vertical Line Causes (copy)_1105633773544407043]"
+                      derivation: User
+                      pivot: key
+                    children:
+                      - attrib:
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_5470416121001966]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_1016687632081211393]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_8710416125905485]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Label - Vertical Line Causes (copy)_1105633773546385412:nk:1]"
+                      type: nominal
+                      column: "[Label - Vertical Line Causes (copy)_1105633773546385412]"
+                      derivation: User
+                      pivot: key
+                    children:
+                      - attrib:
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation1]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_1898267307938168832]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_8710416125905485]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Label - Vertical Line Effects (copy)_1105633773544099842:ok]"
+                      type: ordinal
+                      column: "[Label - Vertical Line Effects (copy)_1105633773544099842]"
+                      derivation: User
+                      pivot: key
+                    children:
+                      - attrib:
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_4180416125549047]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_8710416125905485]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_1898267307938168832]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation_5470416121001966]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                      - attrib:
+                                      field: "[excel-direct.42110.461293819448].[Calculation1]"
+                                      ordering-type: Rows
+                                    tag: table-calc
+                    tag: column-instance
+        tag: datasource-dependencies
 encodings:
   color: "[excel-direct.42110.461293819448].[usr:Calculation_1480416110845355:nk:1]"
   tooltip: "[excel-direct.42110.461293819448].[usr:Calculation_8710416125905485:qk]"

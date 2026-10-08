@@ -208,6 +208,18 @@ class TableauPacker:
             calc_tag.set("class", "tableau")
             calc_tag.set("formula", calc.get("formula", ""))
 
+        # Groups
+        for g_data in ds_data.get("groups", []):
+            g_elem = ET.SubElement(ds_elem, "group")
+            self._dict_to_elem(g_data, g_elem)
+
+        # Extract
+        if "extract" in ds_data:
+            ext_elem = ET.SubElement(ds_elem, "extract")
+            self._dict_to_elem(ds_data["extract"], ext_elem)
+            if "object-id" not in ext_elem.attrib:
+                ext_elem.set("object-id", "")
+
     def _build_parameters_datasource(self, params_data: Dict[str, Any], parent: ET.Element) -> None:
         p_elem = ET.SubElement(parent, "datasource")
         p_elem.set("name", "Parameters")
@@ -237,7 +249,20 @@ class TableauPacker:
         table = ET.SubElement(ws, "table")
         view = ET.SubElement(table, "view")
 
-        # Filters
+        # 1. Datasources
+        if "datasources" in ws_data:
+            ds_parent = ET.SubElement(view, "datasources")
+            for d_data in ws_data["datasources"]:
+                d_elem = ET.SubElement(ds_parent, "datasource")
+                self._dict_to_elem(d_data, d_elem)
+
+        # 2. Datasource dependencies (column instances and definitions)
+        if "datasource_dependencies" in ws_data:
+            for dep_data in ws_data["datasource_dependencies"]:
+                dep_elem = ET.SubElement(view, "datasource-dependencies")
+                self._dict_to_elem(dep_data, dep_elem)
+
+        # 3. Filters
         for f in ws_data.get("filters", []):
             f_elem = ET.SubElement(view, "filter")
             if "class" in f:
@@ -254,7 +279,15 @@ class TableauPacker:
                         mem = f'"{mem}"'
                     gf.set("member", mem)
 
-        # Aggregation (required by XSD inside view)
+        # 4. Slices (active filter column references)
+        slices = ws_data.get("slices")
+        if slices:
+            slices_elem = ET.SubElement(view, "slices")
+            for s_col in slices:
+                c_elem = ET.SubElement(slices_elem, "column")
+                c_elem.text = str(s_col)
+
+        # 5. Aggregation (required by XSD inside view)
         agg = ET.SubElement(view, "aggregation")
         agg.set("value", "true")
 

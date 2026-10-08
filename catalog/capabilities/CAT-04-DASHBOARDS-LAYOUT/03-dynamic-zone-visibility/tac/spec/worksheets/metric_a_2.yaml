@@ -1,5 +1,131 @@
 name: Metric A - 2
+datasources:
+  - attrib:
+          name: Sample - Superstore
+        tag: datasource
+  - attrib:
+          name: Parameters
+        tag: datasource
 cols: "[Sample - Superstore].[tmn:Order Date:qk]"
+datasource_dependencies:
+  - attrib:
+          datasource: Parameters
+        children:
+          - attrib:
+                      name: "[Parameter 4]"
+                      caption: Region
+                      type: nominal
+                      role: measure
+                      datatype: string
+                      param-domain-type: list
+                      value: "\"West\""
+                    children:
+                      - attrib:
+                                      formula: "\"West\""
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+        tag: datasource-dependencies
+  - attrib:
+          datasource: Sample - Superstore
+        children:
+          - attrib:
+                      name: "[Calculation_54043249554685952]"
+                      caption: p.Selected Region Sales
+                      type: ordinal
+                      role: dimension
+                      datatype: real
+                    children:
+                      - attrib:
+                                      formula: "IIF([Parameters].[Parameter 4]=[Region],[Sales],NULL)"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Country/Region]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                      semantic-role: "[Country].[ISO3166_2]"
+                    tag: column
+          - attrib:
+                      name: "[Order Date]"
+                      type: ordinal
+                      role: dimension
+                      datatype: date
+                    tag: column
+          - attrib:
+                      name: "[Region]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                      aggregate-role-from: "[State/Province]"
+                    tag: column
+          - attrib:
+                      name: "[Sales]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      default-format: "c\"$\"#,##0;-\"$\"#,##0"
+                    tag: column
+          - attrib:
+                      name: "[none:Country/Region:nk]"
+                      type: nominal
+                      column: "[Country/Region]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Region:nk]"
+                      type: nominal
+                      column: "[Region]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[p.Selected Region (copy)_147985523033034752]"
+                      caption: p.Non Selected Region Sales
+                      type: ordinal
+                      role: dimension
+                      datatype: real
+                    children:
+                      - attrib:
+                                      formula: "IIF([Parameters].[Parameter 4]<>[Region],[Sales],NULL)"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[sum:Calculation_54043249554685952:qk]"
+                      type: quantitative
+                      column: "[Calculation_54043249554685952]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:p.Selected Region (copy)_147985523033034752:qk]"
+                      type: quantitative
+                      column: "[p.Selected Region (copy)_147985523033034752]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[tmn:Order Date:qk]"
+                      type: quantitative
+                      column: "[Order Date]"
+                      derivation: Month-Trunc
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[yr:Order Date:ok]"
+                      type: ordinal
+                      column: "[Order Date]"
+                      derivation: Year
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 mark: Automatic
 rows: "([Sample - Superstore].[sum:Calculation_54043249554685952:qk] + [Sample - Superstore].[sum:p.Selected Region (copy)_147985523033034752:qk])"
 simple_id: "{D02D7D53-7576-48B5-B2A2-59EDDDAF5831}"
+slices:
+  - "[Sample - Superstore].[yr:Order Date:ok]"
+  - "[Sample - Superstore].[none:Country/Region:nk]"

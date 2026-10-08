@@ -1,5 +1,29 @@
 name: All single join
+datasources:
+  - attrib:
+          name: federated.0c159h30cfmopj16wwn7n1im0epb
+          caption: Master+ all left join
+        tag: datasource
 cols: "[federated.0c159h30cfmopj16wwn7n1im0epb].[Longitude (generated)]"
+datasource_dependencies:
+  - attrib:
+          datasource: federated.0c159h30cfmopj16wwn7n1im0epb
+        children:
+          - attrib:
+                      name: "[Country]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                      semantic-role: "[Country].[ISO3166_2]"
+                    tag: column
+          - attrib:
+                      name: "[none:Country:nk]"
+                      type: nominal
+                      column: "[Country]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 encodings:
   color: "[federated.0c159h30cfmopj16wwn7n1im0epb].[none:Country:nk]"
   geometry: "[federated.0c159h30cfmopj16wwn7n1im0epb].[Geometry (generated)]"

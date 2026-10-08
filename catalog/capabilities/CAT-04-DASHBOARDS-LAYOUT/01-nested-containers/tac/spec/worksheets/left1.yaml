@@ -1,4 +1,90 @@
 name: Left1
+datasources:
+  - attrib:
+          name: federated.01gv8yi1npnk2m120q6m00drusfc
+          caption: Sheet1 (SuperStore 2020.4)
+        tag: datasource
+  - attrib:
+          name: Parameters
+        tag: datasource
+datasource_dependencies:
+  - attrib:
+          datasource: Parameters
+        children:
+          - attrib:
+                      name: "[Sub-Category Parameter]"
+                      caption: p.Sub-Category
+                      type: nominal
+                      role: measure
+                      datatype: string
+                      alias: Amazon
+                      param-domain-type: list
+                      value: "\"Art\""
+                    children:
+                      - attrib:
+                                      formula: "\"Art\""
+                                      class: tableau
+                                    tag: calculation
+                      - attrib: {}
+                                    children:
+                                      - attrib:
+                                                          key: "\"Art\""
+                                                          value: Amazon
+                                                        tag: alias
+                                      - attrib:
+                                                          key: "\"Chairs\""
+                                                          value: The Home Depot
+                                                        tag: alias
+                                      - attrib:
+                                                          key: "\"Labels\""
+                                                          value: Kroger
+                                                        tag: alias
+                                      - attrib:
+                                                          key: "\"Paper\""
+                                                          value: Target
+                                                        tag: alias
+                                      - attrib:
+                                                          key: "\"Phones\""
+                                                          value: Publix
+                                                        tag: alias
+                                      - attrib:
+                                                          key: "\"Tables\""
+                                                          value: Best Buy
+                                                        tag: alias
+                                    tag: aliases
+                    tag: column
+        tag: datasource-dependencies
+  - attrib:
+          datasource: federated.01gv8yi1npnk2m120q6m00drusfc
+        children:
+          - attrib:
+                      name: "[Background Colors (copy)_2466565284313600010]"
+                      caption: 1.Brand Colors.Background
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    children:
+                      - attrib:
+                                      formula: |
+                                        CASE [Parameters].[Sub-Category Parameter]
+                                        WHEN 'Art' THEN 'Amazon'
+                                        WHEN 'Chairs' THEN 'The Home Depot'
+                                        WHEN 'Labels' THEN 'Kroger'
+                                        WHEN 'Paper' THEN 'Target'
+                                        WHEN 'Phones' THEN 'Publix'
+                                        WHEN 'Tables' THEN 'Best Buy'
+                                        END
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[none:Background Colors (copy)_2466565284313600010:nk]"
+                      type: nominal
+                      column: "[Background Colors (copy)_2466565284313600010]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 encodings:
   color: "[federated.01gv8yi1npnk2m120q6m00drusfc].[none:Background Colors (copy)_2466565284313600010:nk]"
 mark: Square

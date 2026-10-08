@@ -1,4 +1,75 @@
 name: "How To (1) "
+datasources:
+  - attrib:
+          name: excel-direct.42052.775437488424
+          caption: Orders (Global Superstore)
+        tag: datasource
+datasource_dependencies:
+  - attrib:
+          datasource: excel-direct.42052.775437488424
+        children:
+          - attrib:
+                      name: "[Calculation_5820204094301028]"
+                      caption: Customer Acquisition Date
+                      type: ordinal
+                      role: dimension
+                      datatype: date
+                      default-format: "*mmmm dd, yyyy"
+                    children:
+                      - attrib:
+                                      formula: "{FIXED [Customer ID]: MIN([Order Date])}"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Category]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[Customer ID]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[Order Date]"
+                      type: ordinal
+                      role: dimension
+                      datatype: date
+                    tag: column
+          - attrib:
+                      name: "[none:Calculation_5820204094301028:ok]"
+                      type: ordinal
+                      column: "[Calculation_5820204094301028]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Category:nk]"
+                      type: nominal
+                      column: "[Category]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Customer ID:nk]"
+                      type: nominal
+                      column: "[Customer ID]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[tdy:Order Date:ok]"
+                      type: ordinal
+                      column: "[Order Date]"
+                      derivation: Day-Trunc
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 mark: Automatic
 rows: "([excel-direct.42052.775437488424].[none:Customer ID:nk] / ([excel-direct.42052.775437488424].[tdy:Order Date:ok] / [excel-direct.42052.775437488424].[none:Calculation_5820204094301028:ok]))"
 simple_id: "{23794760-4065-59da-ab78-bb20d8622708}"
+slices:
+  - "[excel-direct.42052.775437488424].[none:Category:nk]"

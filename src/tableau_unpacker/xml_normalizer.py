@@ -78,9 +78,17 @@ def format_xml(elem: ET.Element, level: int = 0) -> str:
     
     # Format sorted attributes
     attrs = []
-    for k in sorted(elem.attrib.keys()):
+    for raw_k in sorted(elem.attrib.keys()):
+        k = raw_k
+        if k.startswith("{http://www.tableausoftware.com/xml/user}"):
+            k = "user:" + k.split("}")[1]
+        elif k.startswith("{http://www.w3.org/XML/1998/namespace}"):
+            k = "xml:" + k.split("}")[1]
+        elif k.startswith("{"):
+            k = k.split("}")[1]
+
         v = (
-            str(elem.attrib[k])
+            str(elem.attrib[raw_k])
             .replace("&", "&amp;")
             .replace('"', "&quot;")
             .replace("<", "&lt;")

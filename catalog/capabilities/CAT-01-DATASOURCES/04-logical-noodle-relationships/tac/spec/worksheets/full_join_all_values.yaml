@@ -1,5 +1,72 @@
 name: FULL JOIN (all values)
+datasources:
+  - attrib:
+          name: fact_dogs+ (data_generator)
+          caption: fact dogs relationships demo
+        tag: datasource
 cols: "[fact_dogs+ (data_generator)].[:Measure Names]"
+datasource_dependencies:
+  - attrib:
+          datasource: fact_dogs+ (data_generator)
+        children:
+          - attrib:
+                      name: "[HEIGHT]"
+                      caption: Height
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                    tag: column
+          - attrib:
+                      name: "[HEIGHT_MALE_MEDIAN]"
+                      caption: Height Male Median
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      aggregation: Avg
+                    tag: column
+          - attrib:
+                      name: "[ID]"
+                      caption: Fact Dog ID
+                      type: ordinal
+                      role: dimension
+                      datatype: integer
+                    tag: column
+          - attrib:
+                      name: "[avg:HEIGHT_MALE_MEDIAN:qk]"
+                      type: quantitative
+                      column: "[HEIGHT_MALE_MEDIAN]"
+                      derivation: Avg
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[id]"
+                      caption: Dog Breed ID
+                      type: ordinal
+                      role: dimension
+                      datatype: integer
+                    tag: column
+          - attrib:
+                      name: "[none:ID:ok]"
+                      type: ordinal
+                      column: "[ID]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:id:ok]"
+                      type: ordinal
+                      column: "[id]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:HEIGHT:qk]"
+                      type: quantitative
+                      column: "[HEIGHT]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 encodings:
   text: "[fact_dogs+ (data_generator)].[Multiple Values]"
 filters:
@@ -9,3 +76,5 @@ filters:
 mark: Automatic
 rows: "([fact_dogs+ (data_generator)].[none:ID:ok] / [fact_dogs+ (data_generator)].[none:id:ok])"
 simple_id: "{41F8BA92-9C3B-44E9-AF48-77E0732CE935}"
+slices:
+  - "[fact_dogs+ (data_generator)].[:Measure Names]"

@@ -1,5 +1,159 @@
 name: Metric A - 3
+datasources:
+  - attrib:
+          name: Sample - Superstore
+        tag: datasource
+  - attrib:
+          name: Parameters
+        tag: datasource
 cols: "[Sample - Superstore].[:Measure Names]"
+datasource_dependencies:
+  - attrib:
+          datasource: Parameters
+        children:
+          - attrib:
+                      name: "[Parameter 4]"
+                      caption: Region
+                      type: nominal
+                      role: measure
+                      datatype: string
+                      param-domain-type: list
+                      value: "\"West\""
+                    children:
+                      - attrib:
+                                      formula: "\"West\""
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+        tag: datasource-dependencies
+  - attrib:
+          datasource: Sample - Superstore
+        children:
+          - attrib:
+                      name: "[Calculation_147985523036151810]"
+                      caption: Avg Sales per Order
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                    children:
+                      - attrib:
+                                      formula: "SUM([Sales])/COUNT([Order ID])"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Calculation_147985523036528643]"
+                      caption: Order Count
+                      type: quantitative
+                      role: measure
+                      datatype: integer
+                    children:
+                      - attrib:
+                                      formula: "COUNTD([Order ID])"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Country/Region]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                      semantic-role: "[Country].[ISO3166_2]"
+                    tag: column
+          - attrib:
+                      name: "[Customer Name]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[Order Date]"
+                      type: ordinal
+                      role: dimension
+                      datatype: date
+                    tag: column
+          - attrib:
+                      name: "[Order ID]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[Region]"
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                      aggregate-role-from: "[State/Province]"
+                    tag: column
+          - attrib:
+                      name: "[Sales]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      default-format: "c\"$\"#,##0;-\"$\"#,##0"
+                    tag: column
+          - attrib:
+                      name: "[none:Country/Region:nk]"
+                      type: nominal
+                      column: "[Country/Region]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Customer Name:nk]"
+                      type: nominal
+                      column: "[Customer Name]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:p.Selected Region (copy 2)_147985523034288129:nk]"
+                      type: nominal
+                      column: "[p.Selected Region (copy 2)_147985523034288129]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[p.Selected Region (copy 2)_147985523034288129]"
+                      caption: p.Selected Region Color
+                      type: nominal
+                      role: dimension
+                      datatype: boolean
+                    children:
+                      - attrib:
+                                      formula: "[Parameters].[Parameter 4]=[Region]"
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[sum:Sales:qk]"
+                      type: quantitative
+                      column: "[Sales]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_147985523036151810:qk]"
+                      type: quantitative
+                      column: "[Calculation_147985523036151810]"
+                      derivation: User
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[usr:Calculation_147985523036528643:qk]"
+                      type: quantitative
+                      column: "[Calculation_147985523036528643]"
+                      derivation: User
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[yr:Order Date:ok]"
+                      type: ordinal
+                      column: "[Order Date]"
+                      derivation: Year
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 encodings:
   text: "[Sample - Superstore].[Multiple Values]"
   tooltip: "[Sample - Superstore].[usr:Calculation_147985523036528643:qk]"
@@ -17,3 +171,9 @@ filters:
 mark: Automatic
 rows: "[Sample - Superstore].[none:Customer Name:nk]"
 simple_id: "{0E6E59D2-0AD7-45DF-948F-369A499FD45C}"
+slices:
+  - "[Sample - Superstore].[none:p.Selected Region (copy 2)_147985523034288129:nk]"
+  - "[Sample - Superstore].[yr:Order Date:ok]"
+  - "[Sample - Superstore].[none:Customer Name:nk]"
+  - "[Sample - Superstore].[:Measure Names]"
+  - "[Sample - Superstore].[none:Country/Region:nk]"

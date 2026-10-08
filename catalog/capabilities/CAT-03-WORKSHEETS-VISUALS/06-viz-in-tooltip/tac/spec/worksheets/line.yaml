@@ -1,5 +1,89 @@
 name: Line
+datasources:
+  - attrib:
+          name: federated.04vfbi61t3uipj145tdbm0fy9w8z
+          caption: Orders (Sample - Superstore)
+        tag: datasource
+  - attrib:
+          name: Parameters
+        tag: datasource
 cols: "[federated.04vfbi61t3uipj145tdbm0fy9w8z].[none:Order Date:qk]"
+datasource_dependencies:
+  - attrib:
+          datasource: Parameters
+        children:
+          - attrib:
+                      name: "[Parameter 1]"
+                      caption: Period Param
+                      type: nominal
+                      role: measure
+                      datatype: string
+                      param-domain-type: list
+                      value: "\"Year\""
+                    children:
+                      - attrib:
+                                      formula: "\"Year\""
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+        tag: datasource-dependencies
+  - attrib:
+          datasource: federated.04vfbi61t3uipj145tdbm0fy9w8z
+        children:
+          - attrib:
+                      name: "[Calculation_14636722916540417]"
+                      caption: Period
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    children:
+                      - attrib:
+                                      formula: |
+                                        //Combine the Year with the part of the year we want, based on the parameter.
+                                        STR(DATEPART("year", [Order Date])) +
+                                        CASE [Parameters].[Parameter 1]
+                                        WHEN "Week" THEN "/" +STR(DATEPART("week", [Order Date]))
+                                        WHEN "Month" THEN "/" +STR(DATEPART("month", [Order Date]))
+                                        WHEN "Quarter" THEN "/" +STR(DATEPART("quarter", [Order Date]))
+                                        WHEN "Year" THEN ""
+                                        END
+                                      class: tableau
+                                    tag: calculation
+                    tag: column
+          - attrib:
+                      name: "[Order Date]"
+                      type: ordinal
+                      role: dimension
+                      datatype: date
+                    tag: column
+          - attrib:
+                      name: "[Profit]"
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                    tag: column
+          - attrib:
+                      name: "[none:Calculation_14636722916540417:ok]"
+                      type: nominal
+                      column: "[Calculation_14636722916540417]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:Order Date:qk]"
+                      type: quantitative
+                      column: "[Order Date]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[sum:Profit:qk]"
+                      type: quantitative
+                      column: "[Profit]"
+                      derivation: Sum
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 encodings:
   lod: "[federated.04vfbi61t3uipj145tdbm0fy9w8z].[none:Calculation_14636722916540417:ok]"
 mark: Line

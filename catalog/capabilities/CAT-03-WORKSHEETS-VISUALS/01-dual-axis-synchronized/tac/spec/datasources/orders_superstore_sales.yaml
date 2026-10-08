@@ -214,4 +214,1008 @@ columns:
         type: quantitative
         role: measure
         datatype: real
+extract:
+  attrib:
+    count: "-1"
+    enabled: "true"
+    object-id: ""
+    units: records
+  children:
+    - attrib:
+              authentication: auth-none
+              author-locale: en_US
+              class: hyper
+              dbname: Data/Extracts/excel_direct_42110_461293819448.hyper
+              schema: Extract
+              tablename: Extract
+              update-time: "09/15/2015 06:54:30 AM"
+            children:
+              - attrib:
+                            name: Extract
+                            type: table
+                            table: "[Extract].[Extract]"
+                          tag: relation
+              - attrib:
+                            increment-key: ""
+                            incremental-updates: "false"
+                          children:
+                            - attrib:
+                                              add-from-file-path: ""
+                                              increment-value: "%null%"
+                                              refresh-type: create
+                                              rows-inserted: "9426"
+                                              timestamp-start: "2015-09-15 06:54:29.992"
+                                            tag: refresh-event
+                          tag: refresh
+              - attrib: {}
+                          children:
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: City
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[City]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: City
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "0"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "1424"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Customer ID
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "2"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Customer ID]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Customer ID
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "1"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "2703"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Customer Name
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Customer Name]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Customer Name
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "2"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "2703"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Customer Segment
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Customer Segment]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Customer Segment
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "3"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "4"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Discount
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Discount]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Discount
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "4"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "16"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Number of Records
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "2"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Number of Records]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Number of Records
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "1"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Order Date
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "133"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Order Date]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Order Date
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "6"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: date
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Year
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "1419"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Order ID
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "3"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Order ID]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Order ID
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "7"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "6455"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Order Priority
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Order Priority]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Order Priority
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "8"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Postal Code
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "3"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Postal Code]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Postal Code
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "9"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "1697"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Product Base Margin
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Product Base Margin]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Product Base Margin
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "10"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "52"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "true"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Product Category
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Product Category]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Product Category
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "11"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "3"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Product Container
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Product Container]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Product Container
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "12"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "7"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Product Name
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Product Name]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Product Name
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "13"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "1263"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Product Sub-Category
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Product Sub-Category]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Product Sub-Category
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "14"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "17"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Profit
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Profit]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Profit
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "15"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "8984"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Quantity ordered new
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "2"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Quantity ordered new]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Quantity ordered new
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "16"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "112"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Region
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Region]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Region
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "17"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "4"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Row ID
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "2"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Row ID]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Row ID
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "18"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: integer
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "9426"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Sales
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Sales]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Sales
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "19"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "8674"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Ship Date
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "133"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Ship Date]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Ship Date
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "20"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: date
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Year
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "1450"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Ship Mode
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Ship Mode]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Ship Mode
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "21"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "3"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Shipping Cost
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Shipping Cost]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Shipping Cost
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "22"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "652"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: State or Province
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "129"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[State or Province]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: State or Province
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "23"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: string
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Count
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "49"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                              - attrib:
+                                                                    name: LEN_RUS_S2
+                                                                    flag: "1"
+                                                                  tag: collation
+                                            tag: metadata-record
+                            - attrib:
+                                              class: column
+                                            children:
+                                              - attrib: {}
+                                                                  tag: remote-name
+                                                                  text: Unit Price
+                                              - attrib: {}
+                                                                  tag: remote-type
+                                                                  text: "5"
+                                              - attrib: {}
+                                                                  tag: local-name
+                                                                  text: "[Unit Price]"
+                                              - attrib: {}
+                                                                  tag: parent-name
+                                                                  text: "[Extract]"
+                                              - attrib: {}
+                                                                  tag: remote-alias
+                                                                  text: Unit Price
+                                              - attrib: {}
+                                                                  tag: ordinal
+                                                                  text: "24"
+                                              - attrib: {}
+                                                                  tag: family
+                                                                  text: Orders$
+                                              - attrib: {}
+                                                                  tag: local-type
+                                                                  text: real
+                                              - attrib: {}
+                                                                  tag: aggregation
+                                                                  text: Sum
+                                              - attrib: {}
+                                                                  tag: approx-count
+                                                                  text: "751"
+                                              - attrib: {}
+                                                                  tag: contains-null
+                                                                  text: "false"
+                                            tag: metadata-record
+                          tag: metadata-records
+            tag: connection
+  tag: extract
 inline: true

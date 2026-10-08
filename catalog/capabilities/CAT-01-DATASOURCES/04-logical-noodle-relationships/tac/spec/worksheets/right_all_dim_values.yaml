@@ -1,5 +1,87 @@
 name: RIGHT (all DIM values)
+datasources:
+  - attrib:
+          name: fact_dogs+ (data_generator)
+          caption: fact dogs relationships demo
+        tag: datasource
 cols: "[fact_dogs+ (data_generator)].[:Measure Names]"
+datasource_dependencies:
+  - attrib:
+          datasource: fact_dogs+ (data_generator)
+        children:
+          - attrib:
+                      name: "[BREED_NAME]"
+                      caption: Breed Name
+                      type: nominal
+                      role: dimension
+                      datatype: string
+                    tag: column
+          - attrib:
+                      name: "[ID]"
+                      caption: Fact Dog ID
+                      type: ordinal
+                      role: dimension
+                      datatype: integer
+                    tag: column
+          - attrib:
+                      name: "[WEIGHT_FEMALE_MEDIAN]"
+                      caption: Weight Female Median
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      aggregation: Avg
+                    tag: column
+          - attrib:
+                      name: "[WEIGHT_MALE_MEDIAN]"
+                      caption: Weight Male Median
+                      type: quantitative
+                      role: measure
+                      datatype: real
+                      aggregation: Avg
+                    tag: column
+          - attrib:
+                      name: "[__tableau_internal_object_id__].[cnt:fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23:qk]"
+                      type: quantitative
+                      column: "[__tableau_internal_object_id__].[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                      derivation: Count
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[__tableau_internal_object_id__].[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+                      caption: fact_dogs_tiny
+                      type: quantitative
+                      role: measure
+                      datatype: table
+                    tag: column
+          - attrib:
+                      name: "[avg:WEIGHT_FEMALE_MEDIAN:qk]"
+                      type: quantitative
+                      column: "[WEIGHT_FEMALE_MEDIAN]"
+                      derivation: Avg
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[avg:WEIGHT_MALE_MEDIAN:qk]"
+                      type: quantitative
+                      column: "[WEIGHT_MALE_MEDIAN]"
+                      derivation: Avg
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:BREED_NAME:nk]"
+                      type: nominal
+                      column: "[BREED_NAME]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+          - attrib:
+                      name: "[none:ID:ok]"
+                      type: ordinal
+                      column: "[ID]"
+                      derivation: None
+                      pivot: key
+                    tag: column-instance
+        tag: datasource-dependencies
 encodings:
   text: "[fact_dogs+ (data_generator)].[Multiple Values]"
 filters:
@@ -9,3 +91,5 @@ filters:
 mark: Automatic
 rows: "([fact_dogs+ (data_generator)].[none:ID:ok] / [fact_dogs+ (data_generator)].[none:BREED_NAME:nk])"
 simple_id: "{55E0F9D9-3557-41DE-BFC2-462AA1BBB72E}"
+slices:
+  - "[fact_dogs+ (data_generator)].[:Measure Names]"

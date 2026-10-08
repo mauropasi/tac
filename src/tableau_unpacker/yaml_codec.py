@@ -158,9 +158,9 @@ def _parse_yaml_lines(lines: List[str], current_indent: int) -> tuple[Any, int]:
                 result_list.append(sub_val)
                 i += 1 + consumed
                 continue
-            elif ":" in val_part:
+            k, v = _split_key_value(val_part)
+            if v or val_part.endswith(":"):
                 # Inline dict starting on list item
-                k, v = _split_key_value(val_part)
                 k = _clean_key(k)
                 item_dict = {}
                 i += 1
@@ -290,6 +290,7 @@ def _split_key_value(line: str) -> tuple[str, str]:
         colon_idx = line.find(":", idx)
         if colon_idx != -1:
             return line[:colon_idx].strip(), line[colon_idx + 1:].strip()
+        return line, ""
     elif line.startswith("'"):
         idx = 1
         while idx < len(line):
@@ -299,8 +300,9 @@ def _split_key_value(line: str) -> tuple[str, str]:
         colon_idx = line.find(":", idx)
         if colon_idx != -1:
             return line[:colon_idx].strip(), line[colon_idx + 1:].strip()
+        return line, ""
     
-    if ":" in line:
+    if ": " in line or line.endswith(":"):
         k, v = line.split(":", 1)
         return k.strip(), v.strip()
     return line, ""
