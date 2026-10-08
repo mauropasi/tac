@@ -82,7 +82,7 @@ def _format_key(key: str) -> str:
     """Format dictionary key, adding quotes if necessary."""
     if re.match(r"^[a-zA-Z0-9_-]+$", key):
         return key
-    return json.dumps(key)
+    return json.dumps(key, ensure_ascii=False)
 
 
 def _dump_string(s: str, indent_level: int) -> str:
@@ -90,20 +90,20 @@ def _dump_string(s: str, indent_level: int) -> str:
     if "\n" in s:
         child_indent = "  " * (indent_level + 1)
         cleaned = s.rstrip("\n")
-        indented_lines = [f"{child_indent}{line}" if line else "" for line in cleaned.split("\n")]
+        indented_lines = [f"{child_indent}{line.rstrip()}" if line.strip() else "" for line in cleaned.split("\n")]
         return "|\n" + "\n".join(indented_lines)
     
     # Escape if special YAML characters are present or string looks like a number/bool
     needs_quotes = (
         not s or
         s in ("true", "false", "null", "~", "yes", "no", "on", "off") or
-        re.match(r"^[-+]?[0-9]+(\.[0-9]+)?$", s) or
+        re.match(r"^[-+]?[0-9]+(\.[0-9]*)?$", s) or
         s.startswith('"') or s.startswith("'") or s.endswith('"') or s.endswith("'") or
         any(c in s for c in ['"', "'", ":", "#", "[", "]", "{", "}", ",", "&", "*", "?", "|", ">", "!", "%", "@", "`", "^"]) or
         s.startswith(" ") or s.endswith(" ")
     )
     if needs_quotes:
-        return json.dumps(s)
+        return json.dumps(s, ensure_ascii=False)
     return s
 
 
@@ -158,11 +158,10 @@ def _parse_yaml_lines(lines: List[str], current_indent: int) -> tuple[Any, int]:
                 result_list.append(sub_val)
                 i += 1 + consumed
                 continue
-            elif ":" in val_part and not (val_part.startswith('"') or val_part.startswith("'")):
+            elif ":" in val_part:
                 # Inline dict starting on list item
-                k, v = val_part.split(":", 1)
-                k = _clean_key(k.strip())
-                v = v.strip()
+                k, v = _split_key_value(val_part)
+                k = _clean_key(k)
                 item_dict = {}
                 i += 1
                 if v == "|":
@@ -181,7 +180,7 @@ def _parse_yaml_lines(lines: List[str], current_indent: int) -> tuple[Any, int]:
                             block_indent = next_indent
                         elif next_indent < block_indent:
                             break
-                        block_lines.append(next_raw[block_indent:])
+                        block_lines.append(next_raw[block_indent:].rstrip() if next_raw.strip() else "")
                         i += 1
                     item_dict[k] = "\n".join(block_lines)
                 elif not v:
@@ -225,9 +224,8 @@ def _parse_yaml_lines(lines: List[str], current_indent: int) -> tuple[Any, int]:
             if mode is None:
                 mode = "dict"
             # Key-value pair
-            key_part, val_part = stripped.split(":", 1)
-            key = _clean_key(key_part.strip())
-            val_part = val_part.strip()
+            key_part, val_part = _split_key_value(stripped)
+            key = _clean_key(key_part)
             
             if val_part == "|":
                 # Multiline block scalar
@@ -247,7 +245,7 @@ def _parse_yaml_lines(lines: List[str], current_indent: int) -> tuple[Any, int]:
                         block_indent = next_indent
                     elif next_indent < block_indent:
                         break
-                    block_lines.append(next_raw[block_indent:])
+                    block_lines.append(next_raw[block_indent:].rstrip() if next_raw.strip() else "")
                     j += 1
                 result_dict[key] = "\n".join(block_lines)
                 i = j
@@ -278,6 +276,34 @@ def _parse_yaml_lines(lines: List[str], current_indent: int) -> tuple[Any, int]:
     if mode == "list":
         return result_list, i
     return result_dict, i
+
+
+def _split_key_value(line: str) -> tuple[str, str]:
+    """Split YAML line into key and value, respecting quoted keys that contain colons."""
+    line = line.strip()
+    if line.startswith('"'):
+        idx = 1
+        while idx < len(line):
+            if line[idx] == '"' and line[idx - 1] != '\\':
+                break
+            idx += 1
+        colon_idx = line.find(":", idx)
+        if colon_idx != -1:
+            return line[:colon_idx].strip(), line[colon_idx + 1:].strip()
+    elif line.startswith("'"):
+        idx = 1
+        while idx < len(line):
+            if line[idx] == "'":
+                break
+            idx += 1
+        colon_idx = line.find(":", idx)
+        if colon_idx != -1:
+            return line[:colon_idx].strip(), line[colon_idx + 1:].strip()
+    
+    if ":" in line:
+        k, v = line.split(":", 1)
+        return k.strip(), v.strip()
+    return line, ""
 
 
 def _clean_key(k: str) -> str:

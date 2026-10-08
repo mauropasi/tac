@@ -28,6 +28,462 @@
         "CAT-01-08",
         "CAT-02-03"
       ]
+    },
+    {
+      "id": "howtableaurelationshipsjoinswork",
+      "filename": "HowTableauRelationshipsJoinsWork.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/HowTableauRelationshipsJoinsWork.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/HowTableauRelationshipsJoinsWork",
+      "author": "datawithdev",
+      "notes": "Downloaded title: How Tableau Relationships & Joins Work",
+      "sha256": "2150875cc2b81a19195c4264e7f8ab374cc10f48ed4eac23e4db1dfb6fc98f96",
+      "size_bytes": 643442,
+      "registered_at": "2026-10-07T11:26:15.963421",
+      "features_detected": [
+        "Custom Shapes / Images",
+        "Device Designer (Phone/Tablet)",
+        "Extract Definition (<extract>)",
+        "Packaged Hyper Extract"
+      ],
+      "mapped_capabilities": [
+        "CAT-01-04"
+      ]
+    },
+    {
+      "id": "tableunions",
+      "filename": "Tableunions.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/Tableunions.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/Tableunions",
+      "author": "Prabir Kumar Mukherjee",
+      "notes": "Downloaded title: Table unions",
+      "sha256": "015a39504c8c5dfcd574e0a90f6a14ebab5d45632e050c680e337aba0a861715",
+      "size_bytes": 2569481,
+      "registered_at": "2026-10-07T11:26:20.265139",
+      "features_detected": [
+        "Dual-Axis / Multi-Pane",
+        "Extract Definition (<extract>)",
+        "Packaged Hyper Extract",
+        "Physical Join Tree"
+      ],
+      "mapped_capabilities": [
+        "CAT-01-05"
+      ]
+    },
+    {
+      "id": "introductiontolodexpressions_cohortanalysis",
+      "filename": "IntroductiontoLODExpressions-CohortAnalysis.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/IntroductiontoLODExpressions-CohortAnalysis.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/IntroductiontoLODExpressions-CohortAnalysis",
+      "author": "Robin Cottiss",
+      "notes": "Downloaded title: Introduction to LOD Expressions - Cohort Analysis",
+      "sha256": "4609d7199d239f47bd3d0e4ba85a65340cc6d8d9d8787bdd100d4790b8248826",
+      "size_bytes": 1840399,
+      "registered_at": "2026-10-07T11:26:24.651492",
+      "features_detected": [
+        "Custom Shapes / Images",
+        "Extract Definition (<extract>)",
+        "Flatfile (excel-direct)",
+        "LOD Expressions"
+      ],
+      "mapped_capabilities": [
+        "CAT-02-01"
+      ]
+    },
+    {
+      "id": "statisticsusinglodexpressions",
+      "filename": "StatisticsusingLODExpressions.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/StatisticsusingLODExpressions.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/StatisticsusingLODExpressions",
+      "author": "Bora Beran",
+      "notes": "Downloaded title: Statistics using LOD Expressions",
+      "sha256": "9223da8e34c46aebbb0e8b9c2855a137e3c4efe363ad1d3fbee724a2d3ad2273",
+      "size_bytes": 62041,
+      "registered_at": "2026-10-07T11:26:27.732268",
+      "features_detected": [
+        "Dual-Axis / Multi-Pane",
+        "Extract Definition (<extract>)",
+        "Field Aliases",
+        "Packaged Hyper Extract",
+        "Parameters Datasource",
+        "Reference Lines / Bands"
+      ],
+      "mapped_capabilities": []
+    },
+    {
+      "id": "setactiondrill_downwithactionfilteringworkbook",
+      "filename": "Setactiondrill-downwithactionfilteringworkbook.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/Setactiondrill-downwithactionfilteringworkbook.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/Setactiondrill-downwithactionfilteringworkbook",
+      "author": "Andrew Lehm",
+      "notes": "Downloaded title: Set action drill-down with action filtering workbook",
+      "sha256": "9c6d5be54aac3d621b127f6c29b60bb4c1008fa8a2224bc21c21514859341cab",
+      "size_bytes": 266104,
+      "registered_at": "2026-10-07T11:26:31.026042",
+      "features_detected": [
+        "Dashboard Actions",
+        "Device Designer (Phone/Tablet)",
+        "Extract Definition (<extract>)",
+        "Numeric Bins",
+        "Packaged Hyper Extract",
+        "Table Calculations"
+      ],
+      "mapped_capabilities": [
+        "CAT-02-04"
+      ]
+    },
+    {
+      "id": "dynamichistogrambins",
+      "filename": "DynamicHistogramBins.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/DynamicHistogramBins.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/DynamicHistogramBins",
+      "author": "Rower Consulting",
+      "notes": "Downloaded title: Dynamic Histogram Bins",
+      "sha256": "a30aaf043cbd351a4264584aab738aadb764b5cf4881a681bfc4b11d4ad00835",
+      "size_bytes": 465768,
+      "registered_at": "2026-10-07T11:26:34.098687",
+      "features_detected": [
+        "Extract Definition (<extract>)",
+        "Packaged Hyper Extract",
+        "Parameters Datasource"
+      ],
+      "mapped_capabilities": [
+        "CAT-02-05"
+      ]
+    },
+    {
+      "id": "executivekpidashboard",
+      "filename": "ExecutiveKPIDashboard.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/ExecutiveKPIDashboard.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/ExecutiveKPIDashboard",
+      "author": "Blake Balcom",
+      "notes": "Downloaded title: Executive KPI Dashboard",
+      "sha256": "65ed3b265d5c47054e5ceae65411c48f8a8deacc157d37dc57ca93c1d76fc0a5",
+      "size_bytes": 110822,
+      "registered_at": "2026-10-07T11:26:36.683452",
+      "features_detected": [
+        "Custom Shapes / Images",
+        "Dashboard Actions",
+        "Device Designer (Phone/Tablet)",
+        "Dual-Axis / Multi-Pane",
+        "Extract Definition (<extract>)",
+        "Field Aliases",
+        "Packaged Hyper Extract",
+        "Parameters Datasource",
+        "Reference Lines / Bands",
+        "Table Calculations"
+      ],
+      "mapped_capabilities": [
+        "CAT-01-01",
+        "CAT-02-06"
+      ]
+    },
+    {
+      "id": "advancedparetochart",
+      "filename": "AdvancedParetoChart.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/AdvancedParetoChart.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/AdvancedParetoChart",
+      "author": "Eric Tobias",
+      "notes": "Downloaded title: How To: Create an Advanced Pareto Chart",
+      "sha256": "597266057fd40b346b2cc0b87eee6526f82271fb34f6c60db647a889b6b1f0a4",
+      "size_bytes": 548943,
+      "registered_at": "2026-10-07T11:26:40.352127",
+      "features_detected": [
+        "Custom Shapes / Images",
+        "Dashboard Actions",
+        "Dual-Axis / Multi-Pane",
+        "Extract Definition (<extract>)",
+        "Packaged Hyper Extract",
+        "Parameters Datasource",
+        "Reference Lines / Bands",
+        "Table Calculations"
+      ],
+      "mapped_capabilities": [
+        "CAT-03-01"
+      ]
+    },
+    {
+      "id": "3waystomakepowerfulparetocharts",
+      "filename": "3WaystoMakePowerfulParetoCharts.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/3WaystoMakePowerfulParetoCharts.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/3WaystoMakePowerfulParetoCharts",
+      "author": "Playfair Data",
+      "notes": "Downloaded title: 3 Ways to Make Powerful Pareto Charts",
+      "sha256": "fc9f6ea6c8cf48f46955c16de3a61f3bb2a7ea38f89c52c7d656530909b43996",
+      "size_bytes": 444090,
+      "registered_at": "2026-10-07T11:26:44.622335",
+      "features_detected": [
+        "Custom Shapes / Images",
+        "Device Designer (Phone/Tablet)",
+        "Dual-Axis / Multi-Pane",
+        "Extract Definition (<extract>)",
+        "Numeric Bins",
+        "Packaged Hyper Extract",
+        "Parameters Datasource",
+        "Reference Lines / Bands",
+        "Table Calculations"
+      ],
+      "mapped_capabilities": []
+    },
+    {
+      "id": "howtomakedumbbellcharts",
+      "filename": "HowtoMakeDumbbellCharts.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/HowtoMakeDumbbellCharts.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/HowtoMakeDumbbellCharts",
+      "author": "Playfair Data",
+      "notes": "Downloaded title: How to Make Dumbbell Charts",
+      "sha256": "e1144f94f07b51aed56e51f94f9b2a430cf6abf3dd8474eba78000292005a9d5",
+      "size_bytes": 439654,
+      "registered_at": "2026-10-07T11:26:50.371561",
+      "features_detected": [
+        "Custom Shapes / Images",
+        "Device Designer (Phone/Tablet)",
+        "Dual-Axis / Multi-Pane",
+        "Extract Definition (<extract>)",
+        "Numeric Bins",
+        "Packaged Hyper Extract",
+        "Parameters Datasource",
+        "Table Calculations"
+      ],
+      "mapped_capabilities": [
+        "CAT-03-02"
+      ]
+    },
+    {
+      "id": "tablewithmaplayers",
+      "filename": "TablewithMapLayers.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/TablewithMapLayers.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/TablewithMapLayers",
+      "author": "Luke Stanke",
+      "notes": "Downloaded title: Table with Map Layers",
+      "sha256": "6c428fa22f98afe210a96967778f15b9e2b7a796f0f8c7981937c353a5f680a3",
+      "size_bytes": 375655,
+      "registered_at": "2026-10-07T11:26:55.426949",
+      "features_detected": [
+        "Dashboard Actions",
+        "Device Designer (Phone/Tablet)",
+        "Dual-Axis / Multi-Pane",
+        "Extract Definition (<extract>)",
+        "LOD Expressions",
+        "Numeric Bins",
+        "Packaged Hyper Extract",
+        "Parameters Datasource"
+      ],
+      "mapped_capabilities": [
+        "CAT-03-03",
+        "CAT-05-03"
+      ]
+    },
+    {
+      "id": "funneldonutchart",
+      "filename": "FunnelDonutChart.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/FunnelDonutChart.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/FunnelDonutChart",
+      "author": "PRIYADHARSHINI N",
+      "notes": "Downloaded title: Funnel,Donut Chart",
+      "sha256": "3e89113e2c17bb5afa74e21ebeb7cfbc0719ee74e44c3b36e1f0d6aec9865b85",
+      "size_bytes": 378465,
+      "registered_at": "2026-10-07T11:27:01.030440",
+      "features_detected": [
+        "Dashboard Actions",
+        "Dual-Axis / Multi-Pane",
+        "Extract Definition (<extract>)",
+        "Packaged Hyper Extract"
+      ],
+      "mapped_capabilities": [
+        "CAT-03-04"
+      ]
+    },
+    {
+      "id": "targetpracticethemeandvariationsonabulletgraph",
+      "filename": "TargetPracticeThemeandVariationsonaBulletGraph.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/TargetPracticeThemeandVariationsonaBulletGraph.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/TargetPracticeThemeandVariationsonaBulletGraph",
+      "author": "Jeffrey Shaffer",
+      "notes": "Downloaded title: Target Practice: Theme and Variations on a Bullet Graph",
+      "sha256": "f31bfc97a298b9866a473a08f5d9390571770335a57d9cde69da7825f88960f6",
+      "size_bytes": 75034,
+      "registered_at": "2026-10-07T11:27:04.366911",
+      "features_detected": [
+        "Dual-Axis / Multi-Pane",
+        "Extract Definition (<extract>)",
+        "Packaged Hyper Extract",
+        "Parameters Datasource",
+        "Reference Lines / Bands",
+        "Table Calculations"
+      ],
+      "mapped_capabilities": [
+        "CAT-03-05"
+      ]
+    },
+    {
+      "id": "vizintooltipchartzooming",
+      "filename": "VizinTooltipChartZooming.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/VizinTooltipChartZooming.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/VizinTooltipChartZooming",
+      "author": "Ken Flerlage",
+      "notes": "Downloaded title: Viz in Tooltip Chart Zooming",
+      "sha256": "8aa649b58d477a9cc09f4bc0bd9cc430de7dc190e68c51a97239db2d381ac4aa",
+      "size_bytes": 371195,
+      "registered_at": "2026-10-07T11:27:07.193928",
+      "features_detected": [
+        "Extract Definition (<extract>)",
+        "Packaged Hyper Extract",
+        "Parameters Datasource",
+        "Viz-in-Tooltip"
+      ],
+      "mapped_capabilities": [
+        "CAT-03-06"
+      ]
+    },
+    {
+      "id": "vizintooltipinpublicentrylevel_barsonamap",
+      "filename": "VizinTooltipinPublicEntryLevel-BarsonaMap.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/VizinTooltipinPublicEntryLevel-BarsonaMap.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/VizinTooltipinPublicEntryLevel-BarsonaMap",
+      "author": "DataWorld",
+      "notes": "Downloaded title: Viz in Tooltip in Public: Entry Level - Bars on a Map",
+      "sha256": "69b24aa0db7fe608081770dc1a03cc51aecb966c756fcd474b562ddbc89933d5",
+      "size_bytes": 150834,
+      "registered_at": "2026-10-07T11:27:10.242118",
+      "features_detected": [
+        "Extract Definition (<extract>)",
+        "Numeric Bins",
+        "Packaged Hyper Extract",
+        "Parameters Datasource",
+        "Viz-in-Tooltip"
+      ],
+      "mapped_capabilities": []
+    },
+    {
+      "id": "topnfiltermethods",
+      "filename": "TopNFilterMethods.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/TopNFilterMethods.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/TopNFilterMethods",
+      "author": "Ken Flerlage",
+      "notes": "Downloaded title: Top N Filter Methods",
+      "sha256": "6d67f61287e817514151ae0d552d87dd5ead26e48b86167e9229ff3f18b58752",
+      "size_bytes": 862637,
+      "registered_at": "2026-10-07T11:27:14.100541",
+      "features_detected": [
+        "Custom Shapes / Images",
+        "Dual-Axis / Multi-Pane",
+        "Extract Definition (<extract>)",
+        "LOD Expressions",
+        "Packaged Hyper Extract",
+        "Parameters Datasource",
+        "Table Calculations"
+      ],
+      "mapped_capabilities": [
+        "CAT-03-07"
+      ]
+    },
+    {
+      "id": "tableaudashboardlayouttemplates",
+      "filename": "TableauDashboardLayoutTemplates.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/TableauDashboardLayoutTemplates.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/TableauDashboardLayoutTemplates",
+      "author": "Jeff Plattner",
+      "notes": "Downloaded title: Tableau Dashboard Layout Templates",
+      "sha256": "c7e55d61b55244263b4a70945baa534923417f9baf7a3a15949add47a36df17a",
+      "size_bytes": 766752,
+      "registered_at": "2026-10-07T11:27:17.094738",
+      "features_detected": [
+        "Custom Shapes / Images",
+        "Extract Definition (<extract>)",
+        "Packaged Hyper Extract",
+        "Parameters Datasource"
+      ],
+      "mapped_capabilities": [
+        "CAT-04-01"
+      ]
+    },
+    {
+      "id": "howtocreateafloatingbarchart",
+      "filename": "HowtoCreateaFloatingBarChart.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/HowtoCreateaFloatingBarChart.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/HowtoCreateaFloatingBarChart",
+      "author": "Andy Kriebel",
+      "notes": "Downloaded title: How to Create a Floating Bar Chart",
+      "sha256": "28277d07123d6ab8fda6228991a0a6998c46e6d109cf5096c574a88795511497",
+      "size_bytes": 440165,
+      "registered_at": "2026-10-07T11:27:20.020701",
+      "features_detected": [
+        "Custom Shapes / Images",
+        "Device Designer (Phone/Tablet)",
+        "Dual-Axis / Multi-Pane",
+        "Extract Definition (<extract>)",
+        "LOD Expressions",
+        "Packaged Hyper Extract"
+      ],
+      "mapped_capabilities": [
+        "CAT-04-02"
+      ]
+    },
+    {
+      "id": "wow2020week21_automaticphonelayout",
+      "filename": "WOW2020Week21-AutomaticPhoneLayout.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/WOW2020Week21-AutomaticPhoneLayout.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/WOW2020Week21-AutomaticPhoneLayout",
+      "author": "Nik Eveleigh",
+      "notes": "Downloaded title: #WOW2020 Week 21 - Automatic Phone Layout",
+      "sha256": "e4eb055bf1a4556f5a5ec6168f73febd2b6123c23fd616169ebc25e4a1332e5a",
+      "size_bytes": 402572,
+      "registered_at": "2026-10-07T11:27:27.624632",
+      "features_detected": [
+        "Device Designer (Phone/Tablet)",
+        "Extract Definition (<extract>)",
+        "Packaged Hyper Extract"
+      ],
+      "mapped_capabilities": [
+        "CAT-04-04"
+      ]
+    },
+    {
+      "id": "ccctugcollapsiblefiltermenu",
+      "filename": "CCCTUGCollapsibleFilterMenu.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/CCCTUGCollapsibleFilterMenu.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/CCCTUGCollapsibleFilterMenu",
+      "author": "Lisa Trescott",
+      "notes": "Downloaded title: CCC TUG | Collapsible Filter Menu",
+      "sha256": "6a9848fbe45bb0f1c3b734ee6173956838ae49f84e504bf2a56d02b7fb0628d7",
+      "size_bytes": 483989,
+      "registered_at": "2026-10-07T11:27:31.085138",
+      "features_detected": [
+        "Custom Shapes / Images",
+        "Device Designer (Phone/Tablet)",
+        "Dual-Axis / Multi-Pane",
+        "Extract Definition (<extract>)",
+        "Field Aliases",
+        "Packaged Hyper Extract",
+        "Parameters Datasource",
+        "Table Calculations"
+      ],
+      "mapped_capabilities": [
+        "CAT-04-06"
+      ]
+    },
+    {
+      "id": "createparameter_driventabsusingdzv",
+      "filename": "CreateParameter-DrivenTabsUsingDZV.twbx",
+      "stored_path": "catalog/tableau_public/workbooks/CreateParameter-DrivenTabsUsingDZV.twbx",
+      "url": "https://public.tableau.com/app/profile/view/viz/CreateParameter-DrivenTabsUsingDZV",
+      "author": "Lindsay Betzendahl",
+      "notes": "Downloaded title: Create Parameter-Driven Tabs Using DZV (#VOTD)",
+      "sha256": "930dc067bd46ee3bdb218c355195292240330244c16537212df124e724dbfa2f",
+      "size_bytes": 1424620,
+      "registered_at": "2026-10-08T09:32:31.251645",
+      "features_detected": [
+        "Dashboard Actions",
+        "Dual-Axis / Multi-Pane",
+        "Extract Definition (<extract>)",
+        "Numeric Bins",
+        "Packaged Hyper Extract",
+        "Parameters Datasource"
+      ],
+      "mapped_capabilities": [
+        "CAT-04-03",
+        "CAT-05-04"
+      ]
     }
   ]
 }

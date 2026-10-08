@@ -155,10 +155,10 @@ class TableauPacker:
                 nc_parent = ET.SubElement(conn_elem, "named-connections")
                 for nc in conn_data["named_connections"]:
                     nc_elem = ET.SubElement(nc_parent, "named-connection")
-                    if "caption" in nc:
-                        nc_elem.set("caption", nc["caption"])
-                    if "name" in nc:
-                        nc_elem.set("name", nc["name"])
+                    if nc.get("caption") is not None:
+                        nc_elem.set("caption", str(nc["caption"]))
+                    if nc.get("name") is not None:
+                        nc_elem.set("name", str(nc["name"]))
                     if "connection" in nc:
                         inner = ET.SubElement(nc_elem, "connection")
                         for k, v in nc["connection"].items():

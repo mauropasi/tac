@@ -238,7 +238,9 @@ class TableauUnpacker:
         named_parent = conn.find("named-connections")
         if named_parent is not None:
             for nc in named_parent.findall("named-connection"):
-                nc_entry = {"caption": nc.get("caption"), "name": nc.get("name")}
+                nc_entry = {"name": nc.get("name")}
+                if nc.get("caption") is not None:
+                    nc_entry["caption"] = nc.get("caption")
                 inner_conn = nc.find("connection")
                 if inner_conn is not None:
                     nc_entry["connection"] = {k: v for k, v in inner_conn.attrib.items()}
@@ -377,7 +379,7 @@ class TableauUnpacker:
         if text_elem is not None:
             runs = [r.text for r in text_elem.findall("run") if r.text]
             if runs:
-                z_dict["text"] = "".join(runs)
+                z_dict["text"] = "".join(runs).strip()
 
         children = [self._parse_zone(child) for child in zone.findall("zone")]
         if children:
