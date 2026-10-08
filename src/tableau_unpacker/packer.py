@@ -4,7 +4,7 @@ import os
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional
 from .yaml_codec import load_yaml
-from .xml_normalizer import to_canonical_xml_string
+from .xml_normalizer import to_canonical_xml_string, normalize_uuid
 
 
 class TableauPacker:
@@ -37,8 +37,7 @@ class TableauPacker:
         root.set("version", str(wb_meta.get("version", "18.1")))
         if "original_version" in wb_meta:
             root.set("original-version", str(wb_meta["original_version"]))
-        if "source_build" in wb_meta:
-            root.set("source-build", str(wb_meta["source_build"]))
+        root.set("source-build", str(wb_meta.get("source_build") or "2026.2.0 (20262.26.0101.0000)"))
         if "source_platform" in wb_meta:
             root.set("source-platform", str(wb_meta["source_platform"]))
         if "xml_base" in wb_meta:
@@ -92,11 +91,12 @@ class TableauPacker:
                         sheet_names.append(ws_data.get("name", "Sheet"))
 
         # 5. Dashboards
-        dashboards_elem = ET.SubElement(root, "dashboards")
         dash_dir = os.path.join(self.input_dir, "dashboards")
         if os.path.exists(dash_dir):
-            for f_name in sorted(os.listdir(dash_dir)):
-                if f_name.endswith(".yaml"):
+            dash_files = [f for f in sorted(os.listdir(dash_dir)) if f.endswith(".yaml")]
+            if dash_files:
+                dashboards_elem = ET.SubElement(root, "dashboards")
+                for f_name in dash_files:
                     with open(os.path.join(dash_dir, f_name), "r", encoding="utf-8") as f:
                         dash_data = load_yaml(f.read())
                         self._build_dashboard_elem(dash_data, dashboards_elem)
@@ -108,10 +108,20 @@ class TableauPacker:
             w_elem = ET.SubElement(windows_elem, "window")
             w_elem.set("class", "worksheet")
             w_elem.set("name", s_name)
+            ET.SubElement(w_elem, "viewpoints")
+            ET.SubElement(w_elem, "active")
         for d_name in dashboard_names:
             w_elem = ET.SubElement(windows_elem, "window")
             w_elem.set("class", "dashboard")
             w_elem.set("name", d_name)
+            ET.SubElement(w_elem, "viewpoints")
+            ET.SubElement(w_elem, "active")
+
+        # 7. Explain Data (required by modern Tableau 2026 XSD)
+        ed = ET.SubElement(root, "explain-data")
+        ed.set("enabled-for-viewer", "true")
+        ed.set("extreme-values-enabled-for-all", "true")
+        ET.SubElement(ed, "explanation-types")
 
         return to_canonical_xml_string(root)
 
@@ -207,7 +217,6 @@ class TableauPacker:
     def _build_parameters_datasource(self, params_data: Dict[str, Any], parent: ET.Element) -> None:
         p_elem = ET.SubElement(parent, "datasource")
         p_elem.set("name", "Parameters")
-        p_elem.set("role", "parameter")
 
         for param in params_data.get("parameters", []):
             col = ET.SubElement(p_elem, "column")
@@ -251,11 +260,22 @@ class TableauPacker:
                         mem = f'"{mem}"'
                     gf.set("member", mem)
 
-        # Panes & Mark
+        # Aggregation (required by XSD inside view)
+        agg = ET.SubElement(view, "aggregation")
+        agg.set("value", "true")
+
+        # Schema sequence: view -> style -> panes -> rows -> cols
+        ET.SubElement(table, "style")
+
+        # Panes & Mark (view/breakdown precedes mark in XSD)
         panes = ET.SubElement(table, "panes")
         pane = ET.SubElement(panes, "pane")
         pane.set("id", "0")
-        
+
+        p_view = ET.SubElement(pane, "view")
+        breakdown = ET.SubElement(p_view, "breakdown")
+        breakdown.set("value", "auto")
+
         mark = ET.SubElement(pane, "mark")
         mark.set("class", ws_data.get("mark", "automatic"))
 
@@ -267,13 +287,18 @@ class TableauPacker:
                 ch_elem = ET.SubElement(enc_elem, channel)
                 ch_elem.set("column", str(col_ref))
 
-        # Shelves
-        if "rows" in ws_data:
-            rows_elem = ET.SubElement(table, "rows")
+        # Shelves (both rows and cols required in table by XSD)
+        rows_elem = ET.SubElement(table, "rows")
+        if "rows" in ws_data and ws_data["rows"]:
             rows_elem.text = str(ws_data["rows"])
-        if "cols" in ws_data:
-            cols_elem = ET.SubElement(table, "cols")
+        cols_elem = ET.SubElement(table, "cols")
+        if "cols" in ws_data and ws_data["cols"]:
             cols_elem.text = str(ws_data["cols"])
+
+        # Simple-id for modern Tableau 2026 XSD compliance
+        norm_uuid = normalize_uuid(ws_data.get("simple_id"), ws_data.get("name", "Sheet"))
+        simple_id = ET.SubElement(ws, "simple-id")
+        simple_id.set("uuid", norm_uuid)
 
         return ws
 
@@ -291,12 +316,23 @@ class TableauPacker:
             self._zone_id_counter = 1
             self._build_zone_elem(dash_data["layout"], zones_elem)
 
+        # Simple-id for modern Tableau 2026 XSD compliance (must follow size and zones)
+        norm_uuid = normalize_uuid(dash_data.get("simple_id"), dash_data.get("name", "Dashboard"))
+        simple_id = ET.SubElement(dash, "simple-id")
+        simple_id.set("uuid", norm_uuid)
+
         return dash
 
     def _build_zone_elem(self, zone_data: Dict[str, Any], parent: ET.Element) -> ET.Element:
         zone = ET.SubElement(parent, "zone")
         zone.set("id", str(self._zone_id_counter))
         self._zone_id_counter += 1
+
+        # Coordinates x, y, w, h required by XSD
+        zone.set("h", str(zone_data.get("h", "100000")))
+        zone.set("w", str(zone_data.get("w", "100000")))
+        zone.set("x", str(zone_data.get("x", "0")))
+        zone.set("y", str(zone_data.get("y", "0")))
 
         z_type = zone_data.get("type", "container")
         zone.set("type-v2", z_type)

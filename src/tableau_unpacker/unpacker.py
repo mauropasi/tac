@@ -6,7 +6,7 @@ import zipfile
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional
 from .yaml_codec import dump_yaml
-from .xml_normalizer import strip_thumbnails, normalize_windows
+from .xml_normalizer import strip_thumbnails, normalize_windows, normalize_uuid
 
 
 def slugify(value: str) -> str:
@@ -79,7 +79,7 @@ class TableauUnpacker:
             "type": "tableau_workbook",
             "version": self.root.get("version", "18.1"),
             "original_version": self.root.get("original-version"),
-            "source_build": self.root.get("source-build"),
+            "source_build": self.root.get("source-build") or "2026.2.0 (20262.26.0101.0000)",
             "source_platform": self.root.get("source-platform", "mac"),
             "xml_base": self.root.get("xml:base"),
         }
@@ -348,10 +348,16 @@ class TableauUnpacker:
                 if encodings:
                     data["encodings"] = encodings
 
+        simple_id = ws.find("simple-id")
+        data["simple_id"] = normalize_uuid(simple_id.get("uuid") if simple_id is not None else None, ws.get("name", "Sheet"))
+
         return data
 
     def _parse_dashboard(self, dash: ET.Element) -> Dict[str, Any]:
         data: Dict[str, Any] = {"name": dash.get("name")}
+
+        simple_id = dash.find("simple-id")
+        data["simple_id"] = normalize_uuid(simple_id.get("uuid") if simple_id is not None else None, dash.get("name", "Dashboard"))
 
         size = dash.find("size")
         if size is not None:
@@ -368,6 +374,10 @@ class TableauUnpacker:
     def _parse_zone(self, zone: ET.Element) -> Dict[str, Any]:
         z_dict: Dict[str, Any] = {
             "type": zone.get("type-v2") or zone.get("type", "container"),
+            "h": zone.get("h", "100000"),
+            "w": zone.get("w", "100000"),
+            "x": zone.get("x", "0"),
+            "y": zone.get("y", "0"),
         }
         if zone.get("name"):
             z_dict["name"] = zone.get("name")

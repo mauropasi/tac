@@ -9,18 +9,20 @@ import shutil
 import tempfile
 import json
 import xml.etree.ElementTree as ET
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 
 import sys
 sys.path.insert(0, os.path.abspath("src"))
+sys.path.insert(0, os.path.abspath("."))
 
 from tableau_unpacker.unpacker import TableauUnpacker
 from tableau_unpacker.packer import TableauPacker
 from tableau_unpacker.yaml_codec import load_yaml
+from scripts.validate_tableau_schema import TableauSchemaValidator
 
 
-def verify_file(filepath: str) -> Dict[str, Any]:
-    """Test a single .twb or .tds file for full round-trip idempotence."""
+def verify_file(filepath: str, validator: Optional[TableauSchemaValidator] = None) -> Dict[str, Any]:
+    """Test a single .twb or .tds file for full round-trip idempotence and XSD schema compliance."""
     temp_dir = tempfile.mkdtemp()
     try:
         dir_1 = os.path.join(temp_dir, "cycle_1")
@@ -66,11 +68,22 @@ def verify_file(filepath: str) -> Dict[str, Any]:
         root_elem = ET.fromstring(packed_xml)
         has_thumbnails = root_elem.find("thumbnails") is not None
 
+        # 6. Validate recompiled XML against official Tableau 2026 XSD schema
+        schema_valid = True
+        schema_errors = []
+        if validator and packed_file.endswith(".twb"):
+            schema_res = validator.validate_file(packed_file)
+            schema_valid = schema_res["valid"]
+            schema_errors = schema_res.get("errors", [])
+
+        is_pass = not discrepancies and not has_thumbnails and schema_valid
         return {
-            "status": "PASS" if not discrepancies and not has_thumbnails else "FAIL",
+            "status": "PASS" if is_pass else "FAIL",
             "files_checked": files_checked,
             "discrepancies": discrepancies,
             "thumbnails_stripped": not has_thumbnails,
+            "schema_valid": schema_valid,
+            "schema_errors": schema_errors,
             "bytes_original": os.path.getsize(filepath),
             "bytes_packed": len(packed_xml.encode("utf-8")),
         }
@@ -92,36 +105,38 @@ def scan_and_verify_capabilities(capabilities_base: str = "catalog/capabilities"
     failed_caps = 0
 
     print("=" * 80)
-    print("Tableau Capabilities Goal Checker & Test Harness")
+    print("Tableau Capabilities Goal Checker & Test Harness (Idempotence & XSD 2026)")
     print("=" * 80)
 
-    for cat in categories:
-        cat_path = os.path.join(capabilities_base, cat)
-        subfolders = sorted([sf for sf in os.listdir(cat_path) if os.path.isdir(os.path.join(cat_path, sf))])
-        print(f"\n📂 [{cat}] ({len(subfolders)} capabilities)")
+    with TableauSchemaValidator("2026_2") as validator:
+        for cat in categories:
+            cat_path = os.path.join(capabilities_base, cat)
+            subfolders = sorted([sf for sf in os.listdir(cat_path) if os.path.isdir(os.path.join(cat_path, sf))])
+            print(f"\n📂 [{cat}] ({len(subfolders)} capabilities)")
 
-        for sf in subfolders:
-            total_caps += 1
-            sf_path = os.path.join(cat_path, sf)
-            # Find test files
-            test_files = [f for f in os.listdir(sf_path) if f.endswith((".twb", ".tds", ".twbx", ".tdsx"))]
+            for sf in subfolders:
+                total_caps += 1
+                sf_path = os.path.join(cat_path, sf)
+                # Find test files
+                test_files = [f for f in os.listdir(sf_path) if f.endswith((".twb", ".tds", ".twbx", ".tdsx"))]
 
-            if not test_files:
-                missing_caps += 1
-                status_str = "⚪ PENDING (No test file)"
-                results[f"{cat}/{sf}"] = {"status": "PENDING"}
-            else:
-                test_file = os.path.join(sf_path, test_files[0])
-                res = verify_file(test_file)
-                results[f"{cat}/{sf}"] = res
-                if res["status"] == "PASS":
-                    passed_caps += 1
-                    status_str = f"🟢 PASS ({res['files_checked']} YAMLs verified, Idempotent)"
+                if not test_files:
+                    missing_caps += 1
+                    status_str = "⚪ PENDING (No test file)"
+                    results[f"{cat}/{sf}"] = {"status": "PENDING"}
                 else:
-                    failed_caps += 1
-                    status_str = f"🔴 {res.get('status')} ({res.get('error') or res.get('discrepancies')})"
+                    test_file = os.path.join(sf_path, test_files[0])
+                    res = verify_file(test_file, validator=validator)
+                    results[f"{cat}/{sf}"] = res
+                    if res["status"] == "PASS":
+                        passed_caps += 1
+                        status_str = f"🟢 PASS ({res['files_checked']} YAMLs, Idempotent, XSD Valid)"
+                    else:
+                        failed_caps += 1
+                        detail = res.get("error") or res.get("discrepancies") or res.get("schema_errors", [])[:2]
+                        status_str = f"🔴 {res.get('status')} ({detail})"
 
-            print(f"  [{sf}] -> {status_str}")
+                print(f"  [{sf}] -> {status_str}")
 
     print("\n" + "=" * 80)
     print(f"Goal Checker Summary: {passed_caps}/{total_caps} Verified | {missing_caps} Pending | {failed_caps} Failed")

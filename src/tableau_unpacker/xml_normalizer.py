@@ -6,8 +6,24 @@ Strips volatile non-functional noise such as:
 - Unstable XML attribute ordering
 """
 
+import uuid
 import xml.etree.ElementTree as ET
 from typing import Optional
+
+
+def normalize_uuid(raw_str: Optional[str], fallback_name: str) -> str:
+    """Normalize a Tableau simple-id UUID to standard hyphenated uppercase/lowercase pattern."""
+    if raw_str:
+        cleaned = raw_str.strip("{}")
+        if "-" in cleaned and len(cleaned) == 36:
+            return f"{{{cleaned}}}"
+        if len(cleaned) == 32:
+            try:
+                return "{" + str(uuid.UUID(cleaned)) + "}"
+            except ValueError:
+                pass
+    return "{" + str(uuid.uuid5(uuid.NAMESPACE_DNS, fallback_name)) + "}"
+
 
 
 def strip_thumbnails(root: ET.Element) -> bool:
