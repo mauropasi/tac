@@ -221,6 +221,18 @@ class TableauUnpacker:
         if calculations:
             data["calculations"] = calculations
 
+        # Aliases
+        if elem.find("aliases") is not None:
+            data["aliases"] = True
+
+        if elem.get("version"):
+            data["version"] = elem.get("version")
+
+        # Column instances directly under datasource
+        col_instances = [self._elem_to_dict(ci) for ci in elem.findall("column-instance")]
+        if col_instances:
+            data["column_instances"] = col_instances
+
         # Groups
         groups = [self._elem_to_dict(g) for g in elem.findall("group")]
         if groups:
@@ -274,6 +286,11 @@ class TableauUnpacker:
                 col_maps[m.get("key")] = m.get("value")
             if col_maps:
                 conn_data["cols_map"] = col_maps
+
+        # Metadata records (offline schema of connection)
+        mr_elem = conn.find("metadata-records")
+        if mr_elem is not None:
+            conn_data["metadata_records"] = self._elem_to_dict(mr_elem)
 
         return conn_data
 

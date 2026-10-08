@@ -65,19 +65,19 @@ class TableauPacker:
 
         if os.path.exists(ds_dir):
             ds_files = sorted(os.listdir(ds_dir))
-            # Put regular datasources first, parameters last
-            regular_files = [f for f in ds_files if f.endswith(".yaml") and f != "parameters.yaml"]
-            for f_name in regular_files:
-                with open(os.path.join(ds_dir, f_name), "r", encoding="utf-8") as f:
-                    ds_data = load_yaml(f.read())
-                    self._build_datasource_elem(ds_data, datasources_elem)
-
-            # Parameters datasource
+            # Put parameters datasource first (Tableau native order)
             params_file = os.path.join(ds_dir, "parameters.yaml")
             if os.path.exists(params_file):
                 with open(params_file, "r", encoding="utf-8") as f:
                     params_data = load_yaml(f.read())
                     self._build_parameters_datasource(params_data, datasources_elem)
+
+            # Regular datasources next
+            regular_files = [f for f in ds_files if f.endswith(".yaml") and f != "parameters.yaml"]
+            for f_name in regular_files:
+                with open(os.path.join(ds_dir, f_name), "r", encoding="utf-8") as f:
+                    ds_data = load_yaml(f.read())
+                    self._build_datasource_elem(ds_data, datasources_elem)
 
         # 4. Worksheets
         worksheets_elem = ET.SubElement(root, "worksheets")
@@ -139,9 +139,10 @@ class TableauPacker:
             ds_elem.set("name", ds_data["name"])
         if "caption" in ds_data:
             ds_elem.set("caption", ds_data["caption"])
-            ds_elem.set("formatted-name", ds_data["caption"])
         if ds_data.get("inline", True):
             ds_elem.set("inline", "true")
+        if "version" in ds_data:
+            ds_elem.set("version", str(ds_data["version"]))
 
         self._populate_datasource(ds_data, ds_elem)
         return ds_elem
@@ -184,6 +185,15 @@ class TableauPacker:
                     map_elem.set("key", k)
                     map_elem.set("value", v)
 
+            if "metadata_records" in conn_data:
+                mr_elem = ET.SubElement(conn_elem, "metadata-records")
+                self._dict_to_elem(conn_data["metadata_records"], mr_elem)
+
+        # Aliases
+        if ds_data.get("aliases"):
+            aliases_elem = ET.SubElement(ds_elem, "aliases")
+            aliases_elem.set("enabled", "yes")
+
         # Standard Columns
         for col in ds_data.get("columns", []):
             col_elem = ET.SubElement(ds_elem, "column")
@@ -208,6 +218,11 @@ class TableauPacker:
             calc_tag.set("class", "tableau")
             calc_tag.set("formula", calc.get("formula", ""))
 
+        # Column instances under datasource
+        for ci in ds_data.get("column_instances", []):
+            ci_elem = ET.SubElement(ds_elem, "column-instance")
+            self._dict_to_elem(ci, ci_elem)
+
         # Groups
         for g_data in ds_data.get("groups", []):
             g_elem = ET.SubElement(ds_elem, "group")
@@ -220,7 +235,13 @@ class TableauPacker:
 
     def _build_parameters_datasource(self, params_data: Dict[str, Any], parent: ET.Element) -> None:
         p_elem = ET.SubElement(parent, "datasource")
+        p_elem.set("hasconnection", "false")
+        p_elem.set("inline", "true")
         p_elem.set("name", "Parameters")
+        if "version" in params_data:
+            p_elem.set("version", str(params_data["version"]))
+        aliases_elem = ET.SubElement(p_elem, "aliases")
+        aliases_elem.set("enabled", "yes")
 
         for param in params_data.get("parameters", []):
             col = ET.SubElement(p_elem, "column")

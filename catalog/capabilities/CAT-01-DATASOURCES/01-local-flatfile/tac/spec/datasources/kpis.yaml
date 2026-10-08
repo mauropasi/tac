@@ -1,7 +1,812 @@
 name: QualityMetricsDataHW (local copy) (local copy)
 caption: KPIs
+version: "18.1"
 connection:
   class: federated
+  metadata_records:
+    attrib: {}
+    children:
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Measure Name
+                  - attrib: {}
+                                tag: remote-type
+                                text: "129"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Measure Name]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Measure Name
+                  - attrib: {}
+                                tag: ordinal
+                                text: "0"
+                  - attrib: {}
+                                tag: local-type
+                                text: string
+                  - attrib: {}
+                                tag: aggregation
+                                text: Count
+                  - attrib: {}
+                                tag: approx-count
+                                text: "24"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                  - attrib:
+                                  name: LEN_RUS
+                                  flag: "0"
+                                tag: collation
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Period
+                  - attrib: {}
+                                tag: remote-type
+                                text: "135"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Period]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Period
+                  - attrib: {}
+                                tag: ordinal
+                                text: "1"
+                  - attrib: {}
+                                tag: local-type
+                                text: datetime
+                  - attrib: {}
+                                tag: aggregation
+                                text: Year
+                  - attrib: {}
+                                tag: approx-count
+                                text: "75"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Actual
+                  - attrib: {}
+                                tag: remote-type
+                                text: "5"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Actual]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Actual
+                  - attrib: {}
+                                tag: ordinal
+                                text: "2"
+                  - attrib: {}
+                                tag: local-type
+                                text: real
+                  - attrib: {}
+                                tag: aggregation
+                                text: Sum
+                  - attrib: {}
+                                tag: approx-count
+                                text: "430"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Numerator
+                  - attrib: {}
+                                tag: remote-type
+                                text: "20"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Numerator]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Numerator
+                  - attrib: {}
+                                tag: ordinal
+                                text: "3"
+                  - attrib: {}
+                                tag: local-type
+                                text: integer
+                  - attrib: {}
+                                tag: aggregation
+                                text: Sum
+                  - attrib: {}
+                                tag: approx-count
+                                text: "61"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Denominator
+                  - attrib: {}
+                                tag: remote-type
+                                text: "5"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Denominator]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Denominator
+                  - attrib: {}
+                                tag: ordinal
+                                text: "4"
+                  - attrib: {}
+                                tag: local-type
+                                text: real
+                  - attrib: {}
+                                tag: aggregation
+                                text: Sum
+                  - attrib: {}
+                                tag: approx-count
+                                text: "98"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Benchmark
+                  - attrib: {}
+                                tag: remote-type
+                                text: "5"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Benchmark]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Benchmark
+                  - attrib: {}
+                                tag: ordinal
+                                text: "5"
+                  - attrib: {}
+                                tag: local-type
+                                text: real
+                  - attrib: {}
+                                tag: aggregation
+                                text: Sum
+                  - attrib: {}
+                                tag: approx-count
+                                text: "22"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Target
+                  - attrib: {}
+                                tag: remote-type
+                                text: "5"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Target]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Target
+                  - attrib: {}
+                                tag: ordinal
+                                text: "6"
+                  - attrib: {}
+                                tag: local-type
+                                text: real
+                  - attrib: {}
+                                tag: aggregation
+                                text: Sum
+                  - attrib: {}
+                                tag: approx-count
+                                text: "13"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Threshold
+                  - attrib: {}
+                                tag: remote-type
+                                text: "5"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Threshold]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Threshold
+                  - attrib: {}
+                                tag: ordinal
+                                text: "7"
+                  - attrib: {}
+                                tag: local-type
+                                text: real
+                  - attrib: {}
+                                tag: aggregation
+                                text: Sum
+                  - attrib: {}
+                                tag: approx-count
+                                text: "10"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Long Description
+                  - attrib: {}
+                                tag: remote-type
+                                text: "129"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Long Description]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Long Description
+                  - attrib: {}
+                                tag: ordinal
+                                text: "8"
+                  - attrib: {}
+                                tag: local-type
+                                text: string
+                  - attrib: {}
+                                tag: aggregation
+                                text: Count
+                  - attrib: {}
+                                tag: approx-count
+                                text: "22"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                  - attrib:
+                                  name: LEN_RUS_S2
+                                  flag: "1"
+                                tag: collation
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Desired Direction
+                  - attrib: {}
+                                tag: remote-type
+                                text: "129"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Desired Direction]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Desired Direction
+                  - attrib: {}
+                                tag: ordinal
+                                text: "9"
+                  - attrib: {}
+                                tag: local-type
+                                text: string
+                  - attrib: {}
+                                tag: aggregation
+                                text: Count
+                  - attrib: {}
+                                tag: approx-count
+                                text: "2"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                  - attrib:
+                                  name: LEN_RUS_S2
+                                  flag: "1"
+                                tag: collation
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Metric Description
+                  - attrib: {}
+                                tag: remote-type
+                                text: "129"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Metric Description]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Metric Description
+                  - attrib: {}
+                                tag: ordinal
+                                text: "10"
+                  - attrib: {}
+                                tag: local-type
+                                text: string
+                  - attrib: {}
+                                tag: aggregation
+                                text: Count
+                  - attrib: {}
+                                tag: approx-count
+                                text: "23"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                  - attrib:
+                                  name: LEN_RUS_S2
+                                  flag: "1"
+                                tag: collation
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Benchmark Data Source
+                  - attrib: {}
+                                tag: remote-type
+                                text: "129"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Benchmark Data Source]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Benchmark Data Source
+                  - attrib: {}
+                                tag: ordinal
+                                text: "11"
+                  - attrib: {}
+                                tag: local-type
+                                text: string
+                  - attrib: {}
+                                tag: aggregation
+                                text: Count
+                  - attrib: {}
+                                tag: approx-count
+                                text: "8"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                  - attrib:
+                                  name: LEN_RUS_S2
+                                  flag: "1"
+                                tag: collation
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Actual Data Source
+                  - attrib: {}
+                                tag: remote-type
+                                text: "129"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Actual Data Source]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Actual Data Source
+                  - attrib: {}
+                                tag: ordinal
+                                text: "12"
+                  - attrib: {}
+                                tag: local-type
+                                text: string
+                  - attrib: {}
+                                tag: aggregation
+                                text: Count
+                  - attrib: {}
+                                tag: approx-count
+                                text: "14"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                  - attrib:
+                                  name: LEN_RUS_S2
+                                  flag: "1"
+                                tag: collation
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Population
+                  - attrib: {}
+                                tag: remote-type
+                                text: "129"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Population]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Population
+                  - attrib: {}
+                                tag: ordinal
+                                text: "13"
+                  - attrib: {}
+                                tag: local-type
+                                text: string
+                  - attrib: {}
+                                tag: aggregation
+                                text: Count
+                  - attrib: {}
+                                tag: approx-count
+                                text: "14"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                  - attrib:
+                                  name: LEN_RUS_S2
+                                  flag: "1"
+                                tag: collation
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Decimal Places
+                  - attrib: {}
+                                tag: remote-type
+                                text: "20"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Decimal Places]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Decimal Places
+                  - attrib: {}
+                                tag: ordinal
+                                text: "14"
+                  - attrib: {}
+                                tag: local-type
+                                text: integer
+                  - attrib: {}
+                                tag: aggregation
+                                text: Sum
+                  - attrib: {}
+                                tag: approx-count
+                                text: "4"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Data Steward
+                  - attrib: {}
+                                tag: remote-type
+                                text: "129"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Data Steward]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Data Steward
+                  - attrib: {}
+                                tag: ordinal
+                                text: "15"
+                  - attrib: {}
+                                tag: local-type
+                                text: string
+                  - attrib: {}
+                                tag: aggregation
+                                text: Count
+                  - attrib: {}
+                                tag: approx-count
+                                text: "23"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                  - attrib:
+                                  name: LEN_RUS_S2
+                                  flag: "1"
+                                tag: collation
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Dashboard
+                  - attrib: {}
+                                tag: remote-type
+                                text: "129"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Dashboard]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Dashboard
+                  - attrib: {}
+                                tag: ordinal
+                                text: "16"
+                  - attrib: {}
+                                tag: local-type
+                                text: string
+                  - attrib: {}
+                                tag: aggregation
+                                text: Count
+                  - attrib: {}
+                                tag: approx-count
+                                text: "9"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                  - attrib:
+                                  name: LEN_RUS_S2
+                                  flag: "1"
+                                tag: collation
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Reference
+                  - attrib: {}
+                                tag: remote-type
+                                text: "129"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Reference]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Reference
+                  - attrib: {}
+                                tag: ordinal
+                                text: "17"
+                  - attrib: {}
+                                tag: local-type
+                                text: string
+                  - attrib: {}
+                                tag: aggregation
+                                text: Count
+                  - attrib: {}
+                                tag: approx-count
+                                text: "13"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                  - attrib:
+                                  name: LEN_RUS_S2
+                                  flag: "1"
+                                tag: collation
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: SPC Type
+                  - attrib: {}
+                                tag: remote-type
+                                text: "129"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[SPC Type]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: SPC Type
+                  - attrib: {}
+                                tag: ordinal
+                                text: "18"
+                  - attrib: {}
+                                tag: local-type
+                                text: string
+                  - attrib: {}
+                                tag: aggregation
+                                text: Count
+                  - attrib: {}
+                                tag: approx-count
+                                text: "7"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                  - attrib:
+                                  name: LEN_RUS_S2
+                                  flag: "1"
+                                tag: collation
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Dashboard Name
+                  - attrib: {}
+                                tag: remote-type
+                                text: "129"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Dashboard Name]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Dashboard Name
+                  - attrib: {}
+                                tag: ordinal
+                                text: "19"
+                  - attrib: {}
+                                tag: local-type
+                                text: string
+                  - attrib: {}
+                                tag: aggregation
+                                text: Count
+                  - attrib: {}
+                                tag: approx-count
+                                text: "2"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                  - attrib:
+                                  name: LEN_RUS_S2
+                                  flag: "1"
+                                tag: collation
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: Metric Number
+                  - attrib: {}
+                                tag: remote-type
+                                text: "20"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Metric Number]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: Metric Number
+                  - attrib: {}
+                                tag: ordinal
+                                text: "20"
+                  - attrib: {}
+                                tag: local-type
+                                text: integer
+                  - attrib: {}
+                                tag: aggregation
+                                text: Sum
+                  - attrib: {}
+                                tag: approx-count
+                                text: "12"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                tag: metadata-record
+      - attrib:
+                  class: column
+                children:
+                  - attrib: {}
+                                tag: remote-name
+                                text: "Percent?"
+                  - attrib: {}
+                                tag: remote-type
+                                text: "129"
+                  - attrib: {}
+                                tag: local-name
+                                text: "[Percent?]"
+                  - attrib: {}
+                                tag: parent-name
+                                text: "[Extract]"
+                  - attrib: {}
+                                tag: remote-alias
+                                text: "Percent?"
+                  - attrib: {}
+                                tag: ordinal
+                                text: "21"
+                  - attrib: {}
+                                tag: local-type
+                                text: string
+                  - attrib: {}
+                                tag: aggregation
+                                text: Count
+                  - attrib: {}
+                                tag: approx-count
+                                text: "2"
+                  - attrib: {}
+                                tag: contains-null
+                                text: "true"
+                  - attrib:
+                                  name: LEN_RUS_S2
+                                  flag: "1"
+                                tag: collation
+                tag: metadata-record
+    tag: metadata-records
   named_connections:
     - name: excel.42424.509297430559leaf
             caption: QualityMetricsDataHW
@@ -28,6 +833,7 @@ connection:
     type: table
     connection: hyper.03jz3hb04u5ekr12ti2ha039kbvr
     table: "[Extract].[Extract]"
+aliases: true
 calculations:
   - name: "[75%Ile (copy) (copy)]"
         caption: "75%Ile (down)"
@@ -751,6 +1557,216 @@ calculations:
           ELSEIF [Calculation_1510328132351270] < [SPC Variable Mean (copy)] THEN
               -1
           END
+column_instances:
+  - attrib:
+          name: "[avg:Actual:qk]"
+          type: quantitative
+          column: "[Actual]"
+          derivation: Avg
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[none:Actual Data Source:nk]"
+          type: nominal
+          column: "[Actual Data Source]"
+          derivation: None
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[none:Benchmark Data Source:nk]"
+          type: nominal
+          column: "[Benchmark Data Source]"
+          derivation: None
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[none:Calculation_1332221130394296337:nk]"
+          type: nominal
+          column: "[Calculation_1332221130394296337]"
+          derivation: None
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[none:Calculation_680606548859625472:nk]"
+          type: nominal
+          column: "[Calculation_680606548859625472]"
+          derivation: None
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[none:Dashboard:nk]"
+          type: nominal
+          column: "[Dashboard]"
+          derivation: None
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[none:Data Steward:nk]"
+          type: nominal
+          column: "[Data Steward]"
+          derivation: None
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[none:Desired Direction:nk]"
+          type: nominal
+          column: "[Desired Direction]"
+          derivation: None
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[none:Long Description:nk]"
+          type: nominal
+          column: "[Long Description]"
+          derivation: None
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[none:Measure Name:nk]"
+          type: nominal
+          column: "[Measure Name]"
+          derivation: None
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[none:Metric Description:nk]"
+          type: nominal
+          column: "[Metric Description]"
+          derivation: None
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[none:Population:nk]"
+          type: nominal
+          column: "[Population]"
+          derivation: None
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[none:Reference:nk]"
+          type: nominal
+          column: "[Reference]"
+          derivation: None
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[none:SPC Type:nk]"
+          type: nominal
+          column: "[SPC Type]"
+          derivation: None
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[sum:Actual:qk]"
+          type: quantitative
+          column: "[Actual]"
+          derivation: Sum
+          pivot: key
+        tag: column-instance
+  - attrib:
+          name: "[usr:Calculation_1332221130329960450:qk]"
+          type: quantitative
+          column: "[Calculation_1332221130329960450]"
+          derivation: User
+          pivot: key
+        children:
+          - attrib:
+                      ordering-type: Rows
+                    tag: table-calc
+        tag: column-instance
+  - attrib:
+          name: "[usr:Calculation_3610328134004367:qk:1]"
+          type: quantitative
+          column: "[Calculation_3610328134004367]"
+          derivation: User
+          pivot: key
+        children:
+          - attrib:
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_4190328133859490]"
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_3840328132424067]"
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_0630328133642503]"
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_7480328133822302]"
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_256986657003233280]"
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_256986657003687937]"
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_256986657034579971]"
+                      ordering-type: Rows
+                    tag: table-calc
+        tag: column-instance
+  - attrib:
+          name: "[usr:KPI Color overall (copy):qk]"
+          type: quantitative
+          column: "[KPI Color overall (copy)]"
+          derivation: User
+          pivot: key
+        children:
+          - attrib:
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_1332221130329960450]"
+                      ordering-type: Rows
+                    tag: table-calc
+        tag: column-instance
+  - attrib:
+          name: "[usr:SPC Individuals UCL (copy):qk:1]"
+          type: quantitative
+          column: "[SPC Individuals UCL (copy)]"
+          derivation: User
+          pivot: key
+        children:
+          - attrib:
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_4190328133859490]"
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_3840328132424067]"
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_0630328133642503]"
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_7480328133822302]"
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_256986657003233280]"
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_256986657003687937]"
+                      ordering-type: Rows
+                    tag: table-calc
+          - attrib:
+                      field: "[QualityMetricsDataHW (local copy) (local copy)].[Calculation_256986657034579971]"
+                      ordering-type: Rows
+                    tag: table-calc
+        tag: column-instance
 columns:
   - name: "[75%ile]"
         caption: Target

@@ -11,7 +11,136 @@
     <preference name="ui.shelf.height" value="26" />
   </preferences>
   <datasources>
-    <datasource caption="KPIs" formatted-name="KPIs" inline="true" name="QualityMetricsDataHW (local copy) (local copy)">
+    <datasource hasconnection="false" inline="true" name="Parameters">
+      <aliases enabled="yes" />
+      <column caption="Select an HCAHPS Question" datatype="string" name="[Parameter 1]" param-domain-type="list" role="measure" type="nominal" value="&quot;\% Favorable - Rate the Hospital&quot;">
+        <members>
+          <member value="&quot;\% Favorable - Rate the Hospital&quot;" />
+          <member value="&quot;\% Favorable - Recommend&quot;" />
+          <member value="&quot;\% Favorable Domain - Nursing&quot;" />
+          <member value="&quot;\% Favorable - Nurses Explain&quot;" />
+          <member value="&quot;\% Favorable - Nurses Listen&quot;" />
+          <member value="&quot;\% Favorable - Nurses Respect&quot;" />
+          <member value="&quot;\% Favorable Domain - Doctor&quot;" />
+          <member value="&quot;\% Favorable - Doc Explain&quot;" />
+          <member value="&quot;\% Favorable - Doc Listen&quot;" />
+          <member value="&quot;\% Favorable - Doc Respect&quot;" />
+          <member value="&quot;\% Favorable Domain - Environment&quot;" />
+          <member value="&quot;\% Favorable - Cleanliness&quot;" />
+          <member value="&quot;\% Favorable - Quietness&quot;" />
+          <member value="&quot;\% Favorable Domain - Responsive&quot;" />
+          <member value="&quot;\% Favorable - Call Button Soon&quot;" />
+          <member value="&quot;\% Favorable - Help Toilet When Needed&quot;" />
+          <member value="&quot;\% Favorable - Help Toilet Soon&quot;" />
+          <member value="&quot;\% Favorable Domain - Pain Management&quot;" />
+          <member value="&quot;\% Favorable - Pain Need Medicine&quot;" />
+          <member value="&quot;\% Favorable - Pain Well Controlled&quot;" />
+          <member value="&quot;\% Favorable - Pain Staff Helped&quot;" />
+          <member value="&quot;\% Favorable Domain - Communication About Medicine&quot;" />
+          <member value="&quot;\% Favorable - Medicine Not Taken Before&quot;" />
+          <member value="&quot;\% Favorable - Medicine Told What For&quot;" />
+          <member value="&quot;\% Favorable - Medicine Side Effects Explained&quot;" />
+          <member value="&quot;\% Favorable Domain - Discharge&quot;" />
+          <member value="&quot;\% Favorable - Discharge Help When You Left&quot;" />
+          <member value="&quot;\% Favorable - Discharge Symptoms to Look For&quot;" />
+          <member value="&quot;\% Favorable Domain - Care When Leaving Hospital&quot;" />
+          <member value="&quot;\% Favorable - Preferences into Account&quot;" />
+          <member value="&quot;\% Favorable - Understood How to Manage My Health&quot;" />
+          <member value="&quot;\% Favorable - Understood Purpose Of Meds&quot;" />
+        </members>
+      </column>
+      <column caption="Show Physician As:" datatype="string" name="[Parameter 2]" param-domain-type="list" role="measure" type="nominal" value="&quot;Attributing&quot;">
+        <members>
+          <member value="&quot;Attributing&quot;" />
+          <member value="&quot;Attending&quot;" />
+          <member value="&quot;Admitting&quot;" />
+          <member value="&quot;Surgeon&quot;" />
+        </members>
+      </column>
+      <column caption="Measure" datatype="string" name="[Parameter 3]" param-domain-type="list" role="measure" type="nominal" value="&quot;RAMI&quot;">
+        <members>
+          <member value="&quot;Length of Stay&quot;" />
+          <member value="&quot;HCAHPS&quot;" />
+          <member value="&quot;RAMI&quot;" />
+          <member value="&quot;ECRI&quot;" />
+          <member value="&quot;PSIs&quot;" />
+          <member value="&quot;Core Measure OFI&quot;" />
+          <member value="&quot;Readmits&quot;" />
+        </members>
+      </column>
+      <column caption="Population 1" datatype="string" name="[Parameter 4]" param-domain-type="list" role="measure" type="nominal" value="&quot;All&quot;">
+        <members>
+          <member value="&quot;All&quot;" />
+          <member value="&quot;AMI&quot;" />
+          <member value="&quot;COPD&quot;" />
+          <member value="&quot;CHF&quot;" />
+          <member value="&quot;PN&quot;" />
+          <member value="&quot;Hip/Knee&quot;" />
+        </members>
+      </column>
+      <column caption="Sort By" datatype="string" name="[Parameter 5]" param-domain-type="list" role="measure" type="nominal" value="&quot;Avg Days of Opportunity&quot;">
+        <members>
+          <member value="&quot;Avg Days of Opportunity&quot;" />
+          <member value="&quot;Cases&quot;" />
+        </members>
+      </column>
+      <column caption="Minimum Cases" datatype="integer" name="[Parameter 6]" param-domain-type="any" role="measure" type="quantitative" value="1" />
+      <column caption="Display By" datatype="string" name="[Parameter 7]" param-domain-type="list" role="measure" type="nominal" value="&quot;By Disposition&quot;">
+        <members>
+          <member value="&quot;By DRG&quot;" />
+          <member value="&quot;By Disposition&quot;" />
+          <member value="&quot;By SNF&quot;" />
+          <member value="&quot;By Payer&quot;" />
+          <member value="&quot;By Attend Hosp Group&quot;" />
+        </members>
+      </column>
+      <column caption="Population" datatype="string" name="[Parameter 8]" param-domain-type="list" role="measure" type="nominal" value="&quot;All&quot;" />
+      <column caption="Select a Facility" datatype="string" name="[Parameter 9]" param-domain-type="list" role="measure" type="nominal" value="&quot;Cary&quot;">
+        <members>
+          <member value="&quot;Cary&quot;" />
+          <member value="&quot;Raleigh&quot;" />
+        </members>
+      </column>
+      <column caption="Show Physician Blinded" datatype="string" name="[Physician Name (copy 2)]" param-domain-type="list" role="measure" type="nominal" value="&quot;True&quot;">
+        <members>
+          <member value="&quot;False&quot;" />
+          <member value="&quot;True&quot;" />
+        </members>
+      </column>
+      <column caption="Select Case Mix Criteria" datatype="string" name="[Physician Name (copy)]" param-domain-type="list" role="measure" type="nominal" value="&quot;Manual&quot;">
+        <members>
+          <member value="&quot;Manual&quot;" />
+          <member value="&quot;Financial Statement&quot;" />
+        </members>
+      </column>
+      <column caption="Select a Nurse Unit" datatype="string" name="[Type of Survey (copy)]" param-domain-type="list" role="measure" type="nominal" value="&quot;LRMC&quot;">
+        <members>
+          <member value="&quot;LRMC&quot;" />
+          <member value="&quot;3W&quot;" />
+          <member value="&quot;4W&quot;" />
+          <member value="&quot;6E&quot;" />
+          <member value="&quot;7E&quot;" />
+          <member value="&quot;B3&quot;" />
+          <member value="&quot;B4&quot;" />
+          <member value="&quot;B5&quot;" />
+          <member value="&quot;B6&quot;" />
+          <member value="&quot;B7&quot;" />
+          <member value="&quot;B8&quot;" />
+          <member value="&quot;C3&quot;" />
+          <member value="&quot;L&amp;D&quot;" />
+          <member value="&quot;M2&quot;" />
+          <member value="&quot;M3&quot;" />
+          <member value="&quot;M5&quot;" />
+          <member value="&quot;M6&quot;" />
+          <member value="&quot;MBU&quot;" />
+          <member value="&quot;MICU&quot;" />
+          <member value="&quot;PEDS&quot;" />
+          <member value="&quot;SICU&quot;" />
+          <member value="&quot;TICU&quot;" />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption="KPIs" inline="true" name="QualityMetricsDataHW (local copy) (local copy)" version="18.1">
       <connection class="federated">
         <named-connections>
           <named-connection caption="QualityMetricsDataHW" name="excel.42424.509297430559leaf">
@@ -22,7 +151,287 @@
           </named-connection>
         </named-connections>
         <relation connection="hyper.03jz3hb04u5ekr12ti2ha039kbvr" name="Extract" table="[Extract].[Extract]" type="table" />
+        <metadata-records>
+          <metadata-record class="column">
+            <remote-name>Measure Name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Measure Name]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Measure Name</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>24</approx-count>
+            <contains-null>true</contains-null>
+            <collation flag="0" name="LEN_RUS" />
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Period</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[Period]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Period</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <approx-count>75</approx-count>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Actual</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Actual]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Actual</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <approx-count>430</approx-count>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Numerator</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Numerator]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Numerator</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <approx-count>61</approx-count>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Denominator</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Denominator]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Denominator</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <approx-count>98</approx-count>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Benchmark</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Benchmark]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Benchmark</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <approx-count>22</approx-count>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Target</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Target]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Target</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <approx-count>13</approx-count>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Threshold</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Threshold]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Threshold</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <approx-count>10</approx-count>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Long Description</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Long Description]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Long Description</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>22</approx-count>
+            <contains-null>true</contains-null>
+            <collation flag="1" name="LEN_RUS_S2" />
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Desired Direction</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Desired Direction]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Desired Direction</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>2</approx-count>
+            <contains-null>true</contains-null>
+            <collation flag="1" name="LEN_RUS_S2" />
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Metric Description</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Metric Description]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Metric Description</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>23</approx-count>
+            <contains-null>true</contains-null>
+            <collation flag="1" name="LEN_RUS_S2" />
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Benchmark Data Source</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Benchmark Data Source]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Benchmark Data Source</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>8</approx-count>
+            <contains-null>true</contains-null>
+            <collation flag="1" name="LEN_RUS_S2" />
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Actual Data Source</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Actual Data Source]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Actual Data Source</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>14</approx-count>
+            <contains-null>true</contains-null>
+            <collation flag="1" name="LEN_RUS_S2" />
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Population</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Population]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Population</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>14</approx-count>
+            <contains-null>true</contains-null>
+            <collation flag="1" name="LEN_RUS_S2" />
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Decimal Places</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Decimal Places]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Decimal Places</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <approx-count>4</approx-count>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Data Steward</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Data Steward]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Data Steward</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>23</approx-count>
+            <contains-null>true</contains-null>
+            <collation flag="1" name="LEN_RUS_S2" />
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Dashboard</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Dashboard]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Dashboard</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>9</approx-count>
+            <contains-null>true</contains-null>
+            <collation flag="1" name="LEN_RUS_S2" />
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Reference</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Reference]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Reference</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>13</approx-count>
+            <contains-null>true</contains-null>
+            <collation flag="1" name="LEN_RUS_S2" />
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>SPC Type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[SPC Type]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>SPC Type</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>7</approx-count>
+            <contains-null>true</contains-null>
+            <collation flag="1" name="LEN_RUS_S2" />
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Dashboard Name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Dashboard Name]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Dashboard Name</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>2</approx-count>
+            <contains-null>true</contains-null>
+            <collation flag="1" name="LEN_RUS_S2" />
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Metric Number</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Metric Number]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Metric Number</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <approx-count>12</approx-count>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Percent?</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Percent?]</local-name>
+            <parent-name>[Extract]</parent-name>
+            <remote-alias>Percent?</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>2</approx-count>
+            <contains-null>true</contains-null>
+            <collation flag="1" name="LEN_RUS_S2" />
+          </metadata-record>
+        </metadata-records>
       </connection>
+      <aliases enabled="yes" />
       <column caption="Target" datatype="real" name="[75%ile]" role="measure" type="quantitative" />
       <column caption="Actual Data Source" datatype="string" name="[Actual Data Source]" role="dimension" type="nominal" />
       <column datatype="real" name="[Actual]" role="measure" type="quantitative" />
@@ -281,6 +690,48 @@
       <column caption="SPC Shift Indicator (Median)" datatype="integer" name="[SPC Variable Trend Indicator (copy)]" role="measure" type="quantitative">
         <calculation class="tableau" formula="IF [Calculation_1510328132351270] == ROUND([SPC Variable Mean (copy)],[Calculation_0900328143634390]) THEN&#10;    0&#10;ELSEIF [Calculation_1510328132351270] &gt; [SPC Variable Mean (copy)] THEN&#10;    1&#10;ELSEIF [Calculation_1510328132351270] &lt; [SPC Variable Mean (copy)] THEN&#10;    -1&#10;END" />
       </column>
+      <column-instance column="[Actual]" derivation="Avg" name="[avg:Actual:qk]" pivot="key" type="quantitative" />
+      <column-instance column="[Actual Data Source]" derivation="None" name="[none:Actual Data Source:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Benchmark Data Source]" derivation="None" name="[none:Benchmark Data Source:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Calculation_1332221130394296337]" derivation="None" name="[none:Calculation_1332221130394296337:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Calculation_680606548859625472]" derivation="None" name="[none:Calculation_680606548859625472:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Dashboard]" derivation="None" name="[none:Dashboard:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Data Steward]" derivation="None" name="[none:Data Steward:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Desired Direction]" derivation="None" name="[none:Desired Direction:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Long Description]" derivation="None" name="[none:Long Description:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Measure Name]" derivation="None" name="[none:Measure Name:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Metric Description]" derivation="None" name="[none:Metric Description:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Population]" derivation="None" name="[none:Population:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Reference]" derivation="None" name="[none:Reference:nk]" pivot="key" type="nominal" />
+      <column-instance column="[SPC Type]" derivation="None" name="[none:SPC Type:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Actual]" derivation="Sum" name="[sum:Actual:qk]" pivot="key" type="quantitative" />
+      <column-instance column="[Calculation_1332221130329960450]" derivation="User" name="[usr:Calculation_1332221130329960450:qk]" pivot="key" type="quantitative">
+        <table-calc ordering-type="Rows" />
+      </column-instance>
+      <column-instance column="[Calculation_3610328134004367]" derivation="User" name="[usr:Calculation_3610328134004367:qk:1]" pivot="key" type="quantitative">
+        <table-calc ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_4190328133859490]" ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_3840328132424067]" ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_0630328133642503]" ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_7480328133822302]" ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_256986657003233280]" ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_256986657003687937]" ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_256986657034579971]" ordering-type="Rows" />
+      </column-instance>
+      <column-instance column="[KPI Color overall (copy)]" derivation="User" name="[usr:KPI Color overall (copy):qk]" pivot="key" type="quantitative">
+        <table-calc ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_1332221130329960450]" ordering-type="Rows" />
+      </column-instance>
+      <column-instance column="[SPC Individuals UCL (copy)]" derivation="User" name="[usr:SPC Individuals UCL (copy):qk:1]" pivot="key" type="quantitative">
+        <table-calc ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_4190328133859490]" ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_3840328132424067]" ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_0630328133642503]" ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_7480328133822302]" ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_256986657003233280]" ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_256986657003687937]" ordering-type="Rows" />
+        <table-calc field="[QualityMetricsDataHW (local copy) (local copy)].[Calculation_256986657034579971]" ordering-type="Rows" />
+      </column-instance>
       <group caption="Action (Direction Indicator,Dashboard,Measure Name,Reference)" hidden="true" name="[Action (Direction Indicator,Dashboard,Measure Name,Reference)]" name-style="unqualified" user:auto-column="sheet_link">
         <groupfilter function="crossjoin">
           <groupfilter function="level-members" level="[Calculation_1332221130394296337]" />
@@ -660,134 +1111,6 @@
           </metadata-records>
         </connection>
       </extract>
-    </datasource>
-    <datasource name="Parameters">
-      <column caption="Select an HCAHPS Question" datatype="string" name="[Parameter 1]" param-domain-type="list" role="measure" type="nominal" value="&quot;\% Favorable - Rate the Hospital&quot;">
-        <members>
-          <member value="&quot;\% Favorable - Rate the Hospital&quot;" />
-          <member value="&quot;\% Favorable - Recommend&quot;" />
-          <member value="&quot;\% Favorable Domain - Nursing&quot;" />
-          <member value="&quot;\% Favorable - Nurses Explain&quot;" />
-          <member value="&quot;\% Favorable - Nurses Listen&quot;" />
-          <member value="&quot;\% Favorable - Nurses Respect&quot;" />
-          <member value="&quot;\% Favorable Domain - Doctor&quot;" />
-          <member value="&quot;\% Favorable - Doc Explain&quot;" />
-          <member value="&quot;\% Favorable - Doc Listen&quot;" />
-          <member value="&quot;\% Favorable - Doc Respect&quot;" />
-          <member value="&quot;\% Favorable Domain - Environment&quot;" />
-          <member value="&quot;\% Favorable - Cleanliness&quot;" />
-          <member value="&quot;\% Favorable - Quietness&quot;" />
-          <member value="&quot;\% Favorable Domain - Responsive&quot;" />
-          <member value="&quot;\% Favorable - Call Button Soon&quot;" />
-          <member value="&quot;\% Favorable - Help Toilet When Needed&quot;" />
-          <member value="&quot;\% Favorable - Help Toilet Soon&quot;" />
-          <member value="&quot;\% Favorable Domain - Pain Management&quot;" />
-          <member value="&quot;\% Favorable - Pain Need Medicine&quot;" />
-          <member value="&quot;\% Favorable - Pain Well Controlled&quot;" />
-          <member value="&quot;\% Favorable - Pain Staff Helped&quot;" />
-          <member value="&quot;\% Favorable Domain - Communication About Medicine&quot;" />
-          <member value="&quot;\% Favorable - Medicine Not Taken Before&quot;" />
-          <member value="&quot;\% Favorable - Medicine Told What For&quot;" />
-          <member value="&quot;\% Favorable - Medicine Side Effects Explained&quot;" />
-          <member value="&quot;\% Favorable Domain - Discharge&quot;" />
-          <member value="&quot;\% Favorable - Discharge Help When You Left&quot;" />
-          <member value="&quot;\% Favorable - Discharge Symptoms to Look For&quot;" />
-          <member value="&quot;\% Favorable Domain - Care When Leaving Hospital&quot;" />
-          <member value="&quot;\% Favorable - Preferences into Account&quot;" />
-          <member value="&quot;\% Favorable - Understood How to Manage My Health&quot;" />
-          <member value="&quot;\% Favorable - Understood Purpose Of Meds&quot;" />
-        </members>
-      </column>
-      <column caption="Show Physician As:" datatype="string" name="[Parameter 2]" param-domain-type="list" role="measure" type="nominal" value="&quot;Attributing&quot;">
-        <members>
-          <member value="&quot;Attributing&quot;" />
-          <member value="&quot;Attending&quot;" />
-          <member value="&quot;Admitting&quot;" />
-          <member value="&quot;Surgeon&quot;" />
-        </members>
-      </column>
-      <column caption="Measure" datatype="string" name="[Parameter 3]" param-domain-type="list" role="measure" type="nominal" value="&quot;RAMI&quot;">
-        <members>
-          <member value="&quot;Length of Stay&quot;" />
-          <member value="&quot;HCAHPS&quot;" />
-          <member value="&quot;RAMI&quot;" />
-          <member value="&quot;ECRI&quot;" />
-          <member value="&quot;PSIs&quot;" />
-          <member value="&quot;Core Measure OFI&quot;" />
-          <member value="&quot;Readmits&quot;" />
-        </members>
-      </column>
-      <column caption="Population 1" datatype="string" name="[Parameter 4]" param-domain-type="list" role="measure" type="nominal" value="&quot;All&quot;">
-        <members>
-          <member value="&quot;All&quot;" />
-          <member value="&quot;AMI&quot;" />
-          <member value="&quot;COPD&quot;" />
-          <member value="&quot;CHF&quot;" />
-          <member value="&quot;PN&quot;" />
-          <member value="&quot;Hip/Knee&quot;" />
-        </members>
-      </column>
-      <column caption="Sort By" datatype="string" name="[Parameter 5]" param-domain-type="list" role="measure" type="nominal" value="&quot;Avg Days of Opportunity&quot;">
-        <members>
-          <member value="&quot;Avg Days of Opportunity&quot;" />
-          <member value="&quot;Cases&quot;" />
-        </members>
-      </column>
-      <column caption="Minimum Cases" datatype="integer" name="[Parameter 6]" param-domain-type="any" role="measure" type="quantitative" value="1" />
-      <column caption="Display By" datatype="string" name="[Parameter 7]" param-domain-type="list" role="measure" type="nominal" value="&quot;By Disposition&quot;">
-        <members>
-          <member value="&quot;By DRG&quot;" />
-          <member value="&quot;By Disposition&quot;" />
-          <member value="&quot;By SNF&quot;" />
-          <member value="&quot;By Payer&quot;" />
-          <member value="&quot;By Attend Hosp Group&quot;" />
-        </members>
-      </column>
-      <column caption="Population" datatype="string" name="[Parameter 8]" param-domain-type="list" role="measure" type="nominal" value="&quot;All&quot;" />
-      <column caption="Select a Facility" datatype="string" name="[Parameter 9]" param-domain-type="list" role="measure" type="nominal" value="&quot;Cary&quot;">
-        <members>
-          <member value="&quot;Cary&quot;" />
-          <member value="&quot;Raleigh&quot;" />
-        </members>
-      </column>
-      <column caption="Show Physician Blinded" datatype="string" name="[Physician Name (copy 2)]" param-domain-type="list" role="measure" type="nominal" value="&quot;True&quot;">
-        <members>
-          <member value="&quot;False&quot;" />
-          <member value="&quot;True&quot;" />
-        </members>
-      </column>
-      <column caption="Select Case Mix Criteria" datatype="string" name="[Physician Name (copy)]" param-domain-type="list" role="measure" type="nominal" value="&quot;Manual&quot;">
-        <members>
-          <member value="&quot;Manual&quot;" />
-          <member value="&quot;Financial Statement&quot;" />
-        </members>
-      </column>
-      <column caption="Select a Nurse Unit" datatype="string" name="[Type of Survey (copy)]" param-domain-type="list" role="measure" type="nominal" value="&quot;LRMC&quot;">
-        <members>
-          <member value="&quot;LRMC&quot;" />
-          <member value="&quot;3W&quot;" />
-          <member value="&quot;4W&quot;" />
-          <member value="&quot;6E&quot;" />
-          <member value="&quot;7E&quot;" />
-          <member value="&quot;B3&quot;" />
-          <member value="&quot;B4&quot;" />
-          <member value="&quot;B5&quot;" />
-          <member value="&quot;B6&quot;" />
-          <member value="&quot;B7&quot;" />
-          <member value="&quot;B8&quot;" />
-          <member value="&quot;C3&quot;" />
-          <member value="&quot;L&amp;D&quot;" />
-          <member value="&quot;M2&quot;" />
-          <member value="&quot;M3&quot;" />
-          <member value="&quot;M5&quot;" />
-          <member value="&quot;M6&quot;" />
-          <member value="&quot;MBU&quot;" />
-          <member value="&quot;MICU&quot;" />
-          <member value="&quot;PEDS&quot;" />
-          <member value="&quot;SICU&quot;" />
-          <member value="&quot;TICU&quot;" />
-        </members>
-      </column>
     </datasource>
   </datasources>
   <worksheets>
