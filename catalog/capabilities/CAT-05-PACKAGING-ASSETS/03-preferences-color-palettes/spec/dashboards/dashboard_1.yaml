@@ -1,0 +1,53 @@
+name: Dashboard 1
+layout:
+  type: layout-basic
+  children:
+    - type: layout-flow
+            children:
+              - type: layout-basic
+                          children:
+                            - type: layout-flow
+                                            children:
+                                              - type: layout-basic
+                                                                  children:
+                                                                    - name: Sheet 1
+                                                                                            type: container
+                                                                                            h: "93300"
+                                                                                            w: "98222"
+                                                                                            x: "889"
+                                                                                            y: "5900"
+                                                                  h: "93300"
+                                                                  w: "98222"
+                                                                  x: "889"
+                                                                  y: "5900"
+                                            h: "93300"
+                                            param: horz
+                                            w: "98222"
+                                            x: "889"
+                                            y: "5900"
+                            - name: Sheet 3
+                                            type: container
+                                            h: "5100"
+                                            w: "98222"
+                                            x: "889"
+                                            y: "800"
+                          h: "98400"
+                          w: "98222"
+                          x: "889"
+                          y: "800"
+            h: "98400"
+            param: horz
+            w: "98222"
+            x: "889"
+            y: "800"
+  h: "100000"
+  w: "100000"
+  x: "0"
+  y: "0"
+simple_id: "{8F395AAA-AE38-4B37-9EB3-E7FF3CD2EBEB}"
+size:
+  maxheight: "1000"
+  maxwidth: "900"
+  minheight: "1000"
+  minwidth: "900"
+  sizing-mode: fixed

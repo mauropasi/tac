@@ -1,0 +1,102 @@
+name: federated.1nu54aq0s6n92b1d4lf190hh3evf
+caption: Sales
+connection:
+  class: federated
+  named_connections:
+    - name: excel-direct.18o7lkc0am010m12h8tdw1ihku3x
+            caption: Data
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    name: Customers
+    type: table
+    connection: excel-direct.18o7lkc0am010m12h8tdw1ihku3x
+    table: "[Customers$]"
+calculations:
+  - name: "[Calculation_376613573024980996]"
+        caption: Index Filter
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          // Filter Top N using INDEX
+          IF INDEX() <= [Parameters].[Parameter 1] THEN
+              "Show"
+          ELSE
+              "Hide"
+          END
+  - name: "[Calculation_376613573027307526]"
+        caption: Max
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          // Max customer sales.
+          {FIXED : MAX(
+              {FIXED [Customer Name]: SUM([Sales])}
+          )}
+  - name: "[Calculation_376613573030809609]"
+        caption: Rank
+        type: ordinal
+        role: measure
+        datatype: integer
+        formula: |
+          // Rank of sales.
+          RANK(SUM([Sales]))
+  - name: "[Calculation_376613573058924560]"
+        caption: "Set & Others"
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: |
+          // If in the set, show the customer, otherwise group into "Others"
+          IF [Customer Name Set] THEN
+              [Customer Name]
+          ELSE
+              "Others"
+          END
+  - name: "[Calculation_376613573060136977]"
+        caption: "Set & Others Rank"
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          // If in the set, show the customer, otherwise group into "Others"
+          IF [Calculation_376613573030809609]<=[Parameters].[Parameter 1] THEN
+              ATTR([Customer Name])
+          ELSE
+              "Others"
+          END
+  - name: "[Index Filter (copy)_376613573025316869]"
+        caption: Rank Filter
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          // Filter Top N using RANK
+          IF RANK(SUM([Sales])) <= [Parameters].[Parameter 1] THEN
+              "Show"
+          ELSE
+              "Hide"
+          END
+columns:
+  - name: "[Customer Name]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Sales]"
+        type: quantitative
+        role: measure
+        datatype: integer
+  - name: "[__tableau_internal_object_id__].[Customers_6559CF987A4047438E0B77EAD3EEE22E]"
+        caption: Customers
+        type: quantitative
+        role: measure
+        datatype: table
+inline: true

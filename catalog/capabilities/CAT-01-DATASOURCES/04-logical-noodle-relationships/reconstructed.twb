@@ -1,0 +1,480 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2020.2.2 (20202.20.0614.2338)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <DashboardMttwImageObject />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelRelationshipPerfOptions />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource caption="fact dogs relationships demo" formatted-name="fact dogs relationships demo" inline="true" name="fact_dogs+ (data_generator)">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="localhost" name="mysql.07ta3hk0pil06p1e5302m1kihkkx">
+            <connection class="mysql" dbname="datawithdev" odbc-native-protocol="" one-time-sql="" port="3306" source-charset="" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation type="collection" />
+        <cols>
+          <map key="[AKC_RANK]" value="[dim_dog_breed].[AKC_RANK]" />
+          <map key="[BARKING_LEVEL]" value="[dim_dog_breed].[BARKING_LEVEL]" />
+          <map key="[BREED_NAME]" value="[dim_dog_breed].[BREED_NAME]" />
+          <map key="[CITY_NAME]" value="[dim_dog_location].[CITY_NAME]" />
+          <map key="[CONTINENT_NAME]" value="[dim_dog_location].[CONTINENT_NAME]" />
+          <map key="[COUNTRY_NAME]" value="[dim_dog_location].[COUNTRY_NAME]" />
+          <map key="[DOB]" value="[fact_dogs_tiny].[DOB]" />
+          <map key="[DOG_BREED_ID]" value="[fact_dogs_tiny].[DOG_BREED_ID]" />
+          <map key="[DOG_GROUP]" value="[dim_dog_breed].[DOG_GROUP]" />
+          <map key="[DOG_LOCATION_ID]" value="[fact_dogs_tiny].[DOG_LOCATION_ID]" />
+          <map key="[DOG_SIZE]" value="[dim_dog_breed].[DOG_SIZE]" />
+          <map key="[ENERGY_LEVEL]" value="[dim_dog_breed].[ENERGY_LEVEL]" />
+          <map key="[GENDER_CODE]" value="[fact_dogs_tiny].[GENDER_CODE]" />
+          <map key="[GOOD_WITH_CHILDREN]" value="[dim_dog_breed].[GOOD_WITH_CHILDREN]" />
+          <map key="[GOOD_WITH_DOGS]" value="[dim_dog_breed].[GOOD_WITH_DOGS]" />
+          <map key="[GROOMING]" value="[dim_dog_breed].[GROOMING]" />
+          <map key="[HEIGHT]" value="[fact_dogs_tiny].[HEIGHT]" />
+          <map key="[HEIGHT_FEMALE_MEDIAN]" value="[dim_dog_breed].[HEIGHT_FEMALE_MEDIAN]" />
+          <map key="[HEIGHT_MALE_MEDIAN]" value="[dim_dog_breed].[HEIGHT_MALE_MEDIAN]" />
+          <map key="[ID (dim_dog_location)]" value="[dim_dog_location].[ID]" />
+          <map key="[ID]" value="[fact_dogs_tiny].[ID]" />
+          <map key="[IMAGE_URL]" value="[dim_dog_breed].[IMAGE_URL]" />
+          <map key="[ISO_COUNTRY_CODE]" value="[dim_dog_location].[ISO_COUNTRY_CODE]" />
+          <map key="[LATITUDE]" value="[dim_dog_location].[LATITUDE]" />
+          <map key="[LIFE_EXPECTANCY]" value="[dim_dog_breed].[LIFE_EXPECTANCY]" />
+          <map key="[LONGITUDE]" value="[dim_dog_location].[LONGITUDE]" />
+          <map key="[MY_RANK]" value="[dim_dog_breed].[MY_RANK]" />
+          <map key="[PERSON1_ID]" value="[fact_dogs_tiny].[PERSON1_ID]" />
+          <map key="[POPULATION]" value="[dim_dog_location].[POPULATION]" />
+          <map key="[SHEDDING]" value="[dim_dog_breed].[SHEDDING]" />
+          <map key="[STATE_CODE]" value="[dim_dog_location].[STATE_CODE]" />
+          <map key="[STATE_NAME]" value="[dim_dog_location].[STATE_NAME]" />
+          <map key="[STREET_NAME]" value="[dim_dog_location].[STREET_NAME]" />
+          <map key="[STREET_NUMBER]" value="[dim_dog_location].[STREET_NUMBER]" />
+          <map key="[TIMEZONE]" value="[dim_dog_location].[TIMEZONE]" />
+          <map key="[TRAINABILITY]" value="[dim_dog_breed].[TRAINABILITY]" />
+          <map key="[TRAIT1]" value="[dim_dog_breed].[TRAIT1]" />
+          <map key="[TRAIT2]" value="[dim_dog_breed].[TRAIT2]" />
+          <map key="[TRAIT3]" value="[dim_dog_breed].[TRAIT3]" />
+          <map key="[WEIGHT]" value="[fact_dogs_tiny].[WEIGHT]" />
+          <map key="[WEIGHT_FEMALE_MEDIAN]" value="[dim_dog_breed].[WEIGHT_FEMALE_MEDIAN]" />
+          <map key="[WEIGHT_MALE_MEDIAN]" value="[dim_dog_breed].[WEIGHT_MALE_MEDIAN]" />
+          <map key="[id]" value="[dim_dog_breed].[id]" />
+        </cols>
+      </connection>
+      <column caption="Akc Rank" datatype="integer" name="[AKC_RANK]" role="dimension" type="ordinal" />
+      <column caption="Barking Level" datatype="string" name="[BARKING_LEVEL]" role="dimension" type="nominal" />
+      <column caption="Breed Name" datatype="string" name="[BREED_NAME]" role="dimension" type="nominal" />
+      <column caption="City Name" datatype="string" name="[CITY_NAME]" role="dimension" type="nominal" />
+      <column caption="Continent Name" datatype="string" name="[CONTINENT_NAME]" role="dimension" type="nominal" />
+      <column caption="Country Name" datatype="string" name="[COUNTRY_NAME]" role="dimension" type="nominal" />
+      <column caption="Dog Breed Id" datatype="integer" name="[DOG_BREED_ID]" role="dimension" type="ordinal" />
+      <column caption="Dog Group" datatype="string" name="[DOG_GROUP]" role="dimension" type="nominal" />
+      <column caption="Dog Location Id" datatype="integer" name="[DOG_LOCATION_ID]" role="dimension" type="ordinal" />
+      <column caption="Dog Size" datatype="string" name="[DOG_SIZE]" role="dimension" type="nominal" />
+      <column caption="Energy Level" datatype="string" name="[ENERGY_LEVEL]" role="dimension" type="nominal" />
+      <column caption="Gender Code" datatype="string" name="[GENDER_CODE]" role="dimension" type="nominal" />
+      <column caption="Good With Children" datatype="string" name="[GOOD_WITH_CHILDREN]" role="dimension" type="nominal" />
+      <column caption="Good With Dogs" datatype="string" name="[GOOD_WITH_DOGS]" role="dimension" type="nominal" />
+      <column caption="Grooming" datatype="string" name="[GROOMING]" role="dimension" type="nominal" />
+      <column caption="Height" datatype="real" name="[HEIGHT]" role="measure" type="quantitative" />
+      <column caption="Height Female Median" datatype="real" name="[HEIGHT_FEMALE_MEDIAN]" role="measure" type="quantitative" />
+      <column caption="Height Male Median" datatype="real" name="[HEIGHT_MALE_MEDIAN]" role="measure" type="quantitative" />
+      <column caption="Location ID" datatype="integer" name="[ID (dim_dog_location)]" role="dimension" type="ordinal" />
+      <column caption="Fact Dog ID" datatype="integer" name="[ID]" role="dimension" type="ordinal" />
+      <column caption="Image Url" datatype="string" name="[IMAGE_URL]" role="dimension" type="nominal" />
+      <column caption="Iso Country Code" datatype="string" name="[ISO_COUNTRY_CODE]" role="dimension" type="nominal" />
+      <column caption="Latitude" datatype="real" name="[LATITUDE]" role="measure" type="quantitative" />
+      <column caption="Life Expectancy" datatype="string" name="[LIFE_EXPECTANCY]" role="dimension" type="nominal" />
+      <column caption="Longitude" datatype="real" name="[LONGITUDE]" role="measure" type="quantitative" />
+      <column caption="My Rank" datatype="integer" name="[MY_RANK]" role="measure" type="quantitative" />
+      <column caption="Person1 Id" datatype="integer" name="[PERSON1_ID]" role="dimension" type="ordinal" />
+      <column caption="Population" datatype="integer" name="[POPULATION]" role="measure" type="quantitative" />
+      <column caption="Shedding" datatype="string" name="[SHEDDING]" role="dimension" type="nominal" />
+      <column caption="State Code" datatype="string" name="[STATE_CODE]" role="dimension" type="nominal" />
+      <column caption="State Name" datatype="string" name="[STATE_NAME]" role="dimension" type="nominal" />
+      <column caption="Street Name" datatype="string" name="[STREET_NAME]" role="dimension" type="nominal" />
+      <column caption="Street Number" datatype="real" name="[STREET_NUMBER]" role="dimension" type="ordinal" />
+      <column caption="Timezone" datatype="string" name="[TIMEZONE]" role="dimension" type="nominal" />
+      <column caption="Trainability" datatype="string" name="[TRAINABILITY]" role="dimension" type="nominal" />
+      <column caption="Trait1" datatype="string" name="[TRAIT1]" role="dimension" type="nominal" />
+      <column caption="Trait2" datatype="string" name="[TRAIT2]" role="dimension" type="nominal" />
+      <column caption="Trait3" datatype="string" name="[TRAIT3]" role="dimension" type="nominal" />
+      <column caption="Weight" datatype="real" name="[WEIGHT]" role="measure" type="quantitative" />
+      <column caption="Weight Female Median" datatype="real" name="[WEIGHT_FEMALE_MEDIAN]" role="measure" type="quantitative" />
+      <column caption="Weight Male Median" datatype="real" name="[WEIGHT_MALE_MEDIAN]" role="measure" type="quantitative" />
+      <column caption="dim_dog_breed" datatype="table" name="[__tableau_internal_object_id__].[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]" role="measure" type="quantitative" />
+      <column caption="dim_dog_location" datatype="table" name="[__tableau_internal_object_id__].[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]" role="measure" type="quantitative" />
+      <column caption="fact_dogs_tiny" datatype="table" name="[__tableau_internal_object_id__].[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]" role="measure" type="quantitative" />
+      <column caption="Dog Breed ID" datatype="integer" name="[id]" role="dimension" type="ordinal" />
+      <column caption="Blank" datatype="string" name="[Calculation_1725160196383043584]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;&quot;" />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="FULL JOIN (all values)">
+      <table>
+        <view>
+          <filter class="categorical" column="[fact_dogs+ (data_generator)].[:Measure Names]">
+            <groupfilter function="union" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <text column="[fact_dogs+ (data_generator)].[Multiple Values]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([fact_dogs+ (data_generator)].[none:ID:ok] / [fact_dogs+ (data_generator)].[none:id:ok])</rows>
+        <cols>[fact_dogs+ (data_generator)].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid="{41F8BA92-9C3B-44E9-AF48-77E0732CE935}" />
+    </worksheet>
+    <worksheet name="INNER JOIN (common values)">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <text column="[fact_dogs+ (data_generator)].[none:Calculation_1725160196383043584:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([fact_dogs+ (data_generator)].[none:ID:ok] / [fact_dogs+ (data_generator)].[none:BREED_NAME:nk])</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{3E1531AC-C16B-47B8-B1C3-6CCCD9C2D873}" />
+    </worksheet>
+    <worksheet name="LEFT (all fact values)">
+      <table>
+        <view>
+          <filter class="categorical" column="[fact_dogs+ (data_generator)].[:Measure Names]">
+            <groupfilter function="member" member="&quot;[fact_dogs+ (data_generator)].[sum:HEIGHT:qk]&quot;" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <text column="[fact_dogs+ (data_generator)].[Multiple Values]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([fact_dogs+ (data_generator)].[none:ID:ok] / [fact_dogs+ (data_generator)].[none:id:ok])</rows>
+        <cols>[fact_dogs+ (data_generator)].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid="{1C982320-3A15-4348-9268-332A8F83AC1F}" />
+    </worksheet>
+    <worksheet name="RIGHT (all DIM values)">
+      <table>
+        <view>
+          <filter class="categorical" column="[fact_dogs+ (data_generator)].[:Measure Names]">
+            <groupfilter function="union" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <text column="[fact_dogs+ (data_generator)].[Multiple Values]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([fact_dogs+ (data_generator)].[none:ID:ok] / [fact_dogs+ (data_generator)].[none:BREED_NAME:nk])</rows>
+        <cols>[fact_dogs+ (data_generator)].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid="{55E0F9D9-3557-41DE-BFC2-462AA1BBB72E}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="FULL RIGHT JOIN">
+      <size maxheight="1000" maxwidth="1100" minheight="1000" minwidth="1100" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="40700" id="2" type-v2="text" w="49273" x="50000" y="48400">
+            <formatted-text>
+              <run>The queries behind the viewÆ
+
+SELECTÆ
+Æ   `fact_dogs_tiny`.`ID`Æ ASÆ `ID`,Æ
+Æ   `dim_dog_breed`.`id`Æ ASÆ `id`,Æ
+Æ   `fact_dogs_tiny`.`HEIGHT`Æ ASÆ `sum_HEIGHT_ok`Æ Æ
+FROMÆ
+Æ   `fact_dogs_tiny`Æ Æ
+Æ   LEFTÆ JOINÆ
+Æ      `dim_dog_breed`Æ Æ
+Æ      ON (`fact_dogs_tiny`.`DOG_BREED_ID` = `dim_dog_breed`.`id`)Æ
+
+
+SELECTÆ
+Æ   `fact_dogs_tiny`.`ID`Æ ASÆ `ID`,Æ
+   (Æ
+Æ      MIN(`dim_dog_breed`.`HEIGHT_MALE_MEDIAN`) + 0.0Æ
+   )Æ
+Æ   ASÆ `avg_HEIGHT_MALE_MEDIAN_ok`,Æ
+Æ   `dim_dog_breed`.`id`Æ ASÆ `id`Æ Æ
+FROMÆ
+Æ   `dim_dog_breed`Æ Æ
+Æ   LEFTÆ JOINÆ
+Æ      `fact_dogs_tiny`Æ Æ
+Æ      ON (`dim_dog_breed`.`id` = `fact_dogs_tiny`.`DOG_BREED_ID`) Æ
+GROUPÆ BYÆ
+   1,Æ
+   3Æ</run>
+            </formatted-text>
+          </zone>
+          <zone h="42300" id="3" param="Image/fact_dim_relationships.png" type-v2="bitmap" w="98546" x="727" y="6100" />
+          <zone h="10100" id="4" type-v2="text" w="49273" x="50000" y="89100">
+            <formatted-text>
+              <run>No records are excluded. Tableau runs two separate left join queries for a full join.Æ</run>
+            </formatted-text>
+          </zone>
+          <zone h="5300" id="5" type-v2="text" w="76546" x="22727" y="800">
+            <formatted-text>
+              <run>How full outer join works with Tableau Relationships</run>
+            </formatted-text>
+          </zone>
+          <zone h="5300" id="6" param="Image/school-bus-coffee-learn-cloud-data.png" type-v2="bitmap" w="7091" x="727" y="800" />
+          <zone h="5300" id="7" param="Image/datawithdev_text.png" type-v2="bitmap" w="14909" x="7818" y="800" />
+          <zone h="50800" id="8" name="FULL JOIN (all values)" type-v2="container" w="49273" x="727" y="48400" />
+        </zone>
+      </zones>
+      <simple-id uuid="{B8559BBA-45A1-4A36-A125-19E65095D319}" />
+    </dashboard>
+    <dashboard name="INNER JOIN">
+      <size maxheight="1000" maxwidth="1100" minheight="1000" minwidth="1100" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="25550" id="2" type-v2="text" w="49273" x="50000" y="49000">
+            <formatted-text>
+              <run>The query behind the viewÆ
+
+SELECTÆ
+Æ   `dim_dog_breed`.`BREED_NAME`Æ ASÆ `BREED_NAME`,Æ
+Æ   ''Æ ASÆ `Calculation_1725160196383043584`,Æ
+Æ   `fact_dogs_tiny`.`ID`Æ ASÆ `ID`Æ Æ
+FROMÆ
+Æ   `fact_dogs_tiny`Æ Æ
+Æ   INNERÆ JOINÆ
+Æ      `dim_dog_breed`Æ Æ
+Æ      ON (`fact_dogs_tiny`.`DOG_BREED_ID` = `dim_dog_breed`.`id`)</run>
+            </formatted-text>
+          </zone>
+          <zone h="50200" id="3" name="INNER JOIN (common values)" type-v2="container" w="49273" x="727" y="49000" />
+          <zone h="42900" id="4" param="Image/fact_dim_relationships.png" type-v2="bitmap" w="98546" x="727" y="6100" />
+          <zone h="24650" id="5" type-v2="text" w="49273" x="50000" y="74550">
+            <formatted-text>
+              <run>Two fact records with FACT ID 12 are excludedÆ
+
+
+
+`Calculation_1725160196383043584` is used for the blank dimension. View the sheet for more details.</run>
+            </formatted-text>
+          </zone>
+          <zone h="5300" id="6" type-v2="text" w="76546" x="22727" y="800">
+            <formatted-text>
+              <run>How inner join works with Tableau Relationships</run>
+            </formatted-text>
+          </zone>
+          <zone h="5300" id="7" param="Image/school-bus-coffee-learn-cloud-data.png" type-v2="bitmap" w="7091" x="727" y="800" />
+          <zone h="5300" id="8" param="Image/datawithdev_text.png" type-v2="bitmap" w="14909" x="7818" y="800" />
+        </zone>
+      </zones>
+      <simple-id uuid="{7C2AE554-48CD-4721-839C-ADC2F8D0D76D}" />
+    </dashboard>
+    <dashboard name="INSTRUCTIONS">
+      <size maxheight="800" maxwidth="1000" minheight="800" minwidth="1000" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="98000" id="2" param="horz" type-v2="layout-flow" w="98400" x="800" y="1000">
+            <zone h="98000" id="3" type-v2="empty" w="17000" x="800" y="1000" />
+            <zone h="98000" id="4" type-v2="text" w="62500" x="17800" y="1000">
+              <formatted-text>
+                <run>1. You can download the data for this dashboardÆ
+https://datawithdev.com/tableau-relations-dataÆ
+
+2. The file format is .SQL. You will need to run a local instance of MySQL database. You can install either MySQL or a MySQL-compatible database such as MariaDB. Links for installation are below.Æ
+
+https://dev.mysql.com/downloads/installer/Æ
+
+https://mariadb.org/download/Æ
+
+
+3. After you download and install the database, create a blank database with a name of your choice and import the SQL file into the database.</run>
+              </formatted-text>
+            </zone>
+            <zone h="98000" id="5" type-v2="empty" w="18900" x="80300" y="1000" />
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{8858DDAC-F397-4795-B074-0EC3FDDF75F9}" />
+    </dashboard>
+    <dashboard name="LEFT JOIN">
+      <size maxheight="1000" maxwidth="1100" minheight="1000" minwidth="1100" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="26150" id="2" type-v2="text" w="49273" x="50000" y="48400">
+            <formatted-text>
+              <run>The query behind the viewÆ
+
+SELECTÆ
+Æ   `fact_dogs_tiny`.`ID`Æ ASÆ `ID`,Æ
+Æ   `dim_dog_breed`.`id`Æ ASÆ `id`,Æ
+Æ   `fact_dogs_tiny`.`HEIGHT`Æ ASÆ `sum_HEIGHT_ok`Æ Æ
+FROMÆ
+Æ   `fact_dogs_tiny`Æ Æ
+Æ   LEFTÆ JOINÆ
+Æ      `dim_dog_breed`Æ Æ
+Æ      ON (`fact_dogs_tiny`.`DOG_BREED_ID` = `dim_dog_breed`.`id`)</run>
+            </formatted-text>
+          </zone>
+          <zone h="42300" id="3" param="Image/fact_dim_relationships.png" type-v2="bitmap" w="98546" x="727" y="6100" />
+          <zone h="24650" id="4" type-v2="text" w="49273" x="50000" y="74550">
+            <formatted-text>
+              <run>Five dimension records with IDs 0, 6, 7, 8, 9 are excluded since they are not present in the fact table.Æ</run>
+            </formatted-text>
+          </zone>
+          <zone h="5300" id="5" type-v2="text" w="76546" x="22727" y="800">
+            <formatted-text>
+              <run>How left join works with Tableau Relationships</run>
+            </formatted-text>
+          </zone>
+          <zone h="5300" id="6" param="Image/school-bus-coffee-learn-cloud-data.png" type-v2="bitmap" w="7091" x="727" y="800" />
+          <zone h="5300" id="7" param="Image/datawithdev_text.png" type-v2="bitmap" w="14909" x="7818" y="800" />
+          <zone h="50800" id="8" name="LEFT (all fact values)" type-v2="container" w="49273" x="727" y="48400" />
+        </zone>
+      </zones>
+      <simple-id uuid="{ACCBFF6C-8838-4FC2-8A86-2B891CD3C704}" />
+    </dashboard>
+    <dashboard name="RIGHT JOIN">
+      <size maxheight="1000" maxwidth="1100" minheight="1000" minwidth="1100" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="43100" id="2" type-v2="text" w="49273" x="50000" y="48400">
+            <formatted-text>
+              <run>The query behind the viewÆ
+
+SELECTÆ
+Æ   `t0`.`BREED_NAME`Æ ASÆ `BREED_NAME`,Æ
+Æ   `t0`.`ID`Æ ASÆ `ID`,Æ
+Æ   AVG(`t0`.`WEIGHT_FEMALE_MEDIAN`) ASÆ `avg_WEIGHT_FEMALE_MEDIAN_ok`,Æ
+Æ   AVG(`t0`.`WEIGHT_MALE_MEDIAN`) ASÆ `avg_WEIGHT_MALE_MEDIAN_ok`Æ Æ
+FROMÆ
+   (Æ
+Æ      SELECTÆ
+Æ         `fact_dogs_tiny`.`ID`Æ ASÆ `ID`,Æ
+Æ         MIN(`dim_dog_breed`.`BREED_NAME`) ASÆ `BREED_NAME`,Æ
+Æ         MIN(`dim_dog_breed`.`WEIGHT_FEMALE_MEDIAN`) ASÆ `WEIGHT_FEMALE_MEDIAN`,Æ
+Æ         MIN(`dim_dog_breed`.`WEIGHT_MALE_MEDIAN`) ASÆ `WEIGHT_MALE_MEDIAN`Æ Æ
+Æ      FROMÆ
+Æ         `dim_dog_breed`Æ Æ
+Æ         LEFTÆ JOINÆ
+Æ            `fact_dogs_tiny`Æ Æ
+Æ            ON (`dim_dog_breed`.`id` = `fact_dogs_tiny`.`DOG_BREED_ID`) Æ
+Æ      GROUPÆ BYÆ
+         1,Æ
+Æ         `dim_dog_breed`.`id`Æ Æ
+   )Æ
+Æ   `t0`Æ Æ
+GROUPÆ BYÆ
+   1,Æ
+   2</run>
+            </formatted-text>
+          </zone>
+          <zone h="42300" id="3" param="Image/fact_dim_relationships.png" type-v2="bitmap" w="98546" x="727" y="6100" />
+          <zone h="7700" id="4" type-v2="text" w="49273" x="50000" y="91500">
+            <formatted-text>
+              <run>All rows from dimension table are included. Fact record with DOG_BREED_ID = 12, which does not exist in the dimension, is excluded.Æ</run>
+            </formatted-text>
+          </zone>
+          <zone h="5300" id="5" type-v2="text" w="76546" x="22727" y="800">
+            <formatted-text>
+              <run>How right join works with Tableau Relationships</run>
+            </formatted-text>
+          </zone>
+          <zone h="5300" id="6" param="Image/school-bus-coffee-learn-cloud-data.png" type-v2="bitmap" w="7091" x="727" y="800" />
+          <zone h="5300" id="7" param="Image/datawithdev_text.png" type-v2="bitmap" w="14909" x="7818" y="800" />
+          <zone h="50800" id="8" name="RIGHT (all DIM values)" type-v2="container" w="49273" x="727" y="48400" />
+        </zone>
+      </zones>
+      <simple-id uuid="{5E70BCC8-82DE-495A-A484-A8A7E926EBC1}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="FULL JOIN (all values)">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="INNER JOIN (common values)">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="LEFT (all fact values)">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="RIGHT (all DIM values)">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="FULL RIGHT JOIN">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="INNER JOIN">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="INSTRUCTIONS">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="LEFT JOIN">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="RIGHT JOIN">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

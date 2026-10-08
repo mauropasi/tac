@@ -1,0 +1,557 @@
+name: Sample - Superstore
+connection:
+  class: federated
+  cols_map:
+    "[Category]": "[Orders].[Category]"
+    "[City]": "[Orders].[City]"
+    "[Country/Region]": "[Orders].[Country/Region]"
+    "[Customer ID]": "[Orders].[Customer ID]"
+    "[Customer Name]": "[Orders].[Customer Name]"
+    "[Discount]": "[Orders].[Discount]"
+    "[Order Date]": "[Orders].[Order Date]"
+    "[Order ID (Returns)]": "[Returns].[Order ID]"
+    "[Order ID]": "[Orders].[Order ID]"
+    "[Person]": "[People].[Person]"
+    "[Postal Code]": "[Orders].[Postal Code]"
+    "[Product ID]": "[Orders].[Product ID]"
+    "[Product Name]": "[Orders].[Product Name]"
+    "[Profit]": "[Orders].[Profit]"
+    "[Quantity]": "[Orders].[Quantity]"
+    "[Region (People)]": "[People].[Region]"
+    "[Region]": "[Orders].[Region]"
+    "[Returned]": "[Returns].[Returned]"
+    "[Row ID]": "[Orders].[Row ID]"
+    "[Sales]": "[Orders].[Sales]"
+    "[Segment]": "[Orders].[Segment]"
+    "[Ship Date]": "[Orders].[Ship Date]"
+    "[Ship Mode]": "[Orders].[Ship Mode]"
+    "[State]": "[Orders].[State]"
+    "[Sub-Category]": "[Orders].[Sub-Category]"
+  named_connections:
+    - name: excel-direct.0ozsbj20cdelf51evvdk71kugqg0
+            caption: Sample - Superstore
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    type: collection
+calculations:
+  - name: "[Calculation_1368249927221915648]"
+        caption: Profit Ratio
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "SUM([Profit])/SUM([Sales])"
+  - name: "[Calculation_6572018555524775936]"
+        caption: Text1
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              0.15,
+              0.37
+          )
+  - name: "[Calculation_6572018555525296131]"
+        caption: "Sales | Max Year"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          IF YEAR([Order Date]) = [Calculation_6572018555525382148]
+          THEN [Sales]
+          END
+  - name: "[Calculation_6572018555525382148]"
+        caption: Max Year
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "{MAX(YEAR([Order Date]))}"
+  - name: "[Calculation_6572018555525709829]"
+        caption: Year
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          // Year
+          DATEPART('year', [Order Date])
+  - name: "[Calculation_6572018555525890054]"
+        caption: "Profit | Max Year"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          IF [Calculation_6572018555525709829] = [Calculation_6572018555525382148]
+          THEN [Profit]
+          END
+  - name: "[Calculation_6572018555526610955]"
+        caption: "Sales | Delta"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          (SUM([Calculation_6572018555525296131]) - SUM([Sales | Max Year (copy)_6572018555526254600]))
+          /
+          SUM([Sales | Max Year (copy)_6572018555526254600])
+  - name: "[Calculation_6572018555527372814]"
+        caption: Pr Bg
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              -.5,
+              CASE [Region]
+              WHEN 'West' THEN 1.85
+              WHEN 'East' THEN 2.15
+              END
+          )
+  - name: "[Calculation_6572018555528073231]"
+        caption: "Profit Ratio | Color"
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: |
+          IF {FIXED [Sub-Category] : [Sales | Delta (copy) (copy)_6572018555526737933]} > 0
+          THEN "Green"
+          ELSEIF {FIXED [Sub-Category] : [Sales | Delta (copy) (copy)_6572018555526737933]} = 0
+          THEN "Gray"
+          ELSE "Red"
+          END
+  - name: "[Calculation_6572018555528548369]"
+        caption: "Order Date | Max Month"
+        type: ordinal
+        role: dimension
+        datatype: datetime
+        formula: "DATETRUNC(\"month\", {MAX([Order Date])})"
+  - name: "[Calculation_6572018555528708114]"
+        caption: Calculation1
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              -.55,
+              DATEDIFF("month", DATETRUNC("month", [Order Date]), [Calculation_6572018555528548369])
+          )
+  - name: "[Calculation_6572018555529256982]"
+        caption: Month Dots (Centered)
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          IF 12 - DATEDIFF("month", DATETRUNC("month", [Order Date]), [Calculation_6572018555528548369]) > 0
+          THEN 6 - DATEDIFF("month", DATETRUNC("month", [Order Date]), [Calculation_6572018555528548369])
+          END
+  - name: "[Calculation_6572018555529449495]"
+        caption: "Month Dots | Sales"
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              -.7,
+              [Calculation_6572018555529256982]/18
+          )
+  - name: "[Calculation_6572018555541340190]"
+        caption: "Profit | Delta | Month, Sub-Category"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "{ FIXED [Sub-Category], MONTH([Order Date]) : [Sales | Delta (copy)_6572018555526729740]}"
+  - name: "[Calculation_6572018555541553183]"
+        caption: "Profit | Delta | Month, Sub-Category | Normalized"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          ([Calculation_6572018555541340190] - {FIXED [Sub-Category] : MIN([Calculation_6572018555541340190])})
+          /
+          ({FIXED [Sub-Category] : MAX([Calculation_6572018555541340190])} - {FIXED [Sub-Category] : MIN([Calculation_6572018555541340190])})
+  - name: "[Calculation_6572018555550720033]"
+        caption: Sub-Category Label
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+          .0,
+          -1
+          )
+  - name: "[Calculation_6572018555551293477]"
+        caption: "LEFT([Category], 1)"
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: "LEFT([Category], 1)"
+  - name: "[Calculation_6572018555563958314]"
+        caption: Table Label 1t
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              -.3,
+              -.3
+          )
+  - name: "[Calculation_6572018555565445177]"
+        caption: Table Label 0h
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: "MAKEPOINT(0, -1.5)"
+  - name: "[Calculation_6572018555568443459]"
+        caption: Sales Label
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: "\"Sales\""
+  - name: "[Calculation_6572018555568603204]"
+        caption: Profit Label
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: "\"Profit\""
+  - name: "[Calculation_6572018555568832581]"
+        caption: Profit Ratio Label
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: "\"Profit Ratio\""
+  - name: "[Calculation_6572018555569651782]"
+        caption: Calculation2
+        type: nominal
+        role: dimension
+        datatype: boolean
+        formula: |
+          SIGN([Parameters].[Parameter 5]) = 1
+          AND FLOOR([Parameters].[Parameter 4]) = 1
+  - name: "[Calculation_6572018555571699798]"
+        caption: "SIGN([Arrow]) = 1 AND FLOOR([Col]) = 1"
+        type: nominal
+        role: dimension
+        datatype: boolean
+        formula: |
+          SIGN([Parameters].[Parameter 5]) = 1
+          AND FLOOR([Parameters].[Parameter 4]) = 1
+  - name: "[Calculation_6572018555574063195]"
+        caption: Sort
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          CASE FLOOR([Parameters].[Parameter 4])
+          WHEN -1 THEN SUM([Sales])
+          WHEN 0 THEN SUM([Profit])
+          WHEN 1 THEN [Calculation_1368249927221915648]
+          END *
+          SIGN([Parameters].[Parameter 5])
+  - name: "[Calculation_6572018555575390300]"
+        caption: TRUE
+        type: nominal
+        role: dimension
+        datatype: boolean
+        formula: TRUE
+  - name: "[Calculation_6572018555575443549]"
+        caption: FALSE
+        type: nominal
+        role: dimension
+        datatype: boolean
+        formula: FALSE
+  - name: "[Month Dots | Sales (copy)_6572018555540025372]"
+        caption: "Month Dots | Profit"
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              -0.9 + ([Calculation_6572018555541553183]*.4),
+              1 + ([Calculation_6572018555529256982]/18)
+          )
+  - name: "[Order Date (Months)]"
+        type: quantitative
+        role: dimension
+        datatype: date
+        formula: "DATE(DATETRUNC('month', [Order Date]))"
+  - name: "[Pr Bg (copy)_6572018555531178011]"
+        caption: Pr Bg Label
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              -.5,
+              2
+          )
+  - name: "[Product Name (group)]"
+        caption: Manufacturer
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: ""
+  - name: "[Profit (bin)]"
+        caption: Profit (bin)
+        type: ordinal
+        role: dimension
+        datatype: integer
+        formula: "[Profit]"
+  - name: "[Profit Ratio | Color (copy)_6572018555549032480]"
+        caption: "Profit Ratio | Color (copy)"
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: |
+          IF {FIXED [Sub-Category] : [Sales | Delta (copy) (copy)_6572018555526737933]} > 0
+          THEN "Green"
+          ELSEIF {FIXED [Sub-Category] : [Sales | Delta (copy) (copy)_6572018555526737933]} = 0
+          THEN "Gray"
+          ELSE "Red"
+          END
+  - name: "[Profit Ratio | Max Year (copy)_6572018555526402058]"
+        caption: "Profit Ratio | PriorYear"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          SUM([Profit | Max Year (copy)_6572018555526336521])
+          /
+          SUM([Sales | Max Year (copy)_6572018555526254600])
+  - name: "[Profit | Max Year (copy)_6572018555526336521]"
+        caption: "Profit | Prior Year"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          IF [Calculation_6572018555525709829] = [Calculation_6572018555525382148] - 1
+          THEN [Profit]
+          END
+  - name: "[Sales | Delta (copy) (copy)_6572018555526737933]"
+        caption: "Profit Ratio | Delta"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          ([Sales | Max Year (copy)_6572018555526012935] - [Profit Ratio | Max Year (copy)_6572018555526402058])
+          /
+          [Profit Ratio | Max Year (copy)_6572018555526402058]
+  - name: "[Sales | Delta (copy)_6572018555526729740]"
+        caption: "Profit | Delta"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          (SUM([Calculation_6572018555525890054]) - SUM([Profit | Max Year (copy)_6572018555526336521]))
+          /
+          ABS(SUM([Profit | Max Year (copy)_6572018555526336521]))
+  - name: "[Sales | Delta (copy)_6572018555530317849]"
+        caption: "Sales | Delta | Month, Category | >0"
+        type: nominal
+        role: dimension
+        datatype: boolean
+        formula: "{FIXED MONTH([Order Date]), [Sub-Category]: [Calculation_6572018555526610955]} > 0"
+  - name: "[Sales | Max Year (copy)_6572018555526012935]"
+        caption: "Profit Ratio | Max Year"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          SUM([Calculation_6572018555525890054])
+          /
+          SUM([Calculation_6572018555525296131])
+  - name: "[Sales | Max Year (copy)_6572018555526254600]"
+        caption: "Sales | Prior Year"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          IF YEAR([Order Date]) = [Calculation_6572018555525382148] - 1
+          THEN [Sales]
+          END
+  - name: "[Sub-Category Label (copy)_6572018555550879778]"
+        caption: Category Label
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+          0               ,
+          -1.4
+          )
+  - name: "[Table Label 1b (copy)_6572018555564507185]"
+        caption: Table Label 2b
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              .3,
+              .7
+          )
+  - name: "[Table Label 1t (copy) (copy)_6572018555564159020]"
+        caption: Table Label 1v
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              0,
+              -.3
+          )
+  - name: "[Table Label 1t (copy)_6572018555564150827]"
+        caption: Table Label 1b
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              .3,
+              -.3
+          )
+  - name: "[Table Label 1t (copy)_6572018555564507183]"
+        caption: Table Label 2t
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              -.3,
+              .7
+          )
+  - name: "[Table Label 1v (copy)_6572018555564507184]"
+        caption: Table Label 2v
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              0,
+              .7
+          )
+  - name: "[Table Label 2b (copy)_6572018555564765234]"
+        caption: Table Label 3b
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              .3,
+              1.7
+          )
+  - name: "[Table Label 2t (copy)_6572018555564765235]"
+        caption: Table Label 3t
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              -.3,
+              1.7
+          )
+  - name: "[Table Label 2v (copy)_6572018555564765236]"
+        caption: Table Label 3v
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              0,
+              1.7
+          )
+  - name: "[Text1 (copy)_6572018555524968449]"
+        caption: Text2
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              0.15,
+              01.37
+          )
+  - name: "[Text2 (copy)_6572018555525156866]"
+        caption: Text3
+        type: nominal
+        role: measure
+        datatype: spatial
+        formula: |
+          MAKEPOINT(
+              0.42,
+              2
+          )
+columns:
+  - name: "[Category]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[City]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Country/Region]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Customer ID]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Customer Name]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Order ID (Returns)]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Postal Code]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Product ID]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Product Name]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Profit]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Region (People)]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Region]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Row ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[State]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[__tableau_internal_object_id__].[Orders_ECFCA1FB690A41FE803BC071773BA862]"
+        caption: Orders
+        type: quantitative
+        role: measure
+        datatype: table
+  - name: "[__tableau_internal_object_id__].[People_D73023733B004CC1B3CB1ACF62F4A965]"
+        caption: People
+        type: quantitative
+        role: measure
+        datatype: table
+  - name: "[__tableau_internal_object_id__].[Returns_2AA0FE4D737A4F63970131D0E7480A03]"
+        caption: Returns
+        type: quantitative
+        role: measure
+        datatype: table
+inline: true

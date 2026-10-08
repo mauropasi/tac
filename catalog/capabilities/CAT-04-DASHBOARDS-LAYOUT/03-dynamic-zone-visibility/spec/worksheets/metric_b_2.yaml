@@ -1,0 +1,4 @@
+name: Metric B - 2
+cols: "([Sample - Superstore].[usr:Calculation_147985523327217673:qk] + [Sample - Superstore].[usr:Calculation_147985523327217673:qk])"
+mark: Pie
+simple_id: "{7EDFC8A0-821C-40EE-94F6-4A5BBCE0B8B9}"

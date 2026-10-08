@@ -1,0 +1,120 @@
+name: Solution
+layout:
+  type: layout-basic
+  children:
+    - type: layout-flow
+            children:
+              - type: layout-flow
+                          children:
+                            - type: layout-basic
+                                            children:
+                                              - type: layout-flow
+                                                                  children:
+                                                                    - type: layout-flow
+                                                                                            children:
+                                                                                              - type: layout-flow
+                                                                                                                          children:
+                                                                                                                            - type: text
+                                                                                                                                                            h: "4375"
+                                                                                                                                                            text: "#WOW2020 Week 21"
+                                                                                                                                                            w: "98666"
+                                                                                                                                                            x: "667"
+                                                                                                                                                            y: "1000"
+                                                                                                                            - type: layout-flow
+                                                                                                                                                            children:
+                                                                                                                                                              - name: Sales YTD
+                                                                                                                                                                                                  type: container
+                                                                                                                                                                                                  h: "41750"
+                                                                                                                                                                                                  w: "32916"
+                                                                                                                                                                                                  x: "667"
+                                                                                                                                                                                                  y: "5375"
+                                                                                                                                                              - name: Sales Trend
+                                                                                                                                                                                                  type: container
+                                                                                                                                                                                                  h: "41750"
+                                                                                                                                                                                                  w: "32917"
+                                                                                                                                                                                                  x: "33583"
+                                                                                                                                                                                                  y: "5375"
+                                                                                                                                                              - name: Top 10 Products by Sales
+                                                                                                                                                                                                  type: container
+                                                                                                                                                                                                  h: "41750"
+                                                                                                                                                                                                  w: "32833"
+                                                                                                                                                                                                  x: "66500"
+                                                                                                                                                                                                  y: "5375"
+                                                                                                                                                            h: "41750"
+                                                                                                                                                            param: horz
+                                                                                                                                                            w: "98666"
+                                                                                                                                                            x: "667"
+                                                                                                                                                            y: "5375"
+                                                                                                                          h: "46125"
+                                                                                                                          param: vert
+                                                                                                                          w: "98666"
+                                                                                                                          x: "667"
+                                                                                                                          y: "1000"
+                                                                                            h: "46125"
+                                                                                            param: horz
+                                                                                            w: "98666"
+                                                                                            x: "667"
+                                                                                            y: "1000"
+                                                                  h: "46125"
+                                                                  param: horz
+                                                                  w: "98666"
+                                                                  x: "667"
+                                                                  y: "1000"
+                                              - type: layout-flow
+                                                                  children:
+                                                                    - name: Profit YTD
+                                                                                            type: container
+                                                                                            h: "46125"
+                                                                                            w: "32916"
+                                                                                            x: "667"
+                                                                                            y: "47125"
+                                                                    - name: Profit Trend
+                                                                                            type: container
+                                                                                            h: "46125"
+                                                                                            w: "32917"
+                                                                                            x: "33583"
+                                                                                            y: "47125"
+                                                                    - name: "Top & Bottom 10 Products by Profit"
+                                                                                            type: container
+                                                                                            h: "46125"
+                                                                                            w: "32833"
+                                                                                            x: "66500"
+                                                                                            y: "47125"
+                                                                  h: "46125"
+                                                                  param: horz
+                                                                  w: "98666"
+                                                                  x: "667"
+                                                                  y: "47125"
+                                            h: "92250"
+                                            w: "98666"
+                                            x: "667"
+                                            y: "1000"
+                          h: "92250"
+                          param: horz
+                          w: "98666"
+                          x: "667"
+                          y: "1000"
+            h: "92250"
+            param: horz
+            w: "98666"
+            x: "667"
+            y: "1000"
+    - type: text
+            h: "5750"
+            text: |
+              WOW2020 Week 21Æ
+              Challenge: @_Lorna_Brown | Solution: @MrEvilEye
+            w: "98666"
+            x: "667"
+            y: "93250"
+  h: "100000"
+  w: "100000"
+  x: "0"
+  y: "0"
+simple_id: "{F1289F42-C09D-499F-8037-FCC4B2E9B5FF}"
+size:
+  maxheight: "800"
+  maxwidth: "1200"
+  minheight: "800"
+  minwidth: "1200"
+  sizing-mode: fixed

@@ -1,0 +1,11 @@
+name: Bullet Graph Classic
+cols: "([federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk] + [federated.012tssb0c0x4hf1f0c8p403c2w8c].[Multiple Values])"
+encodings:
+  lod: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]"
+filters:
+  - class: categorical
+        column: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]"
+        function: union
+mark: Bar
+rows: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]"
+simple_id: "{88409B4F-148A-46DC-A2E8-88643331912E}"

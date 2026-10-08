@@ -1,0 +1,15 @@
+parameters:
+  - name: "[Sub-Category Parameter]"
+        caption: p.Sub-Category
+        type: nominal
+        role: measure
+        datatype: string
+        allowable_values:
+          - "\"Art\""
+          - "\"Chairs\""
+          - "\"Labels\""
+          - "\"Paper\""
+          - "\"Phones\""
+          - "\"Tables\""
+        param_domain_type: list
+        value: "\"Art\""

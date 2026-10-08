@@ -1,0 +1,10 @@
+name: Logo
+cols: "[federated.01gv8yi1npnk2m120q6m00drusfc].[avg:Discount:qk]"
+filters:
+  - class: categorical
+        column: "[federated.01gv8yi1npnk2m120q6m00drusfc].[none:Calculation_2466565284575404044:nk]"
+        function: member
+        member: "true"
+mark: Circle
+rows: "([federated.01gv8yi1npnk2m120q6m00drusfc].[none:Sub-Category:nk] * [federated.01gv8yi1npnk2m120q6m00drusfc].[avg:Discount:qk])"
+simple_id: "{B78F50D9-A439-4762-AEB7-B1C8E216F274}"

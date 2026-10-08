@@ -1,0 +1,5 @@
+name: All CustomersX
+cols: "([federated.1nu54aq0s6n92b1d4lf190hh3evf].[sum:Calculation_376613573027307526:qk] + [federated.1nu54aq0s6n92b1d4lf190hh3evf].[sum:Sales:qk])"
+mark: Bar
+rows: "([federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Calculation_376613573030809609:ok] / [federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk])"
+simple_id: "{BE9CD4A7-A284-43D6-B90B-4B430E6C0DA4}"

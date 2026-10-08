@@ -1,0 +1,295 @@
+name: fact_dogs+ (data_generator)
+caption: fact dogs relationships demo
+connection:
+  class: federated
+  cols_map:
+    "[AKC_RANK]": "[dim_dog_breed].[AKC_RANK]"
+    "[BARKING_LEVEL]": "[dim_dog_breed].[BARKING_LEVEL]"
+    "[BREED_NAME]": "[dim_dog_breed].[BREED_NAME]"
+    "[CITY_NAME]": "[dim_dog_location].[CITY_NAME]"
+    "[CONTINENT_NAME]": "[dim_dog_location].[CONTINENT_NAME]"
+    "[COUNTRY_NAME]": "[dim_dog_location].[COUNTRY_NAME]"
+    "[DOB]": "[fact_dogs_tiny].[DOB]"
+    "[DOG_BREED_ID]": "[fact_dogs_tiny].[DOG_BREED_ID]"
+    "[DOG_GROUP]": "[dim_dog_breed].[DOG_GROUP]"
+    "[DOG_LOCATION_ID]": "[fact_dogs_tiny].[DOG_LOCATION_ID]"
+    "[DOG_SIZE]": "[dim_dog_breed].[DOG_SIZE]"
+    "[ENERGY_LEVEL]": "[dim_dog_breed].[ENERGY_LEVEL]"
+    "[GENDER_CODE]": "[fact_dogs_tiny].[GENDER_CODE]"
+    "[GOOD_WITH_CHILDREN]": "[dim_dog_breed].[GOOD_WITH_CHILDREN]"
+    "[GOOD_WITH_DOGS]": "[dim_dog_breed].[GOOD_WITH_DOGS]"
+    "[GROOMING]": "[dim_dog_breed].[GROOMING]"
+    "[HEIGHT]": "[fact_dogs_tiny].[HEIGHT]"
+    "[HEIGHT_FEMALE_MEDIAN]": "[dim_dog_breed].[HEIGHT_FEMALE_MEDIAN]"
+    "[HEIGHT_MALE_MEDIAN]": "[dim_dog_breed].[HEIGHT_MALE_MEDIAN]"
+    "[ID (dim_dog_location)]": "[dim_dog_location].[ID]"
+    "[ID]": "[fact_dogs_tiny].[ID]"
+    "[IMAGE_URL]": "[dim_dog_breed].[IMAGE_URL]"
+    "[ISO_COUNTRY_CODE]": "[dim_dog_location].[ISO_COUNTRY_CODE]"
+    "[LATITUDE]": "[dim_dog_location].[LATITUDE]"
+    "[LIFE_EXPECTANCY]": "[dim_dog_breed].[LIFE_EXPECTANCY]"
+    "[LONGITUDE]": "[dim_dog_location].[LONGITUDE]"
+    "[MY_RANK]": "[dim_dog_breed].[MY_RANK]"
+    "[PERSON1_ID]": "[fact_dogs_tiny].[PERSON1_ID]"
+    "[POPULATION]": "[dim_dog_location].[POPULATION]"
+    "[SHEDDING]": "[dim_dog_breed].[SHEDDING]"
+    "[STATE_CODE]": "[dim_dog_location].[STATE_CODE]"
+    "[STATE_NAME]": "[dim_dog_location].[STATE_NAME]"
+    "[STREET_NAME]": "[dim_dog_location].[STREET_NAME]"
+    "[STREET_NUMBER]": "[dim_dog_location].[STREET_NUMBER]"
+    "[TIMEZONE]": "[dim_dog_location].[TIMEZONE]"
+    "[TRAINABILITY]": "[dim_dog_breed].[TRAINABILITY]"
+    "[TRAIT1]": "[dim_dog_breed].[TRAIT1]"
+    "[TRAIT2]": "[dim_dog_breed].[TRAIT2]"
+    "[TRAIT3]": "[dim_dog_breed].[TRAIT3]"
+    "[WEIGHT]": "[fact_dogs_tiny].[WEIGHT]"
+    "[WEIGHT_FEMALE_MEDIAN]": "[dim_dog_breed].[WEIGHT_FEMALE_MEDIAN]"
+    "[WEIGHT_MALE_MEDIAN]": "[dim_dog_breed].[WEIGHT_MALE_MEDIAN]"
+    "[id]": "[dim_dog_breed].[id]"
+  named_connections:
+    - name: mysql.07ta3hk0pil06p1e5302m1kihkkx
+            caption: localhost
+            connection:
+              class: mysql
+              dbname: datawithdev
+              odbc-native-protocol: ""
+              one-time-sql: ""
+              port: "3306"
+              source-charset: ""
+              workgroup-auth-mode: as-is
+  relation:
+    type: collection
+calculations:
+  - name: "[Calculation_1725160196383043584]"
+        caption: Blank
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: "\"\""
+columns:
+  - name: "[AKC_RANK]"
+        caption: Akc Rank
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[BARKING_LEVEL]"
+        caption: Barking Level
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[BREED_NAME]"
+        caption: Breed Name
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[CITY_NAME]"
+        caption: City Name
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[CONTINENT_NAME]"
+        caption: Continent Name
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[COUNTRY_NAME]"
+        caption: Country Name
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[DOG_BREED_ID]"
+        caption: Dog Breed Id
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[DOG_GROUP]"
+        caption: Dog Group
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[DOG_LOCATION_ID]"
+        caption: Dog Location Id
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[DOG_SIZE]"
+        caption: Dog Size
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[ENERGY_LEVEL]"
+        caption: Energy Level
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[GENDER_CODE]"
+        caption: Gender Code
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[GOOD_WITH_CHILDREN]"
+        caption: Good With Children
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[GOOD_WITH_DOGS]"
+        caption: Good With Dogs
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[GROOMING]"
+        caption: Grooming
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[HEIGHT]"
+        caption: Height
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[HEIGHT_FEMALE_MEDIAN]"
+        caption: Height Female Median
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[HEIGHT_MALE_MEDIAN]"
+        caption: Height Male Median
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[ID (dim_dog_location)]"
+        caption: Location ID
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[ID]"
+        caption: Fact Dog ID
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[IMAGE_URL]"
+        caption: Image Url
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[ISO_COUNTRY_CODE]"
+        caption: Iso Country Code
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[LATITUDE]"
+        caption: Latitude
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[LIFE_EXPECTANCY]"
+        caption: Life Expectancy
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[LONGITUDE]"
+        caption: Longitude
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[MY_RANK]"
+        caption: My Rank
+        type: quantitative
+        role: measure
+        datatype: integer
+  - name: "[PERSON1_ID]"
+        caption: Person1 Id
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[POPULATION]"
+        caption: Population
+        type: quantitative
+        role: measure
+        datatype: integer
+  - name: "[SHEDDING]"
+        caption: Shedding
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[STATE_CODE]"
+        caption: State Code
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[STATE_NAME]"
+        caption: State Name
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[STREET_NAME]"
+        caption: Street Name
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[STREET_NUMBER]"
+        caption: Street Number
+        type: ordinal
+        role: dimension
+        datatype: real
+  - name: "[TIMEZONE]"
+        caption: Timezone
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[TRAINABILITY]"
+        caption: Trainability
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[TRAIT1]"
+        caption: Trait1
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[TRAIT2]"
+        caption: Trait2
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[TRAIT3]"
+        caption: Trait3
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[WEIGHT]"
+        caption: Weight
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[WEIGHT_FEMALE_MEDIAN]"
+        caption: Weight Female Median
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[WEIGHT_MALE_MEDIAN]"
+        caption: Weight Male Median
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[__tableau_internal_object_id__].[dim_dog_breed_24BD367488C5430C8B263186C6CFB0B9]"
+        caption: dim_dog_breed
+        type: quantitative
+        role: measure
+        datatype: table
+  - name: "[__tableau_internal_object_id__].[dim_dog_location_0937BD146573415DAB3377142DEC0C0D]"
+        caption: dim_dog_location
+        type: quantitative
+        role: measure
+        datatype: table
+  - name: "[__tableau_internal_object_id__].[fact_dogs_tiny_ADFC14FF1D2B47C8B58CDCD50B5A0B23]"
+        caption: fact_dogs_tiny
+        type: quantitative
+        role: measure
+        datatype: table
+  - name: "[id]"
+        caption: Dog Breed ID
+        type: ordinal
+        role: dimension
+        datatype: integer
+inline: true

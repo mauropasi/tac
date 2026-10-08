@@ -1,0 +1,7 @@
+name: Line
+cols: "[federated.04vfbi61t3uipj145tdbm0fy9w8z].[none:Order Date:qk]"
+encodings:
+  lod: "[federated.04vfbi61t3uipj145tdbm0fy9w8z].[none:Calculation_14636722916540417:ok]"
+mark: Line
+rows: "[federated.04vfbi61t3uipj145tdbm0fy9w8z].[sum:Profit:qk]"
+simple_id: "{c1fe7e39-15bf-5734-baf4-6bf901ffdef3}"

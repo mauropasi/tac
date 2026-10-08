@@ -1,0 +1,13 @@
+name: Funnel Chart
+cols: "([federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Calculation_475974239395528704:qk] + [federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Profit:qk])"
+encodings:
+  lod: "[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[none:Sub-Category:nk]"
+filters:
+  - class: categorical
+        column: "[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[none:Sub-Category:nk]"
+        function: except
+  - class: quantitative
+        column: "[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Profit:qk]"
+mark: Area
+rows: "[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[none:Sub-Category:nk]"
+simple_id: "{2953CFAB-D905-4BA7-9E44-2EB4C820F1A4}"

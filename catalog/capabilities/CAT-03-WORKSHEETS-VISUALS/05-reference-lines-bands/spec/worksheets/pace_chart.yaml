@@ -1,0 +1,8 @@
+name: Pace Chart
+cols: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Calculation_1671116996928188437:qk]"
+encodings:
+  color: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]"
+  lod: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Pace Actuals (copy)_1671116996928774166:qk]"
+mark: Automatic
+rows: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]"
+simple_id: "{371BD0B6-0931-4C74-935B-D54DE7C1EBFA}"

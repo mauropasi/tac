@@ -1,0 +1,9 @@
+name: Bar Chart with Single Target Line
+cols: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]"
+encodings:
+  color: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996776239105:nk:2]"
+  lod: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]"
+  text: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]"
+mark: Automatic
+rows: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]"
+simple_id: "{C4B5B720-B524-40C1-9B9E-F35B1E69937A}"

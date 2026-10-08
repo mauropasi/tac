@@ -1,0 +1,11 @@
+name: "Top & Bottom 10 Products by Profit"
+cols: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[sum:Profit:qk]"
+filters:
+  - class: categorical
+        column: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[Set 1]"
+  - class: categorical
+        column: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
+        function: union
+mark: Automatic
+rows: "([federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[none:Calculation_332422002560135175:nk] / [federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[none:Product Name:nk])"
+simple_id: "{3A2A5556-187F-4A8C-A43E-E25504C0770F}"

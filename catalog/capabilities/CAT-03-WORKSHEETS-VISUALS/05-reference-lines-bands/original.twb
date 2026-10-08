@@ -1,0 +1,3214 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20262.26.0915.0020                               -->
+<workbook include-phone-layouts='false' original-version='18.1' source-build='2022.2.0 (20222.22.0812.0220)' version='18.1' xml:base='https://localhost:8080' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <CustomReferenceLineTooltips />
+    <IncludePhoneLayoutsOptOut />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <WorksheetBackgroundTransparency />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph?rev=1.4' id='TargetPracticeThemeandVariationsonaBulletGraph' path='/workbooks' revision='1.4' />
+  <preferences />
+  <style>
+    <style-rule element='animation'>
+      <format attr='animation-on' value='ao-off' />
+    </style-rule>
+  </style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column alias='$' caption='Sales Value / Percent' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Value&quot;'>
+        <calculation class='tableau' formula='&quot;Value&quot;' />
+        <aliases>
+          <alias key='&quot;Percent&quot;' value='%' />
+          <alias key='&quot;Value&quot;' value='$' />
+        </aliases>
+        <members>
+          <member alias='$' value='&quot;Value&quot;' />
+          <member alias='%' value='&quot;Percent&quot;' />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption='Sample - Coffee' inline='true' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='Coffee' name='excel-direct.1k1qj9n1fhjjj613y1zek0bezq6l'>
+            <connection class='excel-direct' cleaning='no' compat='no' dataRefreshTime='' interpretationMode='0' validate='no' workgroup-auth-mode='as-is' />
+          </named-connection>
+        </named-connections>
+        <relation connection='excel-direct.1k1qj9n1fhjjj613y1zek0bezq6l' name='Sheet1' table='[Sheet1$]' type='table'>
+          <columns gridOrigin='A1:T4249:no:A1:T4249:0' header='yes' outcome='6'>
+            <column datatype='integer' name='Area Code' ordinal='0' />
+            <column datatype='integer' name='Date' ordinal='1' />
+            <column datatype='string' name='Market' ordinal='2' />
+            <column datatype='string' name='Market Size' ordinal='3' />
+            <column datatype='string' name='Product' ordinal='4' />
+            <column datatype='string' name='Product Line' ordinal='5' />
+            <column datatype='string' name='Product Type' ordinal='6' />
+            <column datatype='string' name='State' ordinal='7' />
+            <column datatype='string' name='Type' ordinal='8' />
+            <column datatype='integer' name='Budget COGS' ordinal='9' />
+            <column datatype='integer' name='Budget Margin' ordinal='10' />
+            <column datatype='integer' name='Budget Profit' ordinal='11' />
+            <column datatype='integer' name='Budget Sales' ordinal='12' />
+            <column datatype='integer' name='COGS' ordinal='13' />
+            <column datatype='integer' name='Inventory' ordinal='14' />
+            <column datatype='integer' name='Margin' ordinal='15' />
+            <column datatype='integer' name='Marketing' ordinal='16' />
+            <column datatype='integer' name='Profit' ordinal='17' />
+            <column datatype='integer' name='Sales' ordinal='18' />
+            <column datatype='integer' name='Total Expenses' ordinal='19' />
+          </columns>
+        </relation>
+        <refresh increment-key='' incremental-updates='false' />
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>Area Code</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Area Code]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Area Code</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Date</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Date]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Date</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Market</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Market]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Market</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Market Size</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Market Size]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Market Size</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Product</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Product]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Product</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Product Line</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Product Line]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Product Line</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Product Type</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Product Type]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Product Type</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>State</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[State]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>State</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Type</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Type]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Type</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Budget COGS</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Budget COGS]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Budget COGS</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Budget Margin</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Budget Margin]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Budget Margin</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Budget Profit</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Budget Profit]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Budget Profit</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Budget Sales</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Budget Sales]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Budget Sales</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>COGS</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[COGS]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>COGS</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Inventory</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Inventory]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Inventory</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Margin</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Margin]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Margin</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Marketing</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Marketing]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Marketing</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Profit</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Profit]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Profit</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Sales</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Sales]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Sales</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Total Expenses</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Total Expenses]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Total Expenses</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>0</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:T4249:no:A1:T4249:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>6</attribute>
+            </attributes>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column aggregation='None' datatype='integer' default-format='*000' name='[Area Code]' role='dimension' semantic-role='[AreaCode].[Name]' type='ordinal' />
+      <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Profit]' role='measure' type='quantitative' />
+      <column caption='Budget Sales Value Label %' datatype='real' default-format='p0.0%' name='[Budget Sales Value Label (copy)_1671116996941230107]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='if [Parameters].[Parameter 1] = &apos;Percent&apos; then [Calculation_1671116996787019784]&#13;&#10;else null&#13;&#10;end' />
+      </column>
+      <column caption='Budget Sales Value Label' datatype='integer' default-format='*&quot;$&quot;#,##0;(&quot;$&quot;#,##0); ' name='[Budget Sales Value or Percent (copy)_1671116996940705818]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='if [Parameters].[Parameter 1] = &apos;Value&apos; then sum([Budget Sales])&#13;&#10;else null&#13;&#10;end' />
+      </column>
+      <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Sales]' role='measure' type='quantitative' />
+      <column caption='Cogs' datatype='integer' name='[COGS]' role='measure' type='quantitative' />
+      <column caption='Color Target Cell' datatype='boolean' name='[Calculation_1671116996774699008]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='SUM([Sales])&gt; sum([Budget Sales])' />
+      </column>
+      <column caption='Ref Band 60%' datatype='real' name='[Calculation_1671116996781219845]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Budget Sales]) * .6' />
+      </column>
+      <column caption='% of Budget' datatype='real' default-format='p0%' name='[Calculation_1671116996787019784]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Sales]) / SUM([Budget Sales])' />
+      </column>
+      <column caption='TargetMissed' datatype='real' name='[Calculation_1671116996795215884]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='if [Calculation_1671116996787019784] &lt; 1&#13;&#10;then 1 - [Calculation_1671116996787019784]&#13;&#10;end' />
+      </column>
+      <column caption='% Difference from Budget' datatype='real' default-format='p0.0%' name='[Calculation_1671116996850868238]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_1671116996787019784] -  1' />
+      </column>
+      <column caption='Pace Actuals' datatype='real' name='[Calculation_1671116996928188437]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='Case [Product Type]&#13;&#10;when &apos;Coffee&apos; then [Sales] * .25&#13;&#10;when &apos;Espresso&apos; then [Sales] * .23&#13;&#10;when &apos;Herbal Tea&apos; then [Sales] * .27&#13;&#10;when &apos;Tea&apos; then [Sales] * .24&#13;&#10;END' />
+      </column>
+      <column caption='% of Budget Indicator' datatype='string' name='[Calculation_1671116996933050391]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='if [Calculation_1671116996787019784] &lt; 1&#13;&#10;then &apos;⬤&apos;&#13;&#10;else &apos;&apos;&#13;&#10;END' />
+      </column>
+      <column caption='Sales Value or Percent' datatype='real' name='[Calculation_1671116996939870232]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='if [Parameters].[Parameter 1] = &apos;Value&apos; then sum([Sales])&#13;&#10;else [Calculation_1671116996787019784]&#13;&#10;end' />
+      </column>
+      <column caption='Color Target Pane' datatype='boolean' name='[Color Target Cell (copy)_1671116996776239105]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='SUM([Sales])&gt; WINDOW_avg(sum([Budget Sales]))'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Color Bullet' datatype='boolean' name='[Color Target Cell (copy)_1671116996778938372]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='SUM([Sales])&gt; sum([Budget Sales])' />
+      </column>
+      <column datatype='integer' name='[Number of Records]' role='measure' type='quantitative' user:auto-column='numrec'>
+        <calculation class='tableau' formula='1' />
+      </column>
+      <column caption='Pace Budget' datatype='real' name='[Pace Actuals (copy)_1671116996928774166]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='Case [Product Type]&#13;&#10;when &apos;Coffee&apos; then [Budget Sales] * .27&#13;&#10;when &apos;Espresso&apos; then [Budget Sales] * .21&#13;&#10;when &apos;Herbal Tea&apos; then [Budget Sales] * .25&#13;&#10;when &apos;Tea&apos; then [Budget Sales] * .25&#13;&#10;END' />
+      </column>
+      <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+      <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Profit]' role='measure' type='quantitative' />
+      <column caption='Ref Band 80%' datatype='real' name='[Ref Band 60% (copy)_1671116996781395974]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='(SUM([Budget Sales]) * .8) - (SUM([Budget Sales]) * .6)' />
+      </column>
+      <column caption='Ref Band 100%' datatype='real' name='[Ref Band 80% (copy)_1671116996781498375]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Budget Sales]) - (SUM([Budget Sales]) * .8)' />
+      </column>
+      <column caption='Budget Sales Value or Percent' datatype='integer' name='[Sales Value or Percent (copy)_1671116996940365849]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='if [Parameters].[Parameter 1] = &apos;Value&apos; then sum([Budget Sales])&#13;&#10;else 1&#13;&#10;end' />
+      </column>
+      <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Sales]' role='measure' type='quantitative' />
+      <column aggregation='None' datatype='string' name='[State]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column caption='Migrated Data' datatype='table' name='[__tableau_internal_object_id__].[Migrated Data]' role='measure' type='quantitative' />
+      <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+      <column-instance column='[Calculation_1671116996774699008]' derivation='User' name='[usr:Calculation_1671116996774699008:nk]' pivot='key' type='nominal' />
+      <column-instance column='[Calculation_1671116996781219845]' derivation='User' name='[usr:Calculation_1671116996781219845:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_1671116996787019784]' derivation='User' name='[usr:Calculation_1671116996787019784:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_1671116996795215884]' derivation='User' name='[usr:Calculation_1671116996795215884:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_1671116996850868238]' derivation='User' name='[usr:Calculation_1671116996850868238:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Color Target Cell (copy)_1671116996776239105]' derivation='User' name='[usr:Color Target Cell (copy)_1671116996776239105:nk:2]' pivot='key' type='nominal'>
+        <table-calc ordering-field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]' ordering-type='Field' />
+      </column-instance>
+      <column-instance column='[Color Target Cell (copy)_1671116996778938372]' derivation='User' name='[usr:Color Target Cell (copy)_1671116996778938372:nk]' pivot='key' type='nominal' />
+      <column-instance column='[Ref Band 60% (copy)_1671116996781395974]' derivation='User' name='[usr:Ref Band 60% (copy)_1671116996781395974:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Ref Band 80% (copy)_1671116996781498375]' derivation='User' name='[usr:Ref Band 80% (copy)_1671116996781498375:qk]' pivot='key' type='quantitative' />
+      <extract count='-1' enabled='true' object-id='Migrated Data' units='records'>
+        <connection authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/federated_012tssb0c0x4hf1f0c8p40.hyper' default-settings='yes' schema='Extract' tablename='Extract' update-time='11/29/2019 03:58:20 AM'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh increment-key='' incremental-updates='false'>
+            <refresh-event add-from-file-path='Sample - Coffee' increment-value='%null%' refresh-type='create' rows-inserted='4248' timestamp-start='2019-11-29 03:58:20.225' />
+          </refresh>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>Area Code</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Area Code]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Area Code</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>176</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Date</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Date]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Date</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>24</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Market</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Market]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Market</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Market Size</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Market Size]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Market Size</remote-alias>
+              <ordinal>3</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Product</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Product]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Product</remote-alias>
+              <ordinal>4</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>13</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Product Line</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Product Line]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Product Line</remote-alias>
+              <ordinal>5</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Product Type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Product Type]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Product Type</remote-alias>
+              <ordinal>6</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>State</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[State]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>State</remote-alias>
+              <ordinal>7</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>20</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Type]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Type</remote-alias>
+              <ordinal>8</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Budget COGS</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Budget COGS]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Budget COGS</remote-alias>
+              <ordinal>9</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>40</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Budget Margin</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Budget Margin]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Budget Margin</remote-alias>
+              <ordinal>10</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>68</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Budget Profit</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Budget Profit]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Budget Profit</remote-alias>
+              <ordinal>11</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>73</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Budget Sales</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Budget Sales]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Budget Sales</remote-alias>
+              <ordinal>12</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>83</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>COGS</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[COGS]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>COGS</remote-alias>
+              <ordinal>13</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>187</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Inventory</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Inventory]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Inventory</remote-alias>
+              <ordinal>14</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>611</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Margin</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Margin]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Margin</remote-alias>
+              <ordinal>15</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>282</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Marketing</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Marketing]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Marketing</remote-alias>
+              <ordinal>16</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>107</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Profit</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Profit]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Profit</remote-alias>
+              <ordinal>17</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>402</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Sales</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Sales]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Sales</remote-alias>
+              <ordinal>18</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>418</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Total Expenses</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Total Expenses]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Total Expenses</remote-alias>
+              <ordinal>19</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>154</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[:Measure Names]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996793077770:qk]&quot;</bucket>
+            </map>
+            <map to='#a79e9b'>
+              <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]&quot;</bucket>
+            </map>
+            <map to='#a79e9b'>
+              <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996850868238:qk]&quot;</bucket>
+            </map>
+            <map to='#c3c3c3'>
+              <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996781219845:qk]&quot;</bucket>
+            </map>
+            <map to='#d9d9d9'>
+              <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Ref Band 60\% (copy)_1671116996781395974:qk]&quot;</bucket>
+            </map>
+            <map to='#e5e5e5'>
+              <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Ref Band 80\% (copy)_1671116996781498375:qk]&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996854304786:qk]&quot;</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[usr:Color Target Cell (copy)_1671116996776239105:nk:2]' type='palette'>
+            <map to='#a79e9b'>
+              <bucket>true</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>false</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[usr:Calculation_1671116996774699008:nk]&#10;[:Measure Names]' type='palette'>
+            <map to='#76b7b2'>
+              <multibucket>
+                <bucket>true</bucket>
+                <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996854304786:qk]&quot;</bucket>
+              </multibucket>
+            </map>
+            <map to='#989ca3'>
+              <multibucket>
+                <bucket>true</bucket>
+                <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]&quot;</bucket>
+              </multibucket>
+            </map>
+            <map to='#989ca3'>
+              <multibucket>
+                <bucket>true</bucket>
+                <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996795215884:qk]&quot;</bucket>
+              </multibucket>
+            </map>
+            <map to='#989ca3'>
+              <multibucket>
+                <bucket>true</bucket>
+                <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996850868238:qk]&quot;</bucket>
+              </multibucket>
+            </map>
+            <map to='#a79e9b'>
+              <multibucket>
+                <bucket>false</bucket>
+                <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]&quot;</bucket>
+              </multibucket>
+            </map>
+            <map to='#a79e9b'>
+              <multibucket>
+                <bucket>false</bucket>
+                <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996850868238:qk]&quot;</bucket>
+              </multibucket>
+            </map>
+            <map to='#e15759'>
+              <multibucket>
+                <bucket>false</bucket>
+                <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996795215884:qk]&quot;</bucket>
+              </multibucket>
+            </map>
+            <map to='#f28e2b'>
+              <multibucket>
+                <bucket>false</bucket>
+                <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996854304786:qk]&quot;</bucket>
+              </multibucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[usr:Calculation_1671116996774699008:nk]' type='palette'>
+            <map to='#a79e9b'>
+              <bucket>true</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>false</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[usr:Color Target Cell (copy)_1671116996778938372:nk]' type='palette'>
+            <map to='#000000'>
+              <bucket>true</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>false</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column alias='$' caption='Sales Value / Percent' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Value&quot;'>
+          <calculation class='tableau' formula='&quot;Value&quot;' />
+          <aliases>
+            <alias key='&quot;Percent&quot;' value='%' />
+            <alias key='&quot;Value&quot;' value='$' />
+          </aliases>
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Migrated Data' id='Migrated Data'>
+            <properties context=''>
+              <relation connection='excel-direct.1k1qj9n1fhjjj613y1zek0bezq6l' name='Sheet1' table='[Sheet1$]' type='table'>
+                <columns gridOrigin='A1:T4249:no:A1:T4249:0' header='yes' outcome='6'>
+                  <column datatype='integer' name='Area Code' ordinal='0' />
+                  <column datatype='integer' name='Date' ordinal='1' />
+                  <column datatype='string' name='Market' ordinal='2' />
+                  <column datatype='string' name='Market Size' ordinal='3' />
+                  <column datatype='string' name='Product' ordinal='4' />
+                  <column datatype='string' name='Product Line' ordinal='5' />
+                  <column datatype='string' name='Product Type' ordinal='6' />
+                  <column datatype='string' name='State' ordinal='7' />
+                  <column datatype='string' name='Type' ordinal='8' />
+                  <column datatype='integer' name='Budget COGS' ordinal='9' />
+                  <column datatype='integer' name='Budget Margin' ordinal='10' />
+                  <column datatype='integer' name='Budget Profit' ordinal='11' />
+                  <column datatype='integer' name='Budget Sales' ordinal='12' />
+                  <column datatype='integer' name='COGS' ordinal='13' />
+                  <column datatype='integer' name='Inventory' ordinal='14' />
+                  <column datatype='integer' name='Margin' ordinal='15' />
+                  <column datatype='integer' name='Marketing' ordinal='16' />
+                  <column datatype='integer' name='Profit' ordinal='17' />
+                  <column datatype='integer' name='Sales' ordinal='18' />
+                  <column datatype='integer' name='Total Expenses' ordinal='19' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Bar Chart with Individual Target Line'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph/BarChartwithIndividualTargetLine?rev=' id='29370300' path='/workbooks/TargetPracticeThemeandVariationsonaBulletGraph' revision='' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sample - Coffee' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' />
+          </datasources>
+          <datasource-dependencies datasource='federated.012tssb0c0x4hf1f0c8p403c2w8c'>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Sales]' role='measure' type='quantitative' />
+            <column caption='Color Target Cell' datatype='boolean' name='[Calculation_1671116996774699008]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='SUM([Sales])&gt; sum([Budget Sales])' />
+            </column>
+            <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Budget Sales]' derivation='Sum' name='[sum:Budget Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1671116996774699008]' derivation='User' name='[usr:Calculation_1671116996774699008:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='display' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' scope='cols' value='false' />
+            <format attr='render-fold-reversed' value='true' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-size' scope='cols' value='2' />
+            <format attr='stroke-size' scope='rows' value='3' />
+            <format attr='stroke-color' scope='rows' value='#b4b4b4' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#ffffff' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]' />
+              <text column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' />
+            </encodings>
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' enable-instant-analytics='true' formula='average' id='refline0' label-type='none' probability='95' scope='per-cell' tooltip-type='none' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' z-order='1' />
+            <customized-label>
+              <formatted-text>
+                <run>Æ </run>
+                <run><![CDATA[<[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='left' />
+              </style-rule>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='user' />
+                <format attr='color' value='#ffffff' />
+                <format attr='font-size' value='10' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-transparency' value='193' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]</cols>
+      </table>
+      <simple-id uuid='{195C2FC9-ED6D-467B-AF22-F60E3A012E6E}' />
+    </worksheet>
+    <worksheet name='Bar Chart with Single Target Line'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph/BarChartwithSingleTargetLine?rev=' id='29370299' path='/workbooks/TargetPracticeThemeandVariationsonaBulletGraph' revision='' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sample - Coffee' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' />
+          </datasources>
+          <datasource-dependencies datasource='federated.012tssb0c0x4hf1f0c8p403c2w8c'>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Sales]' role='measure' type='quantitative' />
+            <column caption='Color Target Pane' datatype='boolean' name='[Color Target Cell (copy)_1671116996776239105]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='SUM([Sales])&gt; WINDOW_avg(sum([Budget Sales]))'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Budget Sales]' derivation='Sum' name='[sum:Budget Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Color Target Cell (copy)_1671116996776239105]' derivation='User' name='[usr:Color Target Cell (copy)_1671116996776239105:nk:2]' pivot='key' type='nominal'>
+              <table-calc ordering-field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]' ordering-type='Field' />
+            </column-instance>
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='display' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' scope='cols' value='false' />
+            <format attr='render-fold-reversed' value='true' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-size' scope='cols' value='2' />
+            <format attr='stroke-size' scope='rows' value='3' />
+            <format attr='stroke-color' scope='rows' value='#b4b4b4' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#ffffff' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+            <format attr='line-visibility' id='refline0' value='on' />
+            <format attr='line-pattern-only' id='refline0' value='solid' />
+            <format attr='stroke-size' id='refline0' value='2' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996776239105:nk:2]' />
+              <text column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' />
+            </encodings>
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' enable-instant-analytics='true' formula='average' id='refline0' label-type='none' probability='95' scope='per-pane' tooltip-type='none' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' z-order='1' />
+            <customized-label>
+              <formatted-text>
+                <run>Æ </run>
+                <run><![CDATA[<[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='left' />
+              </style-rule>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='user' />
+                <format attr='color' value='#ffffff' />
+                <format attr='font-size' value='10' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-transparency' value='193' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]</cols>
+      </table>
+      <simple-id uuid='{C4B5B720-B524-40C1-9B9E-F35B1E69937A}' />
+    </worksheet>
+    <worksheet name='Bar in Bar'>
+      <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph/BarinBar?rev=' id='29370307' path='/workbooks/TargetPracticeThemeandVariationsonaBulletGraph' revision='' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sample - Coffee' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column alias='$' caption='Sales Value / Percent' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Value&quot;'>
+              <calculation class='tableau' formula='&quot;Value&quot;' />
+              <aliases>
+                <alias key='&quot;Percent&quot;' value='%' />
+                <alias key='&quot;Value&quot;' value='$' />
+              </aliases>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.012tssb0c0x4hf1f0c8p403c2w8c'>
+            <column caption='Budget Sales Value Label %' datatype='real' default-format='p0.0%' name='[Budget Sales Value Label (copy)_1671116996941230107]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='if [Parameters].[Parameter 1] = &apos;Percent&apos; then [Calculation_1671116996787019784]&#13;&#10;else null&#13;&#10;end' />
+            </column>
+            <column caption='Budget Sales Value Label' datatype='integer' default-format='*&quot;$&quot;#,##0;(&quot;$&quot;#,##0); ' name='[Budget Sales Value or Percent (copy)_1671116996940705818]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='if [Parameters].[Parameter 1] = &apos;Value&apos; then sum([Budget Sales])&#13;&#10;else null&#13;&#10;end' />
+            </column>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Sales]' role='measure' type='quantitative' />
+            <column caption='% of Budget' datatype='real' default-format='p0%' name='[Calculation_1671116996787019784]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Sales]) / SUM([Budget Sales])' />
+            </column>
+            <column caption='Sales Value or Percent' datatype='real' name='[Calculation_1671116996939870232]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='if [Parameters].[Parameter 1] = &apos;Value&apos; then sum([Sales])&#13;&#10;else [Calculation_1671116996787019784]&#13;&#10;end' />
+            </column>
+            <column caption='Color Bullet' datatype='boolean' name='[Color Target Cell (copy)_1671116996778938372]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='SUM([Sales])&gt; sum([Budget Sales])' />
+            </column>
+            <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+            <column caption='Budget Sales Value or Percent' datatype='integer' name='[Sales Value or Percent (copy)_1671116996940365849]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='if [Parameters].[Parameter 1] = &apos;Value&apos; then sum([Budget Sales])&#13;&#10;else 1&#13;&#10;end' />
+            </column>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Budget Sales Value Label (copy)_1671116996941230107]' derivation='User' name='[usr:Budget Sales Value Label (copy)_1671116996941230107:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Budget Sales Value or Percent (copy)_1671116996940705818]' derivation='User' name='[usr:Budget Sales Value or Percent (copy)_1671116996940705818:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1671116996939870232]' derivation='User' name='[usr:Calculation_1671116996939870232:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Color Target Cell (copy)_1671116996778938372]' derivation='User' name='[usr:Color Target Cell (copy)_1671116996778938372:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Sales Value or Percent (copy)_1671116996940365849]' derivation='User' name='[usr:Sales Value or Percent (copy)_1671116996940365849:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996939870232:qk]' scope='cols' value='' />
+            <format attr='render-fold-reversed' value='true' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-size' scope='cols' value='2' />
+            <format attr='stroke-size' scope='rows' value='3' />
+            <format attr='stroke-color' scope='rows' value='#b4b4b4' />
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='display' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996939870232:qk]' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Budget Sales Value Label (copy)_1671116996941230107:qk]' value='p0.0%' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Budget Sales Value or Percent (copy)_1671116996940705818:qk]' value='C1033%' />
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Budget Sales Value Label (copy)_1671116996941230107:qk]' value='e0.0e+00' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#ffffff' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='refband'>
+            <format attr='reverse-palette' id='refline1' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='stroke-size' scope='rows' value='5' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-color' scope='rows' value='#ffffff' />
+            <format attr='div-level' scope='rows' value='1' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]' />
+              <text column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Budget Sales Value or Percent (copy)_1671116996940705818:qk]' />
+              <text column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Budget Sales Value Label (copy)_1671116996941230107:qk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Sales Value or Percent (copy)_1671116996940365849:qk]' />
+            </encodings>
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996939870232:qk]' enable-instant-analytics='false' fill-above='false' fill-below='true' formula='min' id='refline1' label-type='none' percentage-bands='true' scope='per-cell' symmetric='false' tooltip-type='none' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Sales Value or Percent (copy)_1671116996940365849:qk]' z-order='1'>
+              <reference-line-value percentage='100' />
+            </reference-line>
+            <customized-label>
+              <formatted-text>
+                <run> &lt;</run>
+                <run>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Budget Sales Value or Percent (copy)_1671116996940705818:qk]</run>
+                <run>&gt;&lt;</run>
+                <run>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Budget Sales Value Label (copy)_1671116996941230107:qk]</run>
+                <run>&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='left' />
+              </style-rule>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='user' />
+                <format attr='color' value='#ffffff' />
+                <format attr='font-size' value='10' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='size' value='0.73563534021377563' />
+                <format attr='mark-transparency' value='193' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996939870232:qk]</cols>
+      </table>
+      <simple-id uuid='{195346A1-192D-4E52-B7F4-DE272CB53E74}' />
+    </worksheet>
+    <worksheet name='Bullet Graph'>
+      <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph/BulletGraph?rev=' id='29370296' path='/workbooks/TargetPracticeThemeandVariationsonaBulletGraph' revision='' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sample - Coffee' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' />
+          </datasources>
+          <datasource-dependencies datasource='federated.012tssb0c0x4hf1f0c8p403c2w8c'>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Sales]' role='measure' type='quantitative' />
+            <column caption='Color Bullet' datatype='boolean' name='[Color Target Cell (copy)_1671116996778938372]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='SUM([Sales])&gt; sum([Budget Sales])' />
+            </column>
+            <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Budget Sales]' derivation='Sum' name='[sum:Budget Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Color Target Cell (copy)_1671116996778938372]' derivation='User' name='[usr:Color Target Cell (copy)_1671116996778938372:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='display' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' scope='cols' value='false' />
+            <format attr='render-fold-reversed' value='true' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-size' scope='cols' value='2' />
+            <format attr='stroke-size' scope='rows' value='3' />
+            <format attr='stroke-color' scope='rows' value='#b4b4b4' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#ffffff' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='refband'>
+            <format attr='reverse-palette' id='refline1' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='stroke-size' scope='rows' value='5' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-color' scope='rows' value='#ffffff' />
+            <format attr='div-level' scope='rows' value='1' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]' />
+              <text column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' />
+            </encodings>
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' enable-instant-analytics='true' formula='average' id='refline0' label-type='none' probability='95' scope='per-cell' tooltip-type='none' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' z-order='1' />
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' enable-instant-analytics='false' fill-above='true' fill-below='true' formula='min' id='refline1' label-type='none' percentage-bands='true' scope='per-cell' symmetric='false' tooltip-type='none' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' z-order='2'>
+              <reference-line-value percentage='60' />
+              <reference-line-value percentage='80' />
+            </reference-line>
+            <customized-label>
+              <formatted-text>
+                <run>Æ </run>
+                <run><![CDATA[<[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='left' />
+              </style-rule>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='user' />
+                <format attr='color' value='#ffffff' />
+                <format attr='font-size' value='10' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='size' value='0.73563534021377563' />
+                <format attr='mark-transparency' value='193' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]</cols>
+      </table>
+      <simple-id uuid='{AC94518A-F60D-40B6-9D30-CC83A357DAC7}' />
+    </worksheet>
+    <worksheet name='Bullet Graph Classic'>
+      <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph/BulletGraphClassic?rev=' id='29370297' path='/workbooks/TargetPracticeThemeandVariationsonaBulletGraph' revision='' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sample - Coffee' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' />
+          </datasources>
+          <datasource-dependencies datasource='federated.012tssb0c0x4hf1f0c8p403c2w8c'>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Sales]' role='measure' type='quantitative' />
+            <column caption='Ref Band 60%' datatype='real' name='[Calculation_1671116996781219845]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Budget Sales]) * .6' />
+            </column>
+            <column caption='Color Bullet' datatype='boolean' name='[Color Target Cell (copy)_1671116996778938372]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='SUM([Sales])&gt; sum([Budget Sales])' />
+            </column>
+            <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+            <column caption='Ref Band 80%' datatype='real' name='[Ref Band 60% (copy)_1671116996781395974]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='(SUM([Budget Sales]) * .8) - (SUM([Budget Sales]) * .6)' />
+            </column>
+            <column caption='Ref Band 100%' datatype='real' name='[Ref Band 80% (copy)_1671116996781498375]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Budget Sales]) - (SUM([Budget Sales]) * .8)' />
+            </column>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Budget Sales]' derivation='Sum' name='[sum:Budget Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1671116996781219845]' derivation='User' name='[usr:Calculation_1671116996781219845:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Color Target Cell (copy)_1671116996778938372]' derivation='User' name='[usr:Color Target Cell (copy)_1671116996778938372:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Ref Band 60% (copy)_1671116996781395974]' derivation='User' name='[usr:Ref Band 60% (copy)_1671116996781395974:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Ref Band 80% (copy)_1671116996781498375]' derivation='User' name='[usr:Ref Band 80% (copy)_1671116996781498375:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Ref Band 80\% (copy)_1671116996781498375:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Ref Band 60\% (copy)_1671116996781395974:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996781219845:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Ref Band 80\% (copy)_1671116996781498375:qk]&quot;</bucket>
+              <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Ref Band 60\% (copy)_1671116996781395974:qk]&quot;</bucket>
+              <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996781219845:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='display' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' scope='cols' value='false' />
+            <format attr='render-fold-reversed' value='true' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-size' scope='cols' value='2' />
+            <format attr='stroke-size' scope='rows' value='3' />
+            <format attr='stroke-color' scope='rows' value='#b4b4b4' />
+            <format attr='line-visibility' scope='cols' value='off' />
+            <encoding attr='space' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[Multiple Values]' field-type='quantitative' fold='true' scope='cols' synchronized='true' type='space' />
+            <format attr='display' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[Multiple Values]' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='size' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]' field-type='nominal' max-size='1' min-size='0.70364' type='catsize' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#ffffff' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='refband'>
+            <format attr='reverse-palette' id='refline1' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='stroke-size' scope='rows' value='5' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-color' scope='rows' value='#ffffff' />
+            <format attr='div-level' scope='rows' value='1' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]' />
+            </encodings>
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' enable-instant-analytics='true' formula='average' id='refline0' label-type='none' probability='95' scope='per-cell' tooltip-type='none' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' z-order='1' />
+            <customized-label>
+              <formatted-text>
+                <run> &lt;</run>
+                <run>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]</run>
+                <run>&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='left' />
+              </style-rule>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='user' />
+                <format attr='color' value='#ffffff' />
+                <format attr='font-size' value='10' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='size' value='0.73563534021377563' />
+                <format attr='mark-transparency' value='193' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]' />
+              <text column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run>Æ </run>
+                <run><![CDATA[<[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='left' />
+              </style-rule>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='user' />
+                <format attr='color' value='#ffffff' />
+                <format attr='font-size' value='10' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='size' value='0.5487293004989624' />
+                <format attr='mark-transparency' value='193' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[Multiple Values]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]' />
+              <size column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]' />
+            </encodings>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='left' />
+              </style-rule>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='user' />
+                <format attr='color' value='#ffffff' />
+                <format attr='font-size' value='10' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='size' value='1.4282872676849365' />
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-transparency' value='255' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>([federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk] + [federated.012tssb0c0x4hf1f0c8p403c2w8c].[Multiple Values])</cols>
+      </table>
+      <simple-id uuid='{88409B4F-148A-46DC-A2E8-88643331912E}' />
+    </worksheet>
+    <worksheet name='Diverging Bar Chart % Difference'>
+      <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph/DivergingBarChartDifference?rev=' id='29370304' path='/workbooks/TargetPracticeThemeandVariationsonaBulletGraph' revision='' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sample - Coffee' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' />
+          </datasources>
+          <datasource-dependencies datasource='federated.012tssb0c0x4hf1f0c8p403c2w8c'>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Sales]' role='measure' type='quantitative' />
+            <column caption='Color Target Cell' datatype='boolean' name='[Calculation_1671116996774699008]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='SUM([Sales])&gt; sum([Budget Sales])' />
+            </column>
+            <column caption='% of Budget' datatype='real' default-format='p0%' name='[Calculation_1671116996787019784]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Sales]) / SUM([Budget Sales])' />
+            </column>
+            <column caption='% Difference from Budget' datatype='real' default-format='p0.0%' name='[Calculation_1671116996850868238]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_1671116996787019784] -  1' />
+            </column>
+            <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1671116996774699008]' derivation='User' name='[usr:Calculation_1671116996774699008:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1671116996787019784]' derivation='User' name='[usr:Calculation_1671116996787019784:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1671116996850868238]' derivation='User' name='[usr:Calculation_1671116996850868238:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]' direction='ASC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' shelf='rows' />
+          </shelf-sorts>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='display' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996850868238:qk]' scope='cols' value='false' />
+            <format attr='stroke-size' scope='rows' value='0' />
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='stroke-color' scope='cols' value='#000000' />
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' value='*0%;; ' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+          </style-rule>
+          <style-rule element='refband'>
+            <format attr='reverse-palette' id='refline1' value='false' />
+            <format attr='line-pattern-only' id='refline1' value='solid' />
+            <format attr='stroke-size' id='refline1' value='0' />
+            <format attr='line-visibility' id='refline1' value='off' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='stroke-color' scope='rows' value='#898989' />
+            <format attr='stroke-size' scope='rows' value='0' />
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='line-visibility' scope='cols' value='on' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='stroke-size' scope='cols' value='3' />
+            <format attr='stroke-color' scope='cols' value='#b4b4b4' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='stroke-color' scope='rows' value='#ffffff' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='stroke-color' scope='cols' value='#ffffff' />
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='div-level' scope='rows' value='1' />
+            <format attr='stroke-size' scope='rows' value='2' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]' />
+              <text column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996850868238:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='match' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996850868238:qk]</cols>
+      </table>
+      <simple-id uuid='{BC125A99-636A-44A1-8995-48A687CF4830}' />
+    </worksheet>
+    <worksheet name='Dot Plot with Performance Bands ($)'>
+      <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph/DotPlotwithPerformanceBands?rev=' id='29370302' path='/workbooks/TargetPracticeThemeandVariationsonaBulletGraph' revision='' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sample - Coffee' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' />
+          </datasources>
+          <datasource-dependencies datasource='federated.012tssb0c0x4hf1f0c8p403c2w8c'>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Sales]' role='measure' type='quantitative' />
+            <column caption='Color Bullet' datatype='boolean' name='[Color Target Cell (copy)_1671116996778938372]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='SUM([Sales])&gt; sum([Budget Sales])' />
+            </column>
+            <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Budget Sales]' derivation='Sum' name='[sum:Budget Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Color Target Cell (copy)_1671116996778938372]' derivation='User' name='[usr:Color Target Cell (copy)_1671116996778938372:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='display' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' scope='cols' value='true' />
+            <format attr='title' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' scope='cols' value='' />
+            <format attr='render-fold-reversed' value='true' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-size' scope='cols' value='2' />
+            <format attr='stroke-size' scope='rows' value='3' />
+            <format attr='stroke-color' scope='rows' value='#b4b4b4' />
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='tick-color' scope='cols' value='#555555' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' value='c&quot;$&quot;#,##0,K;(&quot;$&quot;#,##0,K)' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' value='*&quot;$&quot;#,##0,K;(&quot;$&quot;#,##0,K); ' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#ffffff' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='refband'>
+            <format attr='reverse-palette' id='refline1' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='stroke-size' scope='rows' value='5' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-color' scope='rows' value='#ffffff' />
+            <format attr='div-level' scope='rows' value='1' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]' />
+              <text column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' />
+            </encodings>
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' enable-instant-analytics='true' formula='average' id='refline0' label-type='none' probability='95' scope='per-cell' tooltip-type='none' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' z-order='1' />
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' enable-instant-analytics='false' fill-above='true' fill-below='true' formula='min' id='refline1' label-type='none' percentage-bands='true' scope='per-cell' symmetric='false' tooltip-type='none' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' z-order='2'>
+              <reference-line-value percentage='60' />
+              <reference-line-value percentage='80' />
+            </reference-line>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#000000'> &lt;</run>
+                <run fontcolor='#000000'>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]</run>
+                <run fontcolor='#000000'>&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='center' />
+                <format attr='vertical-align' value='top' />
+              </style-rule>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='user' />
+                <format attr='color' value='#ffffff' />
+                <format attr='font-size' value='10' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='size' value='1.087458610534668' />
+                <format attr='mark-transparency' value='193' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]</cols>
+      </table>
+      <simple-id uuid='{1EF27ECA-A5E5-43FF-8952-E965D8FBEB1D}' />
+    </worksheet>
+    <worksheet name='Dot Plot with Performance Bands (%)'>
+      <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph/DotPlotwithPerformanceBands_1?rev=' id='29370303' path='/workbooks/TargetPracticeThemeandVariationsonaBulletGraph' revision='' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sample - Coffee' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' />
+          </datasources>
+          <datasource-dependencies datasource='federated.012tssb0c0x4hf1f0c8p403c2w8c'>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Sales]' role='measure' type='quantitative' />
+            <column caption='% of Budget' datatype='real' default-format='p0%' name='[Calculation_1671116996787019784]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Sales]) / SUM([Budget Sales])' />
+            </column>
+            <column caption='Color Bullet' datatype='boolean' name='[Color Target Cell (copy)_1671116996778938372]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='SUM([Sales])&gt; sum([Budget Sales])' />
+            </column>
+            <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1671116996787019784]' derivation='User' name='[usr:Calculation_1671116996787019784:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Color Target Cell (copy)_1671116996778938372]' derivation='User' name='[usr:Color Target Cell (copy)_1671116996778938372:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]' direction='ASC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' shelf='rows' />
+          </shelf-sorts>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' scope='cols' value='' />
+            <format attr='height' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' value='20' />
+            <format attr='tick-color' scope='cols' value='#666666' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' value='*0%;; ' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+          </style-rule>
+          <style-rule element='refband'>
+            <format attr='reverse-palette' id='refline1' value='false' />
+            <format attr='line-pattern-only' id='refline1' value='solid' />
+            <format attr='stroke-size' id='refline1' value='0' />
+            <format attr='line-visibility' id='refline1' value='off' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='stroke-color' scope='rows' value='#ffffff' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='stroke-color' scope='cols' value='#ffffff' />
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='div-level' scope='rows' value='1' />
+            <format attr='stroke-size' scope='rows' value='2' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]' />
+            </encodings>
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' enable-instant-analytics='true' formula='constant' id='refline0' label-type='none' scope='per-table' value='1.0' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' z-order='1' />
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' enable-instant-analytics='true' fill-above='true' fill-below='true' formula='constant' id='refline1' label-type='none' percentage-bands='true' scope='per-pane' symmetric='false' value='1.0' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' z-order='2'>
+              <reference-line-value percentage='60' />
+              <reference-line-value percentage='80' />
+            </reference-line>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]</cols>
+      </table>
+      <simple-id uuid='{6CAC243E-521E-4F5A-AD2C-836448A8D9A4}' />
+    </worksheet>
+    <worksheet name='Dot Plot with Target Line  '>
+      <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph/DotPlotwithTargetLine?rev=' id='29370305' path='/workbooks/TargetPracticeThemeandVariationsonaBulletGraph' revision='' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sample - Coffee' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' />
+          </datasources>
+          <datasource-dependencies datasource='federated.012tssb0c0x4hf1f0c8p403c2w8c'>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Sales]' role='measure' type='quantitative' />
+            <column caption='Color Target Cell' datatype='boolean' name='[Calculation_1671116996774699008]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='SUM([Sales])&gt; sum([Budget Sales])' />
+            </column>
+            <column caption='% of Budget' datatype='real' default-format='p0%' name='[Calculation_1671116996787019784]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Sales]) / SUM([Budget Sales])' />
+            </column>
+            <column caption='avg(0)' datatype='real' name='[Calculation_1671116996859736084]' role='measure' type='quantitative' user:unnamed='Dot Plot with Target Line  '>
+              <calculation class='tableau' formula='avg(0)' />
+            </column>
+            <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1671116996774699008]' derivation='User' name='[usr:Calculation_1671116996774699008:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1671116996787019784]' derivation='User' name='[usr:Calculation_1671116996787019784:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1671116996859736084]' derivation='User' name='[usr:Calculation_1671116996859736084:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' field-type='quantitative' major-origin='0.59999999999999998' major-spacing='0.40000000000000002' max='1.575' min='0.59999999999999998' range-type='fixed' scope='cols' type='space' />
+            <format attr='title' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' scope='cols' value='' />
+            <format attr='height' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' value='28' />
+            <format attr='display' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996859736084:qk]' scope='rows' value='false' />
+            <format attr='render-fold-reversed' value='true' />
+            <format attr='tick-color' scope='cols' value='#555555' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='border-width' data-class='total' scope='cols' value='0' />
+            <format attr='border-style' data-class='total' scope='cols' value='none' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' value='*0%;; ' />
+            <format attr='text-align' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]' value='right' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+            <format attr='line-visibility' id='refline0' value='on' />
+            <format attr='line-pattern-only' id='refline0' value='dashed' />
+            <format attr='stroke-color' id='refline1' value='#b4b4b44b' />
+            <format attr='fill-above' id='refline1' value='#00000000' />
+            <format attr='fill-below' id='refline1' value='#00000000' />
+            <format attr='stroke-size' id='refline1' value='0' />
+            <format attr='line-visibility' id='refline1' value='off' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='stroke-color' scope='rows' value='#b4b4b4' />
+            <format attr='stroke-color' scope='cols' value='#b4b4b4' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='dotted' />
+            <format attr='stroke-size' scope='rows' value='1' />
+            <format attr='stroke-size' scope='cols' value='1' />
+            <format attr='line-visibility' scope='cols' value='on' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='div-level' scope='cols' value='0' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-size' scope='rows' value='0' />
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='stroke-size' scope='cols' value='1' />
+            <format attr='line-visibility' scope='cols' value='on' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+          </style-rule>
+          <style-rule element='header-div'>
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='stroke-size' scope='rows' value='0' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]' />
+              <text column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' />
+            </encodings>
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' enable-instant-analytics='true' formula='constant' id='refline0' label-type='none' scope='per-table' value='1.0' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' z-order='1' />
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' enable-instant-analytics='true' formula='constant' id='refline1' label-type='none' scope='per-table' tooltip-type='none' value='1.5' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' z-order='2' />
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='center' />
+                <format attr='vertical-align' value='top' />
+              </style-rule>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='match' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='size' value='1.3293370008468628' />
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk] * [federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996859736084:qk])</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]</cols>
+        <mark-labels>
+          <mark-label id='2'>
+            <tuple-reference>
+              <tuple-descriptor>
+                <pane-descriptor>
+                  <x-fields>
+                    <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]</field>
+                  </x-fields>
+                  <y-fields>
+                    <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+                    <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996859736084:qk]</field>
+                  </y-fields>
+                </pane-descriptor>
+                <columns>
+                  <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+                  <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]</field>
+                  <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]</field>
+                  <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996859736084:qk]</field>
+                </columns>
+              </tuple-descriptor>
+              <tuple>
+                <value>&quot;Espresso&quot;</value>
+                <value>true</value>
+                <value>1.0445756042720629</value>
+                <value>0.0</value>
+              </tuple>
+            </tuple-reference>
+            <label-position x='10' y='9' />
+          </mark-label>
+          <mark-label id='3'>
+            <tuple-reference>
+              <tuple-descriptor>
+                <pane-descriptor>
+                  <x-fields>
+                    <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]</field>
+                  </x-fields>
+                  <y-fields>
+                    <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+                    <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996859736084:qk]</field>
+                  </y-fields>
+                </pane-descriptor>
+                <columns>
+                  <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+                  <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]</field>
+                  <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]</field>
+                  <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996859736084:qk]</field>
+                </columns>
+              </tuple-descriptor>
+              <tuple>
+                <value>&quot;Coffee&quot;</value>
+                <value>false</value>
+                <value>0.94842096054588398</value>
+                <value>0.0</value>
+              </tuple>
+            </tuple-reference>
+            <label-position x='-1' y='8' />
+          </mark-label>
+        </mark-labels>
+      </table>
+      <simple-id uuid='{8F5B8473-8A94-4075-9338-DF4D486EBAAD}' />
+    </worksheet>
+    <worksheet name='Dual Axis Bullet Graph'>
+      <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph/DualAxisBulletGraph?rev=' id='29370298' path='/workbooks/TargetPracticeThemeandVariationsonaBulletGraph' revision='' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sample - Coffee' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' />
+          </datasources>
+          <datasource-dependencies datasource='federated.012tssb0c0x4hf1f0c8p403c2w8c'>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Sales]' role='measure' type='quantitative' />
+            <column caption='% of Budget' datatype='real' default-format='p0%' name='[Calculation_1671116996787019784]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Sales]) / SUM([Budget Sales])' />
+            </column>
+            <column caption='Color Bullet' datatype='boolean' name='[Color Target Cell (copy)_1671116996778938372]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='SUM([Sales])&gt; sum([Budget Sales])' />
+            </column>
+            <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Budget Sales]' derivation='Sum' name='[sum:Budget Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1671116996787019784]' derivation='User' name='[usr:Calculation_1671116996787019784:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Color Target Cell (copy)_1671116996778938372]' derivation='User' name='[usr:Color Target Cell (copy)_1671116996778938372:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]'>
+            <groupfilter function='member' level='[none:Product Type:nk]' member='&quot;Coffee&quot;' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='display' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' scope='cols' value='true' />
+            <encoding attr='space' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' field-type='quantitative' fold='true' min='0.0' range-type='fixedminindependentmax' scope='cols' type='space' />
+            <format attr='title' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' scope='cols' value='' />
+            <format attr='title' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' scope='cols' value='' />
+            <format attr='height' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' value='83' />
+            <format attr='height' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' value='83' />
+            <format attr='render-fold-reversed' value='true' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-size' scope='cols' value='2' />
+            <format attr='stroke-size' scope='rows' value='3' />
+            <format attr='stroke-color' scope='rows' value='#b4b4b4' />
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='tick-color' value='#666666' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' value='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' />
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' value='p0%' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]' value='74' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' value='*&quot;$&quot;#,##0,K;(&quot;$&quot;#,##0,K); ' />
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' value='p0%' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#ffffff' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline4' value='#00000000' />
+            <format attr='fill-below' id='refline4' value='#00000000' />
+            <format attr='stroke-size' id='refline4' value='0' />
+            <format attr='line-visibility' id='refline4' value='off' />
+          </style-rule>
+          <style-rule element='refband'>
+            <format attr='reverse-palette' id='refline1' value='false' />
+            <format attr='reverse-palette' id='refline3' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='stroke-size' scope='rows' value='5' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-color' scope='rows' value='#ffffff' />
+            <format attr='div-level' scope='rows' value='1' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]' value='Product Type' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <text column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' />
+            </encodings>
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' enable-instant-analytics='true' formula='average' id='refline2' label-type='none' probability='95' scope='per-cell' tooltip-type='none' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' z-order='1' />
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' enable-instant-analytics='false' fill-above='true' fill-below='true' formula='min' id='refline3' label-type='none' percentage-bands='true' scope='per-cell' symmetric='false' tooltip-type='none' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' z-order='2'>
+              <reference-line-value percentage='60' />
+              <reference-line-value percentage='80' />
+            </reference-line>
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' enable-instant-analytics='true' formula='constant' id='refline4' label-type='none' scope='per-table' tooltip-type='none' value='1.0' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]' z-order='3' />
+            <customized-label>
+              <formatted-text>
+                <run>Æ </run>
+                <run><![CDATA[<[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='left' />
+              </style-rule>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='user' />
+                <format attr='color' value='#ffffff' />
+                <format attr='font-size' value='10' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='size' value='0.73563534021377563' />
+                <format attr='mark-transparency' value='193' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]' />
+              <text column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run>Æ </run>
+                <run><![CDATA[<[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='left' />
+              </style-rule>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='user' />
+                <format attr='color' value='#ffffff' />
+                <format attr='font-size' value='10' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='size' value='0.73563534021377563' />
+                <format attr='mark-transparency' value='193' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='3' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <text column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run>Æ </run>
+                <run><![CDATA[<[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='left' />
+              </style-rule>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='user' />
+                <format attr='color' value='#ffffff' />
+                <format attr='font-size' value='10' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='size' value='0.73563534021377563' />
+                <format attr='mark-transparency' value='0' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>([federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk] + [federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk])</cols>
+      </table>
+      <simple-id uuid='{C0405AD0-FF33-46BA-9985-9870E18ACE97}' />
+    </worksheet>
+    <worksheet name='Pace Chart'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>&lt;Sheet Name&gt;        </run>
+            <run fontsize='12'> - - - Pace     </run>
+            <run fontcolor='#000000' fontsize='12'>― Target</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph/PaceChart?rev=' id='29370306' path='/workbooks/TargetPracticeThemeandVariationsonaBulletGraph' revision='' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sample - Coffee' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' />
+          </datasources>
+          <datasource-dependencies datasource='federated.012tssb0c0x4hf1f0c8p403c2w8c'>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Sales]' role='measure' type='quantitative' />
+            <column caption='Color Target Cell' datatype='boolean' name='[Calculation_1671116996774699008]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='SUM([Sales])&gt; sum([Budget Sales])' />
+            </column>
+            <column caption='Pace Actuals' datatype='real' name='[Calculation_1671116996928188437]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='Case [Product Type]&#13;&#10;when &apos;Coffee&apos; then [Sales] * .25&#13;&#10;when &apos;Espresso&apos; then [Sales] * .23&#13;&#10;when &apos;Herbal Tea&apos; then [Sales] * .27&#13;&#10;when &apos;Tea&apos; then [Sales] * .24&#13;&#10;END' />
+            </column>
+            <column caption='Pace Budget' datatype='real' name='[Pace Actuals (copy)_1671116996928774166]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='Case [Product Type]&#13;&#10;when &apos;Coffee&apos; then [Budget Sales] * .27&#13;&#10;when &apos;Espresso&apos; then [Budget Sales] * .21&#13;&#10;when &apos;Herbal Tea&apos; then [Budget Sales] * .25&#13;&#10;when &apos;Tea&apos; then [Budget Sales] * .25&#13;&#10;END' />
+            </column>
+            <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Budget Sales]' derivation='Sum' name='[sum:Budget Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1671116996928188437]' derivation='Sum' name='[sum:Calculation_1671116996928188437:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Pace Actuals (copy)_1671116996928774166]' derivation='Sum' name='[sum:Pace Actuals (copy)_1671116996928774166:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1671116996774699008]' derivation='User' name='[usr:Calculation_1671116996774699008:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Calculation_1671116996928188437:qk]' scope='cols' value='' />
+            <format attr='render-fold-reversed' value='true' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-size' scope='cols' value='2' />
+            <format attr='stroke-size' scope='rows' value='3' />
+            <format attr='stroke-color' scope='rows' value='#b4b4b4' />
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='tick-color' scope='cols' value='#555555' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Calculation_1671116996928188437:qk]' value='*&quot;$&quot;#,##0,K;(&quot;$&quot;#,##0,K); ' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#ffffff' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline1' value='#00000000' />
+            <format attr='fill-below' id='refline1' value='#00000000' />
+            <format attr='line-visibility' id='refline1' value='on' />
+            <format attr='line-pattern-only' id='refline1' value='dashed' />
+            <format attr='background-color' id='refline1' value='#ffffff00' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' />
+              <lod column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Pace Actuals (copy)_1671116996928774166:qk]' />
+            </encodings>
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Calculation_1671116996928188437:qk]' enable-instant-analytics='true' formula='average' id='refline0' label-type='none' probability='95' scope='per-cell' tooltip-type='none' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]' z-order='1' />
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Calculation_1671116996928188437:qk]' enable-instant-analytics='false' formula='average' id='refline1' label-type='none' probability='95' scope='per-cell' tooltip-type='none' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Pace Actuals (copy)_1671116996928774166:qk]' z-order='2' />
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='left' />
+              </style-rule>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='user' />
+                <format attr='color' value='#ffffff' />
+                <format attr='font-size' value='10' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-transparency' value='193' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Calculation_1671116996928188437:qk]</cols>
+      </table>
+      <simple-id uuid='{371BD0B6-0931-4C74-935B-D54DE7C1EBFA}' />
+    </worksheet>
+    <worksheet name='Thin Progress Bar with Target Line'>
+      <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph/ThinProgressBarwithTargetLine?rev=' id='29370301' path='/workbooks/TargetPracticeThemeandVariationsonaBulletGraph' revision='' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sample - Coffee' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' />
+          </datasources>
+          <datasource-dependencies datasource='federated.012tssb0c0x4hf1f0c8p403c2w8c'>
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Budget Sales]' role='measure' type='quantitative' />
+            <column caption='Color Target Cell' datatype='boolean' name='[Calculation_1671116996774699008]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='SUM([Sales])&gt; sum([Budget Sales])' />
+            </column>
+            <column caption='% of Budget' datatype='real' default-format='p0%' name='[Calculation_1671116996787019784]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Sales]) / SUM([Budget Sales])' />
+            </column>
+            <column caption='TargetMissed' datatype='real' name='[Calculation_1671116996795215884]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='if [Calculation_1671116996787019784] &lt; 1&#13;&#10;then 1 - [Calculation_1671116996787019784]&#13;&#10;end' />
+            </column>
+            <column caption='% of Budget Indicator' datatype='string' name='[Calculation_1671116996933050391]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='if [Calculation_1671116996787019784] &lt; 1&#13;&#10;then &apos;⬤&apos;&#13;&#10;else &apos;&apos;&#13;&#10;END' />
+            </column>
+            <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1671116996774699008]' derivation='User' name='[usr:Calculation_1671116996774699008:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1671116996787019784]' derivation='User' name='[usr:Calculation_1671116996787019784:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_1671116996787019784]' derivation='User' name='[usr:Calculation_1671116996787019784:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1671116996795215884]' derivation='User' name='[usr:Calculation_1671116996795215884:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1671116996933050391]' derivation='User' name='[usr:Calculation_1671116996933050391:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996795215884:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996795215884:qk]&quot;</bucket>
+              <bucket>&quot;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[Multiple Values]' scope='cols' value='' />
+            <format attr='display' class='0' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[Multiple Values]' scope='cols' value='false' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='on' />
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-size' scope='rows' value='3' />
+            <format attr='stroke-color' scope='rows' value='#b4b4b4' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996933050391:nk]' value='28' />
+            <format attr='width' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:ok]' value='56' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:ok]' value='p0.0%' />
+            <format attr='text-format' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[Multiple Values]' value='p0%' />
+            <format attr='text-align' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]' value='right' />
+            <format attr='text-align' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:ok]' value='center' />
+            <format attr='text-align' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996933050391:nk]' value='center' />
+            <format attr='font-weight' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996933050391:nk]' value='bold' />
+            <format attr='color' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996933050391:nk]' value='#e15759' />
+            <format attr='vertical-align' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996933050391:nk]' value='center' />
+            <format attr='font-family' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996933050391:nk]' value='Tableau Book' />
+            <format attr='font-size' field='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996933050391:nk]' value='12' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='show-null-value-warning' value='false' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+            <format attr='line-visibility' id='refline0' value='on' />
+            <format attr='line-pattern-only' id='refline0' value='dotted' />
+            <format attr='fill-above' id='refline1' value='#00000000' />
+            <format attr='fill-below' id='refline1' value='#00000000' />
+            <format attr='text-format' id='refline1' value='p0%' />
+            <format attr='vertical-align' id='refline1' value='top' />
+            <format attr='line-visibility' id='refline1' value='on' />
+            <format attr='line-pattern-only' id='refline1' value='solid' />
+            <format attr='stroke-size' id='refline1' value='2' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' scope='cols' value='on' />
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='stroke-color' scope='cols' value='#898989' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='stroke-size' scope='rows' value='0' />
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='on' />
+            </view>
+            <mark class='Bar' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]' />
+              <color column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]' />
+            </encodings>
+            <reference-line axis-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[Multiple Values]' enable-instant-analytics='true' formula='constant' id='refline1' label-type='automatic' scope='per-table' value='1.0' value-column='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[Multiple Values]' z-order='1' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='0.20790055394172668' />
+                <format attr='mark-transparency' value='193' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk] / ([federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:ok] / [federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996933050391:nk]))</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[Multiple Values]</cols>
+      </table>
+      <simple-id uuid='{85356F78-630B-4954-A843-7125F9A28C08}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Target Practice'>
+      <repository-location derived-from='http://localhost:9100/workbooks/TargetPracticeThemeandVariationsonaBulletGraph/TargetPractice?rev=' id='29370295' path='/workbooks/TargetPracticeThemeandVariationsonaBulletGraph' revision='' />
+      <style>
+        <style-rule element='table'>
+          <format attr='background-color' value='#ffffff' />
+        </style-rule>
+        <style-rule element='parameter-ctrl'>
+          <format attr='font-weight' value='bold' />
+          <format attr='border-style' value='none' />
+          <format attr='background-color' value='#00000000' />
+          <format attr='color' value='#555555' />
+        </style-rule>
+        <style-rule element='parameter-ctrl-title'>
+          <format attr='text-align' value='left' />
+          <format attr='color' value='#333333' />
+        </style-rule>
+      </style>
+      <size maxheight='1300' maxwidth='1200' minheight='1300' minwidth='1200' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+        <datasource caption='Sample - Coffee' name='federated.012tssb0c0x4hf1f0c8p403c2w8c' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column alias='$' caption='Sales Value / Percent' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Value&quot;'>
+          <calculation class='tableau' formula='&quot;Value&quot;' />
+          <aliases>
+            <alias key='&quot;Percent&quot;' value='%' />
+            <alias key='&quot;Value&quot;' value='$' />
+          </aliases>
+          <members>
+            <member alias='$' value='&quot;Value&quot;' />
+            <member alias='%' value='&quot;Percent&quot;' />
+          </members>
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.012tssb0c0x4hf1f0c8p403c2w8c'>
+        <column datatype='string' name='[Product Type]' role='dimension' type='nominal' />
+        <column-instance column='[Product Type]' derivation='None' name='[none:Product Type:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='2' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98770' id='107' param='horz' type-v2='layout-flow' w='98666' x='667' y='615'>
+            <zone h='98770' id='47' type-v2='layout-basic' w='98666' x='667' y='615'>
+              <zone h='90324' id='43' param='horz' type-v2='layout-flow' w='98666' x='667' y='9061'>
+                <zone h='90324' id='44' layout-strategy-id='distribute-evenly' param='vert' type-v2='layout-flow' w='98666' x='667' y='9061'>
+                  <zone fixed-size='320' h='22615' id='16' is-fixed='true' layout-strategy-id='distribute-evenly' param='horz' type-v2='layout-flow' w='98666' x='667' y='9077'>
+                    <zone h='22615' id='23' name='Bullet Graph' w='32916' x='667' y='9077'>
+                      <layout-cache cell-count-h='4' minwidth='184' non-cell-size-h='43' type-h='cell' type-w='scalable' />
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                        <format attr='padding' value='10' />
+                      </zone-style>
+                    </zone>
+                    <zone h='22615' id='75' name='Bullet Graph Classic' w='32917' x='33583' y='9077'>
+                      <layout-cache minwidth='184' type-h='fixed' type-w='scalable' />
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                        <format attr='padding' value='10' />
+                      </zone-style>
+                    </zone>
+                    <zone h='22615' id='81' name='Dual Axis Bullet Graph' w='32833' x='66500' y='9077'>
+                      <layout-cache minwidth='178' type-h='fixed' type-w='scalable' />
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                        <format attr='padding' value='10' />
+                      </zone-style>
+                    </zone>
+                  </zone>
+                  <zone fixed-size='524' h='22616' id='15' is-fixed='true' layout-strategy-id='distribute-evenly' param='horz' type-v2='layout-flow' w='98666' x='667' y='31692'>
+                    <zone h='22616' id='66' name='Bar Chart with Single Target Line' w='32916' x='667' y='31692'>
+                      <layout-cache minwidth='180' type-h='fixed' type-w='scalable' />
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                        <format attr='padding' value='10' />
+                      </zone-style>
+                    </zone>
+                    <zone h='22616' id='72' name='Bar Chart with Individual Target Line' w='32917' x='33583' y='31692'>
+                      <layout-cache minwidth='180' type-h='fixed' type-w='scalable' />
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                        <format attr='padding' value='10' />
+                      </zone-style>
+                    </zone>
+                    <zone h='22616' id='85' name='Thin Progress Bar with Target Line' w='32833' x='66500' y='31692'>
+                      <layout-cache minwidth='264' type-h='fixed' type-w='scalable' />
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                        <format attr='padding' value='10' />
+                      </zone-style>
+                    </zone>
+                  </zone>
+                  <zone h='22538' id='34' layout-strategy-id='distribute-evenly' param='horz' type-v2='layout-flow' w='98666' x='667' y='54308'>
+                    <zone h='22538' id='88' name='Dot Plot with Performance Bands ($)' w='32916' x='667' y='54308'>
+                      <layout-cache minwidth='184' type-h='fixed' type-w='scalable' />
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                        <format attr='padding' value='10' />
+                      </zone-style>
+                    </zone>
+                    <zone h='22538' id='91' name='Dot Plot with Performance Bands (%)' w='32917' x='33583' y='54308'>
+                      <layout-cache minwidth='181' type-h='fixed' type-w='scalable' />
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                        <format attr='padding' value='10' />
+                      </zone-style>
+                    </zone>
+                    <zone h='22538' id='94' name='Diverging Bar Chart % Difference' w='32833' x='66500' y='54308'>
+                      <layout-cache minwidth='181' type-h='fixed' type-w='scalable' />
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                        <format attr='padding' value='10' />
+                      </zone-style>
+                    </zone>
+                  </zone>
+                  <zone h='22539' id='45' layout-strategy-id='distribute-evenly' param='horz' type-v2='layout-flow' w='98666' x='667' y='76846'>
+                    <zone h='22539' id='97' name='Dot Plot with Target Line  ' w='32916' x='667' y='76846'>
+                      <layout-cache minwidth='182' type-h='fixed' type-w='scalable' />
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                        <format attr='padding' value='10' />
+                      </zone-style>
+                    </zone>
+                    <zone h='22539' id='100' name='Pace Chart' w='32917' x='33583' y='76846'>
+                      <layout-cache minwidth='180' type-h='fixed' type-w='scalable' />
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                        <format attr='padding' value='10' />
+                      </zone-style>
+                    </zone>
+                    <zone h='22539' id='103' name='Bar in Bar' w='32833' x='66500' y='76846'>
+                      <layout-cache minwidth='184' type-h='fixed' type-w='scalable' />
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                        <format attr='padding' value='10' />
+                      </zone-style>
+                    </zone>
+                  </zone>
+                </zone>
+              </zone>
+              <zone forceUpdate='true' h='8446' id='22' type-v2='text' w='98666' x='667' y='615'>
+                <formatted-text>
+                  <run fontname='Tableau Light' fontsize='26'> TARGET PRACTICE: THEME AND VARIATIONS ON A BULLET GRAPH</run>
+                  <run>Æ&#10;</run>
+                  <run fontname='Tableau Light' fontsize='14'>   created by Jeffrey A. Shaffer | DataPlusScience.com</run>
+                </formatted-text>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                  <format attr='background-color' value='#d4d4d4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+        <zone h='4000' id='84' mode='dropdown' name='Dual Axis Bullet Graph' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]' show-all='false' type-v2='filter' w='13750' x='74000' y='14000' />
+        <zone h='3385' id='108' mode='list' param='[Parameters].[Parameter 1]' show-title='false' type-v2='paramctrl' w='7167' x='80833' y='77692' />
+      </zones>
+      <simple-id uuid='{4D21B68E-1CA2-45B4-80A8-11072EE1EBEE}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='dashboard' maximized='true' name='Target Practice' tab-color='#4f779a'>
+      <viewpoints>
+        <viewpoint name='Bar Chart with Individual Target Line'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Bar Chart with Single Target Line'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Bar in Bar'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Bullet Graph'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Bullet Graph Classic'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Diverging Bar Chart % Difference'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Dot Plot with Performance Bands ($)'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Dot Plot with Performance Bands (%)'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Dot Plot with Target Line  '>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Dual Axis Bullet Graph'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Pace Chart'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Thin Progress Bar with Target Line'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{D626C903-5ECF-456E-BC5A-54292325331B}' />
+    </window>
+    <window class='worksheet' name='Bullet Graph' tab-color='#72bcbb'>
+      <cards>
+        <edge name='left'>
+          <strip size='192'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <highlight>
+          <color-one-way>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Line:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]</field>
+          </color-one-way>
+        </highlight>
+        <default-map-tool-selection tool='2' />
+      </viewpoint>
+      <simple-id uuid='{5F0D5292-D70D-4168-ABA7-3AFC3DE1DBF9}' />
+    </window>
+    <window class='worksheet' name='Bullet Graph Classic' tab-color='#72bcbb'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='1' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]' type='color' />
+            <card pane-specification-id='2' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]' type='color' />
+            <card pane-specification-id='2' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]' type='size' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <highlight>
+          <color-one-way>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Line:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]</field>
+          </color-one-way>
+        </highlight>
+        <default-map-tool-selection tool='2' />
+      </viewpoint>
+      <simple-id uuid='{93E621A4-7889-4F23-A0FE-3D55CC20B194}' />
+    </window>
+    <window class='worksheet' name='Dual Axis Bullet Graph' tab-color='#72bcbb'>
+      <cards>
+        <edge name='left'>
+          <strip size='192'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='dropdown' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]' show-all='false' size='27' type='filter' />
+            <card pane-specification-id='2' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]' size='21' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <highlight>
+          <color-one-way>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Line:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]</field>
+          </color-one-way>
+        </highlight>
+        <default-map-tool-selection tool='2' />
+      </viewpoint>
+      <simple-id uuid='{471A1C70-D85E-4E0D-8F25-A2B8943EE96A}' />
+    </window>
+    <window class='worksheet' name='Bar Chart with Single Target Line' tab-color='#72bcbb'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996776239105:nk:2]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <highlight>
+          <color-one-way>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Line:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996776239105:nk:2]</field>
+          </color-one-way>
+        </highlight>
+        <default-map-tool-selection tool='2' />
+      </viewpoint>
+      <simple-id uuid='{582E445E-4BE9-433B-AF8D-41E95777C362}' />
+    </window>
+    <window class='worksheet' name='Bar Chart with Individual Target Line' tab-color='#72bcbb'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <highlight>
+          <color-one-way>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Line:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]</field>
+          </color-one-way>
+        </highlight>
+        <default-map-tool-selection tool='2' />
+      </viewpoint>
+      <simple-id uuid='{022FC84B-AE6E-447F-AE70-08CBB9BF67AD}' />
+    </window>
+    <window class='worksheet' name='Thin Progress Bar with Target Line' tab-color='#72bcbb'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='1' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]&#10;[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <highlight>
+          <color-one-way>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996933050391:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{6AC28BB9-8923-4443-A42E-ED0933A55065}' />
+    </window>
+    <window class='worksheet' name='Dot Plot with Performance Bands ($)' tab-color='#72bcbb'>
+      <cards>
+        <edge name='left'>
+          <strip size='192'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <highlight>
+          <color-one-way>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Line:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]</field>
+          </color-one-way>
+        </highlight>
+        <default-map-tool-selection tool='2' />
+      </viewpoint>
+      <simple-id uuid='{41A4A2D5-7168-4B9F-9387-D5761ECBC182}' />
+    </window>
+    <window class='worksheet' name='Dot Plot with Performance Bands (%)' tab-color='#72bcbb'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <highlight>
+          <color-one-way>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{8594DD2D-D954-42A6-A47F-77A9335E1F28}' />
+    </window>
+    <window class='worksheet' name='Diverging Bar Chart % Difference' tab-color='#72bcbb'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <highlight>
+          <color-one-way>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{585834C8-3852-4752-BD63-793722837F51}' />
+    </window>
+    <window class='worksheet' name='Dot Plot with Target Line  ' tab-color='#72bcbb'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='1' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <highlight>
+          <color-one-way>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{4F8F2B31-C131-4481-864E-685A25DB1997}' />
+    </window>
+    <window class='worksheet' name='Pace Chart' tab-color='#72bcbb'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <highlight>
+          <color-one-way>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Line:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]</field>
+          </color-one-way>
+        </highlight>
+        <default-map-tool-selection tool='2' />
+      </viewpoint>
+      <simple-id uuid='{139DC284-4C86-4E63-9C61-95AA62759ABA}' />
+    </window>
+    <window class='worksheet' name='Bar in Bar' tab-color='#72bcbb'>
+      <cards>
+        <edge name='left'>
+          <strip size='192'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]' type='color' />
+            <card mode='list' param='[Parameters].[Parameter 1]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <selection-collection>
+          <node-selection select-tuples='false'>
+            <oriented-node-reference orientation='horizontal'>
+              <node-reference>
+                <axis>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996939870232:qk]</axis>
+              </node-reference>
+              <page-reference />
+            </oriented-node-reference>
+          </node-selection>
+        </selection-collection>
+        <highlight>
+          <color-one-way>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Line:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</field>
+            <field>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]</field>
+          </color-one-way>
+        </highlight>
+        <default-map-tool-selection tool='2' />
+      </viewpoint>
+      <simple-id uuid='{BDBB4274-57F0-48AF-BE95-1467E2595DB3}' />
+    </window>
+  </windows>
+</workbook>

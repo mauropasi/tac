@@ -1,0 +1,169 @@
+name: federated.1y4sj9g1qycvdz0zm927s1y8p61r
+caption: Orders (Sample - Superstore)
+connection:
+  class: federated
+  named_connections:
+    - name: excel-direct.0jjomw00ifpowt10x3of20gdjw2v
+            caption: Sample - Superstore
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    name: Orders
+    type: table
+    connection: excel-direct.0jjomw00ifpowt10x3of20gdjw2v
+    table: "[Orders$]"
+calculations:
+  - name: "[Calculation_0681113141845140]"
+        caption: Difference Max and Min Sales
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "[Calculation_1901113141811390] - [Calculation_4271113141820609]"
+  - name: "[Calculation_1901113141811390]"
+        caption: Max Measure
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "INT(MAX([Calculation_691302610182397952]))"
+  - name: "[Calculation_4271113141820609]"
+        caption: Min Measure
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "INT(MIN([Calculation_691302610182397952]))"
+  - name: "[Calculation_613615461890478080]"
+        caption: Set Bin Size
+        type: ordinal
+        role: dimension
+        datatype: integer
+        formula: |
+          //Tableau Calculation for Optimal Bin Size
+          INT({
+              FLOOR(INT([Calculation_0681113141845140] / [Calculation_7781113141909217] ) / POWER(10, FLOOR(LOG(INT([Calculation_0681113141845140] / [Calculation_7781113141909217] )))))
+              *
+              POWER(10, FLOOR(LOG(INT([Calculation_0681113141845140] / [Calculation_7781113141909217] ))))})
+  - name: "[Calculation_613615461890916353]"
+        caption: Dynamic Histogram Bin
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          //Used to set bin
+          FLOOR([Calculation_691302610182397952] / [Calculation_613615461890478080]) * [Calculation_613615461890478080]
+  - name: "[Calculation_691302610182397952]"
+        caption: Measure Selector Value
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          IF [Parameters].[Parameter 7]="Sales" THEN [Sales]
+          ELSEIF [Parameters].[Parameter 7]="Profit" THEN [Profit]
+          ELSEIF [Parameters].[Parameter 7]="Quantity" THEN [Quantity]
+          END
+  - name: "[Calculation_691302610302595073]"
+        caption: Measure Selector Bin Size
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          {(MAX([Calculation_691302610182397952])-
+          MIN([Calculation_691302610182397952]))}/
+          {3+LOG(COUNTD([Calculation_691302610182397952]),2) *
+          LOG(COUNTD([Calculation_691302610182397952]))}
+  - name: "[Calculation_691302610303135746]"
+        caption: Measure Selector Bin Value
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "FLOOR([Calculation_691302610182397952]/[Calculation_691302610302595073])"
+  - name: "[Calculation_7781113141909217]"
+        caption: Number of Bins
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "INT(3 + LOG(COUNTD([Calculation_691302610182397952]), 2) * LOG(COUNTD([Calculation_691302610182397952])))"
+  - name: "[Number of Records]"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "1"
+columns:
+  - name: "[Category]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[City]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Country]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Customer ID]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Customer Name]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Discount]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Order Date]"
+        type: ordinal
+        role: dimension
+        datatype: date
+  - name: "[Order ID]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Postal Code]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Product ID]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Product Name]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Region]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Row ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Segment]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Ship Date]"
+        type: ordinal
+        role: dimension
+        datatype: date
+  - name: "[Ship Mode]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[State]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Sub-Category]"
+        type: nominal
+        role: dimension
+        datatype: string
+inline: true

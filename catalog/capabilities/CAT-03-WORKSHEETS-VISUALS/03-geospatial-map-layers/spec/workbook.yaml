@@ -1,0 +1,31 @@
+type: tableau_workbook
+version: "18.1"
+original_version: "18.1"
+source_build: 2020.4.0 (20204.20.1106.0321)
+change_manifest:
+  - AutoCreateAndUpdateDSDPhoneLayouts
+  - Layers
+  - MarkAnimation
+  - ObjectModelEncapsulateLegacy
+  - ObjectModelExtractV2
+  - ObjectModelTableType
+  - ParameterAction
+  - ParameterActionClearSelection
+  - SchemaViewerObjectModel
+  - SetMembershipControl
+  - SheetIdentifierTracking
+  - SortTagCleanup
+  - WindowsPersistSimpleIdentifiers
+preferences:
+  attrib: {}
+  children:
+    - attrib:
+              name: ui.encoding.shelf.height
+              value: "24"
+            tag: preference
+    - attrib:
+              name: ui.shelf.height
+              value: "26"
+            tag: preference
+  tag: preferences
+source_platform: mac

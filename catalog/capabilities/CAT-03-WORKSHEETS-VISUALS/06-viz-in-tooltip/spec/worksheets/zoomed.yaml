@@ -1,0 +1,11 @@
+name: Zoomed
+cols: "[federated.04vfbi61t3uipj145tdbm0fy9w8z].[none:Order Date:qk]"
+encodings:
+  lod: "[federated.04vfbi61t3uipj145tdbm0fy9w8z].[none:Calculation_14636722916540417:ok]"
+filters:
+  - class: categorical
+        column: "[federated.04vfbi61t3uipj145tdbm0fy9w8z].[Tooltip (Period)]"
+        function: level-members
+mark: Line
+rows: "[federated.04vfbi61t3uipj145tdbm0fy9w8z].[sum:Profit:qk]"
+simple_id: "{ca3f0075-b6ef-510d-b23c-bb6f15ca6c59}"

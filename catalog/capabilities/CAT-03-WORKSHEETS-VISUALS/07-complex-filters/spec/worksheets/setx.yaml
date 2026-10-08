@@ -1,0 +1,10 @@
+name: SetX
+cols: "([federated.1nu54aq0s6n92b1d4lf190hh3evf].[sum:Calculation_376613573027307526:qk] + [federated.1nu54aq0s6n92b1d4lf190hh3evf].[sum:Sales:qk])"
+filters:
+  - class: categorical
+        column: "[federated.1nu54aq0s6n92b1d4lf190hh3evf].[io:Customer Name Set:nk]"
+        function: member
+        member: "true"
+mark: Bar
+rows: "([federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Calculation_376613573030809609:ok] / [federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk])"
+simple_id: "{C92F8C6F-D1A1-4EAD-985F-6F1760972A55}"

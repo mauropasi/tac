@@ -1,0 +1,9 @@
+name: Metric B - 1
+cols: "[Sample - Superstore].[sum:State (Columns) (copy)_147985523427840014:qk]"
+encodings:
+  color: "[Sample - Superstore].[usr:Calculation_1368249927221915648:qk]"
+  lod: "[Sample - Superstore].[__tableau_internal_object_id__].[cnt:Orders_ECFCA1FB690A41FE803BC071773BA862:qk]"
+  text: "[Sample - Superstore].[none:State Abbreviation:nk]"
+mark: Square
+rows: "[Sample - Superstore].[sum:State (rows):qk]"
+simple_id: "{C3A4BD52-0D30-4386-8061-DE693A49EE63}"

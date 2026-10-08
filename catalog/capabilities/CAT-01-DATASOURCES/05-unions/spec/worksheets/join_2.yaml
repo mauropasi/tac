@@ -1,0 +1,6 @@
+name: Join 2
+cols: "[federated.0c699ru0hc9mnj19syiwe0mvat7z].[none:Country (Single Join 2):nk]"
+encodings:
+  text: "[federated.0c699ru0hc9mnj19syiwe0mvat7z].[sum:Mid-Low:qk]"
+mark: Automatic
+simple_id: "{DCEBEA96-7B86-4D29-A3AA-D35BC9D111E8}"

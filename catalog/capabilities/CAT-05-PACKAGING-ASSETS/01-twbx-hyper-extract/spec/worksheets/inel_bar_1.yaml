@@ -1,0 +1,9 @@
+name: Inel Bar 1
+encodings:
+  color: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:Dimension:nk]"
+  size: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[usr:Calculation_1490329120836378:qk:2]"
+  text: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:Dimension:nk]"
+  tooltip: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[attr:Dimension:nk]"
+mark: GanttBar
+rows: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[usr:Calculation_1280329135011862:qk:5]"
+simple_id: "{3615A359-869A-405A-97B9-014F316794B9}"

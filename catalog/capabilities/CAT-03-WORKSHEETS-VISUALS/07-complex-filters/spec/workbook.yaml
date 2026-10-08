@@ -1,0 +1,33 @@
+type: tableau_workbook
+version: "18.1"
+original_version: "18.1"
+source_build: 2022.1.0 (20221.22.0324.2209)
+change_manifest:
+  - AccessibleZoneTabOrder
+  - AnimationOnByDefault
+  - IntuitiveSorting
+  - IntuitiveSorting_SP2
+  - MarkAnimation
+  - ObjectModelEncapsulateLegacy
+  - ObjectModelExtractV2
+  - ObjectModelTableType
+  - SchemaViewerObjectModel
+  - SetMembershipControl
+  - SheetIdentifierTracking
+  - SortTagCleanup
+  - WindowsPersistSimpleIdentifiers
+  - WorksheetBackgroundTransparency
+  - ZoneBackgroundTransparency
+preferences:
+  attrib: {}
+  children:
+    - attrib:
+              name: ui.encoding.shelf.height
+              value: "24"
+            tag: preference
+    - attrib:
+              name: ui.shelf.height
+              value: "26"
+            tag: preference
+  tag: preferences
+source_platform: win

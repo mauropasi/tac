@@ -1,0 +1,5 @@
+name: sales by month
+cols: "[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[tmn:Order Date:qk]"
+mark: Automatic
+rows: "([federated.10nnk8d1vgmw8q17yu76u06pnbcj].[sum:Sales:qk] + [federated.10nnk8d1vgmw8q17yu76u06pnbcj].[sum:Sales:qk])"
+simple_id: "{FB1C9ABD-0AE0-4D24-A6C1-13141AACB082}"

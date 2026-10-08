@@ -1,0 +1,8 @@
+name: 12. Final Cleanup
+cols: "[excel-direct.42110.461293819448].[none:Customer Name:nk]"
+encodings:
+  color: "[excel-direct.42110.461293819448].[usr:Calculation_1480416110845355:nk:1]"
+  tooltip: "[excel-direct.42110.461293819448].[usr:Calculation_8710416125905485:qk]"
+mark: Automatic
+rows: "([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])"
+simple_id: "{A45D39E1-D6EE-4A4C-BC5A-1CDD987799A8}"

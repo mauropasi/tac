@@ -1,0 +1,11 @@
+parameters:
+  - name: "[Parameter 1]"
+        caption: Sales Value / Percent
+        type: nominal
+        role: measure
+        datatype: string
+        allowable_values:
+          - "\"Value\""
+          - "\"Percent\""
+        param_domain_type: list
+        value: "\"Value\""

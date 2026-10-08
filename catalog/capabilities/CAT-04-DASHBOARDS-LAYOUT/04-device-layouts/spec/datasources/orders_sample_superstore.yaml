@@ -1,0 +1,85 @@
+name: federated.1vj50ys1fu9fum12bg3fy1ulg9qa
+caption: Orders (Sample - Superstore)
+connection:
+  class: federated
+  named_connections:
+    - name: excel-direct.0078p740yw7kcc0zwn1a602pojdy
+            caption: Sample - Superstore
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    name: Orders
+    type: table
+    connection: excel-direct.0078p740yw7kcc0zwn1a602pojdy
+    table: "[Orders$]"
+calculations:
+  - name: "[Calculation_332422002547265536]"
+        caption: Placeholder
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: MIN(1)
+  - name: "[Calculation_332422002560135175]"
+        caption: Top Bottom Label
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: |
+          IF [Top 10 Sales (copy)]
+          THEN "Top 10"
+          ELSE "Bottom 10"
+          END
+  - name: "[Order Date (Months)]"
+        type: quantitative
+        role: dimension
+        datatype: date
+        formula: "DATE(DATETRUNC('month', [Order Date]))"
+columns:
+  - name: "[City]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Country/Region]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Order Date]"
+        type: ordinal
+        role: dimension
+        datatype: date
+  - name: "[Postal Code]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Product Name]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Profit]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Row ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Sales]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[State]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[__tableau_internal_object_id__].[Orders_E0019885797F417996FB72C0907A6BA2]"
+        caption: Orders
+        type: quantitative
+        role: measure
+        datatype: table
+inline: true

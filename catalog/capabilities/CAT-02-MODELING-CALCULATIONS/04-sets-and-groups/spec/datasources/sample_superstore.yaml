@@ -1,0 +1,170 @@
+name: Sample - Superstore
+connection:
+  class: federated
+  named_connections:
+    - name: Sample - Superstoreleaf
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    name: Orders$
+    type: table
+    connection: Sample - Superstoreleaf
+    table: "[Orders$]"
+calculations:
+  - name: "[Calculation_2210141550258647040]"
+        caption: Selected sub-category
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: |
+          IF [Category set] THEN [Sub-Category] ELSE '' END
+    
+          ///show sub-categories for selected categories
+          //otherwise show a blank - this is to avoid seeing 'Null'
+  - name: "[Calculation_2210141550260224006]"
+        caption: Selected manufacturer
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: |
+          IF [Selected sub-cat set] AND [Category set] THEN [Product Name (group)] ELSE '' END
+    
+    
+          //show manufacturers for selected sub-categories
+          //otherwise show a blank - this is to avoid seeing 'Null'
+  - name: "[Calculation_2210141550260776967]"
+        caption: Drill-down level
+        type: ordinal
+        role: dimension
+        datatype: integer
+        formula: |
+          IF [Sub-Category]=[Calculation_2210141550258647040] AND [Product Name (group)]=[Calculation_2210141550260224006] THEN 3
+          ELSEIF [Sub-Category]=[Calculation_2210141550258647040] THEN 2
+          ELSE 1
+          END
+    
+          // count the levels drilled down to by counting the number of 'filled' sets
+    
+          //this is so that the level of drill-down can be included in a separate sheet
+  - name: "[Calculation_2210141550261555214]"
+        caption: Filter to max drill-down level
+        type: nominal
+        role: measure
+        datatype: boolean
+        formula: |
+          MAX([Calculation_2210141550260776967])=WINDOW_MAX(MAX([Calculation_2210141550260776967]))
+    
+          // Filter to the highest drill-down number available in the view
+    
+          //this is to filter a separate sheet, based on the drill-down, just as an action would
+          //requires the field 'Drill-down level' to be in the view
+    
+          //to configure: 'Drill-down level' should be ticked, all other fields unticked
+          //this ensures that the filters applies for all data-points in the view
+  - name: "[Calculation_5571209093911105]"
+        caption: Profit Ratio
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "SUM([Profit])/SUM([Sales])"
+  - name: "[Number of Records]"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "1"
+  - name: "[Product Name (group)]"
+        caption: Manufacturer
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: ""
+  - name: "[Profit (bin)]"
+        caption: Profit (bin)
+        type: ordinal
+        role: dimension
+        datatype: integer
+        formula: "[Profit]"
+columns:
+  - name: "[Category]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[City]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Country/Region]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Customer ID]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Customer Name]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Discount]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Order Date]"
+        type: ordinal
+        role: dimension
+        datatype: date
+  - name: "[Order ID]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Postal Code]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Product ID]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Product Name]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Profit]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Quantity]"
+        type: quantitative
+        role: measure
+        datatype: integer
+  - name: "[Region]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Row ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Sales]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Ship Date]"
+        type: ordinal
+        role: dimension
+        datatype: date
+  - name: "[Ship Mode]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[State]"
+        type: nominal
+        role: dimension
+        datatype: string
+inline: true

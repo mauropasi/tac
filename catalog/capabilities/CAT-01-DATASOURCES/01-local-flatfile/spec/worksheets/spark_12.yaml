@@ -1,0 +1,19 @@
+name: spark 12
+cols: "[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]"
+encodings:
+  lod: "[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]"
+  tooltip: "[QualityMetricsDataHW (local copy) (local copy)].[attr:Measure Name:nk]"
+filters:
+  - class: categorical
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]"
+        function: member
+        member: Quality
+  - class: categorical
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]"
+        function: member
+        member: "12"
+  - class: quantitative
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]"
+mark: Automatic
+rows: "([QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130329960450:qk])"
+simple_id: "{AC665A7C-23DB-4D6B-B3FF-84CB1FDE7DBE}"

@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2021.1.0 (20211.21.0507.1603)" source-platform="mac" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences />
+  <datasources>
+    <datasource caption="Funnel &amp; Donut Chart" formatted-name="Funnel &amp; Donut Chart" inline="true" name="federated.1is9jzz0lfd68i1g0ozmc1klbdeo">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Sample - Superstore" name="excel-direct.1e3enn71yk5ehc1ad4cw70tyxzb2">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation connection="excel-direct.1e3enn71yk5ehc1ad4cw70tyxzb2" name="Orders" table="[Orders$]" type="table" />
+      </connection>
+      <column datatype="string" name="[Category]" role="dimension" type="nominal" />
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Postal Code]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[Row ID]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Sub-Category]" role="dimension" type="nominal" />
+      <column caption="Orders" datatype="table" name="[__tableau_internal_object_id__].[Orders_6C75EB7ED81D4830A1D0A9B63774E0DC]" role="measure" type="quantitative" />
+      <column caption="Negative Profit" datatype="real" name="[Calculation_475974239395528704]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="-[Profit]" />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Basic Funnel Chart">
+      <table>
+        <view>
+          <filter class="quantitative" column="[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Profit:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[none:Sub-Category:nk]" />
+              <size column="[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Profit:qk]" />
+              <text column="[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[none:Sub-Category:nk]" />
+              <tooltip column="[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Profit:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Profit:qk]</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{270F3595-1749-4018-BC1A-E2B429981A90}" />
+    </worksheet>
+    <worksheet name="Donut Chart">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Pie" />
+          </pane>
+        </panes>
+        <rows>([federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[min:Quantity:qk] + [federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[min:Quantity:qk])</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{15045A2E-0026-4AB2-A721-71E3A9ECDBC7}" />
+    </worksheet>
+    <worksheet name="Funnel Chart">
+      <table>
+        <view>
+          <filter class="categorical" column="[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[none:Sub-Category:nk]">
+            <groupfilter function="except" />
+          </filter>
+          <filter class="quantitative" column="[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Profit:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Area" />
+            <encodings>
+              <lod column="[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[none:Sub-Category:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[none:Sub-Category:nk]</rows>
+        <cols>([federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Calculation_475974239395528704:qk] + [federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Profit:qk])</cols>
+      </table>
+      <simple-id uuid="{2953CFAB-D905-4BA7-9E44-2EB4C820F1A4}" />
+    </worksheet>
+  </worksheets>
+  <windows>
+    <window class="worksheet" name="Basic Funnel Chart">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Donut Chart">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Funnel Chart">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

@@ -1,0 +1,28 @@
+name: Examples
+layout:
+  type: layout-flow
+  children:
+    - name: Sheet 1
+            type: container
+            h: "92094"
+            w: "47889"
+            x: "2222"
+            y: "3953"
+    - name: Sheet 2
+            type: container
+            h: "92094"
+            w: "47667"
+            x: "50111"
+            y: "3953"
+  h: "100000"
+  param: horz
+  w: "100000"
+  x: "0"
+  y: "0"
+simple_id: "{1BAFD977-F596-4B82-A43B-1AB65B9D4477}"
+size:
+  maxheight: "506"
+  maxwidth: "900"
+  minheight: "506"
+  minwidth: "900"
+  sizing-mode: fixed

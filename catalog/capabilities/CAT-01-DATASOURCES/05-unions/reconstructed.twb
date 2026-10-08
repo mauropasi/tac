@@ -1,0 +1,537 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2021.2.0 (20212.21.0605.1023)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MapboxVectorStylesAndLayers />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource caption="Holocene Volcano List (38_Volcano+Eruptions)" formatted-name="Holocene Volcano List (38_Volcano+Eruptions)" inline="true" name="federated.1ozrzyt1fp6uck10pp2y91omj0o7">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="38_Volcano+Eruptions" name="excel-direct.06aj8xy1id7qhs108er301vxj4sh">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation connection="excel-direct.06aj8xy1id7qhs108er301vxj4sh" name="Holocene Volcano List" table="['Holocene Volcano List$']" type="table" />
+      </connection>
+      <column datatype="string" name="[Country]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Latitude]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Longitude]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Volcano Number]" role="dimension" type="ordinal" />
+      <column caption="Holocene Volcano List" datatype="table" name="[__tableau_internal_object_id__].[Holocene Volcano List_1D1EB4A36C644CCD903DC21E484BAB14]" role="measure" type="quantitative" />
+    </datasource>
+    <datasource caption="Master+ all left join" formatted-name="Master+ all left join" inline="true" name="federated.0c159h30cfmopj16wwn7n1im0epb">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Expert+-+Superstore+-+Master" name="excel-direct.00619o21960zdc14e827u195cn9z">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+          <named-connection caption="Expert+-+Superstore+-+Single+Join" name="excel-direct.0p8yko41kjeojc14j1ntz0hd1w6h">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation join="left" type="join" />
+        <cols>
+          <map key="[Alpha Code]" value="[Single Join 3].[Alpha Code]" />
+          <map key="[Ambassador Name]" value="[Single Join 1].[Ambassador Name]" />
+          <map key="[Beta Code]" value="[Single Join 3].[Beta Code]" />
+          <map key="[Category]" value="[Master].[Category]" />
+          <map key="[City]" value="[Master].[City]" />
+          <map key="[Country (Single Join 2)]" value="[Single Join 2].[Country]" />
+          <map key="[Country]" value="[Master].[Country]" />
+          <map key="[Customer Name]" value="[Master].[Customer Name]" />
+          <map key="[Days to Ship (Actual)]" value="[Master].[Days to Ship (Actual)]" />
+          <map key="[Days to Ship (Scheduled)]" value="[Master].[Days to Ship (Scheduled)]" />
+          <map key="[Discount]" value="[Master].[Discount]" />
+          <map key="[High]" value="[Single Join 2].[High]" />
+          <map key="[Low]" value="[Single Join 2].[Low]" />
+          <map key="[Manufacturer]" value="[Master].[Manufacturer]" />
+          <map key="[Mid-High]" value="[Single Join 2].[Mid-High]" />
+          <map key="[Mid-Low]" value="[Single Join 2].[Mid-Low]" />
+          <map key="[Number of Records]" value="[Master].[Number of Records]" />
+          <map key="[Order Date]" value="[Master].[Order Date]" />
+          <map key="[Order ID (Single Join 3)]" value="[Single Join 3].[Order ID]" />
+          <map key="[Order ID]" value="[Master].[Order ID]" />
+          <map key="[Product Name]" value="[Master].[Product Name]" />
+          <map key="[Profit Ratio]" value="[Master].[Profit Ratio]" />
+          <map key="[Profit per Customer]" value="[Master].[Profit per Customer]" />
+          <map key="[Profit per Order]" value="[Master].[Profit per Order]" />
+          <map key="[Profit]" value="[Master].[Profit]" />
+          <map key="[Quantity]" value="[Master].[Quantity]" />
+          <map key="[Region (Single Join 1)]" value="[Single Join 1].[Region]" />
+          <map key="[Region]" value="[Master].[Region]" />
+          <map key="[Sales Forecast]" value="[Master].[Sales Forecast]" />
+          <map key="[Sales per Customer]" value="[Master].[Sales per Customer]" />
+          <map key="[Sales]" value="[Master].[Sales]" />
+          <map key="[Segment]" value="[Master].[Segment]" />
+          <map key="[Ship Date]" value="[Master].[Ship Date]" />
+          <map key="[Ship Mode]" value="[Master].[Ship Mode]" />
+          <map key="[Ship Status]" value="[Master].[Ship Status]" />
+          <map key="[State]" value="[Master].[State]" />
+          <map key="[Sub-Category]" value="[Master].[Sub-Category]" />
+          <map key="[Units Estimate]" value="[Master].[Units Estimate]" />
+        </cols>
+      </connection>
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country (Single Join 2)]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country]" role="dimension" type="nominal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column caption="Master" datatype="table" name="[__tableau_internal_object_id__].[Master_9020420653AB4F75A92F87ACD9627CE3]" role="measure" type="quantitative" />
+    </datasource>
+    <datasource caption="Master+Multijoin 1" formatted-name="Master+Multijoin 1" inline="true" name="federated.1va3zd204jvxuj190hc8n0dkg8at">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Expert+-+Superstore+-+Master" name="excel-direct.0r1b9wv1tsl4fl1573no20kebatq">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+          <named-connection caption="Expert+-+Superstore+-+Multi+Join" name="excel-direct.0xy3g0k1srlide13jznih0cqfood">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation join="left" type="join" />
+        <cols>
+          <map key="[Category (Multi Join 1)]" value="[Multi Join 1].[Category]" />
+          <map key="[Category]" value="[Master].[Category]" />
+          <map key="[City]" value="[Master].[City]" />
+          <map key="[Country]" value="[Master].[Country]" />
+          <map key="[Customer Name]" value="[Master].[Customer Name]" />
+          <map key="[Days to Ship (Actual)]" value="[Master].[Days to Ship (Actual)]" />
+          <map key="[Days to Ship (Scheduled)]" value="[Master].[Days to Ship (Scheduled)]" />
+          <map key="[Discount]" value="[Master].[Discount]" />
+          <map key="[Manufacturer]" value="[Master].[Manufacturer]" />
+          <map key="[Number of Records]" value="[Master].[Number of Records]" />
+          <map key="[Order Date]" value="[Master].[Order Date]" />
+          <map key="[Order ID]" value="[Master].[Order ID]" />
+          <map key="[Product Name]" value="[Master].[Product Name]" />
+          <map key="[Profit Ratio]" value="[Master].[Profit Ratio]" />
+          <map key="[Profit per Customer]" value="[Master].[Profit per Customer]" />
+          <map key="[Profit per Order]" value="[Master].[Profit per Order]" />
+          <map key="[Profit]" value="[Master].[Profit]" />
+          <map key="[Quantity]" value="[Master].[Quantity]" />
+          <map key="[Region (Multi Join 1)]" value="[Multi Join 1].[Region]" />
+          <map key="[Region]" value="[Master].[Region]" />
+          <map key="[Sales Forecast]" value="[Master].[Sales Forecast]" />
+          <map key="[Sales per Customer]" value="[Master].[Sales per Customer]" />
+          <map key="[Sales]" value="[Master].[Sales]" />
+          <map key="[Segment]" value="[Master].[Segment]" />
+          <map key="[Ship Date]" value="[Master].[Ship Date]" />
+          <map key="[Ship Mode]" value="[Master].[Ship Mode]" />
+          <map key="[Ship Status]" value="[Master].[Ship Status]" />
+          <map key="[State]" value="[Master].[State]" />
+          <map key="[Sub-Category]" value="[Master].[Sub-Category]" />
+          <map key="[Target 2020 Qty]" value="[Multi Join 1].[Target 2020 Qty]" />
+          <map key="[Target 2025 Qty]" value="[Multi Join 1].[Target 2025 Qty]" />
+          <map key="[Target 2030 Qty]" value="[Multi Join 1].[Target 2030 Qty]" />
+          <map key="[Units Estimate]" value="[Master].[Units Estimate]" />
+        </cols>
+      </connection>
+      <column datatype="string" name="[Category (Multi Join 1)]" role="dimension" type="nominal" />
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Region (Multi Join 1)]" role="dimension" type="nominal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column caption="Master" datatype="table" name="[__tableau_internal_object_id__].[Master_A116719B1228477CAAC2EC0447316FB9]" role="measure" type="quantitative" />
+    </datasource>
+    <datasource caption="Master+Multijoin 2" formatted-name="Master+Multijoin 2" inline="true" name="federated.06h3alo09u0wvg10lmqph1nqd17f">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Expert+-+Superstore+-+Master" name="excel-direct.19514q40cpxhvc117rmsv0e2se0i">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+          <named-connection caption="Expert+-+Superstore+-+Multi+Join" name="excel-direct.0i95k6i115pv3z15uxb8e1iaptvn">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation join="left" type="join" />
+        <cols>
+          <map key="[Category]" value="[Master].[Category]" />
+          <map key="[City]" value="[Master].[City]" />
+          <map key="[Country]" value="[Master].[Country]" />
+          <map key="[Customer Name]" value="[Master].[Customer Name]" />
+          <map key="[Days to Ship (Actual)]" value="[Master].[Days to Ship (Actual)]" />
+          <map key="[Days to Ship (Scheduled)]" value="[Master].[Days to Ship (Scheduled)]" />
+          <map key="[Discount]" value="[Master].[Discount]" />
+          <map key="[Manufacturer]" value="[Master].[Manufacturer]" />
+          <map key="[Number of Records]" value="[Master].[Number of Records]" />
+          <map key="[Order Date]" value="[Master].[Order Date]" />
+          <map key="[Order ID]" value="[Master].[Order ID]" />
+          <map key="[Product Name]" value="[Master].[Product Name]" />
+          <map key="[Profit Ratio]" value="[Master].[Profit Ratio]" />
+          <map key="[Profit per Customer]" value="[Master].[Profit per Customer]" />
+          <map key="[Profit per Order]" value="[Master].[Profit per Order]" />
+          <map key="[Profit]" value="[Master].[Profit]" />
+          <map key="[Quantity]" value="[Master].[Quantity]" />
+          <map key="[Region]" value="[Master].[Region]" />
+          <map key="[Risk Level]" value="[Multi Join 2].[Risk Level]" />
+          <map key="[Sales Forecast]" value="[Master].[Sales Forecast]" />
+          <map key="[Sales per Customer]" value="[Master].[Sales per Customer]" />
+          <map key="[Sales]" value="[Master].[Sales]" />
+          <map key="[Segment]" value="[Master].[Segment]" />
+          <map key="[Ship Date]" value="[Master].[Ship Date]" />
+          <map key="[Ship Mode]" value="[Master].[Ship Mode]" />
+          <map key="[Ship Status (Multi Join 2)]" value="[Multi Join 2].[Ship Status]" />
+          <map key="[Ship Status]" value="[Master].[Ship Status]" />
+          <map key="[State]" value="[Master].[State]" />
+          <map key="[Sub-Category (Multi Join 2)]" value="[Multi Join 2].[Sub-Category]" />
+          <map key="[Sub-Category]" value="[Master].[Sub-Category]" />
+          <map key="[Units Estimate]" value="[Master].[Units Estimate]" />
+        </cols>
+      </connection>
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Risk Level]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Ship Status (Multi Join 2)]" role="dimension" type="nominal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Sub-Category (Multi Join 2)]" role="dimension" type="nominal" />
+      <column caption="Master" datatype="table" name="[__tableau_internal_object_id__].[Master_2DC9953147FD49B9B58F2DD9736E2EEF]" role="measure" type="quantitative" />
+    </datasource>
+    <datasource caption="Single join 1" formatted-name="Single join 1" inline="true" name="federated.0otkgpq0af7o0i1digd6f0j3v8bo">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Expert+-+Superstore+-+Master" name="excel-direct.049cq1r1213aba1h2ld850nbn459">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+          <named-connection caption="Expert+-+Superstore+-+Single+Join" name="excel-direct.0bydk2c0re4get10jnun519vvkos">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation join="right" type="join" />
+        <cols>
+          <map key="[Ambassador Name]" value="[Single Join 1].[Ambassador Name]" />
+          <map key="[Category]" value="[Master].[Category]" />
+          <map key="[City]" value="[Master].[City]" />
+          <map key="[Country]" value="[Master].[Country]" />
+          <map key="[Customer Name]" value="[Master].[Customer Name]" />
+          <map key="[Days to Ship (Actual)]" value="[Master].[Days to Ship (Actual)]" />
+          <map key="[Days to Ship (Scheduled)]" value="[Master].[Days to Ship (Scheduled)]" />
+          <map key="[Discount]" value="[Master].[Discount]" />
+          <map key="[Manufacturer]" value="[Master].[Manufacturer]" />
+          <map key="[Number of Records]" value="[Master].[Number of Records]" />
+          <map key="[Order Date]" value="[Master].[Order Date]" />
+          <map key="[Order ID]" value="[Master].[Order ID]" />
+          <map key="[Product Name]" value="[Master].[Product Name]" />
+          <map key="[Profit Ratio]" value="[Master].[Profit Ratio]" />
+          <map key="[Profit per Customer]" value="[Master].[Profit per Customer]" />
+          <map key="[Profit per Order]" value="[Master].[Profit per Order]" />
+          <map key="[Profit]" value="[Master].[Profit]" />
+          <map key="[Quantity]" value="[Master].[Quantity]" />
+          <map key="[Region (Single Join 1)]" value="[Single Join 1].[Region]" />
+          <map key="[Region]" value="[Master].[Region]" />
+          <map key="[Sales Forecast]" value="[Master].[Sales Forecast]" />
+          <map key="[Sales per Customer]" value="[Master].[Sales per Customer]" />
+          <map key="[Sales]" value="[Master].[Sales]" />
+          <map key="[Segment]" value="[Master].[Segment]" />
+          <map key="[Ship Date]" value="[Master].[Ship Date]" />
+          <map key="[Ship Mode]" value="[Master].[Ship Mode]" />
+          <map key="[Ship Status]" value="[Master].[Ship Status]" />
+          <map key="[State]" value="[Master].[State]" />
+          <map key="[Sub-Category]" value="[Master].[Sub-Category]" />
+          <map key="[Units Estimate]" value="[Master].[Units Estimate]" />
+        </cols>
+      </connection>
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country]" role="dimension" type="nominal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column caption="Master" datatype="table" name="[__tableau_internal_object_id__].[Master_CFCE89DB083C4E23A54EA4FA3595DBAA]" role="measure" type="quantitative" />
+    </datasource>
+    <datasource caption="Single join 2" formatted-name="Single join 2" inline="true" name="federated.0c699ru0hc9mnj19syiwe0mvat7z">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Expert+-+Superstore+-+Master" name="excel-direct.0gep9du12nzryo1bal0r20e5eyad">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+          <named-connection caption="Expert+-+Superstore+-+Single+Join" name="excel-direct.0100zs50vaa19y1a88wer0rz0qss">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation join="inner" type="join" />
+        <cols>
+          <map key="[Category]" value="[Master].[Category]" />
+          <map key="[City]" value="[Master].[City]" />
+          <map key="[Country (Single Join 2)]" value="[Single Join 2].[Country]" />
+          <map key="[Country]" value="[Master].[Country]" />
+          <map key="[Customer Name]" value="[Master].[Customer Name]" />
+          <map key="[Days to Ship (Actual)]" value="[Master].[Days to Ship (Actual)]" />
+          <map key="[Days to Ship (Scheduled)]" value="[Master].[Days to Ship (Scheduled)]" />
+          <map key="[Discount]" value="[Master].[Discount]" />
+          <map key="[High]" value="[Single Join 2].[High]" />
+          <map key="[Low]" value="[Single Join 2].[Low]" />
+          <map key="[Manufacturer]" value="[Master].[Manufacturer]" />
+          <map key="[Mid-High]" value="[Single Join 2].[Mid-High]" />
+          <map key="[Mid-Low]" value="[Single Join 2].[Mid-Low]" />
+          <map key="[Number of Records]" value="[Master].[Number of Records]" />
+          <map key="[Order Date]" value="[Master].[Order Date]" />
+          <map key="[Order ID]" value="[Master].[Order ID]" />
+          <map key="[Product Name]" value="[Master].[Product Name]" />
+          <map key="[Profit Ratio]" value="[Master].[Profit Ratio]" />
+          <map key="[Profit per Customer]" value="[Master].[Profit per Customer]" />
+          <map key="[Profit per Order]" value="[Master].[Profit per Order]" />
+          <map key="[Profit]" value="[Master].[Profit]" />
+          <map key="[Quantity]" value="[Master].[Quantity]" />
+          <map key="[Region]" value="[Master].[Region]" />
+          <map key="[Sales Forecast]" value="[Master].[Sales Forecast]" />
+          <map key="[Sales per Customer]" value="[Master].[Sales per Customer]" />
+          <map key="[Sales]" value="[Master].[Sales]" />
+          <map key="[Segment]" value="[Master].[Segment]" />
+          <map key="[Ship Date]" value="[Master].[Ship Date]" />
+          <map key="[Ship Mode]" value="[Master].[Ship Mode]" />
+          <map key="[Ship Status]" value="[Master].[Ship Status]" />
+          <map key="[State]" value="[Master].[State]" />
+          <map key="[Sub-Category]" value="[Master].[Sub-Category]" />
+          <map key="[Units Estimate]" value="[Master].[Units Estimate]" />
+        </cols>
+      </connection>
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country (Single Join 2)]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country]" role="dimension" type="nominal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column caption="Master" datatype="table" name="[__tableau_internal_object_id__].[Master_773A06B1D2B44A12861349DC11D2A509]" role="measure" type="quantitative" />
+    </datasource>
+    <datasource caption="Single Join 3" formatted-name="Single Join 3" inline="true" name="federated.1hso9y00ot563a148di6n05a5gnf">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Expert+-+Superstore+-+Master" name="excel-direct.0amlx5r0jg5pxk14b5pqo1k6yjli">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+          <named-connection caption="Expert+-+Superstore+-+Single+Join" name="excel-direct.1a6qrle1ab6tzx11v5mvy147s77b">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation join="inner" type="join" />
+        <cols>
+          <map key="[Alpha Code]" value="[Single Join 3].[Alpha Code]" />
+          <map key="[Beta Code]" value="[Single Join 3].[Beta Code]" />
+          <map key="[Category]" value="[Master].[Category]" />
+          <map key="[City]" value="[Master].[City]" />
+          <map key="[Country]" value="[Master].[Country]" />
+          <map key="[Customer Name]" value="[Master].[Customer Name]" />
+          <map key="[Days to Ship (Actual)]" value="[Master].[Days to Ship (Actual)]" />
+          <map key="[Days to Ship (Scheduled)]" value="[Master].[Days to Ship (Scheduled)]" />
+          <map key="[Discount]" value="[Master].[Discount]" />
+          <map key="[Manufacturer]" value="[Master].[Manufacturer]" />
+          <map key="[Number of Records]" value="[Master].[Number of Records]" />
+          <map key="[Order Date]" value="[Master].[Order Date]" />
+          <map key="[Order ID (Single Join 3)]" value="[Single Join 3].[Order ID]" />
+          <map key="[Order ID]" value="[Master].[Order ID]" />
+          <map key="[Product Name]" value="[Master].[Product Name]" />
+          <map key="[Profit Ratio]" value="[Master].[Profit Ratio]" />
+          <map key="[Profit per Customer]" value="[Master].[Profit per Customer]" />
+          <map key="[Profit per Order]" value="[Master].[Profit per Order]" />
+          <map key="[Profit]" value="[Master].[Profit]" />
+          <map key="[Quantity]" value="[Master].[Quantity]" />
+          <map key="[Region]" value="[Master].[Region]" />
+          <map key="[Sales Forecast]" value="[Master].[Sales Forecast]" />
+          <map key="[Sales per Customer]" value="[Master].[Sales per Customer]" />
+          <map key="[Sales]" value="[Master].[Sales]" />
+          <map key="[Segment]" value="[Master].[Segment]" />
+          <map key="[Ship Date]" value="[Master].[Ship Date]" />
+          <map key="[Ship Mode]" value="[Master].[Ship Mode]" />
+          <map key="[Ship Status]" value="[Master].[Ship Status]" />
+          <map key="[State]" value="[Master].[State]" />
+          <map key="[Sub-Category]" value="[Master].[Sub-Category]" />
+          <map key="[Units Estimate]" value="[Master].[Units Estimate]" />
+        </cols>
+      </connection>
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country]" role="dimension" type="nominal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column caption="Master" datatype="table" name="[__tableau_internal_object_id__].[Master_7FAA8B0206E842ECAEB9F1D192BB0EDA]" role="measure" type="quantitative" />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="All single join">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Multipolygon" />
+            <encodings>
+              <color column="[federated.0c159h30cfmopj16wwn7n1im0epb].[none:Country:nk]" />
+              <geometry column="[federated.0c159h30cfmopj16wwn7n1im0epb].[Geometry (generated)]" />
+              <lod column="[federated.0c159h30cfmopj16wwn7n1im0epb].[Longitude (generated)]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.0c159h30cfmopj16wwn7n1im0epb].[Latitude (generated)]</rows>
+        <cols>[federated.0c159h30cfmopj16wwn7n1im0epb].[Longitude (generated)]</cols>
+      </table>
+      <simple-id uuid="{6E9F077C-9D71-48FD-95CA-F07BE2F820FC}" />
+    </worksheet>
+    <worksheet name="Join 1">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <text column="[federated.0otkgpq0af7o0i1digd6f0j3v8bo].[sum:Sales:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([federated.0otkgpq0af7o0i1digd6f0j3v8bo].[none:Region (Single Join 1):nk] / [federated.0otkgpq0af7o0i1digd6f0j3v8bo].[none:Ambassador Name:nk])</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{547EE4D1-7950-4BBE-BDFA-BEB5C1EAACCA}" />
+    </worksheet>
+    <worksheet name="Join 2">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <text column="[federated.0c699ru0hc9mnj19syiwe0mvat7z].[sum:Mid-Low:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[federated.0c699ru0hc9mnj19syiwe0mvat7z].[none:Country (Single Join 2):nk]</cols>
+      </table>
+      <simple-id uuid="{DCEBEA96-7B86-4D29-A3AA-D35BC9D111E8}" />
+    </worksheet>
+    <worksheet name="Join 3">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <text column="[federated.1hso9y00ot563a148di6n05a5gnf].[sum:Profit:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([federated.1hso9y00ot563a148di6n05a5gnf].[none:Order ID:nk] / ([federated.1hso9y00ot563a148di6n05a5gnf].[none:Alpha Code:nk] / [federated.1hso9y00ot563a148di6n05a5gnf].[none:Beta Code:nk]))</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{19959DE9-0BDE-49EF-9EFA-BA8DF30EFFFF}" />
+    </worksheet>
+    <worksheet name="Multi join 1">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows>([federated.1va3zd204jvxuj190hc8n0dkg8at].[none:Category:nk] / [federated.1va3zd204jvxuj190hc8n0dkg8at].[none:Region:nk])</rows>
+        <cols>([federated.1va3zd204jvxuj190hc8n0dkg8at].[sum:Sales:qk] + ([federated.1va3zd204jvxuj190hc8n0dkg8at].[sum:Profit:qk] + [federated.1va3zd204jvxuj190hc8n0dkg8at].[sum:Target 2020 Qty:qk]))</cols>
+      </table>
+      <simple-id uuid="{69CA4FE6-0DD2-4B08-836B-94BBE9B87FCC}" />
+    </worksheet>
+    <worksheet name="Multi join 2">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[federated.06h3alo09u0wvg10lmqph1nqd17f].[none:Risk Level:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([federated.06h3alo09u0wvg10lmqph1nqd17f].[none:Ship Status:nk] / [federated.06h3alo09u0wvg10lmqph1nqd17f].[none:Risk Level:nk])</rows>
+        <cols>[federated.06h3alo09u0wvg10lmqph1nqd17f].[sum:Quantity:qk]</cols>
+      </table>
+      <simple-id uuid="{6F74992A-A5FE-4A00-9E69-67069D415A31}" />
+    </worksheet>
+    <worksheet name="Sheet 7">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{19AEE18F-B833-4741-A2A4-5D3F10273191}" />
+    </worksheet>
+  </worksheets>
+  <windows>
+    <window class="worksheet" name="All single join">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Join 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Join 2">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Join 3">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Multi join 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Multi join 2">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Sheet 7">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

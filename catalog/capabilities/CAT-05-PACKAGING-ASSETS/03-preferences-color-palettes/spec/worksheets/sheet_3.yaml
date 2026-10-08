@@ -1,0 +1,11 @@
+name: Sheet 3
+cols: "[Sample - Superstore].[Longitude (generated)]"
+encodings:
+  lod: "[Sample - Superstore].[none:Calculation_6572018555575443549:nk]"
+filters:
+  - class: categorical
+        column: "[Sample - Superstore].[Action (FALSE)]"
+        function: level-members
+mark: Automatic
+rows: "[Sample - Superstore].[Latitude (generated)]"
+simple_id: "{E9167B10-6EF0-402F-84AC-7BE3C7C0B91F}"

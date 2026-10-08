@@ -1,0 +1,43 @@
+name: federated.1ozrzyt1fp6uck10pp2y91omj0o7
+caption: Holocene Volcano List (38_Volcano+Eruptions)
+connection:
+  class: federated
+  named_connections:
+    - name: excel-direct.06aj8xy1id7qhs108er301vxj4sh
+            caption: 38_Volcano+Eruptions
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    name: Holocene Volcano List
+    type: table
+    connection: excel-direct.06aj8xy1id7qhs108er301vxj4sh
+    table: "['Holocene Volcano List$']"
+columns:
+  - name: "[Country]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Latitude]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Longitude]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Volcano Number]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[__tableau_internal_object_id__].[Holocene Volcano List_1D1EB4A36C644CCD903DC21E484BAB14]"
+        caption: Holocene Volcano List
+        type: quantitative
+        role: measure
+        datatype: table
+inline: true

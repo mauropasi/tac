@@ -1,0 +1,193 @@
+name: federated.012tssb0c0x4hf1f0c8p403c2w8c
+caption: Sample - Coffee
+connection:
+  class: federated
+  named_connections:
+    - name: excel-direct.1k1qj9n1fhjjj613y1zek0bezq6l
+            caption: Coffee
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    name: Sheet1
+    type: table
+    connection: excel-direct.1k1qj9n1fhjjj613y1zek0bezq6l
+    table: "[Sheet1$]"
+calculations:
+  - name: "[Budget Sales Value Label (copy)_1671116996941230107]"
+        caption: "Budget Sales Value Label %"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          if [Parameters].[Parameter 1] = 'Percent' then [Calculation_1671116996787019784]
+          else null
+          end
+  - name: "[Budget Sales Value or Percent (copy)_1671116996940705818]"
+        caption: Budget Sales Value Label
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          if [Parameters].[Parameter 1] = 'Value' then sum([Budget Sales])
+          else null
+          end
+  - name: "[Calculation_1671116996774699008]"
+        caption: Color Target Cell
+        type: nominal
+        role: measure
+        datatype: boolean
+        formula: "SUM([Sales])> sum([Budget Sales])"
+  - name: "[Calculation_1671116996781219845]"
+        caption: "Ref Band 60%"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "SUM([Budget Sales]) * .6"
+  - name: "[Calculation_1671116996787019784]"
+        caption: "% of Budget"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "SUM([Sales]) / SUM([Budget Sales])"
+  - name: "[Calculation_1671116996795215884]"
+        caption: TargetMissed
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          if [Calculation_1671116996787019784] < 1
+          then 1 - [Calculation_1671116996787019784]
+          end
+  - name: "[Calculation_1671116996850868238]"
+        caption: "% Difference from Budget"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Calculation_1671116996787019784] -  1"
+  - name: "[Calculation_1671116996928188437]"
+        caption: Pace Actuals
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          Case [Product Type]
+          when 'Coffee' then [Sales] * .25
+          when 'Espresso' then [Sales] * .23
+          when 'Herbal Tea' then [Sales] * .27
+          when 'Tea' then [Sales] * .24
+          END
+  - name: "[Calculation_1671116996933050391]"
+        caption: "% of Budget Indicator"
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          if [Calculation_1671116996787019784] < 1
+          then '⬤'
+          else ''
+          END
+  - name: "[Calculation_1671116996939870232]"
+        caption: Sales Value or Percent
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          if [Parameters].[Parameter 1] = 'Value' then sum([Sales])
+          else [Calculation_1671116996787019784]
+          end
+  - name: "[Color Target Cell (copy)_1671116996776239105]"
+        caption: Color Target Pane
+        type: nominal
+        role: measure
+        datatype: boolean
+        formula: "SUM([Sales])> WINDOW_avg(sum([Budget Sales]))"
+  - name: "[Color Target Cell (copy)_1671116996778938372]"
+        caption: Color Bullet
+        type: nominal
+        role: measure
+        datatype: boolean
+        formula: "SUM([Sales])> sum([Budget Sales])"
+  - name: "[Number of Records]"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "1"
+  - name: "[Pace Actuals (copy)_1671116996928774166]"
+        caption: Pace Budget
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          Case [Product Type]
+          when 'Coffee' then [Budget Sales] * .27
+          when 'Espresso' then [Budget Sales] * .21
+          when 'Herbal Tea' then [Budget Sales] * .25
+          when 'Tea' then [Budget Sales] * .25
+          END
+  - name: "[Ref Band 60% (copy)_1671116996781395974]"
+        caption: "Ref Band 80%"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "(SUM([Budget Sales]) * .8) - (SUM([Budget Sales]) * .6)"
+  - name: "[Ref Band 80% (copy)_1671116996781498375]"
+        caption: "Ref Band 100%"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "SUM([Budget Sales]) - (SUM([Budget Sales]) * .8)"
+  - name: "[Sales Value or Percent (copy)_1671116996940365849]"
+        caption: Budget Sales Value or Percent
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          if [Parameters].[Parameter 1] = 'Value' then sum([Budget Sales])
+          else 1
+          end
+columns:
+  - name: "[Area Code]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Budget Profit]"
+        type: quantitative
+        role: measure
+        datatype: integer
+  - name: "[Budget Sales]"
+        type: quantitative
+        role: measure
+        datatype: integer
+  - name: "[COGS]"
+        caption: Cogs
+        type: quantitative
+        role: measure
+        datatype: integer
+  - name: "[Product Type]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Profit]"
+        type: quantitative
+        role: measure
+        datatype: integer
+  - name: "[Sales]"
+        type: quantitative
+        role: measure
+        datatype: integer
+  - name: "[State]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[__tableau_internal_object_id__].[Migrated Data]"
+        caption: Migrated Data
+        type: quantitative
+        role: measure
+        datatype: table
+inline: true

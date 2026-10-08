@@ -1,0 +1,44 @@
+parameters:
+  - name: "[Parameter 1]"
+        caption: Top Customers
+        type: quantitative
+        role: measure
+        datatype: integer
+        param_domain_type: range
+        range:
+          granularity: "5"
+          max: "20"
+          min: "5"
+        value: "5"
+  - name: "[Parameter 2]"
+        caption: Profit Bin Size
+        type: quantitative
+        role: measure
+        datatype: integer
+        param_domain_type: range
+        range:
+          granularity: "50"
+          max: "200"
+          min: "50"
+        value: "200"
+  - name: "[Parameter 3]"
+        caption: Measure Param
+        type: nominal
+        role: measure
+        datatype: string
+        param_domain_type: any
+        value: "\"1\""
+  - name: "[Parameter 4]"
+        caption: Col
+        type: quantitative
+        role: measure
+        datatype: real
+        param_domain_type: any
+        value: "-0.29999998386076798"
+  - name: "[Parameter 5]"
+        caption: Arrow
+        type: quantitative
+        role: measure
+        datatype: real
+        param_domain_type: any
+        value: "-0.29999998394983984"

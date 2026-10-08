@@ -1,0 +1,5 @@
+name: Cat - sub-cat drill
+cols: "[Sample - Superstore].[sum:Sales:qk]"
+mark: Automatic
+rows: "([Sample - Superstore].[none:Category:nk] / ([Sample - Superstore].[none:Calculation_2210141550258647040:nk] / [Sample - Superstore].[none:Calculation_2210141550260224006:nk]))"
+simple_id: "{242412E5-D4B9-4D76-887A-AE2571CC579A}"

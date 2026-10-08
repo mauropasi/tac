@@ -1,0 +1,7 @@
+name: 3. Dual Axis
+cols: "[excel-direct.42110.461293819448].[none:Customer Name:nk]"
+encodings:
+  color: "[excel-direct.42110.461293819448].[:Measure Names]"
+mark: Automatic
+rows: "([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])"
+simple_id: "{E4BD3BE6-72DA-49FE-84EB-62F13293CD8D}"

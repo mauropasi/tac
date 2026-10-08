@@ -1,0 +1,107 @@
+name: federated.01gv8yi1npnk2m120q6m00drusfc
+caption: Sheet1 (SuperStore 2020.4)
+connection:
+  class: federated
+  named_connections:
+    - name: google-sheets.0t39a7x0tew5r41dbixd61ceqy87
+            caption: SuperStore 2020.4
+            connection:
+              class: google-sheets
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              googleSheetId: 1IA6nCPqtGL8YQmlwOPinINydCReGc9HTIIP2wt7Bc2o
+              interpretationMode: "8"
+              mimeType: application/vnd.google-apps.spreadsheet
+              server-oauth: ""
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    name: Sheet1
+    type: table
+    connection: google-sheets.0t39a7x0tew5r41dbixd61ceqy87
+    table: "[Sheet1$]"
+calculations:
+  - name: "[Background Colors (copy)_2466565284313600010]"
+        caption: 1.Brand Colors.Background
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: |
+          CASE [Parameters].[Sub-Category Parameter]
+          WHEN 'Art' THEN 'Amazon'
+          WHEN 'Chairs' THEN 'The Home Depot'
+          WHEN 'Labels' THEN 'Kroger'
+          WHEN 'Paper' THEN 'Target'
+          WHEN 'Phones' THEN 'Publix'
+          WHEN 'Tables' THEN 'Best Buy'
+          END
+  - name: "[Brand Colors.Tab (copy)_2466565284316684299]"
+        caption: 3.Brand Colors.Tab2
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: |
+          CASE [Parameters].[Sub-Category Parameter]
+          WHEN 'Art' THEN 'Amazon'
+          WHEN 'Chairs' THEN 'The Home Depot'
+          WHEN 'Labels' THEN 'Kroger'
+          WHEN 'Paper' THEN 'Target'
+          WHEN 'Phones' THEN 'Publix'
+          WHEN 'Tables' THEN 'Best Buy'
+          END
+  - name: "[Calculation_2466565284309164041]"
+        caption: 2.Brand Colors.Tab
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: |
+          CASE [Parameters].[Sub-Category Parameter]
+          WHEN 'Art' THEN 'Amazon'
+          WHEN 'Chairs' THEN 'The Home Depot'
+          WHEN 'Labels' THEN 'Kroger'
+          WHEN 'Paper' THEN 'Target'
+          WHEN 'Phones' THEN 'Publix'
+          WHEN 'Tables' THEN 'Best Buy'
+          END
+  - name: "[Calculation_2466565284575404044]"
+        caption: 4.Sub-Category Filter
+        type: nominal
+        role: dimension
+        datatype: boolean
+        formula: "[Sub-Category]=[Parameters].[Sub-Category Parameter]"
+columns:
+  - name: "[City]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Country/Region]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Discount]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Postal Code]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Row ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[State]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Sub-Category]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[__tableau_internal_object_id__].[Sheet1_41A56EFE9AB546909D7966D03E2B6D57]"
+        caption: Sheet1
+        type: quantitative
+        role: measure
+        datatype: table
+inline: true

@@ -1,0 +1,5 @@
+name: Metric A - 2
+cols: "[Sample - Superstore].[tmn:Order Date:qk]"
+mark: Automatic
+rows: "([Sample - Superstore].[sum:Calculation_54043249554685952:qk] + [Sample - Superstore].[sum:p.Selected Region (copy)_147985523033034752:qk])"
+simple_id: "{D02D7D53-7576-48B5-B2A2-59EDDDAF5831}"

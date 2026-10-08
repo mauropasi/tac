@@ -1,0 +1,7 @@
+name: Multi join 2
+cols: "[federated.06h3alo09u0wvg10lmqph1nqd17f].[sum:Quantity:qk]"
+encodings:
+  color: "[federated.06h3alo09u0wvg10lmqph1nqd17f].[none:Risk Level:nk]"
+mark: Automatic
+rows: "([federated.06h3alo09u0wvg10lmqph1nqd17f].[none:Ship Status:nk] / [federated.06h3alo09u0wvg10lmqph1nqd17f].[none:Risk Level:nk])"
+simple_id: "{6F74992A-A5FE-4A00-9E69-67069D415A31}"

@@ -1,0 +1,7 @@
+name: 11. Set Mark Coloring
+cols: "[excel-direct.42110.461293819448].[none:Customer Name:nk]"
+encodings:
+  color: "[excel-direct.42110.461293819448].[usr:Calculation_1480416110845355:nk:1]"
+mark: Automatic
+rows: "([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])"
+simple_id: "{9CA58AF4-CF7C-41F3-8EB5-93A0478DBC59}"

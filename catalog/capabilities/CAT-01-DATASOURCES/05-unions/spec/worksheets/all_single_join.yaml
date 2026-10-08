@@ -1,0 +1,9 @@
+name: All single join
+cols: "[federated.0c159h30cfmopj16wwn7n1im0epb].[Longitude (generated)]"
+encodings:
+  color: "[federated.0c159h30cfmopj16wwn7n1im0epb].[none:Country:nk]"
+  geometry: "[federated.0c159h30cfmopj16wwn7n1im0epb].[Geometry (generated)]"
+  lod: "[federated.0c159h30cfmopj16wwn7n1im0epb].[Longitude (generated)]"
+mark: Multipolygon
+rows: "[federated.0c159h30cfmopj16wwn7n1im0epb].[Latitude (generated)]"
+simple_id: "{6E9F077C-9D71-48FD-95CA-F07BE2F820FC}"

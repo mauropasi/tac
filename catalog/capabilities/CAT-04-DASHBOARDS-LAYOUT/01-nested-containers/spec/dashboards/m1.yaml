@@ -1,0 +1,169 @@
+name: m.1
+layout:
+  type: layout-flow
+  children:
+    - type: layout-flow
+            children:
+              - type: empty
+                          h: "5000"
+                          w: "20832"
+                          x: "1667"
+                          y: "2500"
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "20000"
+                                            text: |
+                                              KPI 1Æ
+                                              PLACEHOLDER
+                                            w: "17500"
+                                            x: "3333"
+                                            y: "7500"
+                          h: "22500"
+                          param: vert
+                          w: "20832"
+                          x: "1667"
+                          y: "7500"
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "20000"
+                                            text: |
+                                              KPI 2Æ
+                                              PLACEHOLDER
+                                            w: "17500"
+                                            x: "3333"
+                                            y: "30000"
+                          h: "22500"
+                          param: vert
+                          w: "20832"
+                          x: "1667"
+                          y: "30000"
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "20000"
+                                            text: |
+                                              KPI 3Æ
+                                              PLACEHOLDER
+                                            w: "17500"
+                                            x: "3333"
+                                            y: "52500"
+                          h: "22500"
+                          param: vert
+                          w: "20832"
+                          x: "1667"
+                          y: "52500"
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "20000"
+                                            text: |
+                                              KPI 4Æ
+                                              PLACEHOLDER
+                                            w: "17500"
+                                            x: "3333"
+                                            y: "75000"
+                          h: "22500"
+                          param: vert
+                          w: "20832"
+                          x: "1667"
+                          y: "75000"
+            h: "100000"
+            param: vert
+            w: "24166"
+            x: "0"
+            y: "0"
+    - type: layout-flow
+            children:
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "5000"
+                                            text: TITLE PLACEHOLDER
+                                            w: "57500"
+                                            x: "24166"
+                                            y: "2500"
+                            - type: text
+                                            h: "5000"
+                                            text: LOGO PLACEHOLDER
+                                            w: "16667"
+                                            x: "81666"
+                                            y: "2500"
+                          h: "7500"
+                          param: horz
+                          w: "75834"
+                          x: "24166"
+                          y: "0"
+              - type: empty
+                          h: "250"
+                          w: "75834"
+                          x: "24166"
+                          y: "7500"
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "4000"
+                                            text: FILTERS HORIZONTAL CONTAINER PLACEHOLDER
+                                            w: "75834"
+                                            x: "24166"
+                                            y: "7750"
+                          h: "4000"
+                          param: horz
+                          w: "75834"
+                          x: "24166"
+                          y: "7750"
+              - type: empty
+                          h: "250"
+                          w: "75834"
+                          x: "24166"
+                          y: "11750"
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "38000"
+                                            text: SHEET 1 PLACEHOLDER
+                                            w: "74167"
+                                            x: "24166"
+                                            y: "12000"
+                          h: "40500"
+                          param: horz
+                          w: "75834"
+                          x: "24166"
+                          y: "12000"
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "42500"
+                                            text: SHEET 2 PLACEHOLDER
+                                            w: "37083"
+                                            x: "24167"
+                                            y: "52500"
+                            - type: text
+                                            h: "42500"
+                                            text: SHEET 3 PLACEHOLDER
+                                            w: "37083"
+                                            x: "61250"
+                                            y: "52500"
+                          h: "45000"
+                          param: horz
+                          w: "75834"
+                          x: "24166"
+                          y: "52500"
+            h: "100000"
+            param: vert
+            w: "75834"
+            x: "24166"
+            y: "0"
+  h: "100000"
+  param: horz
+  w: "100000"
+  x: "0"
+  y: "0"
+simple_id: "{679191F7-6FCD-4826-8135-9178C6106E49}"
+size:
+  maxheight: "800"
+  maxwidth: "1200"
+  minheight: "800"
+  minwidth: "1200"
+  sizing-mode: fixed

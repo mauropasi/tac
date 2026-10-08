@@ -1,0 +1,19 @@
+name: Metric A - 3
+cols: "[Sample - Superstore].[:Measure Names]"
+encodings:
+  text: "[Sample - Superstore].[Multiple Values]"
+  tooltip: "[Sample - Superstore].[usr:Calculation_147985523036528643:qk]"
+filters:
+  - class: categorical
+        column: "[Sample - Superstore].[:Measure Names]"
+        function: union
+  - class: categorical
+        column: "[Sample - Superstore].[none:Customer Name:nk]"
+        function: end
+  - class: categorical
+        column: "[Sample - Superstore].[none:p.Selected Region (copy 2)_147985523034288129:nk]"
+        function: member
+        member: "true"
+mark: Automatic
+rows: "[Sample - Superstore].[none:Customer Name:nk]"
+simple_id: "{0E6E59D2-0AD7-45DF-948F-369A499FD45C}"

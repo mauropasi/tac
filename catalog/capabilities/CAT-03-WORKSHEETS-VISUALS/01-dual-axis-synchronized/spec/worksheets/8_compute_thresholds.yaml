@@ -1,0 +1,7 @@
+name: 8. Compute Thresholds
+cols: "[excel-direct.42110.461293819448].[none:Customer Name:nk]"
+encodings:
+  color: "[excel-direct.42110.461293819448].[:Measure Names]"
+mark: Automatic
+rows: "([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])"
+simple_id: "{B2FB6FA1-CB4D-403A-8D47-44CBB7C97F8E}"

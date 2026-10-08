@@ -1,0 +1,1558 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build="2019.2.0 (20192.19.0515.1630)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource caption="KPIs" formatted-name="KPIs" inline="true" name="QualityMetricsDataHW (local copy) (local copy)">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="QualityMetricsDataHW" name="excel.42424.509297430559leaf">
+            <connection class="excel" driver="Ace12" header="yes" imex="1" server-oauth="" workgroup-auth-mode="as-is" />
+          </named-connection>
+          <named-connection caption="KPIDashboardOutput" name="hyper.03jz3hb04u5ekr12ti2ha039kbvr">
+            <connection authentication="auth-none" author-locale="en_US" class="hyper" dbname="D:/Tableau/Demos/Demo - Executive DB/Main/KPIDashboardOutput.hyper" default-settings="yes" port="0" sslmode="" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation connection="hyper.03jz3hb04u5ekr12ti2ha039kbvr" name="Extract" table="[Extract].[Extract]" type="table" />
+      </connection>
+      <column caption="Target" datatype="real" name="[75%ile]" role="measure" type="quantitative" />
+      <column caption="Actual Data Source" datatype="string" name="[Actual Data Source]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Actual]" role="measure" type="quantitative" />
+      <column caption="Benchmark Data Source" datatype="string" name="[Benchmark Data Source]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Benchmark]" role="measure" type="quantitative" />
+      <column caption="Dashboard Name1" datatype="string" name="[Dashboard Name]" role="dimension" type="nominal" />
+      <column caption="Dashboard" datatype="string" name="[Dashboard]" role="dimension" type="nominal" />
+      <column caption="Data Steward" datatype="string" name="[Data Steward]" role="dimension" type="nominal" />
+      <column datatype="date" name="[Date Entered-1]" role="dimension" type="ordinal" />
+      <column datatype="date" name="[Date Entered]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Denominator]" role="measure" type="quantitative" />
+      <column caption="Desired Direction" datatype="string" name="[Desired Direction]" role="dimension" type="nominal" />
+      <column datatype="string" name="[F10]" role="dimension" type="nominal" />
+      <column datatype="string" name="[F11]" role="dimension" type="nominal" />
+      <column caption="Long Description" datatype="string" name="[Long Description]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Measure Name (MonthlyHWData)]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Measure Name-1]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Measure Name-2]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Measure Name-3]" role="dimension" type="nominal" />
+      <column caption="Measure Name" datatype="string" name="[Measure Name]" role="dimension" type="nominal">
+        <aliases>
+          <alias key="&quot;HCAHPS Communication with MDs&quot;" value="HCAHPS Comm. with MDs" />
+        </aliases>
+      </column>
+      <column caption="Threshold" datatype="real" name="[Median]" role="measure" type="quantitative" />
+      <column caption="Metric Description" datatype="string" name="[Metric Description]" role="dimension" type="nominal" />
+      <column caption="Metric Number1" datatype="integer" name="[Metric Number]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Numerator]" role="measure" type="quantitative" />
+      <column datatype="datetime" name="[Period End Adjusted]" role="dimension" type="ordinal" />
+      <column datatype="date" name="[Period End]" role="dimension" type="ordinal" />
+      <column datatype="datetime" name="[Period Start]" role="dimension" type="ordinal" />
+      <column caption="Population" datatype="string" name="[Population]" role="dimension" type="nominal" />
+      <column caption="Reference" datatype="string" name="[Reference]" role="dimension" type="nominal" />
+      <column caption="SPC Type" datatype="string" name="[SPC Type]" role="dimension" type="nominal" />
+      <column datatype="string" name="[SliceBy]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Table Names]" role="dimension" type="nominal" />
+      <column caption="Target1" datatype="real" name="[Target]" role="measure" type="quantitative" />
+      <column caption="Threshold1" datatype="real" name="[Threshold]" role="measure" type="quantitative" />
+      <column caption="Validated?" datatype="boolean" name="[validated?]" role="dimension" type="nominal" />
+      <column caption="75%Ile (down)" datatype="real" name="[75%Ile (copy) (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Desired Direction] = &quot;Down&quot; then [Target] END" />
+      </column>
+      <column caption="75%Ile (up)" datatype="real" name="[75%Ile (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Desired Direction] = &quot;Up&quot; then [Target] End" />
+      </column>
+      <column caption="Actual (copy)" datatype="real" name="[Actual (copy 2)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Actual]" />
+      </column>
+      <column caption="Median (Up)" datatype="real" name="[Actual (copy) (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Desired Direction] = &quot;Up&quot; then [Threshold] End" />
+      </column>
+      <column caption="Median (Down)" datatype="real" name="[Actual (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="if  [Desired Direction] = &quot;Down&quot; then [Threshold] END" />
+      </column>
+      <column caption="Benchmark Percent" datatype="real" name="[Actual Label (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="if upper([Percent?]) = 'Y' Then [Benchmark]&#10;&#10;end" />
+      </column>
+      <column caption="Benchmark (Down)" datatype="real" name="[Benchmark (copy) (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Desired Direction] = &quot;Down&quot; then [Benchmark] End" />
+      </column>
+      <column caption="Benchmark (Up)" datatype="real" name="[Benchmark (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Desired Direction] = &quot;Up&quot; then [Benchmark] End" />
+      </column>
+      <column caption="Benchmark Percent-not" datatype="real" name="[Benchmark Percent (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="if upper([Percent?]) = 'N' Then [Benchmark]&#10;&#10;end" />
+      </column>
+      <column caption="MR 1.Moving Range" datatype="real" name="[Calculation_0630328133642503]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="ABS(([Calculation_1510328132351270]) - LOOKUP(([Calculation_1510328132351270]), -1))" />
+      </column>
+      <column caption="2.Decimal Places (format)" datatype="real" name="[Calculation_0900328143634390]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//this is used to round out the variable so that MEAN/MEDIAN/etc. can be properly compared&#10;ifnull(avg([Decimal Places]),avg(1))" />
+      </column>
+      <column caption="SPC Trend - Current" datatype="integer" name="[Calculation_0950329144056055]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//need to keep track of the current trend in case there are multiple points with no&#10;//change that don't break a trend&#10;IF ISNULL(LOOKUP([Calculation_9510328143913000],-1)) THEN&#10;    0&#10;ELSEIF [Calculation_9510328143913000] !=0 THEN&#10;    [Calculation_9510328143913000]&#10;ELSE&#10;    PREVIOUS_VALUE(0)&#10;END" />
+      </column>
+      <column caption="Actual Label" datatype="string" name="[Calculation_1114640968010264576]" role="measure" type="nominal">
+        <calculation class="tableau" formula="if upper(attr([Percent?])) = 'Y' then&#10;str(round(avg([Actual])*100,2)) + '%'&#10;else&#10;str(round(avg([Actual]),2))&#10;&#10;end" />
+      </column>
+      <column caption="SPC # on Median" datatype="integer" name="[Calculation_1140328134530060]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="PREVIOUS_VALUE(WINDOW_SUM(IF [Calculation_1510328132351270] == ROUND([SPC Variable Mean (copy)],[Calculation_0900328143634390]) THEN 1 ELSE 0 END))" />
+      </column>
+      <column caption="Latest Actual" datatype="real" name="[Calculation_1332221130329960450]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="if LAST()=0&#10;THEN sum([Actual])&#10;END" />
+      </column>
+      <column caption="KPI Color overall" datatype="real" name="[Calculation_1332221130382831632]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="min(int(if [Desired Direction] = &quot;Up&quot; then '1'&#10;else '-1'&#10;end))&#10;*&#10;(avg([Actual])/max(Avg([Benchmark]),.00001)-1)" />
+      </column>
+      <column caption="Direction Indicator" datatype="string" name="[Calculation_1332221130394296337]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="if [Desired Direction] = &quot;Up&quot; then 'Up'&#10;else 'Down'&#10;end" />
+      </column>
+      <column caption="3.SPC Variable" datatype="real" name="[Calculation_1510328132351270]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//all calculations refer to this&#10;ROUND([Calculation_6681231100654972], [Calculation_0900328143634390])" />
+      </column>
+      <column caption="MR 5.Mean" datatype="real" name="[Calculation_256986657003233280]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//recalculated mean to exclude MR outliers&#10;PREVIOUS_VALUE(WINDOW_AVG([Calculation_256986657003687937]))" />
+      </column>
+      <column caption="MR 4. MR Out" datatype="real" name="[Calculation_256986657003687937]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//recalculated Moving range with outliers removed.&#10;if [Calculation_0630328133642503] &gt; [Calculation_4190328133859490] then null else [Calculation_0630328133642503] end" />
+      </column>
+      <column caption="MR 6.UCL MR2" datatype="real" name="[Calculation_256986657005109250]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//recalculated UCL&#10;[Calculation_256986657003233280]*3.267" />
+      </column>
+      <column caption="Sigma" datatype="real" name="[Calculation_256986657034579971]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="if upper(attr([SPC Type])) = 'C' then sqrt([Calculation_3840328132424067])&#10;elseif upper(attr([SPC Type])) = 'U' then sqrt(([Calculation_3840328132424067]*(1-[Calculation_3840328132424067]))/sum([Denominator]))&#10;elseif upper(attr([SPC Type])) = 'P' then sqrt([Calculation_3840328132424067]/sum([Denominator]))&#10;elseif upper(attr([SPC Type])) = 'X' then 2.66/3 * [Calculation_256986657003233280]&#10;&#10;else //I chart&#10;2.66/3 * [Calculation_256986657003233280]&#10;//Stdev&#10;//WINDOW_STDEV([3.SPC Variable])&#10;end" />
+      </column>
+      <column caption="show subgroups" datatype="boolean" name="[Calculation_256986657049190405]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="upper([SPC Type]) = &quot;P&quot; or upper([SPC Type])=&quot;U&quot;" />
+      </column>
+      <column caption="SPC # of Runs" datatype="integer" name="[Calculation_2570328135129645]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="PREVIOUS_VALUE(WINDOW_SUM(IF ([Calculation_1510328132351270] &gt; [SPC Variable Mean (copy)] AND LOOKUP([Calculation_1510328132351270],-1) &lt; [SPC Variable Mean (copy)])&#10;  OR ([Calculation_1510328132351270] &lt; [SPC Variable Mean (copy)] AND LOOKUP([Calculation_1510328132351270],-1) &gt; [SPC Variable Mean (copy)]) THEN 1 END))" />
+      </column>
+      <column caption="SPC Test - Individuals 2 - 2 of 3 Zone A" datatype="string" name="[Calculation_3220401083156158]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF INDEX() &gt;= 3 THEN&#10;    IF WINDOW_SUM(IF ISNULL([Calculation_1510328132351270]) THEN 10000 ELSEIF [Calculation_1510328132351270] &gt; [SPC Individuals UCL (copy 2)] THEN 0 ELSE 1 END,-2,0) &lt;= 1&#10;      OR WINDOW_SUM(IF ISNULL([Calculation_1510328132351270]) THEN 10000 ELSEIF [Calculation_1510328132351270] &lt; [SPC Individuals Zone A+ (copy)] THEN 0 ELSE 1 END,-2,0) &lt;= 1 THEN&#10;        &quot;2 of 3 Zone A or beyond&quot;&#10;    END&#10;END" />
+      </column>
+      <column caption="SPC UCL" datatype="real" name="[Calculation_3610328134004367]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_3840328132424067] + 3 * [Calculation_256986657034579971]" />
+      </column>
+      <column caption="SPC Center Line" datatype="real" name="[Calculation_3840328132424067]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="if upper(attr([SPC Type])) = 'XMR' then PREVIOUS_VALUE(WINDOW_AVG([Calculation_1510328132351270]))&#10;Elseif upper(attr([SPC Type])) = 'C' then (WINDOW_AVG([Calculation_1510328132351270]))&#10;elseif upper(attr([SPC Type])) = 'U' then window_sum(avg([Numerator]))/window_sum(avg([Denominator]))&#10;elseif upper(attr([SPC Type])) = 'P' then window_sum(avg([Numerator]))/window_sum(avg([Denominator]))&#10;ELSE //i chart&#10;PREVIOUS_VALUE(WINDOW_AVG([Calculation_1510328132351270]))&#10;end" />
+      </column>
+      <column caption="Tooltip - Run Chart" datatype="string" name="[Calculation_4020328152651968]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF ISNULL([SPC Test - Trends (copy)]) THEN &quot;&quot; ELSE [SPC Test - Trends (copy)] + &quot;&#10;&quot; END&#10;+ IF ISNULL([Calculation_8300328144808375]) THEN &quot;&quot; ELSE [Calculation_8300328144808375] + &quot;&#10;&quot; END&#10;+ IF ISNULL([SPC Test - Shift (Median) (copy)]) THEN &quot;&quot; ELSE [SPC Test - Shift (Median) (copy)] + &quot;&#10;&quot; END&#10;+ IF ISNULL([SPC Max Runs Flag (copy)]) THEN &quot;&quot; ELSE [SPC Max Runs Flag (copy)] END" />
+      </column>
+      <column caption="MR 3.UCL" datatype="real" name="[Calculation_4190328133859490]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="3.267 * [Calculation_7480328133822302]" />
+      </column>
+      <column caption="SPC Sawtooth Last Non Zero Trend" datatype="integer" name="[Calculation_6200328151739265]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calculation_9510328143913000] == 0 THEN&#10;   PREVIOUS_VALUE(0)&#10;ELSE&#10;   [Calculation_9510328143913000]&#10;END" />
+      </column>
+      <column caption="1.Beginning Variable" datatype="real" name="[Calculation_6681231100654972]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//Replace this with the variable you want to use from the primary&#10;Avg([Actual])" />
+      </column>
+      <column caption="Primary Measure flag" datatype="boolean" name="[Calculation_680606548859625472]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="TRUE" />
+      </column>
+      <column caption="MR 2. Mean" datatype="real" name="[Calculation_7480328133822302]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="PREVIOUS_VALUE(WINDOW_AVG([Calculation_0630328133642503]))" />
+      </column>
+      <column caption="SPC # of Observations" datatype="integer" name="[Calculation_7660328134441513]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="PREVIOUS_VALUE(WINDOW_COUNT([Calculation_1510328132351270]))" />
+      </column>
+      <column caption="SPC Trend # of Points" datatype="integer" name="[Calculation_8020328144157187]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//this calc is set up to return Null for any rows where SPC Variable is Null&#10;//first non-null point is 1, this is also set up to skip months, etc. when there is no data&#10;IF ISNULL(LOOKUP([Calculation_9510328143913000],-1)) AND NOT ISNULL([Calculation_9510328143913000]) THEN&#10;    1&#10;//if this point is the same as the prior point, then don't add to the trend&#10;ELSEIF [Calculation_9510328143913000] == 0 THEN&#10;    PREVIOUS_VALUE(0)&#10;//if this point is the point after a change in direction, then we're on the 2nd point of&#10;//a new trend&#10;ELSEIF [Calculation_9510328143913000] != LOOKUP([Calculation_0950329144056055],-1) THEN&#10;    2&#10;//we've run out of special cases, so as long as this point is not null, continue the trend&#10;ELSEIF NOT ISNULL([SPC Trend - This/Last Point (copy)]) THEN&#10;    PREVIOUS_VALUE(0)+1&#10;END" />
+      </column>
+      <column caption="SPC Test - Moving Range - Difference (Mean)" datatype="string" name="[Calculation_8180329133024699]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF ABS([Calculation_0630328133642503]-LOOKUP([Calculation_0630328133642503],-1)) &gt; 3.268 * [Calculation_7480328133822302] THEN&#10;    &quot;Large change in MR&quot;&#10;END" />
+      </column>
+      <column caption="SPC Test - Individuals 1 - +-UCL" datatype="string" name="[Calculation_8190329041046722]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF [Calculation_1510328132351270] &gt; [Calculation_3610328134004367] OR [Calculation_1510328132351270] &lt; [SPC Individuals UCL (copy)] THEN&#10;    &quot;Outlier&quot;&#10;END" />
+      </column>
+      <column caption="SPC Test - 8 - Trends" datatype="string" name="[Calculation_8300328144808375]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF [Calculation_7660328134441513] &lt; 20 THEN&#10;    IF ABS([Calculation_8020328144157187])&gt;= 6 THEN &quot;Trend&quot; END&#10;ELSE&#10;    IF ABS([Calculation_8020328144157187])&gt;= 7 THEN &quot;Trend&quot; END&#10;END" />
+      </column>
+      <column caption="SPC Test - Moving Range 1 - +UCL" datatype="string" name="[Calculation_8680329151957366]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF [Calculation_0630328133642503] &gt; [Calculation_4190328133859490] THEN&#10;    &quot;Beyond limit&quot;&#10;END" />
+      </column>
+      <column caption="SPC Sawtooth # of Points" datatype="integer" name="[Calculation_9440328151938390]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calculation_9510328143913000] != LOOKUP([Calculation_9510328143913000],-1) AND&#10;    [Calculation_9510328143913000] != LOOKUP([Calculation_6200328151739265],-1) THEN&#10;    PREVIOUS_VALUE(0)+1&#10;ELSE&#10;    1&#10;END" />
+      </column>
+      <column caption="SPC Trend - This/Last Point" datatype="integer" name="[Calculation_9510328143913000]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//sign of trend, + is up, - is down, 0 is the same&#10;//0 out first value or first value after a broken month&#10;IF ISNULL(LOOKUP([Calculation_1510328132351270],-1)) THEN&#10;    0&#10;ELSE&#10;    SIGN([Calculation_1510328132351270] - LOOKUP([Calculation_1510328132351270],-1))&#10;END" />
+      </column>
+      <column caption="SPC Trend Color - Individuals Chart" datatype="string" name="[Calculation_9530401102407406]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF LEN([SPC Label - Control Chart (copy)]) == 0 THEN&#10;    &quot;None&quot;&#10;ELSE&#10;    &quot;Pattern Detected (Hover)&quot;&#10;END" />
+      </column>
+      <column caption="KPI Color Latest" datatype="real" name="[KPI Color overall (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="min(int(if [Desired Direction] = &quot;Up&quot; then '1'&#10;else '-1'&#10;end))&#10;*&#10;([Calculation_1332221130329960450]/max(Avg([Benchmark]),.00001)-1)" />
+      </column>
+      <column datatype="integer" name="[Number of Records]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1" />
+      </column>
+      <column caption="xxColor - Run Chart" datatype="string" name="[SPC Color - Individuals Chart (copy)]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF LEN([Calculation_4020328152651968]) == 0 THEN&#10;    &quot;None Detected&quot;&#10;ELSE&#10;    &quot;1 or More (hover to view)&quot;&#10;END" />
+      </column>
+      <column caption="xxColor - MR Chart" datatype="string" name="[SPC Color - Run Chart (copy)]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF LEN([SPC Label - Control Chart (copy 2)]) == 0 THEN&#10;    &quot;None Detected&quot;&#10;ELSE&#10;    &quot;1 or More (hover to view)&quot;&#10;END" />
+      </column>
+      <column caption="SPC Zone A+" datatype="real" name="[SPC Individuals UCL (copy 2)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_3840328132424067] + 2 * [Calculation_256986657034579971]" />
+      </column>
+      <column caption="SPC Zone B+" datatype="real" name="[SPC Individuals UCL (copy 3)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_3840328132424067] + 1 * [Calculation_256986657034579971]" />
+      </column>
+      <column caption="SPC LCL" datatype="real" name="[SPC Individuals UCL (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="max(0,[Calculation_3840328132424067] - 3 * [Calculation_256986657034579971])" />
+      </column>
+      <column caption="SPC Zone A-" datatype="real" name="[SPC Individuals Zone A+ (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="max(0,[Calculation_3840328132424067] - 2 * [Calculation_256986657034579971])" />
+      </column>
+      <column caption="SPC Zone B-" datatype="real" name="[SPC Individuals Zone B+ (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="max(0,[Calculation_3840328132424067] - 1 * [Calculation_256986657034579971])" />
+      </column>
+      <column caption="Tooltip - MR Chart" datatype="string" name="[SPC Label - Control Chart (copy 2)]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF ISNULL([Calculation_8680329151957366]) THEN &quot;&quot; ELSE [Calculation_8680329151957366] + &quot;&#10;&quot; END&#10;+ IF ISNULL([SPC Test - C-Chart 4 -  Shift (Mean) (copy)]) THEN &quot;&quot; ELSE [SPC Test - C-Chart 4 -  Shift (Mean) (copy)] + &quot;&#10;&quot; END&#10;+ IF ISNULL([SPC Test - C-Chart 8 - Trends (copy)]) THEN &quot;&quot; ELSE [SPC Test - C-Chart 8 - Trends (copy)] + &quot;&#10;&quot; END&#10;+ IF ISNULL([Calculation_8180329133024699]) THEN &quot;&quot; ELSE [Calculation_8180329133024699] + &quot;&#10;&quot; END" />
+      </column>
+      <column caption="Tooltip - Individuals Chart" datatype="string" name="[SPC Label - Control Chart (copy)]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF ISNULL([Calculation_8190329041046722]) THEN &quot;&quot; ELSE [Calculation_8190329041046722] + &quot;&#10;&quot; END&#10;+ IF ISNULL([Calculation_3220401083156158]) THEN &quot;&quot; ELSE [Calculation_3220401083156158] + &quot;&#10;&quot; END&#10;+ IF ISNULL([SPC Test - C-Chart 3 - 4 of 5 Zone B (copy 2)]) THEN &quot;&quot; ELSE [SPC Test - C-Chart 3 - 4 of 5 Zone B (copy 2)] + &quot;&#10;&quot; END&#10;+ IF ISNULL([SPC Test - Shift (Median) (copy 2)]) THEN &quot;&quot; ELSE [SPC Test - Shift (Median) (copy 2)] + &quot;&#10;&quot; END&#10;+ IF ISNULL([SPC Test - C-Chart 5 - 15 in Zone C (copy)]) THEN &quot;&quot; ELSE [SPC Test - C-Chart 5 - 15 in Zone C (copy)] + &quot;&#10;&quot; END&#10;+ IF ISNULL([SPC Test - C-Chart 6 - 8+ beyond Zone C (copy)]) THEN &quot;&quot; ELSE [SPC Test - C-Chart 6 - 8+ beyond Zone C (copy)] + &quot;&#10;&quot; END&#10;+ IF ISNULL([SPC Test - Shift (Median) (copy)]) THEN &quot;&quot; ELSE [SPC Test - Shift (Median) (copy)] + &quot;&#10;&quot; END&#10;+ IF ISNULL([Calculation_8300328144808375]) THEN &quot;&quot; ELSE [Calculation_8300328144808375] + &quot;&#10;&quot; END" />
+      </column>
+      <column caption="SPC Test - # of Runs (Median)" datatype="string" name="[SPC Max Runs Flag (copy)]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF LAST()==0 THEN&#10;    IF [Calculation_2570328135129645] &gt; (0.596 * ([Calculation_7660328134441513] - [Calculation_1140328134530060]) + 2.502) THEN&#10;        &quot;Too many runs&quot;&#10;    ELSEIF[Calculation_2570328135129645] &lt; (0.406 * ([Calculation_7660328134441513] - [Calculation_1140328134530060]) - 1.6028) THEN&#10;        &quot;Too few runs&quot;&#10;    END&#10;END" />
+      </column>
+      <column caption="SPC Shift # of Points (MR Mean)" datatype="integer" name="[SPC Shift # of Points (Mean) (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [SPC Shift Indicator (Mean) (copy)] == LOOKUP([SPC Shift Indicator (Mean) (copy)],-1)&#10;  OR [SPC Shift Indicator (Mean) (copy)] == 0 THEN&#10;    PREVIOUS_VALUE(0)+1&#10;ELSE&#10;    1&#10;END" />
+      </column>
+      <column caption="SPC Shift # of Points (Mean)" datatype="integer" name="[SPC Shift # of Points (Median) (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [SPC Shift Indicator (Median) (copy)] == LOOKUP([SPC Shift Indicator (Median) (copy)],-1)&#10;  OR [SPC Shift Indicator (Median) (copy)] == 0 THEN&#10;    PREVIOUS_VALUE(0)+1&#10;ELSE&#10;    1&#10;END" />
+      </column>
+      <column caption="SPC Shift Indicator (MR Mean)" datatype="integer" name="[SPC Shift Indicator (Mean) (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calculation_0630328133642503] == ROUND([Calculation_7480328133822302],[Calculation_0900328143634390]) THEN&#10;    0&#10;ELSEIF [Calculation_0630328133642503] &gt; [Calculation_7480328133822302] THEN&#10;    1&#10;ELSEIF [Calculation_0630328133642503] &lt; [Calculation_7480328133822302] THEN&#10;    -1&#10;END" />
+      </column>
+      <column caption="SPC Shift Indicator (Mean)" datatype="integer" name="[SPC Shift Indicator (Median) (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calculation_1510328132351270] == ROUND([Calculation_3840328132424067],[Calculation_0900328143634390]) THEN&#10;    0&#10;ELSEIF [Calculation_1510328132351270] &gt; [Calculation_3840328132424067] THEN&#10;    1&#10;ELSEIF [Calculation_1510328132351270] &lt; [Calculation_3840328132424067] THEN&#10;    -1&#10;END" />
+      </column>
+      <column caption="SPC Test - Individuals 3 - 4 of 5 Zone B" datatype="string" name="[SPC Test - C-Chart 3 - 4 of 5 Zone B (copy 2)]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF INDEX() &gt;= 5 THEN&#10;    IF WINDOW_SUM(IF ISNULL([Calculation_1510328132351270]) THEN 10000 ELSEIF [Calculation_1510328132351270] &gt; [SPC Individuals UCL (copy 3)] THEN 0 ELSE 1 END,-4,0) &lt;= 1&#10;      OR WINDOW_SUM(IF ISNULL([Calculation_1510328132351270]) THEN 10000 ELSEIF [Calculation_1510328132351270] &lt; [SPC Individuals Zone B+ (copy)] THEN 0 ELSE 1 END,-4,0) &lt;= 1 THEN&#10;        &quot;4 of 5 Zone B or beyond&quot;&#10;    END&#10;END" />
+      </column>
+      <column caption="SPC Test - Moving Range 4 - Shift (Mean)" datatype="string" name="[SPC Test - C-Chart 4 -  Shift (Mean) (copy)]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF [Calculation_7660328134441513] &lt; 20 THEN&#10;    IF ABS([SPC Shift # of Points (Mean) (copy)])&gt;= 7 THEN &quot;Shift&quot; END&#10;ELSE&#10;    IF ABS([SPC Shift # of Points (Mean) (copy)])&gt;= 8 THEN &quot;Shift&quot; END&#10;END" />
+      </column>
+      <column caption="SPC Test - Individuals 5 - 15 in Zone C" datatype="string" name="[SPC Test - C-Chart 5 - 15 in Zone C (copy)]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF INDEX() &gt;= 15 AND WINDOW_SUM(IF [Calculation_1510328132351270] &lt;= [SPC Individuals UCL (copy 3)] AND [Calculation_1510328132351270] &gt;= [SPC Individuals Zone B+ (copy)] THEN&#10;    0&#10;ELSE&#10;    10000&#10;END,-14,0) == 0 THEN&#10;    &quot;15 pts in Zone C&quot;&#10;END" />
+      </column>
+      <column caption="SPC Test - Individuals 6 - 8+ beyond Zone C" datatype="string" name="[SPC Test - C-Chart 6 - 8+ beyond Zone C (copy)]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF INDEX() &gt;= 8 AND ABS(WINDOW_SUM([SPC Shift Indicator (Median) (copy)],-7,0)) == 8 THEN&#10;    &quot;6 - 8+ beyond Zone C&quot;&#10;END" />
+      </column>
+      <column caption="SPC Test - Moving Range Chart 8 - Trends" datatype="string" name="[SPC Test - C-Chart 8 - Trends (copy)]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF [Calculation_7660328134441513] &lt; 20 THEN&#10;    IF ABS([SPC Trend # of Points (copy)])&gt;= 6 THEN &quot;Trend&quot; END&#10;ELSE&#10;    IF ABS([SPC Trend # of Points (copy)])&gt;= 7 THEN &quot;Trend&quot; END&#10;END" />
+      </column>
+      <column caption="SPC Test - 4 - Shift (Mean)" datatype="string" name="[SPC Test - Shift (Median) (copy 2)]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF [Calculation_7660328134441513] &lt; 20 THEN&#10;    IF ABS([SPC Shift # of Points (Median) (copy)])&gt;= 7 THEN &quot;Shift&quot; END&#10;ELSE&#10;    IF ABS([SPC Shift # of Points (Median) (copy)])&gt;= 8 THEN &quot;Shift&quot; END&#10;END" />
+      </column>
+      <column caption="SPC Test - 7 - Alternating/Sawtooth" datatype="string" name="[SPC Test - Shift (Median) (copy)]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF INDEX() &gt;= 14 THEN&#10;    IF [Calculation_9440328151938390] &gt;= 14 THEN&#10;        &quot;Alternating&quot;&#10;    END&#10;END" />
+      </column>
+      <column caption="SPC Test - 4 - Shift (Median)" datatype="string" name="[SPC Test - Trends (copy)]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF [Calculation_7660328134441513] &lt; 20 THEN&#10;    IF ABS([SPC Variable Trend # of Points (copy)])&gt;= 7 THEN &quot;Shift&quot; END&#10;ELSE&#10;    IF ABS([SPC Variable Trend # of Points (copy)])&gt;= 8 THEN &quot;Shift&quot; END&#10;END" />
+      </column>
+      <column caption="SPC Trend # of Points (MR)" datatype="integer" name="[SPC Trend # of Points (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//this calc is set up to return Null for any rows where SPC Variable is Null&#10;//first non-null point is 1, this is also set up to skip months, etc. when there is no data&#10;IF ISNULL(LOOKUP([SPC Trend - This/Last Point (copy)],-1)) AND NOT ISNULL([SPC Trend - This/Last Point (copy)]) THEN&#10;    1&#10;//if this point is the same as the prior point, then don't add to the trend&#10;ELSEIF [SPC Trend - This/Last Point (copy)] == 0 THEN&#10;    PREVIOUS_VALUE(0)&#10;//if this point is the point after a change in direction, then we're on the 2nd point of&#10;//a new trend&#10;ELSEIF [SPC Trend - This/Last Point (copy)] != LOOKUP([SPC Trend - Current (copy)],-1) THEN&#10;    2&#10;//we've run out of special cases, so as long as this point is not null, continue the trend&#10;ELSEIF NOT ISNULL([SPC Trend - This/Last Point (copy)]) THEN&#10;    PREVIOUS_VALUE(0)+1&#10;END" />
+      </column>
+      <column caption="SPC Trend - Current (MR)" datatype="integer" name="[SPC Trend - Current (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//need to keep track of the current trend in case there are multiple points with no&#10;//change that don't break a trend&#10;IF ISNULL(LOOKUP([SPC Trend - This/Last Point (copy)],-1)) THEN&#10;    0&#10;ELSEIF [SPC Trend - This/Last Point (copy)] !=0 THEN&#10;    [SPC Trend - This/Last Point (copy)]&#10;ELSE&#10;    PREVIOUS_VALUE(0)&#10;END" />
+      </column>
+      <column caption="SPC Trend - This/Last Point (MR)" datatype="integer" name="[SPC Trend - This/Last Point (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//sign of trend, + is up, - is down, 0 is the same&#10;//0 out first value or first value after a broken month&#10;IF ISNULL(LOOKUP([Calculation_0630328133642503],-1)) THEN&#10;    0&#10;ELSE&#10;    SIGN([Calculation_0630328133642503] - LOOKUP([Calculation_0630328133642503],-1))&#10;END" />
+      </column>
+      <column caption="xxxRun Chart" datatype="real" name="[SPC Variable (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_1510328132351270]" />
+      </column>
+      <column caption="SPC Median" datatype="real" name="[SPC Variable Mean (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="PREVIOUS_VALUE(WINDOW_MEDIAN([Calculation_1510328132351270]))" />
+      </column>
+      <column caption="SPC Shift # of Points (Median)" datatype="integer" name="[SPC Variable Trend # of Points (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [SPC Variable Trend Indicator (copy)] == LOOKUP([SPC Variable Trend Indicator (copy)],-1)&#10;  OR [SPC Variable Trend Indicator (copy)] == 0 THEN&#10;    PREVIOUS_VALUE(0)+1&#10;ELSE&#10;    1&#10;END" />
+      </column>
+      <column caption="SPC Shift Indicator (Median)" datatype="integer" name="[SPC Variable Trend Indicator (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calculation_1510328132351270] == ROUND([SPC Variable Mean (copy)],[Calculation_0900328143634390]) THEN&#10;    0&#10;ELSEIF [Calculation_1510328132351270] &gt; [SPC Variable Mean (copy)] THEN&#10;    1&#10;ELSEIF [Calculation_1510328132351270] &lt; [SPC Variable Mean (copy)] THEN&#10;    -1&#10;END" />
+      </column>
+    </datasource>
+    <datasource name="Parameters">
+      <column caption="Select an HCAHPS Question" datatype="string" name="[Parameter 1]" param-domain-type="list" role="measure" type="nominal" value="&quot;\% Favorable - Rate the Hospital&quot;">
+        <members>
+          <member value="&quot;\% Favorable - Rate the Hospital&quot;" />
+          <member value="&quot;\% Favorable - Recommend&quot;" />
+          <member value="&quot;\% Favorable Domain - Nursing&quot;" />
+          <member value="&quot;\% Favorable - Nurses Explain&quot;" />
+          <member value="&quot;\% Favorable - Nurses Listen&quot;" />
+          <member value="&quot;\% Favorable - Nurses Respect&quot;" />
+          <member value="&quot;\% Favorable Domain - Doctor&quot;" />
+          <member value="&quot;\% Favorable - Doc Explain&quot;" />
+          <member value="&quot;\% Favorable - Doc Listen&quot;" />
+          <member value="&quot;\% Favorable - Doc Respect&quot;" />
+          <member value="&quot;\% Favorable Domain - Environment&quot;" />
+          <member value="&quot;\% Favorable - Cleanliness&quot;" />
+          <member value="&quot;\% Favorable - Quietness&quot;" />
+          <member value="&quot;\% Favorable Domain - Responsive&quot;" />
+          <member value="&quot;\% Favorable - Call Button Soon&quot;" />
+          <member value="&quot;\% Favorable - Help Toilet When Needed&quot;" />
+          <member value="&quot;\% Favorable - Help Toilet Soon&quot;" />
+          <member value="&quot;\% Favorable Domain - Pain Management&quot;" />
+          <member value="&quot;\% Favorable - Pain Need Medicine&quot;" />
+          <member value="&quot;\% Favorable - Pain Well Controlled&quot;" />
+          <member value="&quot;\% Favorable - Pain Staff Helped&quot;" />
+          <member value="&quot;\% Favorable Domain - Communication About Medicine&quot;" />
+          <member value="&quot;\% Favorable - Medicine Not Taken Before&quot;" />
+          <member value="&quot;\% Favorable - Medicine Told What For&quot;" />
+          <member value="&quot;\% Favorable - Medicine Side Effects Explained&quot;" />
+          <member value="&quot;\% Favorable Domain - Discharge&quot;" />
+          <member value="&quot;\% Favorable - Discharge Help When You Left&quot;" />
+          <member value="&quot;\% Favorable - Discharge Symptoms to Look For&quot;" />
+          <member value="&quot;\% Favorable Domain - Care When Leaving Hospital&quot;" />
+          <member value="&quot;\% Favorable - Preferences into Account&quot;" />
+          <member value="&quot;\% Favorable - Understood How to Manage My Health&quot;" />
+          <member value="&quot;\% Favorable - Understood Purpose Of Meds&quot;" />
+        </members>
+      </column>
+      <column caption="Show Physician As:" datatype="string" name="[Parameter 2]" param-domain-type="list" role="measure" type="nominal" value="&quot;Attributing&quot;">
+        <members>
+          <member value="&quot;Attributing&quot;" />
+          <member value="&quot;Attending&quot;" />
+          <member value="&quot;Admitting&quot;" />
+          <member value="&quot;Surgeon&quot;" />
+        </members>
+      </column>
+      <column caption="Measure" datatype="string" name="[Parameter 3]" param-domain-type="list" role="measure" type="nominal" value="&quot;RAMI&quot;">
+        <members>
+          <member value="&quot;Length of Stay&quot;" />
+          <member value="&quot;HCAHPS&quot;" />
+          <member value="&quot;RAMI&quot;" />
+          <member value="&quot;ECRI&quot;" />
+          <member value="&quot;PSIs&quot;" />
+          <member value="&quot;Core Measure OFI&quot;" />
+          <member value="&quot;Readmits&quot;" />
+        </members>
+      </column>
+      <column caption="Population 1" datatype="string" name="[Parameter 4]" param-domain-type="list" role="measure" type="nominal" value="&quot;All&quot;">
+        <members>
+          <member value="&quot;All&quot;" />
+          <member value="&quot;AMI&quot;" />
+          <member value="&quot;COPD&quot;" />
+          <member value="&quot;CHF&quot;" />
+          <member value="&quot;PN&quot;" />
+          <member value="&quot;Hip/Knee&quot;" />
+        </members>
+      </column>
+      <column caption="Sort By" datatype="string" name="[Parameter 5]" param-domain-type="list" role="measure" type="nominal" value="&quot;Avg Days of Opportunity&quot;">
+        <members>
+          <member value="&quot;Avg Days of Opportunity&quot;" />
+          <member value="&quot;Cases&quot;" />
+        </members>
+      </column>
+      <column caption="Minimum Cases" datatype="integer" name="[Parameter 6]" param-domain-type="any" role="measure" type="quantitative" value="1" />
+      <column caption="Display By" datatype="string" name="[Parameter 7]" param-domain-type="list" role="measure" type="nominal" value="&quot;By Disposition&quot;">
+        <members>
+          <member value="&quot;By DRG&quot;" />
+          <member value="&quot;By Disposition&quot;" />
+          <member value="&quot;By SNF&quot;" />
+          <member value="&quot;By Payer&quot;" />
+          <member value="&quot;By Attend Hosp Group&quot;" />
+        </members>
+      </column>
+      <column caption="Population" datatype="string" name="[Parameter 8]" param-domain-type="list" role="measure" type="nominal" value="&quot;All&quot;" />
+      <column caption="Select a Facility" datatype="string" name="[Parameter 9]" param-domain-type="list" role="measure" type="nominal" value="&quot;Cary&quot;">
+        <members>
+          <member value="&quot;Cary&quot;" />
+          <member value="&quot;Raleigh&quot;" />
+        </members>
+      </column>
+      <column caption="Show Physician Blinded" datatype="string" name="[Physician Name (copy 2)]" param-domain-type="list" role="measure" type="nominal" value="&quot;True&quot;">
+        <members>
+          <member value="&quot;False&quot;" />
+          <member value="&quot;True&quot;" />
+        </members>
+      </column>
+      <column caption="Select Case Mix Criteria" datatype="string" name="[Physician Name (copy)]" param-domain-type="list" role="measure" type="nominal" value="&quot;Manual&quot;">
+        <members>
+          <member value="&quot;Manual&quot;" />
+          <member value="&quot;Financial Statement&quot;" />
+        </members>
+      </column>
+      <column caption="Select a Nurse Unit" datatype="string" name="[Type of Survey (copy)]" param-domain-type="list" role="measure" type="nominal" value="&quot;LRMC&quot;">
+        <members>
+          <member value="&quot;LRMC&quot;" />
+          <member value="&quot;3W&quot;" />
+          <member value="&quot;4W&quot;" />
+          <member value="&quot;6E&quot;" />
+          <member value="&quot;7E&quot;" />
+          <member value="&quot;B3&quot;" />
+          <member value="&quot;B4&quot;" />
+          <member value="&quot;B5&quot;" />
+          <member value="&quot;B6&quot;" />
+          <member value="&quot;B7&quot;" />
+          <member value="&quot;B8&quot;" />
+          <member value="&quot;C3&quot;" />
+          <member value="&quot;L&amp;D&quot;" />
+          <member value="&quot;M2&quot;" />
+          <member value="&quot;M3&quot;" />
+          <member value="&quot;M5&quot;" />
+          <member value="&quot;M6&quot;" />
+          <member value="&quot;MBU&quot;" />
+          <member value="&quot;MICU&quot;" />
+          <member value="&quot;PEDS&quot;" />
+          <member value="&quot;SICU&quot;" />
+          <member value="&quot;TICU&quot;" />
+        </members>
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="bar 1">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;1&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1114640968010264576:nk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[attr:Data Steward:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk]</cols>
+      </table>
+      <simple-id uuid="{B58D5B96-4B0E-4624-8AE9-ED1C3211008B}" />
+    </worksheet>
+    <worksheet name="bar 10">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;10&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1114640968010264576:nk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[attr:Population:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk]</cols>
+      </table>
+      <simple-id uuid="{9051441D-EE70-4E19-A52D-B60F8FBDEED4}" />
+    </worksheet>
+    <worksheet name="bar 11">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;11&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1114640968010264576:nk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[attr:Population:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk]</cols>
+      </table>
+      <simple-id uuid="{77BC4099-7F6A-4595-AAB8-CC353D39508C}" />
+    </worksheet>
+    <worksheet name="bar 12">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;12&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1114640968010264576:nk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[attr:Population:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk]</cols>
+      </table>
+      <simple-id uuid="{C7BC0490-E9E4-4676-BE3A-E04B39E8A0BA}" />
+    </worksheet>
+    <worksheet name="bar 2">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;2&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1114640968010264576:nk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[attr:Population:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk]</cols>
+      </table>
+      <simple-id uuid="{56E675E7-4BEF-4759-8A19-0D9817932D9A}" />
+    </worksheet>
+    <worksheet name="bar 3">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;3&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1114640968010264576:nk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[attr:Population:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk]</cols>
+      </table>
+      <simple-id uuid="{E18029F3-E99F-4FF7-BAB9-FC9B22A6A76D}" />
+    </worksheet>
+    <worksheet name="bar 4">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;4&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1114640968010264576:nk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[attr:Population:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk]</cols>
+      </table>
+      <simple-id uuid="{6853F5EB-D44E-49B4-BDB1-CCED3E4039CA}" />
+    </worksheet>
+    <worksheet name="bar 5">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;5&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1114640968010264576:nk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[attr:Population:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk]</cols>
+      </table>
+      <simple-id uuid="{70987A41-6FE3-4FED-BA16-8AFEB68FC7C6}" />
+    </worksheet>
+    <worksheet name="bar 6">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;6&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1114640968010264576:nk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[attr:Population:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk]</cols>
+      </table>
+      <simple-id uuid="{EF676510-ADF3-4B74-A9C6-89316475E694}" />
+    </worksheet>
+    <worksheet name="bar 7">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;7&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1114640968010264576:nk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[attr:Population:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk]</cols>
+      </table>
+      <simple-id uuid="{9F9C4DCF-9D05-40B7-8689-CCE7F78D8620}" />
+    </worksheet>
+    <worksheet name="bar 8">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;8&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1114640968010264576:nk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[attr:Population:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk]</cols>
+      </table>
+      <simple-id uuid="{24AD8195-B156-4F5A-8084-85E1BCF99A7D}" />
+    </worksheet>
+    <worksheet name="bar 9">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;9&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1114640968010264576:nk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[attr:Population:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk]</cols>
+      </table>
+      <simple-id uuid="{B1575962-1F32-46FE-8B40-06DE4581F407}" />
+    </worksheet>
+    <worksheet name="Mobile Title">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name (Extract))]">
+            <groupfilter function="level-members" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name) 1]">
+            <groupfilter function="member" member="&quot;Pneumonia-Readmissions&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name)]">
+            <groupfilter function="level-members" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Measure Name:nk]">
+            <groupfilter function="level-members" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Shape" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_3610328134004367:qk:1]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[sum:Actual (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{4D68E3F2-7A92-440A-BB78-A9D3E2913A75}" />
+    </worksheet>
+    <worksheet name="spark 1">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;1&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual Label (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130329960450:qk])</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]</cols>
+      </table>
+      <simple-id uuid="{239E1134-2F4C-42FF-BB49-60361173D18B}" />
+    </worksheet>
+    <worksheet name="spark 10">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;10&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130329960450:qk])</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]</cols>
+      </table>
+      <simple-id uuid="{F75A4139-11EA-450B-9E71-9EA401935F9A}" />
+    </worksheet>
+    <worksheet name="spark 11">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;11&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130329960450:qk])</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]</cols>
+      </table>
+      <simple-id uuid="{52B7D548-2CB6-4D16-84BB-2316DA516F20}" />
+    </worksheet>
+    <worksheet name="spark 12">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;12&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[attr:Measure Name:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130329960450:qk])</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]</cols>
+      </table>
+      <simple-id uuid="{AC665A7C-23DB-4D6B-B3FF-84CB1FDE7DBE}" />
+    </worksheet>
+    <worksheet name="spark 2">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;2&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130329960450:qk])</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]</cols>
+      </table>
+      <simple-id uuid="{015309D9-4559-4B84-A914-AB8299FEB004}" />
+    </worksheet>
+    <worksheet name="spark 3">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;3&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130329960450:qk])</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]</cols>
+      </table>
+      <simple-id uuid="{A07C546A-6B46-48FE-AC36-ABFD3FDC4749}" />
+    </worksheet>
+    <worksheet name="spark 4">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;4&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130329960450:qk])</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]</cols>
+      </table>
+      <simple-id uuid="{56A42143-BC1C-4591-B5A4-0AA16DB4CE34}" />
+    </worksheet>
+    <worksheet name="spark 5">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;5&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130329960450:qk])</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]</cols>
+      </table>
+      <simple-id uuid="{F5AB54CF-529E-49D5-95B4-3F4A97844FF0}" />
+    </worksheet>
+    <worksheet name="spark 6">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;6&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130329960450:qk])</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]</cols>
+      </table>
+      <simple-id uuid="{A596ADC3-DD8E-4085-97CD-B4CE224835A2}" />
+    </worksheet>
+    <worksheet name="spark 7">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;7&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130329960450:qk])</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]</cols>
+      </table>
+      <simple-id uuid="{B5E267A5-74ED-4613-BA3D-0AC55EE7E3E6}" />
+    </worksheet>
+    <worksheet name="spark 8">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;8&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130329960450:qk])</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]</cols>
+      </table>
+      <simple-id uuid="{B90888D7-6749-47A7-BD65-7AAB0FD34935}" />
+    </worksheet>
+    <worksheet name="spark 9">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]">
+            <groupfilter function="member" member="&quot;9&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130329960450:qk])</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]</cols>
+      </table>
+      <simple-id uuid="{8BC0B2F8-A19E-4A15-BEF2-B56566E9C793}" />
+    </worksheet>
+    <worksheet name="SPC chart">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name (Extract))]">
+            <groupfilter function="level-members" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name) 1]">
+            <groupfilter function="member" member="&quot;Pneumonia-Readmissions&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Calculation_256986657049190405:nk]">
+            <groupfilter function="member" member="&quot;false&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_9530401102407406:nk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_3610328134004367:qk:1]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[sum:Actual:qk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[usr:SPC Label - Control Chart (copy):nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[none:Measure Name:nk] * ([QualityMetricsDataHW (local copy) (local copy)].[sum:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[sum:Actual (copy 2):qk]))</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[tmn:Period:qk]</cols>
+      </table>
+      <simple-id uuid="{54D9291B-C1E6-4B52-A442-44B6D64424EE}" />
+    </worksheet>
+    <worksheet name="SPC chart (subgroups)">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name (Extract))]">
+            <groupfilter function="level-members" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name) 1]">
+            <groupfilter function="member" member="&quot;Pneumonia-Readmissions&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Calculation_256986657049190405:nk]">
+            <groupfilter function="member" member="&quot;true&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_9530401102407406:nk]" />
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[sum:Numerator:qk]" />
+              <text column="[QualityMetricsDataHW (local copy) (local copy)].[sum:Actual:qk]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[sum:Denominator:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([QualityMetricsDataHW (local copy) (local copy)].[none:Measure Name:nk] * ([QualityMetricsDataHW (local copy) (local copy)].[sum:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[sum:Actual (copy 2):qk]))</rows>
+        <cols>[QualityMetricsDataHW (local copy) (local copy)].[tmn:Period:ok]</cols>
+      </table>
+      <simple-id uuid="{84D898C4-7D65-426C-A7B9-446A07268106}" />
+    </worksheet>
+    <worksheet name="Title Only">
+      <table>
+        <view>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name (Extract))]">
+            <groupfilter function="level-members" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name) 1]">
+            <groupfilter function="member" member="&quot;Pneumonia-Readmissions&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name)]">
+            <groupfilter function="level-members" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]">
+            <groupfilter function="member" member="&quot;Quality&quot;" />
+          </filter>
+          <filter class="categorical" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Measure Name:nk]">
+            <groupfilter function="level-members" />
+          </filter>
+          <filter class="quantitative" column="[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Shape" />
+            <encodings>
+              <lod column="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_3610328134004367:qk:1]" />
+              <tooltip column="[QualityMetricsDataHW (local copy) (local copy)].[sum:Actual (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{D2C426FB-D477-4947-8FCA-C00CAB18EDB5}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Acknowledgements">
+      <size sizing-mode="automatic" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="98438" id="2" type-v2="text" w="99064" x="468" y="781">
+            <formatted-text>
+              <run>I would like to acknowledge the following for their inspiration in helping me materialize this Dashboard:
+
+Lyndsey Poulter's metro Dashboard
+https://public.tableau.com/profile/lindsey.poulter8872#!/vizhome/MetroVitalSigns/Dashboard
+
+Andy Kriebel's A New Way to Visualize an Income Statement Analytic:
+http://www.vizwiz.com/2017/07/income-statement.html
+
+Jonathan Drummey's User Defined Functions and Process Control Charts
+http://drawingwithnumbers.artisart.org/user-defined-functions-and-process-control-charts/
+
+Lloyd P. Provost and Sandra Murray's contributions to thought leadership around Statistical Process Control Charts in Healthcare delivered via the Institute for Healthcare Improvement (IHI)</run>
+            </formatted-text>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{E5570EE8-DB71-4020-81D5-438747F6576D}" />
+    </dashboard>
+    <dashboard name="Executive KPI Dashboard">
+      <size sizing-mode="automatic" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="98438" id="2" param="horz" type-v2="layout-flow" w="99064" x="468" y="781">
+            <zone h="98438" id="3" param="horz" type-v2="layout-flow" w="99064" x="468" y="781">
+              <zone h="98438" id="4" param="horz" type-v2="layout-flow" w="99064" x="468" y="781">
+                <zone h="98438" id="5" param="horz" type-v2="layout-flow" w="99064" x="468" y="781">
+                  <zone h="98438" id="6" type-v2="layout-basic" w="99064" x="468" y="781">
+                    <zone h="7756" id="7" type-v2="title" w="48434" x="468" y="781" />
+                    <zone h="7756" id="8" param="Image/Tableau transparent.png" type-v2="bitmap" w="23237" x="76295" y="781" />
+                    <zone h="90682" id="9" param="vert" type-v2="layout-flow" w="99064" x="468" y="8537">
+                      <zone h="30274" id="10" param="horz" type-v2="layout-flow" w="99064" x="468" y="8496">
+                        <zone h="30274" id="11" param="vert" type-v2="layout-flow" w="24810" x="468" y="8496">
+                          <zone h="14649" id="12" name="bar 1" type-v2="container" w="24458" x="527" y="8984" />
+                          <zone h="14648" id="13" name="spark 1" type-v2="container" w="24458" x="527" y="23633" />
+                        </zone>
+                        <zone h="30274" id="14" param="vert" type-v2="layout-flow" w="24751" x="25278" y="8496">
+                          <zone h="14649" id="15" name="bar 2" type-v2="container" w="24166" x="25571" y="8984" />
+                          <zone h="14648" id="16" name="spark 2" type-v2="container" w="24166" x="25571" y="23633" />
+                        </zone>
+                        <zone h="30274" id="17" param="vert" type-v2="layout-flow" w="24752" x="50029" y="8496">
+                          <zone h="14649" id="18" name="bar 3" type-v2="container" w="24166" x="50322" y="8984" />
+                          <zone h="14648" id="19" name="spark 3" type-v2="container" w="24166" x="50322" y="23633" />
+                        </zone>
+                        <zone h="30274" id="20" param="vert" type-v2="layout-flow" w="24751" x="74781" y="8496">
+                          <zone h="14649" id="21" name="bar 4" type-v2="container" w="24400" x="75073" y="8984" />
+                          <zone h="14648" id="22" name="spark 4" type-v2="container" w="24400" x="75073" y="23633" />
+                        </zone>
+                      </zone>
+                      <zone h="30273" id="23" param="horz" type-v2="layout-flow" w="99064" x="468" y="38770">
+                        <zone h="30273" id="24" param="vert" type-v2="layout-flow" w="24810" x="468" y="38770">
+                          <zone h="14648" id="25" name="bar 5" type-v2="container" w="24458" x="527" y="39258" />
+                          <zone h="14649" id="26" name="spark 5" type-v2="container" w="24458" x="527" y="53906" />
+                        </zone>
+                        <zone h="30273" id="27" param="vert" type-v2="layout-flow" w="24751" x="25278" y="38770">
+                          <zone h="14648" id="28" name="bar 6" type-v2="container" w="24166" x="25571" y="39258" />
+                          <zone h="14649" id="29" name="spark 6" type-v2="container" w="24166" x="25571" y="53906" />
+                        </zone>
+                        <zone h="30273" id="30" param="vert" type-v2="layout-flow" w="24752" x="50029" y="38770">
+                          <zone h="14648" id="31" name="bar 7" type-v2="container" w="24166" x="50322" y="39258" />
+                          <zone h="14649" id="32" name="spark 7" type-v2="container" w="24166" x="50322" y="53906" />
+                        </zone>
+                        <zone h="30273" id="33" param="vert" type-v2="layout-flow" w="24751" x="74781" y="38770">
+                          <zone h="14648" id="34" name="bar 8" type-v2="container" w="24400" x="75073" y="39258" />
+                          <zone h="14649" id="35" name="spark 8" type-v2="container" w="24400" x="75073" y="53906" />
+                        </zone>
+                      </zone>
+                      <zone h="30176" id="36" param="horz" type-v2="layout-flow" w="99064" x="468" y="69043">
+                        <zone h="30176" id="37" param="vert" type-v2="layout-flow" w="24810" x="468" y="69043">
+                          <zone h="14649" id="38" name="bar 9" type-v2="container" w="24458" x="527" y="69531" />
+                          <zone h="14550" id="39" name="spark 9" type-v2="container" w="24458" x="527" y="84180" />
+                        </zone>
+                        <zone h="30176" id="40" param="vert" type-v2="layout-flow" w="24751" x="25278" y="69043">
+                          <zone h="14649" id="41" name="bar 10" type-v2="container" w="24166" x="25571" y="69531" />
+                          <zone h="14550" id="42" name="spark 10" type-v2="container" w="24166" x="25571" y="84180" />
+                        </zone>
+                        <zone h="30176" id="43" param="vert" type-v2="layout-flow" w="24752" x="50029" y="69043">
+                          <zone h="14649" id="44" name="bar 11" type-v2="container" w="24166" x="50322" y="69531" />
+                          <zone h="14550" id="45" name="spark 11" type-v2="container" w="24166" x="50322" y="84180" />
+                        </zone>
+                        <zone h="30176" id="46" param="vert" type-v2="layout-flow" w="24751" x="74781" y="69043">
+                          <zone h="14649" id="47" name="bar 12" type-v2="container" w="24400" x="75073" y="69531" />
+                          <zone h="14550" id="48" name="spark 12" type-v2="container" w="24400" x="75073" y="84180" />
+                        </zone>
+                      </zone>
+                    </zone>
+                    <zone h="7756" id="49" name="bar 1" param="[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]" type-v2="color" w="14560" x="61735" y="781" />
+                    <zone h="7756" id="50" name="bar 1" param="[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]" type-v2="filter" w="12833" x="48902" y="781" />
+                  </zone>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{04D71ACE-9E92-4985-A961-ABD5B13A9368}" />
+    </dashboard>
+    <dashboard name="SPC Chart">
+      <size maxheight="885" maxwidth="1173" minheight="685" minwidth="773" sizing-mode="range" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="7283" id="2" param="Image/Tableau transparent.png" type-v2="bitmap" w="20546" x="78772" y="904" />
+          <zone h="60678" id="3" param="horz" type-v2="layout-flow" w="98636" x="682" y="38418">
+            <zone h="60678" id="4" name="SPC chart (subgroups)" type-v2="container" w="98541" x="682" y="38418" />
+            <zone h="60678" id="5" name="SPC chart" type-v2="container" w="85" x="99223" y="38418" />
+          </zone>
+          <zone h="37514" id="6" name="Title Only" type-v2="container" w="78090" x="682" y="904" />
+          <zone h="30231" id="7" type-v2="text" w="20546" x="78772" y="8187">
+            <formatted-text>
+              <run>LegendÆ
+n      Common Cause VariationÆ
+n      Special Cause VariationÆ
+---Æ   Control Limits</run>
+            </formatted-text>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{AFF68577-1CCD-4603-9530-62B982CE2E96}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="bar 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="bar 10">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="bar 11">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="bar 12">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="bar 2">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="bar 3">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="bar 4">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="bar 5">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="bar 6">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="bar 7">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="bar 8">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="bar 9">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Mobile Title">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="spark 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="spark 10">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="spark 11">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="spark 12">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="spark 2">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="spark 3">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="spark 4">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="spark 5">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="spark 6">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="spark 7">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="spark 8">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="spark 9">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="SPC chart">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="SPC chart (subgroups)">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Title Only">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Acknowledgements">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Executive KPI Dashboard">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="SPC Chart">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

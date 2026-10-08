@@ -1,0 +1,23 @@
+parameters:
+  - name: "[Parameter 1]"
+        caption: New Business Growth
+        type: quantitative
+        role: measure
+        datatype: real
+        param_domain_type: range
+        range:
+          granularity: "0.01"
+          max: "1.0"
+          min: "0.0"
+        value: "0.59999999999999998"
+  - name: "[Parameter 2]"
+        caption: Churn Rate
+        type: quantitative
+        role: measure
+        datatype: real
+        param_domain_type: range
+        range:
+          granularity: "0.001"
+          max: "0.25"
+          min: "0.0"
+        value: "0.064000000000000001"

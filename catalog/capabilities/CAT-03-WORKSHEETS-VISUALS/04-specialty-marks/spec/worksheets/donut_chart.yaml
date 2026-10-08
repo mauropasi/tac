@@ -1,0 +1,4 @@
+name: Donut Chart
+mark: Pie
+rows: "([federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[min:Quantity:qk] + [federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[min:Quantity:qk])"
+simple_id: "{15045A2E-0026-4AB2-A721-71E3A9ECDBC7}"

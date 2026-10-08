@@ -1,0 +1,6 @@
+name: Tab Labels
+cols: "([Sample - Superstore].[min:Calculation_86553608309932032:qk] + ([Sample - Superstore].[min:Calculation_86553608310001665:qk] + [Sample - Superstore].[min:Calculation_86553608310075394:qk]))"
+encodings:
+  lod: "[Sample - Superstore].[none:Calculation_147985523321769991:nk]"
+mark: Shape
+simple_id: "{E9CE692C-57B0-4FAC-872C-EC31F7710699}"

@@ -1,0 +1,12 @@
+name: Sheet 1
+cols: "([federated.1fectec1k3u7561h1b6fp0h3erta].[sum:Calculation_144678181325627396:qk] + [federated.1fectec1k3u7561h1b6fp0h3erta].[sum:Pivot Field Values:qk])"
+encodings:
+  lod: "[federated.1fectec1k3u7561h1b6fp0h3erta].[sum:Men (copy)_144678181325901829:qk]"
+filters:
+  - class: categorical
+        column: "[federated.1fectec1k3u7561h1b6fp0h3erta].[none:Gender:nk]"
+        function: member
+        member: All adults
+mark: GanttBar
+rows: "[federated.1fectec1k3u7561h1b6fp0h3erta].[none:Pivot Field Names:nk]"
+simple_id: "{23A41613-D32F-4817-8995-DB929A72B89F}"

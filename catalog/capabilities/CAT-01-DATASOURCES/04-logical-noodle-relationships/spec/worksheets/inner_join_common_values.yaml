@@ -1,0 +1,6 @@
+name: INNER JOIN (common values)
+encodings:
+  text: "[fact_dogs+ (data_generator)].[none:Calculation_1725160196383043584:nk]"
+mark: Automatic
+rows: "([fact_dogs+ (data_generator)].[none:ID:ok] / [fact_dogs+ (data_generator)].[none:BREED_NAME:nk])"
+simple_id: "{3E1531AC-C16B-47B8-B1C3-6CCCD9C2D873}"

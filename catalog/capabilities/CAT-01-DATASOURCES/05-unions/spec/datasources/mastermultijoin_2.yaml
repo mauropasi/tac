@@ -1,0 +1,91 @@
+name: federated.06h3alo09u0wvg10lmqph1nqd17f
+caption: Master+Multijoin 2
+connection:
+  class: federated
+  cols_map:
+    "[Category]": "[Master].[Category]"
+    "[City]": "[Master].[City]"
+    "[Country]": "[Master].[Country]"
+    "[Customer Name]": "[Master].[Customer Name]"
+    "[Days to Ship (Actual)]": "[Master].[Days to Ship (Actual)]"
+    "[Days to Ship (Scheduled)]": "[Master].[Days to Ship (Scheduled)]"
+    "[Discount]": "[Master].[Discount]"
+    "[Manufacturer]": "[Master].[Manufacturer]"
+    "[Number of Records]": "[Master].[Number of Records]"
+    "[Order Date]": "[Master].[Order Date]"
+    "[Order ID]": "[Master].[Order ID]"
+    "[Product Name]": "[Master].[Product Name]"
+    "[Profit Ratio]": "[Master].[Profit Ratio]"
+    "[Profit per Customer]": "[Master].[Profit per Customer]"
+    "[Profit per Order]": "[Master].[Profit per Order]"
+    "[Profit]": "[Master].[Profit]"
+    "[Quantity]": "[Master].[Quantity]"
+    "[Region]": "[Master].[Region]"
+    "[Risk Level]": "[Multi Join 2].[Risk Level]"
+    "[Sales Forecast]": "[Master].[Sales Forecast]"
+    "[Sales per Customer]": "[Master].[Sales per Customer]"
+    "[Sales]": "[Master].[Sales]"
+    "[Segment]": "[Master].[Segment]"
+    "[Ship Date]": "[Master].[Ship Date]"
+    "[Ship Mode]": "[Master].[Ship Mode]"
+    "[Ship Status (Multi Join 2)]": "[Multi Join 2].[Ship Status]"
+    "[Ship Status]": "[Master].[Ship Status]"
+    "[State]": "[Master].[State]"
+    "[Sub-Category (Multi Join 2)]": "[Multi Join 2].[Sub-Category]"
+    "[Sub-Category]": "[Master].[Sub-Category]"
+    "[Units Estimate]": "[Master].[Units Estimate]"
+  named_connections:
+    - name: excel-direct.19514q40cpxhvc117rmsv0e2se0i
+            caption: Expert+-+Superstore+-+Master
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+    - name: excel-direct.0i95k6i115pv3z15uxb8e1iaptvn
+            caption: Expert+-+Superstore+-+Multi+Join
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    type: join
+    join: left
+columns:
+  - name: "[City]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Country]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Risk Level]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Ship Status (Multi Join 2)]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[State]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Sub-Category (Multi Join 2)]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[__tableau_internal_object_id__].[Master_2DC9953147FD49B9B58F2DD9736E2EEF]"
+        caption: Master
+        type: quantitative
+        role: measure
+        datatype: table
+inline: true

@@ -1,0 +1,5 @@
+name: sales by segment
+cols: "([federated.10nnk8d1vgmw8q17yu76u06pnbcj].[sum:Sales:qk] + [federated.10nnk8d1vgmw8q17yu76u06pnbcj].[sum:Sales:qk])"
+mark: Automatic
+rows: "[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[none:Segment:nk]"
+simple_id: "{B147745A-1C70-49B0-A5A5-C7123BE97D20}"

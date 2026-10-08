@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2020.1.0 (20201.20.0219.0753)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <GroupAction />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource inline="true" name="Sample - Superstore">
+      <connection class="federated">
+        <named-connections>
+          <named-connection name="Sample - Superstoreleaf">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation connection="Sample - Superstoreleaf" name="Orders$" table="[Orders$]" type="table" />
+      </connection>
+      <column datatype="string" name="[Category]" role="dimension" type="nominal" />
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country/Region]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Customer ID]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Discount]" role="measure" type="quantitative" />
+      <column datatype="date" name="[Order Date]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Order ID]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Postal Code]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Product ID]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Product Name]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Profit]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Quantity]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Region]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Row ID]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Sales]" role="measure" type="quantitative" />
+      <column datatype="date" name="[Ship Date]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Ship Mode]" role="dimension" type="nominal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column caption="Selected sub-category" datatype="string" name="[Calculation_2210141550258647040]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="IF [Category set] THEN [Sub-Category] ELSE '' END&#10;&#10;///show sub-categories for selected categories&#10;//otherwise show a blank - this is to avoid seeing 'Null'" />
+      </column>
+      <column caption="Selected manufacturer" datatype="string" name="[Calculation_2210141550260224006]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="IF [Selected sub-cat set] AND [Category set] THEN [Product Name (group)] ELSE '' END&#10;&#10;&#10;//show manufacturers for selected sub-categories&#10;//otherwise show a blank - this is to avoid seeing 'Null'" />
+      </column>
+      <column caption="Drill-down level" datatype="integer" name="[Calculation_2210141550260776967]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="IF [Sub-Category]=[Calculation_2210141550258647040] AND [Product Name (group)]=[Calculation_2210141550260224006] THEN 3&#10;ELSEIF [Sub-Category]=[Calculation_2210141550258647040] THEN 2&#10;ELSE 1&#10;END&#10;&#10;// count the levels drilled down to by counting the number of 'filled' sets&#10;&#10;//this is so that the level of drill-down can be included in a separate sheet" />
+      </column>
+      <column caption="Filter to max drill-down level" datatype="boolean" name="[Calculation_2210141550261555214]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAX([Calculation_2210141550260776967])=WINDOW_MAX(MAX([Calculation_2210141550260776967]))&#10;&#10;// Filter to the highest drill-down number available in the view&#10;&#10;//this is to filter a separate sheet, based on the drill-down, just as an action would&#10;//requires the field 'Drill-down level' to be in the view&#10;&#10;//to configure: 'Drill-down level' should be ticked, all other fields unticked&#10;//this ensures that the filters applies for all data-points in the view" />
+      </column>
+      <column caption="Profit Ratio" datatype="real" name="[Calculation_5571209093911105]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Profit])/SUM([Sales])" />
+      </column>
+      <column datatype="integer" name="[Number of Records]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1" />
+      </column>
+      <column caption="Manufacturer" datatype="string" name="[Product Name (group)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="" />
+      </column>
+      <column caption="Profit (bin)" datatype="integer" name="[Profit (bin)]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="[Profit]" />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Cat - sub-cat drill">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows>([Sample - Superstore].[none:Category:nk] / ([Sample - Superstore].[none:Calculation_2210141550258647040:nk] / [Sample - Superstore].[none:Calculation_2210141550260224006:nk]))</rows>
+        <cols>[Sample - Superstore].[sum:Sales:qk]</cols>
+      </table>
+      <simple-id uuid="{242412E5-D4B9-4D76-887A-AE2571CC579A}" />
+    </worksheet>
+    <worksheet name="Seg sales">
+      <table>
+        <view>
+          <filter class="categorical" column="[Sample - Superstore].[Action (Selected manufacturer)]">
+            <groupfilter function="level-members" />
+          </filter>
+          <filter class="categorical" column="[Sample - Superstore].[usr:Calculation_2210141550261555214:nk:7]">
+            <groupfilter function="member" member="&quot;true&quot;" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[Sample - Superstore].[none:Calculation_2210141550260776967:ok]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[Sample - Superstore].[none:Segment:nk]</rows>
+        <cols>[Sample - Superstore].[sum:Sales:qk]</cols>
+      </table>
+      <simple-id uuid="{581E8341-4AA9-475A-ABC1-3C43D40B2435}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Drill-down filtering test">
+      <size maxheight="800" maxwidth="1000" minheight="800" minwidth="1000" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="98000" id="2" param="vert" type-v2="layout-flow" w="98400" x="800" y="1000">
+            <zone h="13375" id="3" type-v2="title" w="98400" x="800" y="1000" />
+            <zone h="84625" id="4" type-v2="layout-basic" w="98400" x="800" y="14375">
+              <zone h="84625" id="5" name="Cat - sub-cat drill" type-v2="container" w="63800" x="800" y="14375" />
+              <zone h="84625" id="6" name="Seg sales" type-v2="container" w="34600" x="64600" y="14375" />
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{3DF88D1D-7D35-4A0B-A9E4-83C712E44A59}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="Cat - sub-cat drill">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Seg sales">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Drill-down filtering test">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

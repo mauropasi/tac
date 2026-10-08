@@ -1,0 +1,12 @@
+name: Basic Funnel Chart
+encodings:
+  color: "[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[none:Sub-Category:nk]"
+  size: "[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Profit:qk]"
+  text: "[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[none:Sub-Category:nk]"
+  tooltip: "[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Profit:qk]"
+filters:
+  - class: quantitative
+        column: "[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Profit:qk]"
+mark: Automatic
+rows: "[federated.1is9jzz0lfd68i1g0ozmc1klbdeo].[sum:Profit:qk]"
+simple_id: "{270F3595-1749-4018-BC1A-E2B429981A90}"

@@ -1,0 +1,100 @@
+name: e.1
+layout:
+  type: layout-flow
+  children:
+    - type: layout-flow
+            children:
+              - type: text
+                          h: "8750"
+                          text: LOGO PLACEHOLDER
+                          w: "16667"
+                          x: "667"
+                          y: "0"
+              - type: text
+                          h: "8750"
+                          text: TITLE PLACEHOLDER
+                          w: "81999"
+                          x: "17334"
+                          y: "0"
+            h: "8750"
+            param: horz
+            w: "100000"
+            x: "0"
+            y: "0"
+    - type: layout-flow
+            children:
+              - type: text
+                          h: "3750"
+                          text: FILTERS HORIZONTAL CONTAINER PLACEHOLDER
+                          w: "98666"
+                          x: "667"
+                          y: "8750"
+            h: "3750"
+            param: horz
+            w: "100000"
+            x: "0"
+            y: "8750"
+    - type: layout-flow
+            children:
+              - type: text
+                          h: "12000"
+                          text: KPIs HORIZONTAL CONTAINER PLACEHOLDER
+                          w: "98666"
+                          x: "667"
+                          y: "12500"
+            h: "12500"
+            param: horz
+            w: "100000"
+            x: "0"
+            y: "12500"
+    - type: layout-flow
+            children:
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "37500"
+                                            text: SHEET 1 PLACEHOLDER
+                                            w: "50000"
+                                            x: "0"
+                                            y: "25000"
+                            - type: text
+                                            h: "37500"
+                                            text: SHEET 2 PLACEHOLDER
+                                            w: "50000"
+                                            x: "0"
+                                            y: "62500"
+                          h: "75000"
+                          param: vert
+                          w: "50000"
+                          x: "0"
+                          y: "25000"
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "75000"
+                                            text: SHEET 3 PLACEHOLDER
+                                            w: "50000"
+                                            x: "50000"
+                                            y: "25000"
+                          h: "75000"
+                          param: vert
+                          w: "50000"
+                          x: "50000"
+                          y: "25000"
+            h: "75000"
+            param: horz
+            w: "100000"
+            x: "0"
+            y: "25000"
+  h: "100000"
+  param: vert
+  w: "100000"
+  x: "0"
+  y: "0"
+simple_id: "{82D654B3-0B7D-4C5D-B8AE-A033925DD7F2}"
+size:
+  maxheight: "800"
+  maxwidth: "1200"
+  minheight: "800"
+  minwidth: "1200"
+  sizing-mode: fixed

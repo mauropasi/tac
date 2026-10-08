@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="10.5" source-build="10.5.0 (10500.17.1226.1925)" source-platform="win" version="10.5" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource caption="Orders (Sample - Superstore)" formatted-name="Orders (Sample - Superstore)" inline="true" name="federated.04vfbi61t3uipj145tdbm0fy9w8z">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Sample - Superstore" name="excel-direct.198v4h61xotgyv10rjasl15sgjbp">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation connection="excel-direct.198v4h61xotgyv10rjasl15sgjbp" name="Orders" table="[Orders$]" type="table" />
+      </connection>
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Postal Code]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[Row ID]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column caption="Period" datatype="string" name="[Calculation_14636722916540417]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="//Combine the Year with the part of the year we want, based on the parameter.&#10;STR(DATEPART(&quot;year&quot;, [Order Date])) +&#10;CASE [Parameters].[Parameter 1]&#10;WHEN &quot;Week&quot; THEN &quot;/&quot; +STR(DATEPART(&quot;week&quot;, [Order Date]))&#10;WHEN &quot;Month&quot; THEN &quot;/&quot; +STR(DATEPART(&quot;month&quot;, [Order Date]))&#10;WHEN &quot;Quarter&quot; THEN &quot;/&quot; +STR(DATEPART(&quot;quarter&quot;, [Order Date]))&#10;WHEN &quot;Year&quot; THEN &quot;&quot;&#10;END" />
+      </column>
+      <column datatype="integer" name="[Number of Records]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1" />
+      </column>
+      <column caption="Period Component" datatype="integer" name="[Period (copy 2)]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="CASE [Parameters].[Parameter 1]&#10;WHEN &quot;Week&quot; THEN DATEPART(&quot;week&quot;, [Order Date])&#10;WHEN &quot;Month&quot; THEN DATEPART(&quot;month&quot;, [Order Date])&#10;WHEN &quot;Quarter&quot; THEN DATEPART(&quot;quarter&quot;, [Order Date])&#10;WHEN &quot;Year&quot; THEN DATEPART(&quot;year&quot;, [Order Date])&#10;END" />
+      </column>
+      <column caption="Year" datatype="integer" name="[Period (copy)]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="DATEPART(&quot;year&quot;, [Order Date])" />
+      </column>
+    </datasource>
+    <datasource name="Parameters">
+      <column caption="Period Param" datatype="string" name="[Parameter 1]" param-domain-type="list" role="measure" type="nominal" value="&quot;Year&quot;">
+        <members>
+          <member value="&quot;Week&quot;" />
+          <member value="&quot;Month&quot;" />
+          <member value="&quot;Quarter&quot;" />
+          <member value="&quot;Year&quot;" />
+        </members>
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Line">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+            <encodings>
+              <lod column="[federated.04vfbi61t3uipj145tdbm0fy9w8z].[none:Calculation_14636722916540417:ok]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.04vfbi61t3uipj145tdbm0fy9w8z].[sum:Profit:qk]</rows>
+        <cols>[federated.04vfbi61t3uipj145tdbm0fy9w8z].[none:Order Date:qk]</cols>
+      </table>
+      <simple-id uuid="{c1fe7e39-15bf-5734-baf4-6bf901ffdef3}" />
+    </worksheet>
+    <worksheet name="Zoomed">
+      <table>
+        <view>
+          <filter class="categorical" column="[federated.04vfbi61t3uipj145tdbm0fy9w8z].[Tooltip (Period)]">
+            <groupfilter function="level-members" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+            <encodings>
+              <lod column="[federated.04vfbi61t3uipj145tdbm0fy9w8z].[none:Calculation_14636722916540417:ok]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.04vfbi61t3uipj145tdbm0fy9w8z].[sum:Profit:qk]</rows>
+        <cols>[federated.04vfbi61t3uipj145tdbm0fy9w8z].[none:Order Date:qk]</cols>
+      </table>
+      <simple-id uuid="{ca3f0075-b6ef-510d-b23c-bb6f15ca6c59}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Dashboard">
+      <size maxheight="760" maxwidth="920" minheight="760" minwidth="920" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="97894" id="2" param="vert" type-v2="layout-flow" w="98260" x="870" y="1053">
+            <zone h="7369" id="3" type-v2="title" w="98260" x="870" y="1053" />
+            <zone h="6842" id="4" param="[Parameters].[Parameter 1]" type-v2="paramctrl" w="98260" x="870" y="8422">
+              <formatted-text>
+                <run>Select Zoom Period</run>
+              </formatted-text>
+            </zone>
+            <zone h="83683" id="5" param="horz" type-v2="layout-flow" w="98260" x="870" y="15264">
+              <zone h="83683" id="6" type-v2="layout-basic" w="98260" x="870" y="15264">
+                <zone h="83683" id="7" name="Line" type-v2="container" w="98260" x="870" y="15264" />
+              </zone>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{440d7c09-e9ef-50ea-b51e-af6859ec1439}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="Line">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Zoomed">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Dashboard">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

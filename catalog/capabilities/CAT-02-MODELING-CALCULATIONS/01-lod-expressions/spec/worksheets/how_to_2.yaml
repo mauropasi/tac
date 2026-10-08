@@ -1,0 +1,7 @@
+name: How To (2)
+cols: "[excel-direct.42052.775437488424].[yr:Order Date:ok]"
+encodings:
+  color: "[excel-direct.42052.775437488424].[yr:Calculation_5820204094301028:ok]"
+mark: Bar
+rows: "[excel-direct.42052.775437488424].[sum:Sales:qk]"
+simple_id: "{d207b47e-e4fa-5bd1-9bbf-88c9f562e9cd}"

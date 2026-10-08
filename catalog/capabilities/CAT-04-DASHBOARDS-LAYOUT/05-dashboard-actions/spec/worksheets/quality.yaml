@@ -1,0 +1,9 @@
+name: Quality
+cols: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[none:T:qk]"
+encodings:
+  color: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[none:Dimension:nk]"
+  lod: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[sum:Measure 2:qk]"
+  path: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[sum:Path:qk]"
+mark: Polygon
+rows: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[usr:Calculation_1880329122906425:qk:4]"
+simple_id: "{3295D0F5-A461-4CC9-84CB-CF396ECBD8BB}"

@@ -1,0 +1,13 @@
+name: Top N FilteredX
+cols: "([federated.1nu54aq0s6n92b1d4lf190hh3evf].[sum:Calculation_376613573027307526:qk] + [federated.1nu54aq0s6n92b1d4lf190hh3evf].[sum:Sales:qk])"
+filters:
+  - class: categorical
+        column: "[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk]"
+        function: end
+  - class: categorical
+        column: "[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Region:nk]"
+        function: member
+        member: East
+mark: Bar
+rows: "([federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Calculation_376613573030809609:ok] / [federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk])"
+simple_id: "{4C40E538-706C-483E-89BA-B28EE5069E96}"

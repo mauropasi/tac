@@ -1,0 +1,236 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build="2026.2.0 (20262.26.0101.0000)" source-platform="win" version="9.0" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource caption="Orders (Global Superstore)" formatted-name="Orders (Global Superstore)" inline="true" name="excel-direct.42052.775437488424">
+      <connection class="excel-direct">
+        <relation name="Orders$" table="[Orders$]" type="table" />
+      </connection>
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Market]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Postal Code]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Row ID]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Sales]" role="measure" type="quantitative" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column caption="Customer Acquisition Date" datatype="date" name="[Calculation_5820204094301028]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="{FIXED [Customer ID]: MIN([Order Date])}" />
+      </column>
+      <column datatype="integer" name="[Number of Records]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1" />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="How To (1) ">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows>([excel-direct.42052.775437488424].[none:Customer ID:nk] / ([excel-direct.42052.775437488424].[tdy:Order Date:ok] / [excel-direct.42052.775437488424].[none:Calculation_5820204094301028:ok]))</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{23794760-4065-59da-ab78-bb20d8622708}" />
+    </worksheet>
+    <worksheet name="How To (2)">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[excel-direct.42052.775437488424].[yr:Calculation_5820204094301028:ok]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[excel-direct.42052.775437488424].[sum:Sales:qk]</rows>
+        <cols>[excel-direct.42052.775437488424].[yr:Order Date:ok]</cols>
+      </table>
+      <simple-id uuid="{d207b47e-e4fa-5bd1-9bbf-88c9f562e9cd}" />
+    </worksheet>
+    <worksheet name="How To (3)">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[excel-direct.42052.775437488424].[yr:Calculation_5820204094301028:ok]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[excel-direct.42052.775437488424].[pcto:sum:Sales:qk]</rows>
+        <cols>[excel-direct.42052.775437488424].[yr:Order Date:ok]</cols>
+      </table>
+      <simple-id uuid="{a0c8dae6-120a-5f16-bb84-4e8e5d826283}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Cohort Analysis">
+      <size maxheight="697" maxwidth="684" minheight="697" minwidth="684" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="85796" id="2" param="horz" type-v2="layout-flow" w="100000" x="0" y="14204">
+            <zone h="85796" id="3" type-v2="layout-basic" w="99415" x="0" y="14204">
+              <zone h="85796" id="4" name="How To (2)" type-v2="container" w="49709" x="0" y="14204" />
+              <zone h="85796" id="5" name="How To (3)" type-v2="container" w="49706" x="49709" y="14204" />
+            </zone>
+          </zone>
+          <zone h="5595" id="6" type-v2="text" w="100000" x="0" y="0">
+            <formatted-text>
+              <run>How much revenue is contributed by each customer cohort?</run>
+            </formatted-text>
+          </zone>
+          <zone h="8609" id="7" name="How To (2)" param="[excel-direct.42052.775437488424].[yr:Calculation_5820204094301028:ok]" type-v2="color" w="41520" x="15936" y="5595" />
+          <zone h="8609" id="8" name="How To (3)" param="[excel-direct.42052.775437488424].[none:Category:nk]" type-v2="filter" w="25877" x="57456" y="5595" />
+          <zone h="8609" id="9" type-v2="empty" w="15936" x="0" y="5595" />
+          <zone h="8609" id="10" type-v2="empty" w="16667" x="83333" y="5595" />
+        </zone>
+      </zones>
+      <simple-id uuid="{92ddc09b-143e-53d1-b5ab-1e7aef7690fb}" />
+    </dashboard>
+    <dashboard name="How To (1)">
+      <size maxheight="700" maxwidth="687" minheight="700" minwidth="687" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="75000" id="2" name="How To (1) " type-v2="container" w="100000" x="0" y="25000" />
+          <zone h="9286" id="3" type-v2="text" w="100000" x="0" y="0">
+            <formatted-text>
+              <run>Calculate each customer’s first purchase date by fixing the minimum order date to customer ID.  This will replicate the first purchase date across all rows for the customer.</run>
+            </formatted-text>
+          </zone>
+          <zone h="15714" id="4" param="Image/2-17-2015 10-21-07 AM.png" type-v2="bitmap" w="100000" x="0" y="9286" />
+        </zone>
+      </zones>
+      <simple-id uuid="{cff04453-8989-5c99-a86d-920248f0946e}" />
+    </dashboard>
+    <dashboard name="How To (2) ">
+      <size maxheight="690" maxwidth="684" minheight="690" minwidth="684" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="78551" id="2" param="horz" type-v2="layout-flow" w="100000" x="0" y="21449">
+            <zone h="78551" id="3" type-v2="layout-basic" w="68421" x="0" y="21449">
+              <zone h="78551" id="4" name="How To (2)" type-v2="container" w="68421" x="0" y="21449" />
+            </zone>
+            <zone h="78551" id="5" param="vert" type-v2="layout-flow" w="31579" x="68421" y="21449">
+              <zone h="15508" id="6" name="How To (2)" param="[excel-direct.42052.775437488424].[yr:Calculation_5820204094301028:ok]" type-v2="color" w="31579" x="68421" y="21449" />
+              <zone h="14928" id="7" name="How To (2)" param="[excel-direct.42052.775437488424].[none:Category:nk]" type-v2="filter" w="31579" x="68421" y="36957" />
+            </zone>
+          </zone>
+          <zone h="21449" id="8" type-v2="text" w="100000" x="0" y="0">
+            <formatted-text>
+              <run>Create the Viz:
+
+1) Bring Year of Order Date to columns and Sales to Rows
+2) Bring Customer Acquisition Date to Color
+3) Select Bar on the Marks Shelf
+4) Right click on Category and select "Add a Quick Filter"</run>
+            </formatted-text>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{ad7b0023-23d8-5237-912a-b8406cd2f3a0}" />
+    </dashboard>
+    <dashboard name="How To (3) ">
+      <size maxheight="697" maxwidth="684" minheight="697" minwidth="684" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="75036" id="2" param="horz" type-v2="layout-flow" w="100000" x="0" y="24964">
+            <zone h="75036" id="3" type-v2="layout-basic" w="76608" x="0" y="24964">
+              <zone h="75036" id="4" name="How To (3)" type-v2="container" w="38304" x="38304" y="24964" />
+              <zone h="75036" id="5" name="How To (2)" type-v2="container" w="38304" x="0" y="24964" />
+            </zone>
+            <zone h="75036" id="6" param="vert" type-v2="layout-flow" w="23392" x="76608" y="24964">
+              <zone h="17360" id="7" name="How To (3)" param="[excel-direct.42052.775437488424].[yr:Calculation_5820204094301028:ok]" type-v2="color" w="23392" x="76608" y="24964" />
+              <zone h="15065" id="8" name="How To (3)" param="[excel-direct.42052.775437488424].[none:Category:nk]" type-v2="filter" w="23392" x="76608" y="42324" />
+            </zone>
+          </zone>
+          <zone h="24964" id="9" type-v2="text" w="100000" x="0" y="0">
+            <formatted-text>
+              <run>Create the Dashboard
+
+1) Duplicate the previous sheet
+2) Right click on SUM([Sales]) in the Rows shelf and select Quick Table Calculation -&gt; Percent of Total
+3) Right click on SUM([Sales]) and choose Compute Using -&gt; Table Down
+4) Add both charts to a dashboard and adjust layout to taste</run>
+            </formatted-text>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{c0662b50-30c8-50ff-a5ad-a816f6684b02}" />
+    </dashboard>
+    <dashboard name="Story">
+      <size maxheight="800" maxwidth="700" minheight="800" minwidth="700" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="100000" id="2" param="vert" type-v2="layout-flow" w="100000" x="0" y="0">
+            <zone h="11375" id="3" type-v2="flipboard-nav" w="100000" x="0" y="0" />
+            <zone h="88125" id="4" type-v2="flipboard" w="100000" x="0" y="11375" />
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{2592f7c6-bba2-5498-bd05-514eb1540d17}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="How To (1) ">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="How To (2)">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="How To (3)">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Cohort Analysis">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="How To (1)">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="How To (2) ">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="How To (3) ">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Story">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

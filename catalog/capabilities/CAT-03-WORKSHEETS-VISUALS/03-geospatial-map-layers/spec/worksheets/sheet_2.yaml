@@ -1,0 +1,8 @@
+name: Sheet 2
+cols: "[Sample - Superstore].[tmn:Order Date:qk]"
+encodings:
+  color: "[Sample - Superstore].[none:Sub-Category:nk]"
+  lod: "[Sample - Superstore].[tmn:Order Date:qk]"
+mark: Automatic
+rows: "[Sample - Superstore].[sum:Calculation_6572018555541553183:qk]"
+simple_id: "{55261644-64DE-40A1-A4BE-A1F70BB8A126}"

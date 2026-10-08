@@ -1,0 +1,9 @@
+name: Bar in Bar
+cols: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996939870232:qk]"
+encodings:
+  color: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]"
+  lod: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Sales Value or Percent (copy)_1671116996940365849:qk]"
+  text: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Budget Sales Value Label (copy)_1671116996941230107:qk]"
+mark: Automatic
+rows: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]"
+simple_id: "{195346A1-192D-4E52-B7F4-DE272CB53E74}"

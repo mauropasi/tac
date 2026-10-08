@@ -1,0 +1,7 @@
+name: sales by state
+cols: "[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[Longitude (generated)]"
+encodings:
+  lod: "[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[none:State/Province:nk]"
+mark: Automatic
+rows: "[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[Latitude (generated)]"
+simple_id: "{3D96FAB5-B95B-418A-B9DC-CA512BC2270A}"

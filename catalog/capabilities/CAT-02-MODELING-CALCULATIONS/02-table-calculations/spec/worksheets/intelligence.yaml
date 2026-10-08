@@ -1,0 +1,10 @@
+name: Intelligence
+cols: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:T:qk]"
+encodings:
+  color: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:Dimension:nk]"
+  lod: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:Min or Max1:nk]"
+  path: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[sum:Path:qk]"
+  tooltip: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[sum:Measure 2:qk]"
+mark: Polygon
+rows: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[usr:Calculation_1880329122906425:qk:6]"
+simple_id: "{A62EF4D0-E72B-46E2-A44F-37156C0F6D91}"

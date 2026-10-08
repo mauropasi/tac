@@ -1,0 +1,27 @@
+type: tableau_workbook
+version: "18.1"
+source_build: 2021.1.2 (20211.21.0511.0935)
+change_manifest:
+  - MarkAnimation
+  - ObjectModelEncapsulateLegacy
+  - ObjectModelExtractV2
+  - ObjectModelTableType
+  - SchemaViewerObjectModel
+  - SetMembershipControl
+  - SheetIdentifierTracking
+  - SortTagCleanup
+  - WindowsPersistSimpleIdentifiers
+  - WorksheetBackgroundTransparency
+preferences:
+  attrib: {}
+  children:
+    - attrib:
+              name: ui.encoding.shelf.height
+              value: "24"
+            tag: preference
+    - attrib:
+              name: ui.shelf.height
+              value: "26"
+            tag: preference
+  tag: preferences
+source_platform: mac

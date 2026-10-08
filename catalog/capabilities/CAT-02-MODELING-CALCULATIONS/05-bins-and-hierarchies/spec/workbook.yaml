@@ -1,0 +1,8 @@
+type: tableau_workbook
+version: "10.4"
+original_version: "10.4"
+source_build: 2023.1.0 (20231.23.0515.1154)
+preferences:
+  attrib: {}
+  tag: preferences
+source_platform: mac

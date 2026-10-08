@@ -1,0 +1,84 @@
+name: Sales by Customer Pareto
+layout:
+  type: layout-basic
+  children:
+    - type: layout-flow
+            children:
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "4075"
+                                            text: Settings
+                                            w: "15501"
+                                            x: "83688"
+                                            y: "1254"
+                            - type: paramctrl
+                                            h: "11285"
+                                            param: "[Parameters].[Parameter 2]"
+                                            w: "15501"
+                                            x: "83688"
+                                            y: "5329"
+                            - type: paramctrl
+                                            h: "11285"
+                                            param: "[Parameters].[Parameter 1]"
+                                            w: "15501"
+                                            x: "83688"
+                                            y: "16614"
+                            - type: text
+                                            h: "4702"
+                                            text: Find
+                                            w: "15501"
+                                            x: "83688"
+                                            y: "27899"
+                            - name: 13. Create Customer Name List
+                                            type: filter
+                                            h: "7680"
+                                            param: "[excel-direct.42110.461293819448].[none:Customer Name:nk]"
+                                            w: "15501"
+                                            x: "83688"
+                                            y: "32601"
+                            - name: 13. Create Customer Name List
+                                            type: container
+                                            h: "17555"
+                                            w: "15501"
+                                            x: "83688"
+                                            y: "40281"
+                            - type: text
+                                            h: "4702"
+                                            text: Legend
+                                            w: "15501"
+                                            x: "83688"
+                                            y: "57836"
+                            - name: 12. Final Cleanup
+                                            type: color
+                                            h: "10658"
+                                            param: "[excel-direct.42110.461293819448].[usr:Calculation_1480416110845355:nk:1]"
+                                            w: "15501"
+                                            x: "83688"
+                                            y: "62538"
+                          h: "97492"
+                          param: vert
+                          w: "15501"
+                          x: "83688"
+                          y: "1254"
+            h: "97492"
+            param: horz
+            w: "15501"
+            x: "83688"
+            y: "1254"
+    - name: 12. Final Cleanup
+            type: container
+            h: "97492"
+            w: "82877"
+            x: "811"
+            y: "1254"
+  h: "100000"
+  w: "100000"
+  x: "0"
+  y: "0"
+simple_id: "{FCC08D1D-6DC2-46CB-BE42-C50246E28BD8}"
+size:
+  maxheight: "638"
+  maxwidth: "987"
+  minheight: "638"
+  minwidth: "987"

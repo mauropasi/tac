@@ -1,0 +1,153 @@
+name: i.2
+layout:
+  type: layout-flow
+  children:
+    - type: layout-flow
+            children:
+              - type: text
+                          h: "95500"
+                          text: VERTICAL CONTAINER PLACEHOLDER FOR FILTERS AND/OR DASHBOARD INFORMATION
+                          w: "16667"
+                          x: "0"
+                          y: "1500"
+            h: "100000"
+            param: vert
+            w: "16667"
+            x: "0"
+            y: "0"
+    - type: empty
+            h: "100000"
+            w: "2083"
+            x: "16667"
+            y: "0"
+    - type: layout-flow
+            children:
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "7875"
+                                            text: LOGO PLACEHOLDER
+                                            w: "16667"
+                                            x: "18750"
+                                            y: "1500"
+                            - type: text
+                                            h: "7875"
+                                            text: TITLE PLACEHOLDER
+                                            w: "62500"
+                                            x: "35417"
+                                            y: "1500"
+                          h: "9375"
+                          param: horz
+                          w: "79167"
+                          x: "18750"
+                          y: "0"
+              - type: empty
+                          h: "3125"
+                          w: "79167"
+                          x: "18750"
+                          y: "9375"
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "12500"
+                                            text: |
+                                              KPI 1Æ
+                                              PLACEHOLDER
+                                            w: "19833"
+                                            x: "18750"
+                                            y: "12500"
+                            - type: text
+                                            h: "12500"
+                                            text: |
+                                              KPI 2Æ
+                                              PLACEHOLDER
+                                            w: "19834"
+                                            x: "38583"
+                                            y: "12500"
+                            - type: text
+                                            h: "12500"
+                                            text: |
+                                              KPI 3Æ
+                                              PLACEHOLDER
+                                            w: "19750"
+                                            x: "58417"
+                                            y: "12500"
+                            - type: text
+                                            h: "12500"
+                                            text: |
+                                              KPI 4Æ
+                                              PLACEHOLDER
+                                            w: "19750"
+                                            x: "78167"
+                                            y: "12500"
+                          h: "12500"
+                          param: horz
+                          w: "79167"
+                          x: "18750"
+                          y: "12500"
+              - type: empty
+                          h: "3125"
+                          w: "79167"
+                          x: "18750"
+                          y: "25000"
+              - type: layout-flow
+                          children:
+                            - type: layout-flow
+                                            children:
+                                              - type: text
+                                                                  h: "71875"
+                                                                  text: SHEET 1 PLACEHOLDER
+                                                                  w: "39583"
+                                                                  x: "18750"
+                                                                  y: "28125"
+                                            h: "71875"
+                                            param: vert
+                                            w: "39583"
+                                            x: "18750"
+                                            y: "28125"
+                            - type: layout-flow
+                                            children:
+                                              - type: text
+                                                                  h: "32875"
+                                                                  text: SHEET 2 PLACEHOLDER
+                                                                  w: "39584"
+                                                                  x: "58333"
+                                                                  y: "28125"
+                                              - type: empty
+                                                                  h: "3125"
+                                                                  w: "39584"
+                                                                  x: "58333"
+                                                                  y: "61000"
+                                              - type: text
+                                                                  h: "32750"
+                                                                  text: SHEET 3 PLACEHOLDER
+                                                                  w: "39584"
+                                                                  x: "58333"
+                                                                  y: "64125"
+                                            h: "71875"
+                                            param: vert
+                                            w: "39584"
+                                            x: "58333"
+                                            y: "28125"
+                          h: "71875"
+                          param: horz
+                          w: "79167"
+                          x: "18750"
+                          y: "28125"
+            h: "100000"
+            param: vert
+            w: "79167"
+            x: "18750"
+            y: "0"
+  h: "100000"
+  param: horz
+  w: "100000"
+  x: "0"
+  y: "0"
+simple_id: "{95D3352E-2B5C-4126-B52D-7D7C3BD425B1}"
+size:
+  maxheight: "800"
+  maxwidth: "1200"
+  minheight: "800"
+  minwidth: "1200"
+  sizing-mode: fixed

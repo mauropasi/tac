@@ -1,0 +1,179 @@
+parameters:
+  - name: "[Parameter 1]"
+        caption: Select an HCAHPS Question
+        type: nominal
+        role: measure
+        datatype: string
+        allowable_values:
+          - "\"\\% Favorable - Rate the Hospital\""
+          - "\"\\% Favorable - Recommend\""
+          - "\"\\% Favorable Domain - Nursing\""
+          - "\"\\% Favorable - Nurses Explain\""
+          - "\"\\% Favorable - Nurses Listen\""
+          - "\"\\% Favorable - Nurses Respect\""
+          - "\"\\% Favorable Domain - Doctor\""
+          - "\"\\% Favorable - Doc Explain\""
+          - "\"\\% Favorable - Doc Listen\""
+          - "\"\\% Favorable - Doc Respect\""
+          - "\"\\% Favorable Domain - Environment\""
+          - "\"\\% Favorable - Cleanliness\""
+          - "\"\\% Favorable - Quietness\""
+          - "\"\\% Favorable Domain - Responsive\""
+          - "\"\\% Favorable - Call Button Soon\""
+          - "\"\\% Favorable - Help Toilet When Needed\""
+          - "\"\\% Favorable - Help Toilet Soon\""
+          - "\"\\% Favorable Domain - Pain Management\""
+          - "\"\\% Favorable - Pain Need Medicine\""
+          - "\"\\% Favorable - Pain Well Controlled\""
+          - "\"\\% Favorable - Pain Staff Helped\""
+          - "\"\\% Favorable Domain - Communication About Medicine\""
+          - "\"\\% Favorable - Medicine Not Taken Before\""
+          - "\"\\% Favorable - Medicine Told What For\""
+          - "\"\\% Favorable - Medicine Side Effects Explained\""
+          - "\"\\% Favorable Domain - Discharge\""
+          - "\"\\% Favorable - Discharge Help When You Left\""
+          - "\"\\% Favorable - Discharge Symptoms to Look For\""
+          - "\"\\% Favorable Domain - Care When Leaving Hospital\""
+          - "\"\\% Favorable - Preferences into Account\""
+          - "\"\\% Favorable - Understood How to Manage My Health\""
+          - "\"\\% Favorable - Understood Purpose Of Meds\""
+        param_domain_type: list
+        value: "\"\\% Favorable - Rate the Hospital\""
+  - name: "[Parameter 2]"
+        caption: "Show Physician As:"
+        type: nominal
+        role: measure
+        datatype: string
+        allowable_values:
+          - "\"Attributing\""
+          - "\"Attending\""
+          - "\"Admitting\""
+          - "\"Surgeon\""
+        param_domain_type: list
+        value: "\"Attributing\""
+  - name: "[Parameter 3]"
+        caption: Measure
+        type: nominal
+        role: measure
+        datatype: string
+        allowable_values:
+          - "\"Length of Stay\""
+          - "\"HCAHPS\""
+          - "\"RAMI\""
+          - "\"ECRI\""
+          - "\"PSIs\""
+          - "\"Core Measure OFI\""
+          - "\"Readmits\""
+        param_domain_type: list
+        value: "\"RAMI\""
+  - name: "[Parameter 4]"
+        caption: Population 1
+        type: nominal
+        role: measure
+        datatype: string
+        allowable_values:
+          - "\"All\""
+          - "\"AMI\""
+          - "\"COPD\""
+          - "\"CHF\""
+          - "\"PN\""
+          - "\"Hip/Knee\""
+        param_domain_type: list
+        value: "\"All\""
+  - name: "[Parameter 5]"
+        caption: Sort By
+        type: nominal
+        role: measure
+        datatype: string
+        allowable_values:
+          - "\"Avg Days of Opportunity\""
+          - "\"Cases\""
+        param_domain_type: list
+        value: "\"Avg Days of Opportunity\""
+  - name: "[Parameter 6]"
+        caption: Minimum Cases
+        type: quantitative
+        role: measure
+        datatype: integer
+        param_domain_type: any
+        value: "1"
+  - name: "[Parameter 7]"
+        caption: Display By
+        type: nominal
+        role: measure
+        datatype: string
+        allowable_values:
+          - "\"By DRG\""
+          - "\"By Disposition\""
+          - "\"By SNF\""
+          - "\"By Payer\""
+          - "\"By Attend Hosp Group\""
+        param_domain_type: list
+        value: "\"By Disposition\""
+  - name: "[Parameter 8]"
+        caption: Population
+        type: nominal
+        role: measure
+        datatype: string
+        param_domain_type: list
+        value: "\"All\""
+  - name: "[Parameter 9]"
+        caption: Select a Facility
+        type: nominal
+        role: measure
+        datatype: string
+        allowable_values:
+          - "\"Cary\""
+          - "\"Raleigh\""
+        param_domain_type: list
+        value: "\"Cary\""
+  - name: "[Physician Name (copy 2)]"
+        caption: Show Physician Blinded
+        type: nominal
+        role: measure
+        datatype: string
+        allowable_values:
+          - "\"False\""
+          - "\"True\""
+        param_domain_type: list
+        value: "\"True\""
+  - name: "[Physician Name (copy)]"
+        caption: Select Case Mix Criteria
+        type: nominal
+        role: measure
+        datatype: string
+        allowable_values:
+          - "\"Manual\""
+          - "\"Financial Statement\""
+        param_domain_type: list
+        value: "\"Manual\""
+  - name: "[Type of Survey (copy)]"
+        caption: Select a Nurse Unit
+        type: nominal
+        role: measure
+        datatype: string
+        allowable_values:
+          - "\"LRMC\""
+          - "\"3W\""
+          - "\"4W\""
+          - "\"6E\""
+          - "\"7E\""
+          - "\"B3\""
+          - "\"B4\""
+          - "\"B5\""
+          - "\"B6\""
+          - "\"B7\""
+          - "\"B8\""
+          - "\"C3\""
+          - "\"L&D\""
+          - "\"M2\""
+          - "\"M3\""
+          - "\"M5\""
+          - "\"M6\""
+          - "\"MBU\""
+          - "\"MICU\""
+          - "\"PEDS\""
+          - "\"SICU\""
+          - "\"TICU\""
+        param_domain_type: list
+        value: "\"LRMC\""

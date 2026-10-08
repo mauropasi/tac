@@ -1,0 +1,464 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2022.2.0 (20222.22.0812.0220)" source-platform="mac" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <CustomReferenceLineTooltips />
+    <IncludePhoneLayoutsOptOut />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <WorksheetBackgroundTransparency />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <preferences />
+  <datasources>
+    <datasource caption="Sample - Coffee" formatted-name="Sample - Coffee" inline="true" name="federated.012tssb0c0x4hf1f0c8p403c2w8c">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Coffee" name="excel-direct.1k1qj9n1fhjjj613y1zek0bezq6l">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation connection="excel-direct.1k1qj9n1fhjjj613y1zek0bezq6l" name="Sheet1" table="[Sheet1$]" type="table" />
+      </connection>
+      <column datatype="integer" name="[Area Code]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[Budget Profit]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Budget Sales]" role="measure" type="quantitative" />
+      <column caption="Cogs" datatype="integer" name="[COGS]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Product Type]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Profit]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Sales]" role="measure" type="quantitative" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
+      <column caption="Budget Sales Value Label %" datatype="real" name="[Budget Sales Value Label (copy)_1671116996941230107]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="if [Parameters].[Parameter 1] = 'Percent' then [Calculation_1671116996787019784]&#10;else null&#10;end" />
+      </column>
+      <column caption="Budget Sales Value Label" datatype="integer" name="[Budget Sales Value or Percent (copy)_1671116996940705818]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="if [Parameters].[Parameter 1] = 'Value' then sum([Budget Sales])&#10;else null&#10;end" />
+      </column>
+      <column caption="Color Target Cell" datatype="boolean" name="[Calculation_1671116996774699008]" role="measure" type="nominal">
+        <calculation class="tableau" formula="SUM([Sales])&gt; sum([Budget Sales])" />
+      </column>
+      <column caption="Ref Band 60%" datatype="real" name="[Calculation_1671116996781219845]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Budget Sales]) * .6" />
+      </column>
+      <column caption="% of Budget" datatype="real" name="[Calculation_1671116996787019784]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Sales]) / SUM([Budget Sales])" />
+      </column>
+      <column caption="TargetMissed" datatype="real" name="[Calculation_1671116996795215884]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="if [Calculation_1671116996787019784] &lt; 1&#10;then 1 - [Calculation_1671116996787019784]&#10;end" />
+      </column>
+      <column caption="% Difference from Budget" datatype="real" name="[Calculation_1671116996850868238]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_1671116996787019784] -  1" />
+      </column>
+      <column caption="Pace Actuals" datatype="real" name="[Calculation_1671116996928188437]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="Case [Product Type]&#10;when 'Coffee' then [Sales] * .25&#10;when 'Espresso' then [Sales] * .23&#10;when 'Herbal Tea' then [Sales] * .27&#10;when 'Tea' then [Sales] * .24&#10;END" />
+      </column>
+      <column caption="% of Budget Indicator" datatype="string" name="[Calculation_1671116996933050391]" role="measure" type="nominal">
+        <calculation class="tableau" formula="if [Calculation_1671116996787019784] &lt; 1&#10;then '⬤'&#10;else ''&#10;END" />
+      </column>
+      <column caption="Sales Value or Percent" datatype="real" name="[Calculation_1671116996939870232]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="if [Parameters].[Parameter 1] = 'Value' then sum([Sales])&#10;else [Calculation_1671116996787019784]&#10;end" />
+      </column>
+      <column caption="Color Target Pane" datatype="boolean" name="[Color Target Cell (copy)_1671116996776239105]" role="measure" type="nominal">
+        <calculation class="tableau" formula="SUM([Sales])&gt; WINDOW_avg(sum([Budget Sales]))" />
+      </column>
+      <column caption="Color Bullet" datatype="boolean" name="[Color Target Cell (copy)_1671116996778938372]" role="measure" type="nominal">
+        <calculation class="tableau" formula="SUM([Sales])&gt; sum([Budget Sales])" />
+      </column>
+      <column datatype="integer" name="[Number of Records]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1" />
+      </column>
+      <column caption="Pace Budget" datatype="real" name="[Pace Actuals (copy)_1671116996928774166]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="Case [Product Type]&#10;when 'Coffee' then [Budget Sales] * .27&#10;when 'Espresso' then [Budget Sales] * .21&#10;when 'Herbal Tea' then [Budget Sales] * .25&#10;when 'Tea' then [Budget Sales] * .25&#10;END" />
+      </column>
+      <column caption="Ref Band 80%" datatype="real" name="[Ref Band 60% (copy)_1671116996781395974]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="(SUM([Budget Sales]) * .8) - (SUM([Budget Sales]) * .6)" />
+      </column>
+      <column caption="Ref Band 100%" datatype="real" name="[Ref Band 80% (copy)_1671116996781498375]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Budget Sales]) - (SUM([Budget Sales]) * .8)" />
+      </column>
+      <column caption="Budget Sales Value or Percent" datatype="integer" name="[Sales Value or Percent (copy)_1671116996940365849]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="if [Parameters].[Parameter 1] = 'Value' then sum([Budget Sales])&#10;else 1&#10;end" />
+      </column>
+    </datasource>
+    <datasource name="Parameters">
+      <column caption="Sales Value / Percent" datatype="string" name="[Parameter 1]" param-domain-type="list" role="measure" type="nominal" value="&quot;Value&quot;">
+        <members>
+          <member value="&quot;Value&quot;" />
+          <member value="&quot;Percent&quot;" />
+        </members>
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Bar Chart with Individual Target Line">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]" />
+              <lod column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]" />
+              <text column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]</cols>
+      </table>
+      <simple-id uuid="{195C2FC9-ED6D-467B-AF22-F60E3A012E6E}" />
+    </worksheet>
+    <worksheet name="Bar Chart with Single Target Line">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996776239105:nk:2]" />
+              <lod column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]" />
+              <text column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]</cols>
+      </table>
+      <simple-id uuid="{C4B5B720-B524-40C1-9B9E-F35B1E69937A}" />
+    </worksheet>
+    <worksheet name="Bar in Bar">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]" />
+              <lod column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Sales Value or Percent (copy)_1671116996940365849:qk]" />
+              <text column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Budget Sales Value Label (copy)_1671116996941230107:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996939870232:qk]</cols>
+      </table>
+      <simple-id uuid="{195346A1-192D-4E52-B7F4-DE272CB53E74}" />
+    </worksheet>
+    <worksheet name="Bullet Graph">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]" />
+              <lod column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]" />
+              <text column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]</cols>
+      </table>
+      <simple-id uuid="{AC94518A-F60D-40B6-9D30-CC83A357DAC7}" />
+    </worksheet>
+    <worksheet name="Bullet Graph Classic">
+      <table>
+        <view>
+          <filter class="categorical" column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]">
+            <groupfilter function="union" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <lod column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>([federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk] + [federated.012tssb0c0x4hf1f0c8p403c2w8c].[Multiple Values])</cols>
+      </table>
+      <simple-id uuid="{88409B4F-148A-46DC-A2E8-88643331912E}" />
+    </worksheet>
+    <worksheet name="Diverging Bar Chart % Difference">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]" />
+              <text column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996850868238:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996850868238:qk]</cols>
+      </table>
+      <simple-id uuid="{BC125A99-636A-44A1-8995-48A687CF4830}" />
+    </worksheet>
+    <worksheet name="Dot Plot with Performance Bands (%)">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Circle" />
+            <encodings>
+              <color column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]</cols>
+      </table>
+      <simple-id uuid="{6CAC243E-521E-4F5A-AD2C-836448A8D9A4}" />
+    </worksheet>
+    <worksheet name="Dot Plot with Target Line  ">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Circle" />
+            <encodings>
+              <color column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]" />
+              <text column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk] * [federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996859736084:qk])</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]</cols>
+      </table>
+      <simple-id uuid="{8F5B8473-8A94-4075-9338-DF4D486EBAAD}" />
+    </worksheet>
+    <worksheet name="Dual Axis Bullet Graph">
+      <table>
+        <view>
+          <filter class="categorical" column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]">
+            <groupfilter function="member" member="&quot;Coffee&quot;" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <lod column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]" />
+              <text column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>([federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk] + [federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk])</cols>
+      </table>
+      <simple-id uuid="{C0405AD0-FF33-46BA-9985-9870E18ACE97}" />
+    </worksheet>
+    <worksheet name="Pace Chart">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996774699008:nk]" />
+              <lod column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Pace Actuals (copy)_1671116996928774166:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Calculation_1671116996928188437:qk]</cols>
+      </table>
+      <simple-id uuid="{371BD0B6-0931-4C74-935B-D54DE7C1EBFA}" />
+    </worksheet>
+    <worksheet name="Thin Progress Bar with Target Line">
+      <table>
+        <view>
+          <filter class="categorical" column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]">
+            <groupfilter function="union" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.012tssb0c0x4hf1f0c8p403c2w8c].[:Measure Names]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk] / ([federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:ok] / [federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996933050391:nk]))</rows>
+        <cols>[federated.012tssb0c0x4hf1f0c8p403c2w8c].[Multiple Values]</cols>
+      </table>
+      <simple-id uuid="{85356F78-630B-4954-A843-7125F9A28C08}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Target Practice">
+      <size maxheight="1300" maxwidth="1200" minheight="1300" minwidth="1200" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="98770" id="2" param="horz" type-v2="layout-flow" w="98666" x="667" y="615">
+            <zone h="98770" id="3" type-v2="layout-basic" w="98666" x="667" y="615">
+              <zone h="90324" id="4" param="horz" type-v2="layout-flow" w="98666" x="667" y="9061">
+                <zone h="90324" id="5" param="vert" type-v2="layout-flow" w="98666" x="667" y="9061">
+                  <zone h="22615" id="6" param="horz" type-v2="layout-flow" w="98666" x="667" y="9077">
+                    <zone h="22615" id="7" name="Bullet Graph" type-v2="container" w="32916" x="667" y="9077" />
+                    <zone h="22615" id="8" name="Bullet Graph Classic" type-v2="container" w="32917" x="33583" y="9077" />
+                    <zone h="22615" id="9" name="Dual Axis Bullet Graph" type-v2="container" w="32833" x="66500" y="9077" />
+                  </zone>
+                  <zone h="22616" id="10" param="horz" type-v2="layout-flow" w="98666" x="667" y="31692">
+                    <zone h="22616" id="11" name="Bar Chart with Single Target Line" type-v2="container" w="32916" x="667" y="31692" />
+                    <zone h="22616" id="12" name="Bar Chart with Individual Target Line" type-v2="container" w="32917" x="33583" y="31692" />
+                    <zone h="22616" id="13" name="Thin Progress Bar with Target Line" type-v2="container" w="32833" x="66500" y="31692" />
+                  </zone>
+                  <zone h="22538" id="14" param="horz" type-v2="layout-flow" w="98666" x="667" y="54308">
+                    <zone h="22538" id="15" name="Dot Plot with Performance Bands ($)" type-v2="container" w="32916" x="667" y="54308" />
+                    <zone h="22538" id="16" name="Dot Plot with Performance Bands (%)" type-v2="container" w="32917" x="33583" y="54308" />
+                    <zone h="22538" id="17" name="Diverging Bar Chart % Difference" type-v2="container" w="32833" x="66500" y="54308" />
+                  </zone>
+                  <zone h="22539" id="18" param="horz" type-v2="layout-flow" w="98666" x="667" y="76846">
+                    <zone h="22539" id="19" name="Dot Plot with Target Line  " type-v2="container" w="32916" x="667" y="76846" />
+                    <zone h="22539" id="20" name="Pace Chart" type-v2="container" w="32917" x="33583" y="76846" />
+                    <zone h="22539" id="21" name="Bar in Bar" type-v2="container" w="32833" x="66500" y="76846" />
+                  </zone>
+                </zone>
+              </zone>
+              <zone h="8446" id="22" type-v2="text" w="98666" x="667" y="615">
+                <formatted-text>
+                  <run>TARGET PRACTICE: THEME AND VARIATIONS ON A BULLET GRAPHÆ
+   created by Jeffrey A. Shaffer | DataPlusScience.com</run>
+                </formatted-text>
+              </zone>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{4D21B68E-1CA2-45B4-80A8-11072EE1EBEE}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="Bar Chart with Individual Target Line">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Bar Chart with Single Target Line">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Bar in Bar">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Bullet Graph">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Bullet Graph Classic">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Diverging Bar Chart % Difference">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Dot Plot with Performance Bands (%)">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Dot Plot with Target Line  ">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Dual Axis Bullet Graph">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Pace Chart">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Thin Progress Bar with Target Line">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Target Practice">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

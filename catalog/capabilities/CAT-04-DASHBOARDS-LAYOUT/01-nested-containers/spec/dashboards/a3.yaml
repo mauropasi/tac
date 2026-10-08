@@ -1,0 +1,15 @@
+name: a.3
+layout:
+  name: Left1
+  type: container
+  h: "100000"
+  w: "19583"
+  x: "0"
+  y: "0"
+simple_id: "{07BE90EC-B7E7-4668-AE18-195A6DB22BA3}"
+size:
+  maxheight: "800"
+  maxwidth: "1200"
+  minheight: "800"
+  minwidth: "1200"
+  sizing-mode: fixed

@@ -1,0 +1,141 @@
+name: federated.1q3nywg04yehhj18mf9gw1399jgg (copy)
+caption: Versatility (Model + Data Vers)
+connection:
+  class: federated
+  named_connections:
+    - name: google-sheets.1c0bioh1tthen61b85nux1faxife (copy)
+            caption: Racial Bias in Football Commentary
+            connection:
+              class: google-sheets
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              googleSheetId: 1TpMMUU9P7xjeyOUGme8n7k7fIi2AP1VOt704D-fDHAY
+              interpretationMode: "8"
+              mimeType: application/vnd.google-apps.spreadsheet
+              server-oauth: ""
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    type: join
+    join: inner
+calculations:
+  - name: "[Calculation_1280329135011862]"
+        caption: N0 Bar Position
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "RUNNING_SUM(1/(SIZE()+1))+RUNNING_SUM([Calculation_1490329120836378]) - [Calculation_1490329120836378]"
+  - name: "[Calculation_1490329120836378]"
+        caption: Flow Size
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "SUM([Measure 1])/TOTAL(SUM([Measure 1]))*100"
+  - name: "[Calculation_1490329122549987]"
+        caption: Curve A Max
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Calculation_8950329121202785] + (([Calculation_5790329121624550] - [Calculation_8950329121202785]) * ATTR([Curve]))"
+  - name: "[Calculation_1880329122906425]"
+        caption: Curve A Polygon
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          CASE ATTR([Min or Max1])
+          WHEN 'Min' THEN [Calculation_8830329122759423]
+          WHEN 'Max' THEN [Calculation_1490329122549987]
+          END
+  - name: "[Calculation_4020329132355237]"
+        caption: N1 Position
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          //[N1 Index] /(SIZE()+1)
+          [Calculation_7670329132300220]
+  - name: "[Calculation_4500329135059284]"
+        caption: N1 Bar Position
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "RUNNING_SUM(1/(SIZE()+1))+RUNNING_SUM([Flow Size (copy)]) - [Flow Size (copy)]"
+  - name: "[Calculation_5360329121749052]"
+        caption: N1 Position Min
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Calculation_5790329121624550] - [Flow Size (copy)]"
+  - name: "[Calculation_5790329121624550]"
+        caption: N1 Position Max
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Calculation_4020329132355237] + RUNNING_SUM([Flow Size (copy)])"
+  - name: "[Calculation_7550329121355441]"
+        caption: N0 Position Min
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Calculation_8950329121202785] - [Calculation_1490329120836378]"
+  - name: "[Calculation_7670329132300220]"
+        caption: N0 Position
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Calculation_8260329132018285]/(Size()+1)"
+  - name: "[Calculation_8260329132018285]"
+        caption: N0 Index
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: INDEX()
+  - name: "[Calculation_8830329122759423]"
+        caption: Curve A Min
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Calculation_7550329121355441] + (([Calculation_5360329121749052] - [Calculation_7550329121355441]) * ATTR([Curve]))"
+  - name: "[Calculation_8950329121202785]"
+        caption: N0 Position Max
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Calculation_7670329132300220] + RUNNING_SUM([Calculation_1490329120836378])"
+  - name: "[Flow Size (copy)]"
+        caption: Flow Size 2
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "SUM([Measure 2])/TOTAL(SUM([Measure 2]))*100"
+columns:
+  - name: "[Dimension]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Node0]"
+        caption: Step 1 1
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Node1]"
+        caption: Step 2 1
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Node2]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Node3]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[__tableau_internal_object_id__].[Model_77F7AF7D5D204D44B76B480CE302CFE9]"
+        caption: Model
+        type: quantitative
+        role: measure
+        datatype: table
+inline: true

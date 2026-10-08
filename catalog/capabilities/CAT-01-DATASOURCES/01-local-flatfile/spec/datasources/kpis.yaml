@@ -1,0 +1,915 @@
+name: QualityMetricsDataHW (local copy) (local copy)
+caption: KPIs
+connection:
+  class: federated
+  named_connections:
+    - name: excel.42424.509297430559leaf
+            caption: QualityMetricsDataHW
+            connection:
+              class: excel
+              driver: Ace12
+              header: "yes"
+              imex: "1"
+              server-oauth: ""
+              workgroup-auth-mode: as-is
+    - name: hyper.03jz3hb04u5ekr12ti2ha039kbvr
+            caption: KPIDashboardOutput
+            connection:
+              authentication: auth-none
+              author-locale: en_US
+              class: hyper
+              dbname: "D:/Tableau/Demos/Demo - Executive DB/Main/KPIDashboardOutput.hyper"
+              default-settings: "yes"
+              port: "0"
+              sslmode: ""
+              workgroup-auth-mode: as-is
+  relation:
+    name: Extract
+    type: table
+    connection: hyper.03jz3hb04u5ekr12ti2ha039kbvr
+    table: "[Extract].[Extract]"
+calculations:
+  - name: "[75%Ile (copy) (copy)]"
+        caption: "75%Ile (down)"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "IF [Desired Direction] = \"Down\" then [Target] END"
+  - name: "[75%Ile (copy)]"
+        caption: "75%Ile (up)"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "IF [Desired Direction] = \"Up\" then [Target] End"
+  - name: "[Actual (copy 2)]"
+        caption: Actual (copy)
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Actual]"
+  - name: "[Actual (copy) (copy)]"
+        caption: Median (Up)
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "IF [Desired Direction] = \"Up\" then [Threshold] End"
+  - name: "[Actual (copy)]"
+        caption: Median (Down)
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "if  [Desired Direction] = \"Down\" then [Threshold] END"
+  - name: "[Actual Label (copy)]"
+        caption: Benchmark Percent
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          if upper([Percent?]) = 'Y' Then [Benchmark]
+    
+          end
+  - name: "[Benchmark (copy) (copy)]"
+        caption: Benchmark (Down)
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "IF [Desired Direction] = \"Down\" then [Benchmark] End"
+  - name: "[Benchmark (copy)]"
+        caption: Benchmark (Up)
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "IF [Desired Direction] = \"Up\" then [Benchmark] End"
+  - name: "[Benchmark Percent (copy)]"
+        caption: Benchmark Percent-not
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          if upper([Percent?]) = 'N' Then [Benchmark]
+    
+          end
+  - name: "[Calculation_0630328133642503]"
+        caption: MR 1.Moving Range
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "ABS(([Calculation_1510328132351270]) - LOOKUP(([Calculation_1510328132351270]), -1))"
+  - name: "[Calculation_0900328143634390]"
+        caption: 2.Decimal Places (format)
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          //this is used to round out the variable so that MEAN/MEDIAN/etc. can be properly compared
+          ifnull(avg([Decimal Places]),avg(1))
+  - name: "[Calculation_0950329144056055]"
+        caption: SPC Trend - Current
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          //need to keep track of the current trend in case there are multiple points with no
+          //change that don't break a trend
+          IF ISNULL(LOOKUP([Calculation_9510328143913000],-1)) THEN
+              0
+          ELSEIF [Calculation_9510328143913000] !=0 THEN
+              [Calculation_9510328143913000]
+          ELSE
+              PREVIOUS_VALUE(0)
+          END
+  - name: "[Calculation_1114640968010264576]"
+        caption: Actual Label
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          if upper(attr([Percent?])) = 'Y' then
+          str(round(avg([Actual])*100,2)) + '%'
+          else
+          str(round(avg([Actual]),2))
+    
+          end
+  - name: "[Calculation_1140328134530060]"
+        caption: "SPC # on Median"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "PREVIOUS_VALUE(WINDOW_SUM(IF [Calculation_1510328132351270] == ROUND([SPC Variable Mean (copy)],[Calculation_0900328143634390]) THEN 1 ELSE 0 END))"
+  - name: "[Calculation_1332221130329960450]"
+        caption: Latest Actual
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          if LAST()=0
+          THEN sum([Actual])
+          END
+  - name: "[Calculation_1332221130382831632]"
+        caption: KPI Color overall
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          min(int(if [Desired Direction] = "Up" then '1'
+          else '-1'
+          end))
+          *
+          (avg([Actual])/max(Avg([Benchmark]),.00001)-1)
+  - name: "[Calculation_1332221130394296337]"
+        caption: Direction Indicator
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: |
+          if [Desired Direction] = "Up" then 'Up'
+          else 'Down'
+          end
+  - name: "[Calculation_1510328132351270]"
+        caption: 3.SPC Variable
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          //all calculations refer to this
+          ROUND([Calculation_6681231100654972], [Calculation_0900328143634390])
+  - name: "[Calculation_256986657003233280]"
+        caption: MR 5.Mean
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          //recalculated mean to exclude MR outliers
+          PREVIOUS_VALUE(WINDOW_AVG([Calculation_256986657003687937]))
+  - name: "[Calculation_256986657003687937]"
+        caption: MR 4. MR Out
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          //recalculated Moving range with outliers removed.
+          if [Calculation_0630328133642503] > [Calculation_4190328133859490] then null else [Calculation_0630328133642503] end
+  - name: "[Calculation_256986657005109250]"
+        caption: MR 6.UCL MR2
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          //recalculated UCL
+          [Calculation_256986657003233280]*3.267
+  - name: "[Calculation_256986657034579971]"
+        caption: Sigma
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          if upper(attr([SPC Type])) = 'C' then sqrt([Calculation_3840328132424067])
+          elseif upper(attr([SPC Type])) = 'U' then sqrt(([Calculation_3840328132424067]*(1-[Calculation_3840328132424067]))/sum([Denominator]))
+          elseif upper(attr([SPC Type])) = 'P' then sqrt([Calculation_3840328132424067]/sum([Denominator]))
+          elseif upper(attr([SPC Type])) = 'X' then 2.66/3 * [Calculation_256986657003233280]
+    
+          else //I chart
+          2.66/3 * [Calculation_256986657003233280]
+          //Stdev
+          //WINDOW_STDEV([3.SPC Variable])
+          end
+  - name: "[Calculation_256986657049190405]"
+        caption: show subgroups
+        type: nominal
+        role: dimension
+        datatype: boolean
+        formula: "upper([SPC Type]) = \"P\" or upper([SPC Type])=\"U\""
+  - name: "[Calculation_2570328135129645]"
+        caption: "SPC # of Runs"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          PREVIOUS_VALUE(WINDOW_SUM(IF ([Calculation_1510328132351270] > [SPC Variable Mean (copy)] AND LOOKUP([Calculation_1510328132351270],-1) < [SPC Variable Mean (copy)])
+            OR ([Calculation_1510328132351270] < [SPC Variable Mean (copy)] AND LOOKUP([Calculation_1510328132351270],-1) > [SPC Variable Mean (copy)]) THEN 1 END))
+  - name: "[Calculation_3220401083156158]"
+        caption: SPC Test - Individuals 2 - 2 of 3 Zone A
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF INDEX() >= 3 THEN
+              IF WINDOW_SUM(IF ISNULL([Calculation_1510328132351270]) THEN 10000 ELSEIF [Calculation_1510328132351270] > [SPC Individuals UCL (copy 2)] THEN 0 ELSE 1 END,-2,0) <= 1
+                OR WINDOW_SUM(IF ISNULL([Calculation_1510328132351270]) THEN 10000 ELSEIF [Calculation_1510328132351270] < [SPC Individuals Zone A+ (copy)] THEN 0 ELSE 1 END,-2,0) <= 1 THEN
+                  "2 of 3 Zone A or beyond"
+              END
+          END
+  - name: "[Calculation_3610328134004367]"
+        caption: SPC UCL
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Calculation_3840328132424067] + 3 * [Calculation_256986657034579971]"
+  - name: "[Calculation_3840328132424067]"
+        caption: SPC Center Line
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          if upper(attr([SPC Type])) = 'XMR' then PREVIOUS_VALUE(WINDOW_AVG([Calculation_1510328132351270]))
+          Elseif upper(attr([SPC Type])) = 'C' then (WINDOW_AVG([Calculation_1510328132351270]))
+          elseif upper(attr([SPC Type])) = 'U' then window_sum(avg([Numerator]))/window_sum(avg([Denominator]))
+          elseif upper(attr([SPC Type])) = 'P' then window_sum(avg([Numerator]))/window_sum(avg([Denominator]))
+          ELSE //i chart
+          PREVIOUS_VALUE(WINDOW_AVG([Calculation_1510328132351270]))
+          end
+  - name: "[Calculation_4020328152651968]"
+        caption: Tooltip - Run Chart
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF ISNULL([SPC Test - Trends (copy)]) THEN "" ELSE [SPC Test - Trends (copy)] + "
+          " END
+          + IF ISNULL([Calculation_8300328144808375]) THEN "" ELSE [Calculation_8300328144808375] + "
+          " END
+          + IF ISNULL([SPC Test - Shift (Median) (copy)]) THEN "" ELSE [SPC Test - Shift (Median) (copy)] + "
+          " END
+          + IF ISNULL([SPC Max Runs Flag (copy)]) THEN "" ELSE [SPC Max Runs Flag (copy)] END
+  - name: "[Calculation_4190328133859490]"
+        caption: MR 3.UCL
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "3.267 * [Calculation_7480328133822302]"
+  - name: "[Calculation_6200328151739265]"
+        caption: SPC Sawtooth Last Non Zero Trend
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          IF [Calculation_9510328143913000] == 0 THEN
+             PREVIOUS_VALUE(0)
+          ELSE
+             [Calculation_9510328143913000]
+          END
+  - name: "[Calculation_6681231100654972]"
+        caption: 1.Beginning Variable
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          //Replace this with the variable you want to use from the primary
+          Avg([Actual])
+  - name: "[Calculation_680606548859625472]"
+        caption: Primary Measure flag
+        type: nominal
+        role: dimension
+        datatype: boolean
+        formula: TRUE
+  - name: "[Calculation_7480328133822302]"
+        caption: MR 2. Mean
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "PREVIOUS_VALUE(WINDOW_AVG([Calculation_0630328133642503]))"
+  - name: "[Calculation_7660328134441513]"
+        caption: "SPC # of Observations"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "PREVIOUS_VALUE(WINDOW_COUNT([Calculation_1510328132351270]))"
+  - name: "[Calculation_8020328144157187]"
+        caption: "SPC Trend # of Points"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          //this calc is set up to return Null for any rows where SPC Variable is Null
+          //first non-null point is 1, this is also set up to skip months, etc. when there is no data
+          IF ISNULL(LOOKUP([Calculation_9510328143913000],-1)) AND NOT ISNULL([Calculation_9510328143913000]) THEN
+              1
+          //if this point is the same as the prior point, then don't add to the trend
+          ELSEIF [Calculation_9510328143913000] == 0 THEN
+              PREVIOUS_VALUE(0)
+          //if this point is the point after a change in direction, then we're on the 2nd point of
+          //a new trend
+          ELSEIF [Calculation_9510328143913000] != LOOKUP([Calculation_0950329144056055],-1) THEN
+              2
+          //we've run out of special cases, so as long as this point is not null, continue the trend
+          ELSEIF NOT ISNULL([SPC Trend - This/Last Point (copy)]) THEN
+              PREVIOUS_VALUE(0)+1
+          END
+  - name: "[Calculation_8180329133024699]"
+        caption: SPC Test - Moving Range - Difference (Mean)
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF ABS([Calculation_0630328133642503]-LOOKUP([Calculation_0630328133642503],-1)) > 3.268 * [Calculation_7480328133822302] THEN
+              "Large change in MR"
+          END
+  - name: "[Calculation_8190329041046722]"
+        caption: SPC Test - Individuals 1 - +-UCL
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF [Calculation_1510328132351270] > [Calculation_3610328134004367] OR [Calculation_1510328132351270] < [SPC Individuals UCL (copy)] THEN
+              "Outlier"
+          END
+  - name: "[Calculation_8300328144808375]"
+        caption: SPC Test - 8 - Trends
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF [Calculation_7660328134441513] < 20 THEN
+              IF ABS([Calculation_8020328144157187])>= 6 THEN "Trend" END
+          ELSE
+              IF ABS([Calculation_8020328144157187])>= 7 THEN "Trend" END
+          END
+  - name: "[Calculation_8680329151957366]"
+        caption: SPC Test - Moving Range 1 - +UCL
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF [Calculation_0630328133642503] > [Calculation_4190328133859490] THEN
+              "Beyond limit"
+          END
+  - name: "[Calculation_9440328151938390]"
+        caption: "SPC Sawtooth # of Points"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          IF [Calculation_9510328143913000] != LOOKUP([Calculation_9510328143913000],-1) AND
+              [Calculation_9510328143913000] != LOOKUP([Calculation_6200328151739265],-1) THEN
+              PREVIOUS_VALUE(0)+1
+          ELSE
+              1
+          END
+  - name: "[Calculation_9510328143913000]"
+        caption: SPC Trend - This/Last Point
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          //sign of trend, + is up, - is down, 0 is the same
+          //0 out first value or first value after a broken month
+          IF ISNULL(LOOKUP([Calculation_1510328132351270],-1)) THEN
+              0
+          ELSE
+              SIGN([Calculation_1510328132351270] - LOOKUP([Calculation_1510328132351270],-1))
+          END
+  - name: "[Calculation_9530401102407406]"
+        caption: SPC Trend Color - Individuals Chart
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF LEN([SPC Label - Control Chart (copy)]) == 0 THEN
+              "None"
+          ELSE
+              "Pattern Detected (Hover)"
+          END
+  - name: "[KPI Color overall (copy)]"
+        caption: KPI Color Latest
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: |
+          min(int(if [Desired Direction] = "Up" then '1'
+          else '-1'
+          end))
+          *
+          ([Calculation_1332221130329960450]/max(Avg([Benchmark]),.00001)-1)
+  - name: "[Number of Records]"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "1"
+  - name: "[SPC Color - Individuals Chart (copy)]"
+        caption: xxColor - Run Chart
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF LEN([Calculation_4020328152651968]) == 0 THEN
+              "None Detected"
+          ELSE
+              "1 or More (hover to view)"
+          END
+  - name: "[SPC Color - Run Chart (copy)]"
+        caption: xxColor - MR Chart
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF LEN([SPC Label - Control Chart (copy 2)]) == 0 THEN
+              "None Detected"
+          ELSE
+              "1 or More (hover to view)"
+          END
+  - name: "[SPC Individuals UCL (copy 2)]"
+        caption: SPC Zone A+
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Calculation_3840328132424067] + 2 * [Calculation_256986657034579971]"
+  - name: "[SPC Individuals UCL (copy 3)]"
+        caption: SPC Zone B+
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Calculation_3840328132424067] + 1 * [Calculation_256986657034579971]"
+  - name: "[SPC Individuals UCL (copy)]"
+        caption: SPC LCL
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "max(0,[Calculation_3840328132424067] - 3 * [Calculation_256986657034579971])"
+  - name: "[SPC Individuals Zone A+ (copy)]"
+        caption: SPC Zone A-
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "max(0,[Calculation_3840328132424067] - 2 * [Calculation_256986657034579971])"
+  - name: "[SPC Individuals Zone B+ (copy)]"
+        caption: SPC Zone B-
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "max(0,[Calculation_3840328132424067] - 1 * [Calculation_256986657034579971])"
+  - name: "[SPC Label - Control Chart (copy 2)]"
+        caption: Tooltip - MR Chart
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF ISNULL([Calculation_8680329151957366]) THEN "" ELSE [Calculation_8680329151957366] + "
+          " END
+          + IF ISNULL([SPC Test - C-Chart 4 -  Shift (Mean) (copy)]) THEN "" ELSE [SPC Test - C-Chart 4 -  Shift (Mean) (copy)] + "
+          " END
+          + IF ISNULL([SPC Test - C-Chart 8 - Trends (copy)]) THEN "" ELSE [SPC Test - C-Chart 8 - Trends (copy)] + "
+          " END
+          + IF ISNULL([Calculation_8180329133024699]) THEN "" ELSE [Calculation_8180329133024699] + "
+          " END
+  - name: "[SPC Label - Control Chart (copy)]"
+        caption: Tooltip - Individuals Chart
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF ISNULL([Calculation_8190329041046722]) THEN "" ELSE [Calculation_8190329041046722] + "
+          " END
+          + IF ISNULL([Calculation_3220401083156158]) THEN "" ELSE [Calculation_3220401083156158] + "
+          " END
+          + IF ISNULL([SPC Test - C-Chart 3 - 4 of 5 Zone B (copy 2)]) THEN "" ELSE [SPC Test - C-Chart 3 - 4 of 5 Zone B (copy 2)] + "
+          " END
+          + IF ISNULL([SPC Test - Shift (Median) (copy 2)]) THEN "" ELSE [SPC Test - Shift (Median) (copy 2)] + "
+          " END
+          + IF ISNULL([SPC Test - C-Chart 5 - 15 in Zone C (copy)]) THEN "" ELSE [SPC Test - C-Chart 5 - 15 in Zone C (copy)] + "
+          " END
+          + IF ISNULL([SPC Test - C-Chart 6 - 8+ beyond Zone C (copy)]) THEN "" ELSE [SPC Test - C-Chart 6 - 8+ beyond Zone C (copy)] + "
+          " END
+          + IF ISNULL([SPC Test - Shift (Median) (copy)]) THEN "" ELSE [SPC Test - Shift (Median) (copy)] + "
+          " END
+          + IF ISNULL([Calculation_8300328144808375]) THEN "" ELSE [Calculation_8300328144808375] + "
+          " END
+  - name: "[SPC Max Runs Flag (copy)]"
+        caption: "SPC Test - # of Runs (Median)"
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF LAST()==0 THEN
+              IF [Calculation_2570328135129645] > (0.596 * ([Calculation_7660328134441513] - [Calculation_1140328134530060]) + 2.502) THEN
+                  "Too many runs"
+              ELSEIF[Calculation_2570328135129645] < (0.406 * ([Calculation_7660328134441513] - [Calculation_1140328134530060]) - 1.6028) THEN
+                  "Too few runs"
+              END
+          END
+  - name: "[SPC Shift # of Points (Mean) (copy)]"
+        caption: "SPC Shift # of Points (MR Mean)"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          IF [SPC Shift Indicator (Mean) (copy)] == LOOKUP([SPC Shift Indicator (Mean) (copy)],-1)
+            OR [SPC Shift Indicator (Mean) (copy)] == 0 THEN
+              PREVIOUS_VALUE(0)+1
+          ELSE
+              1
+          END
+  - name: "[SPC Shift # of Points (Median) (copy)]"
+        caption: "SPC Shift # of Points (Mean)"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          IF [SPC Shift Indicator (Median) (copy)] == LOOKUP([SPC Shift Indicator (Median) (copy)],-1)
+            OR [SPC Shift Indicator (Median) (copy)] == 0 THEN
+              PREVIOUS_VALUE(0)+1
+          ELSE
+              1
+          END
+  - name: "[SPC Shift Indicator (Mean) (copy)]"
+        caption: SPC Shift Indicator (MR Mean)
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          IF [Calculation_0630328133642503] == ROUND([Calculation_7480328133822302],[Calculation_0900328143634390]) THEN
+              0
+          ELSEIF [Calculation_0630328133642503] > [Calculation_7480328133822302] THEN
+              1
+          ELSEIF [Calculation_0630328133642503] < [Calculation_7480328133822302] THEN
+              -1
+          END
+  - name: "[SPC Shift Indicator (Median) (copy)]"
+        caption: SPC Shift Indicator (Mean)
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          IF [Calculation_1510328132351270] == ROUND([Calculation_3840328132424067],[Calculation_0900328143634390]) THEN
+              0
+          ELSEIF [Calculation_1510328132351270] > [Calculation_3840328132424067] THEN
+              1
+          ELSEIF [Calculation_1510328132351270] < [Calculation_3840328132424067] THEN
+              -1
+          END
+  - name: "[SPC Test - C-Chart 3 - 4 of 5 Zone B (copy 2)]"
+        caption: SPC Test - Individuals 3 - 4 of 5 Zone B
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF INDEX() >= 5 THEN
+              IF WINDOW_SUM(IF ISNULL([Calculation_1510328132351270]) THEN 10000 ELSEIF [Calculation_1510328132351270] > [SPC Individuals UCL (copy 3)] THEN 0 ELSE 1 END,-4,0) <= 1
+                OR WINDOW_SUM(IF ISNULL([Calculation_1510328132351270]) THEN 10000 ELSEIF [Calculation_1510328132351270] < [SPC Individuals Zone B+ (copy)] THEN 0 ELSE 1 END,-4,0) <= 1 THEN
+                  "4 of 5 Zone B or beyond"
+              END
+          END
+  - name: "[SPC Test - C-Chart 4 -  Shift (Mean) (copy)]"
+        caption: SPC Test - Moving Range 4 - Shift (Mean)
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF [Calculation_7660328134441513] < 20 THEN
+              IF ABS([SPC Shift # of Points (Mean) (copy)])>= 7 THEN "Shift" END
+          ELSE
+              IF ABS([SPC Shift # of Points (Mean) (copy)])>= 8 THEN "Shift" END
+          END
+  - name: "[SPC Test - C-Chart 5 - 15 in Zone C (copy)]"
+        caption: SPC Test - Individuals 5 - 15 in Zone C
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF INDEX() >= 15 AND WINDOW_SUM(IF [Calculation_1510328132351270] <= [SPC Individuals UCL (copy 3)] AND [Calculation_1510328132351270] >= [SPC Individuals Zone B+ (copy)] THEN
+              0
+          ELSE
+              10000
+          END,-14,0) == 0 THEN
+              "15 pts in Zone C"
+          END
+  - name: "[SPC Test - C-Chart 6 - 8+ beyond Zone C (copy)]"
+        caption: SPC Test - Individuals 6 - 8+ beyond Zone C
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF INDEX() >= 8 AND ABS(WINDOW_SUM([SPC Shift Indicator (Median) (copy)],-7,0)) == 8 THEN
+              "6 - 8+ beyond Zone C"
+          END
+  - name: "[SPC Test - C-Chart 8 - Trends (copy)]"
+        caption: SPC Test - Moving Range Chart 8 - Trends
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF [Calculation_7660328134441513] < 20 THEN
+              IF ABS([SPC Trend # of Points (copy)])>= 6 THEN "Trend" END
+          ELSE
+              IF ABS([SPC Trend # of Points (copy)])>= 7 THEN "Trend" END
+          END
+  - name: "[SPC Test - Shift (Median) (copy 2)]"
+        caption: SPC Test - 4 - Shift (Mean)
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF [Calculation_7660328134441513] < 20 THEN
+              IF ABS([SPC Shift # of Points (Median) (copy)])>= 7 THEN "Shift" END
+          ELSE
+              IF ABS([SPC Shift # of Points (Median) (copy)])>= 8 THEN "Shift" END
+          END
+  - name: "[SPC Test - Shift (Median) (copy)]"
+        caption: SPC Test - 7 - Alternating/Sawtooth
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF INDEX() >= 14 THEN
+              IF [Calculation_9440328151938390] >= 14 THEN
+                  "Alternating"
+              END
+          END
+  - name: "[SPC Test - Trends (copy)]"
+        caption: SPC Test - 4 - Shift (Median)
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF [Calculation_7660328134441513] < 20 THEN
+              IF ABS([SPC Variable Trend # of Points (copy)])>= 7 THEN "Shift" END
+          ELSE
+              IF ABS([SPC Variable Trend # of Points (copy)])>= 8 THEN "Shift" END
+          END
+  - name: "[SPC Trend # of Points (copy)]"
+        caption: "SPC Trend # of Points (MR)"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          //this calc is set up to return Null for any rows where SPC Variable is Null
+          //first non-null point is 1, this is also set up to skip months, etc. when there is no data
+          IF ISNULL(LOOKUP([SPC Trend - This/Last Point (copy)],-1)) AND NOT ISNULL([SPC Trend - This/Last Point (copy)]) THEN
+              1
+          //if this point is the same as the prior point, then don't add to the trend
+          ELSEIF [SPC Trend - This/Last Point (copy)] == 0 THEN
+              PREVIOUS_VALUE(0)
+          //if this point is the point after a change in direction, then we're on the 2nd point of
+          //a new trend
+          ELSEIF [SPC Trend - This/Last Point (copy)] != LOOKUP([SPC Trend - Current (copy)],-1) THEN
+              2
+          //we've run out of special cases, so as long as this point is not null, continue the trend
+          ELSEIF NOT ISNULL([SPC Trend - This/Last Point (copy)]) THEN
+              PREVIOUS_VALUE(0)+1
+          END
+  - name: "[SPC Trend - Current (copy)]"
+        caption: SPC Trend - Current (MR)
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          //need to keep track of the current trend in case there are multiple points with no
+          //change that don't break a trend
+          IF ISNULL(LOOKUP([SPC Trend - This/Last Point (copy)],-1)) THEN
+              0
+          ELSEIF [SPC Trend - This/Last Point (copy)] !=0 THEN
+              [SPC Trend - This/Last Point (copy)]
+          ELSE
+              PREVIOUS_VALUE(0)
+          END
+  - name: "[SPC Trend - This/Last Point (copy)]"
+        caption: SPC Trend - This/Last Point (MR)
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          //sign of trend, + is up, - is down, 0 is the same
+          //0 out first value or first value after a broken month
+          IF ISNULL(LOOKUP([Calculation_0630328133642503],-1)) THEN
+              0
+          ELSE
+              SIGN([Calculation_0630328133642503] - LOOKUP([Calculation_0630328133642503],-1))
+          END
+  - name: "[SPC Variable (copy)]"
+        caption: xxxRun Chart
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Calculation_1510328132351270]"
+  - name: "[SPC Variable Mean (copy)]"
+        caption: SPC Median
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "PREVIOUS_VALUE(WINDOW_MEDIAN([Calculation_1510328132351270]))"
+  - name: "[SPC Variable Trend # of Points (copy)]"
+        caption: "SPC Shift # of Points (Median)"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          IF [SPC Variable Trend Indicator (copy)] == LOOKUP([SPC Variable Trend Indicator (copy)],-1)
+            OR [SPC Variable Trend Indicator (copy)] == 0 THEN
+              PREVIOUS_VALUE(0)+1
+          ELSE
+              1
+          END
+  - name: "[SPC Variable Trend Indicator (copy)]"
+        caption: SPC Shift Indicator (Median)
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          IF [Calculation_1510328132351270] == ROUND([SPC Variable Mean (copy)],[Calculation_0900328143634390]) THEN
+              0
+          ELSEIF [Calculation_1510328132351270] > [SPC Variable Mean (copy)] THEN
+              1
+          ELSEIF [Calculation_1510328132351270] < [SPC Variable Mean (copy)] THEN
+              -1
+          END
+columns:
+  - name: "[75%ile]"
+        caption: Target
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Actual Data Source]"
+        caption: Actual Data Source
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Actual]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Benchmark Data Source]"
+        caption: Benchmark Data Source
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Benchmark]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Dashboard Name]"
+        caption: Dashboard Name1
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Dashboard]"
+        caption: Dashboard
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Data Steward]"
+        caption: Data Steward
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Date Entered-1]"
+        type: ordinal
+        role: dimension
+        datatype: date
+  - name: "[Date Entered]"
+        type: ordinal
+        role: dimension
+        datatype: date
+  - name: "[Denominator]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Desired Direction]"
+        caption: Desired Direction
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[F10]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[F11]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Long Description]"
+        caption: Long Description
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Measure Name (MonthlyHWData)]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Measure Name-1]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Measure Name-2]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Measure Name-3]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Measure Name]"
+        caption: Measure Name
+        type: nominal
+        role: dimension
+        datatype: string
+        aliases:
+          "HCAHPS Communication with MDs": HCAHPS Comm. with MDs
+  - name: "[Median]"
+        caption: Threshold
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Metric Description]"
+        caption: Metric Description
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Metric Number]"
+        caption: Metric Number1
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Numerator]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Period End Adjusted]"
+        type: ordinal
+        role: dimension
+        datatype: datetime
+  - name: "[Period End]"
+        type: ordinal
+        role: dimension
+        datatype: date
+  - name: "[Period Start]"
+        type: ordinal
+        role: dimension
+        datatype: datetime
+  - name: "[Population]"
+        caption: Population
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Reference]"
+        caption: Reference
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[SPC Type]"
+        caption: SPC Type
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[SliceBy]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Table Names]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Target]"
+        caption: Target1
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Threshold]"
+        caption: Threshold1
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[validated?]"
+        caption: "Validated?"
+        type: nominal
+        role: dimension
+        datatype: boolean
+inline: true

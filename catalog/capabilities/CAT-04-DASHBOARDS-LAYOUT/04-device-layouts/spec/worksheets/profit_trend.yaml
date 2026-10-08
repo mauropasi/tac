@@ -1,0 +1,12 @@
+name: Profit Trend
+cols: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[mn:Order Date:ok]"
+encodings:
+  color: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
+  tooltip: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[attr:Order Date (Months):qk]"
+filters:
+  - class: categorical
+        column: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
+        function: union
+mark: Automatic
+rows: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[sum:Profit:qk]"
+simple_id: "{AD882C5C-0B9F-47A5-99F7-2656A5E11448}"

@@ -1,0 +1,7 @@
+name: 6. Add Computations
+cols: "[excel-direct.42110.461293819448].[none:Customer Name:nk]"
+encodings:
+  color: "[excel-direct.42110.461293819448].[:Measure Names]"
+mark: Automatic
+rows: "([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])"
+simple_id: "{AFA829E1-8DAF-4C84-8724-B146CBBF9E3A}"

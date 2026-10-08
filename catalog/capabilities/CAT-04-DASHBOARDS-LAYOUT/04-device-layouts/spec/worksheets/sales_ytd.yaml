@@ -1,0 +1,14 @@
+name: Sales YTD
+cols: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[usr:Calculation_332422002547265536:qk]"
+encodings:
+  color: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
+  text: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[pcdf:sum:Sales:qk:1]"
+filters:
+  - class: quantitative
+        column: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[pcdf:sum:Sales:qk:1]"
+  - class: categorical
+        column: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
+        function: range
+mark: Text
+rows: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
+simple_id: "{E6338AD8-0386-4521-BF44-D37CFF732BE6}"

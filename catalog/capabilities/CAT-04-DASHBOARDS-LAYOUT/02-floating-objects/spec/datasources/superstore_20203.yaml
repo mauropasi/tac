@@ -1,0 +1,71 @@
+name: Superstore 2020.3
+connection:
+  class: federated
+  named_connections:
+    - name: excel-direct.0dm5mfx0e78ao11cozxco0swy60v
+            caption: Sample - Superstore
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    name: Orders
+    type: table
+    connection: excel-direct.0dm5mfx0e78ao11cozxco0swy60v
+    table: "[Orders$]"
+calculations:
+  - name: "[2019 SC Sales (copy)_144678181327040520]"
+        caption: 2020 SC Sales
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "{ FIXED [Sub-Category] : SUM(IF YEAR([Order Date])=2020 THEN [Sales] END) }"
+  - name: "[Calculation_144678181326909447]"
+        caption: 2019 SC Sales
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "{ FIXED [Sub-Category] : SUM(IF YEAR([Order Date])=2019 THEN [Sales] END) }"
+  - name: "[Calculation_144678181327151113]"
+        caption: 2020 vs. 2019 Sales
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "SUM([2019 SC Sales (copy)_144678181327040520])-SUM([Calculation_144678181326909447])"
+  - name: "[Calculation_144678181327593482]"
+        caption: "Increased?"
+        type: nominal
+        role: measure
+        datatype: boolean
+        formula: "[Calculation_144678181327151113]>0"
+columns:
+  - name: "[City]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Country/Region]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Postal Code]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Row ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[State]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[__tableau_internal_object_id__].[Orders_3B9DCEC99CE44BAE80DDC45774C4743C]"
+        caption: Orders
+        type: quantitative
+        role: measure
+        datatype: table
+inline: true

@@ -1,0 +1,13 @@
+name: Dual Axis Bullet Graph
+cols: "([federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk] + [federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk])"
+encodings:
+  lod: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Budget Sales:qk]"
+  text: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[sum:Sales:qk]"
+filters:
+  - class: categorical
+        column: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]"
+        function: member
+        member: Coffee
+mark: Bar
+rows: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]"
+simple_id: "{C0405AD0-FF33-46BA-9985-9870E18ACE97}"

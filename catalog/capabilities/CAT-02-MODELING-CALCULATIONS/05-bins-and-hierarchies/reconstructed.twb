@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="10.4" source-build="2023.1.0 (20231.23.0515.1154)" source-platform="mac" version="10.4" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <preferences />
+  <datasources>
+    <datasource caption="Orders (Sample - Superstore)" formatted-name="Orders (Sample - Superstore)" inline="true" name="federated.1y4sj9g1qycvdz0zm927s1y8p61r">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Sample - Superstore" name="excel-direct.0jjomw00ifpowt10x3of20gdjw2v">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation connection="excel-direct.0jjomw00ifpowt10x3of20gdjw2v" name="Orders" table="[Orders$]" type="table" />
+      </connection>
+      <column datatype="string" name="[Category]" role="dimension" type="nominal" />
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Customer ID]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Discount]" role="measure" type="quantitative" />
+      <column datatype="date" name="[Order Date]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Order ID]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Postal Code]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Product ID]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Product Name]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Region]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Row ID]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Segment]" role="dimension" type="nominal" />
+      <column datatype="date" name="[Ship Date]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Ship Mode]" role="dimension" type="nominal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Sub-Category]" role="dimension" type="nominal" />
+      <column caption="Difference Max and Min Sales" datatype="integer" name="[Calculation_0681113141845140]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_1901113141811390] - [Calculation_4271113141820609]" />
+      </column>
+      <column caption="Max Measure" datatype="integer" name="[Calculation_1901113141811390]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="INT(MAX([Calculation_691302610182397952]))" />
+      </column>
+      <column caption="Min Measure" datatype="integer" name="[Calculation_4271113141820609]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="INT(MIN([Calculation_691302610182397952]))" />
+      </column>
+      <column caption="Set Bin Size" datatype="integer" name="[Calculation_613615461890478080]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="//Tableau Calculation for Optimal Bin Size&#10;INT({&#10;    FLOOR(INT([Calculation_0681113141845140] / [Calculation_7781113141909217] ) / POWER(10, FLOOR(LOG(INT([Calculation_0681113141845140] / [Calculation_7781113141909217] )))))&#10;    *&#10;    POWER(10, FLOOR(LOG(INT([Calculation_0681113141845140] / [Calculation_7781113141909217] ))))})" />
+      </column>
+      <column caption="Dynamic Histogram Bin" datatype="integer" name="[Calculation_613615461890916353]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//Used to set bin&#10;FLOOR([Calculation_691302610182397952] / [Calculation_613615461890478080]) * [Calculation_613615461890478080]" />
+      </column>
+      <column caption="Measure Selector Value" datatype="real" name="[Calculation_691302610182397952]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Parameters].[Parameter 7]=&quot;Sales&quot; THEN [Sales]&#10;ELSEIF [Parameters].[Parameter 7]=&quot;Profit&quot; THEN [Profit]&#10;ELSEIF [Parameters].[Parameter 7]=&quot;Quantity&quot; THEN [Quantity]&#10;END" />
+      </column>
+      <column caption="Measure Selector Bin Size" datatype="real" name="[Calculation_691302610302595073]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="{(MAX([Calculation_691302610182397952])-&#10;MIN([Calculation_691302610182397952]))}/&#10;{3+LOG(COUNTD([Calculation_691302610182397952]),2) *&#10;LOG(COUNTD([Calculation_691302610182397952]))}" />
+      </column>
+      <column caption="Measure Selector Bin Value" datatype="integer" name="[Calculation_691302610303135746]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="FLOOR([Calculation_691302610182397952]/[Calculation_691302610302595073])" />
+      </column>
+      <column caption="Number of Bins" datatype="integer" name="[Calculation_7781113141909217]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="INT(3 + LOG(COUNTD([Calculation_691302610182397952]), 2) * LOG(COUNTD([Calculation_691302610182397952])))" />
+      </column>
+      <column datatype="integer" name="[Number of Records]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1" />
+      </column>
+    </datasource>
+    <datasource name="Parameters">
+      <column caption="Select Metric:" datatype="string" name="[Parameter 7]" param-domain-type="list" role="measure" type="nominal" value="&quot;Sales&quot;">
+        <members>
+          <member value="&quot;Sales&quot;" />
+          <member value="&quot;Profit&quot;" />
+          <member value="&quot;Quantity&quot;" />
+        </members>
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Dynamic Histogram Bin">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows>[federated.1y4sj9g1qycvdz0zm927s1y8p61r].[cnt:Calculation_691302610182397952:qk]</rows>
+        <cols>[federated.1y4sj9g1qycvdz0zm927s1y8p61r].[none:Calculation_613615461890916353:ok]</cols>
+      </table>
+      <simple-id uuid="{028f2234-3ce6-5045-a95f-3e57bc9f7175}" />
+    </worksheet>
+  </worksheets>
+  <windows>
+    <window class="worksheet" name="Dynamic Histogram Bin">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

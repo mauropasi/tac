@@ -1,0 +1,15 @@
+name: Title
+layout:
+  type: bitmap
+  h: "100000"
+  param: Image/Floating Bar Chart.png
+  w: "100000"
+  x: "0"
+  y: "0"
+simple_id: "{E2FA6EB9-AFBF-42D6-81C9-A5FDC1AD07CC}"
+size:
+  maxheight: "506"
+  maxwidth: "900"
+  minheight: "506"
+  minwidth: "900"
+  sizing-mode: fixed

@@ -1,0 +1,41 @@
+name: Top N Filtered Context
+layout:
+  type: layout-basic
+  children:
+    - type: layout-flow
+            children:
+              - type: layout-flow
+                          children:
+                            - type: layout-basic
+                                            children:
+                                              - name: Top N Filtered ContextX
+                                                                  type: container
+                                                                  h: "97778"
+                                                                  w: "98750"
+                                                                  x: "625"
+                                                                  y: "1111"
+                                            h: "97778"
+                                            w: "98750"
+                                            x: "625"
+                                            y: "1111"
+                          h: "97778"
+                          param: horz
+                          w: "98750"
+                          x: "625"
+                          y: "1111"
+            h: "97778"
+            param: horz
+            w: "98750"
+            x: "625"
+            y: "1111"
+  h: "100000"
+  w: "100000"
+  x: "0"
+  y: "0"
+simple_id: "{9AFF68ED-B7E1-4235-A54A-F8CB00D8A9B1}"
+size:
+  maxheight: "720"
+  maxwidth: "1280"
+  minheight: "720"
+  minwidth: "1280"
+  sizing-mode: fixed

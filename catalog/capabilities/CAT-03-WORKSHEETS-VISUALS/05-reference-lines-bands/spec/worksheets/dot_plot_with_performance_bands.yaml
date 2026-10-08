@@ -1,0 +1,7 @@
+name: "Dot Plot with Performance Bands (%)"
+cols: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Calculation_1671116996787019784:qk]"
+encodings:
+  color: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[usr:Color Target Cell (copy)_1671116996778938372:nk]"
+mark: Circle
+rows: "[federated.012tssb0c0x4hf1f0c8p403c2w8c].[none:Product Type:nk]"
+simple_id: "{6CAC243E-521E-4F5A-AD2C-836448A8D9A4}"

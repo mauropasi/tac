@@ -1,0 +1,4 @@
+name: "How To (1) "
+mark: Automatic
+rows: "([excel-direct.42052.775437488424].[none:Customer ID:nk] / ([excel-direct.42052.775437488424].[tdy:Order Date:ok] / [excel-direct.42052.775437488424].[none:Calculation_5820204094301028:ok]))"
+simple_id: "{23794760-4065-59da-ab78-bb20d8622708}"

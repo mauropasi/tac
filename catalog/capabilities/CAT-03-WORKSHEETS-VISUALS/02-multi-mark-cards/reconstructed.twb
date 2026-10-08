@@ -1,0 +1,208 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2021.2.1 (20212.21.0712.0907)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <WorksheetBackgroundTransparency />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource inline="true" name="Sample - Superstore">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Sample - Superstore" name="excel-direct.0ozsbj20cdelf51evvdk71kugqg0">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation type="collection" />
+        <cols>
+          <map key="[Category]" value="[Orders].[Category]" />
+          <map key="[City]" value="[Orders].[City]" />
+          <map key="[Country/Region]" value="[Orders].[Country/Region]" />
+          <map key="[Customer ID]" value="[Orders].[Customer ID]" />
+          <map key="[Customer Name]" value="[Orders].[Customer Name]" />
+          <map key="[Discount]" value="[Orders].[Discount]" />
+          <map key="[Order Date]" value="[Orders].[Order Date]" />
+          <map key="[Order ID (Returns)]" value="[Returns].[Order ID]" />
+          <map key="[Order ID]" value="[Orders].[Order ID]" />
+          <map key="[Person]" value="[People].[Person]" />
+          <map key="[Postal Code]" value="[Orders].[Postal Code]" />
+          <map key="[Product ID]" value="[Orders].[Product ID]" />
+          <map key="[Product Name]" value="[Orders].[Product Name]" />
+          <map key="[Profit]" value="[Orders].[Profit]" />
+          <map key="[Quantity]" value="[Orders].[Quantity]" />
+          <map key="[Region (People)]" value="[People].[Region]" />
+          <map key="[Region]" value="[Orders].[Region]" />
+          <map key="[Returned]" value="[Returns].[Returned]" />
+          <map key="[Row ID]" value="[Orders].[Row ID]" />
+          <map key="[Sales]" value="[Orders].[Sales]" />
+          <map key="[Segment]" value="[Orders].[Segment]" />
+          <map key="[Ship Date]" value="[Orders].[Ship Date]" />
+          <map key="[Ship Mode]" value="[Orders].[Ship Mode]" />
+          <map key="[State]" value="[Orders].[State]" />
+          <map key="[Sub-Category]" value="[Orders].[Sub-Category]" />
+        </cols>
+      </connection>
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country/Region]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Customer ID]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+      <column datatype="date" name="[Order Date]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Order ID (Returns)]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Order ID]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Postal Code]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Product ID]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Product Name]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Profit]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Region (People)]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Region]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Row ID]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column caption="Orders" datatype="table" name="[__tableau_internal_object_id__].[Orders_ECFCA1FB690A41FE803BC071773BA862]" role="measure" type="quantitative" />
+      <column caption="People" datatype="table" name="[__tableau_internal_object_id__].[People_D73023733B004CC1B3CB1ACF62F4A965]" role="measure" type="quantitative" />
+      <column caption="Returns" datatype="table" name="[__tableau_internal_object_id__].[Returns_2AA0FE4D737A4F63970131D0E7480A03]" role="measure" type="quantitative" />
+      <column caption="INDEX() &lt;= 10" datatype="boolean" name="[Calculation_1004021278884564992]" role="measure" type="nominal">
+        <calculation class="tableau" formula="INDEX() &lt;= 10" />
+      </column>
+      <column caption="Profit Ratio" datatype="real" name="[Calculation_1368249927221915648]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Profit])/SUM([Sales])" />
+      </column>
+      <column caption="Calculation1" datatype="boolean" name="[Calculation_1371627574410870786]" role="measure" type="nominal">
+        <calculation class="tableau" formula="RUNNING_SUM(SUM([Profit])) / RUNNING_SUM(TOTAL(SUM([Profit]))) &lt;= .8" />
+      </column>
+      <column caption="Calculation2" datatype="boolean" name="[Calculation_1371627574413643784]" role="measure" type="nominal">
+        <calculation class="tableau" formula="SUM([Profit]) &gt;= WINDOW_PERCENTILE(SUM([Profit]),.8)" />
+      </column>
+      <column caption="Top Profit Quantile" datatype="boolean" name="[Calculation_383087456850239488]" role="measure" type="nominal">
+        <calculation class="tableau" formula="SUM([Profit]) &gt;= WINDOW_PERCENTILE(SUM([Profit]),.8)" />
+      </column>
+      <column caption="Calculation3" datatype="boolean" name="[Calculation_383087456852099075]" role="measure" type="nominal">
+        <calculation class="tableau" formula="WINDOW_SUM(RUNNING_SUM(SUM([Profit]))) &lt;= .8" />
+      </column>
+      <column caption="Profit Rank" datatype="integer" name="[Calculation_383087456857370631]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="RANK(SUM([Profit]))" />
+      </column>
+      <column caption="Index" datatype="integer" name="[Calculation_913667777946537985]" role="measure" type="ordinal">
+        <calculation class="tableau" formula="INDEX()" />
+      </column>
+      <column caption="Top or Bottom 10" datatype="boolean" name="[INDEX() &lt;= 10 (copy)_1004021278885761025]" role="measure" type="nominal">
+        <calculation class="tableau" formula="INDEX() &lt;= 10 OR LAST() &lt; 10" />
+      </column>
+      <column caption="Manufacturer" datatype="string" name="[Product Name (group)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="" />
+      </column>
+      <column caption="Profit (bin)" datatype="integer" name="[Profit (bin)]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="[Profit]" />
+      </column>
+    </datasource>
+    <datasource caption="Sheet1 (Placeholder Dataset)" formatted-name="Sheet1 (Placeholder Dataset)" inline="true" name="federated.0ko8b2s1lujj0o16j1tbi1nl735r">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Placeholder Dataset" name="excel-direct.1snu2en0oc64sa12cut361axpzqg">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation connection="excel-direct.1snu2en0oc64sa12cut361axpzqg" name="Sheet1" table="[Sheet1$]" type="table" />
+      </connection>
+      <column caption="Sheet1" datatype="table" name="[__tableau_internal_object_id__].[Sheet1_BABF6D1D901B4574A636512FBB67D126]" role="measure" type="quantitative" />
+      <column caption="A" datatype="integer" name="[a]" role="measure" type="quantitative" />
+      <column caption="Current Year" datatype="datetime" name="[Calculation_1831276206701387776]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="DATETRUNC('year',TODAY())" />
+      </column>
+    </datasource>
+    <datasource name="Parameters">
+      <column caption="Top Customers" datatype="integer" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="5">
+        <range granularity="5" max="20" min="5" />
+      </column>
+      <column caption="Profit Bin Size" datatype="integer" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="200">
+        <range granularity="50" max="200" min="50" />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Copyright">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <text column="[federated.0ko8b2s1lujj0o16j1tbi1nl735r].[yr:Calculation_1831276206701387776:ok]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{3439A65A-23C1-4FC7-A526-2188A96A3C31}" />
+    </worksheet>
+    <worksheet name="Sheet 1">
+      <table>
+        <view>
+          <filter class="categorical" column="[Sample - Superstore].[yr:Order Date:ok]">
+            <groupfilter function="union" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Circle" />
+          </pane>
+        </panes>
+        <rows>[Sample - Superstore].[none:Sub-Category:nk]</rows>
+        <cols>([Sample - Superstore].[sum:Sales:qk] + [Sample - Superstore].[sum:Sales:qk])</cols>
+      </table>
+      <simple-id uuid="{7AB41C3E-E007-4BBD-ADC9-C1FD0339FBD4}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Dumbbell">
+      <size maxheight="800" maxwidth="1000" minheight="800" minwidth="1000" preset-index="1" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="100000" id="2" param="Image/Playfair Data Tableau Public Template (No Buttons)@2x.png" type-v2="bitmap" w="100000" x="0" y="0" />
+        </zone>
+      </zones>
+      <simple-id uuid="{44F59713-E7EC-4124-B377-76B5F4E3120F}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="Copyright">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Sheet 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Dumbbell">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

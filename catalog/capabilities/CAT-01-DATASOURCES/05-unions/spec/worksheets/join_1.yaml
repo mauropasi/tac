@@ -1,0 +1,6 @@
+name: Join 1
+encodings:
+  text: "[federated.0otkgpq0af7o0i1digd6f0j3v8bo].[sum:Sales:qk]"
+mark: Automatic
+rows: "([federated.0otkgpq0af7o0i1digd6f0j3v8bo].[none:Region (Single Join 1):nk] / [federated.0otkgpq0af7o0i1digd6f0j3v8bo].[none:Ambassador Name:nk])"
+simple_id: "{547EE4D1-7950-4BBE-BDFA-BEB5C1EAACCA}"

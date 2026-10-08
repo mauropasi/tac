@@ -1,0 +1,11 @@
+name: RIGHT (all DIM values)
+cols: "[fact_dogs+ (data_generator)].[:Measure Names]"
+encodings:
+  text: "[fact_dogs+ (data_generator)].[Multiple Values]"
+filters:
+  - class: categorical
+        column: "[fact_dogs+ (data_generator)].[:Measure Names]"
+        function: union
+mark: Automatic
+rows: "([fact_dogs+ (data_generator)].[none:ID:ok] / [fact_dogs+ (data_generator)].[none:BREED_NAME:nk])"
+simple_id: "{55E0F9D9-3557-41DE-BFC2-462AA1BBB72E}"

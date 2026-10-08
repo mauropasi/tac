@@ -1,0 +1,7 @@
+name: Metric A - 1
+cols: "[Sample - Superstore].[none:Region:nk]"
+encodings:
+  color: "[Sample - Superstore].[none:p.Selected Region (copy 2)_147985523034288129:nk]"
+mark: Automatic
+rows: "[Sample - Superstore].[sum:Sales:qk]"
+simple_id: "{07599276-C81C-45A1-B2FB-4AAC5F9414FF}"

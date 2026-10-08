@@ -1,0 +1,217 @@
+name: excel-direct.42110.461293819448
+caption: Orders (Superstore - Sales)
+connection:
+  class: federated
+  named_connections:
+    - name: excel-direct.42110.461293819448leaf
+            caption: Orders (Superstore - Sales)
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    name: Orders$
+    type: table
+    connection: excel-direct.42110.461293819448leaf
+    table: "[Orders$]"
+calculations:
+  - name: "[Calculation1]"
+        caption: "% of Running Total"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))"
+  - name: "[Calculation_1016687632079679488]"
+        caption: Label - Vertical Line Causes
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN
+              "- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  "
+          END
+  - name: "[Calculation_1016687632081211393]"
+        caption: Crosses Causes Threshold Index
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "ROUND( [Calculation_5470416121001966] * [Parameters].[Parameter 2], 0 )"
+  - name: "[Calculation_1480416110845355]"
+        caption: "Sales Running % Thresholds"
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF [Calculation_1898267307938168832] < [Calculation_1016687632081211393] THEN
+              IF [Calculation_8710416125905485] < [Calculation_1898267307938168832] THEN
+                  "Below Effects"
+              ELSEIF [Calculation_8710416125905485] >= [Calculation_1898267307938168832] AND [Calculation_8710416125905485] < [Calculation_1016687632081211393] THEN
+                  "Between"
+              ELSE
+                  "Above Causes"
+              END
+          ELSE
+              IF [Calculation_8710416125905485] < [Calculation_1016687632081211393] THEN
+                  "Below Causes"
+              ELSEIF [Calculation_8710416125905485] >= [Calculation_1016687632081211393] AND [Calculation_8710416125905485] < [Calculation_1898267307938168832] THEN
+                  "Between"
+              ELSE
+                  "Above Effects"
+              END
+          END
+  - name: "[Calculation_1898267307938168832]"
+        caption: Crosses Effects Threshold Index
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "WINDOW_MAX( IIF( [Calculation1] <= [Parameters].[Parameter 1], [Calculation_8710416125905485], 0 ))"
+  - name: "[Calculation_4180416125549047]"
+        caption: "% of Customer Count"
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[Calculation_8710416125905485] / [Calculation_5470416121001966]"
+  - name: "[Calculation_5470416121001966]"
+        caption: Customer Count
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "TOTAL( COUNTD( [Customer ID] ))"
+  - name: "[Calculation_8710416125905485]"
+        caption: Customer Index
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: INDEX()
+  - name: "[Calculation_9110416111358866]"
+        caption: Effects Threshold Indexes
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: |
+          IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN
+              [Calculation_8710416125905485]
+          ELSEIF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN
+              [Calculation_8710416125905485]
+          END
+  - name: "[Label - Vertical Line Causes (copy)_1105633773544407043]"
+        caption: Label - Vertical Line Label Causes
+        type: ordinal
+        role: measure
+        datatype: real
+        formula: |
+          IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN
+              [Parameters].[Parameter 2]
+          END
+  - name: "[Label - Vertical Line Causes (copy)_1105633773546385412]"
+        caption: Label - Vertical Line Effects
+        type: nominal
+        role: measure
+        datatype: string
+        formula: |
+          IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN
+              "- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  "
+          END
+  - name: "[Label - Vertical Line Effects (copy)_1105633773544099842]"
+        caption: Label - Vertical Line Label Effects
+        type: ordinal
+        role: measure
+        datatype: real
+        formula: |
+          IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN
+              [Calculation_4180416125549047]
+          END
+  - name: "[Number of Records]"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "1"
+columns:
+  - name: "[City]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Customer ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Discount]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Order Date]"
+        type: ordinal
+        role: dimension
+        datatype: date
+  - name: "[Order ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Order Priority]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Postal Code]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Product Base Margin]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Product Category]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Product Container]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Product Name]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Product Sub-Category]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Profit]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Quantity ordered new]"
+        type: quantitative
+        role: measure
+        datatype: integer
+  - name: "[Row ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Sales]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Ship Date]"
+        type: ordinal
+        role: dimension
+        datatype: date
+  - name: "[Ship Mode]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Shipping Cost]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[State or Province]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Unit Price]"
+        type: quantitative
+        role: measure
+        datatype: real
+inline: true

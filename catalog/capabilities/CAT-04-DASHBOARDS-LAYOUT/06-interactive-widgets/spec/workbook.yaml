@@ -1,0 +1,33 @@
+type: tableau_workbook
+version: "18.1"
+original_version: "18.1"
+source_build: 2023.3.0 (20233.23.1108.1145)
+change_manifest:
+  - AccessibleZoneTabOrder
+  - AnimationOnByDefault
+  - AutoCreateAndUpdateDSDPhoneLayouts
+  - BasicButtonObject
+  - CascadingFilters
+  - CascadingFiltersHamburgerUI
+  - CollapsiblePane
+  - LayerControlWidget
+  - Layers
+  - MapboxVectorStylesAndLayers
+  - MarkAnimation
+  - ObjectModelEncapsulateLegacy
+  - ObjectModelExtractV2
+  - ObjectModelTableType
+  - SchemaViewerObjectModel
+  - SetMembershipControl
+  - SheetIdentifierTracking
+  - SortTagCleanup
+  - VConnDownstreamExtractsWithWarnings
+  - WindowsPersistSimpleIdentifiers
+  - WorksheetBackgroundTransparency
+  - ZoneBackgroundTransparency
+  - ZoneFriendlyName
+  - ZoneVisibilityControl
+preferences:
+  attrib: {}
+  tag: preferences
+source_platform: mac

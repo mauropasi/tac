@@ -1,0 +1,80 @@
+name: federated.04vfbi61t3uipj145tdbm0fy9w8z
+caption: Orders (Sample - Superstore)
+connection:
+  class: federated
+  named_connections:
+    - name: excel-direct.198v4h61xotgyv10rjasl15sgjbp
+            caption: Sample - Superstore
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    name: Orders
+    type: table
+    connection: excel-direct.198v4h61xotgyv10rjasl15sgjbp
+    table: "[Orders$]"
+calculations:
+  - name: "[Calculation_14636722916540417]"
+        caption: Period
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: |
+          //Combine the Year with the part of the year we want, based on the parameter.
+          STR(DATEPART("year", [Order Date])) +
+          CASE [Parameters].[Parameter 1]
+          WHEN "Week" THEN "/" +STR(DATEPART("week", [Order Date]))
+          WHEN "Month" THEN "/" +STR(DATEPART("month", [Order Date]))
+          WHEN "Quarter" THEN "/" +STR(DATEPART("quarter", [Order Date]))
+          WHEN "Year" THEN ""
+          END
+  - name: "[Number of Records]"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "1"
+  - name: "[Period (copy 2)]"
+        caption: Period Component
+        type: ordinal
+        role: dimension
+        datatype: integer
+        formula: |
+          CASE [Parameters].[Parameter 1]
+          WHEN "Week" THEN DATEPART("week", [Order Date])
+          WHEN "Month" THEN DATEPART("month", [Order Date])
+          WHEN "Quarter" THEN DATEPART("quarter", [Order Date])
+          WHEN "Year" THEN DATEPART("year", [Order Date])
+          END
+  - name: "[Period (copy)]"
+        caption: Year
+        type: ordinal
+        role: dimension
+        datatype: integer
+        formula: "DATEPART(\"year\", [Order Date])"
+columns:
+  - name: "[City]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Country]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Postal Code]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Row ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[State]"
+        type: nominal
+        role: dimension
+        datatype: string
+inline: true

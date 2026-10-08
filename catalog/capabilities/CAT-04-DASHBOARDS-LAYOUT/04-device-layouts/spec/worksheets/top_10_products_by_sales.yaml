@@ -1,0 +1,11 @@
+name: Top 10 Products by Sales
+cols: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[sum:Sales:qk]"
+filters:
+  - class: categorical
+        column: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[Top 10 Sales]"
+  - class: categorical
+        column: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
+        function: union
+mark: Automatic
+rows: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[none:Product Name:nk]"
+simple_id: "{DD393727-3ACB-45B4-8D0D-B257586A8D32}"

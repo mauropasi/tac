@@ -1,0 +1,139 @@
+name: Tabs and DZV
+layout:
+  type: layout-basic
+  children:
+    - type: layout-flow
+            children:
+              - type: layout-flow
+                          children:
+                            - type: text
+                                            h: "8334"
+                                            text: How to Create Parameter-Driven Tabs in Tableau
+                                            w: "98400"
+                                            x: "800"
+                                            y: "1333"
+                            - type: text
+                                            h: "4666"
+                                            text: Select a metric set to view 3 new charts. Customize this view and learn how to create tabs by visiting my blog at vizzendata.com.
+                                            w: "98400"
+                                            x: "800"
+                                            y: "9667"
+                            - type: empty
+                                            h: "1834"
+                                            w: "98400"
+                                            x: "800"
+                                            y: "14333"
+                            - name: Tab Labels
+                                            type: container
+                                            h: "5000"
+                                            w: "98400"
+                                            x: "800"
+                                            y: "16167"
+                            - name: Tabs
+                                            type: container
+                                            h: "3667"
+                                            w: "98400"
+                                            x: "800"
+                                            y: "21167"
+                            - type: layout-flow
+                                            children:
+                                              - name: Metric A - 1
+                                                                  type: container
+                                                                  h: "69667"
+                                                                  w: "32800"
+                                                                  x: "800"
+                                                                  y: "25000"
+                                              - name: Metric A - 2
+                                                                  type: container
+                                                                  h: "69667"
+                                                                  w: "32800"
+                                                                  x: "33600"
+                                                                  y: "25000"
+                                              - name: Metric A - 3
+                                                                  type: container
+                                                                  h: "69667"
+                                                                  w: "32800"
+                                                                  x: "66400"
+                                                                  y: "25000"
+                                            h: "69827"
+                                            param: horz
+                                            w: "98400"
+                                            x: "800"
+                                            y: "24834"
+                            - type: layout-flow
+                                            children:
+                                              - name: Metric B - 1
+                                                                  type: container
+                                                                  h: "69834"
+                                                                  w: "32800"
+                                                                  x: "800"
+                                                                  y: "24833"
+                                              - name: Metric B - 2
+                                                                  type: container
+                                                                  h: "69834"
+                                                                  w: "32800"
+                                                                  x: "33600"
+                                                                  y: "24833"
+                                              - name: Metric B - 3
+                                                                  type: container
+                                                                  h: "69834"
+                                                                  w: "32800"
+                                                                  x: "66400"
+                                                                  y: "24833"
+                                            h: "69822"
+                                            param: horz
+                                            w: "98400"
+                                            x: "800"
+                                            y: "24834"
+                            - type: layout-flow
+                                            children:
+                                              - name: Metric C - 1
+                                                                  type: container
+                                                                  h: "68666"
+                                                                  w: "32533"
+                                                                  x: "1200"
+                                                                  y: "25334"
+                                              - name: Metric C - 2
+                                                                  type: container
+                                                                  h: "68666"
+                                                                  w: "32533"
+                                                                  x: "33733"
+                                                                  y: "25334"
+                                              - name: Metric C - 3
+                                                                  type: container
+                                                                  h: "68666"
+                                                                  w: "32533"
+                                                                  x: "66266"
+                                                                  y: "25334"
+                                            h: "70000"
+                                            param: horz
+                                            w: "98400"
+                                            x: "800"
+                                            y: "24667"
+                            - type: text
+                                            h: "4000"
+                                            text: "Idea developed by Lindsay Betzendahl  |  @ZenDollData"
+                                            w: "98400"
+                                            x: "800"
+                                            y: "94661"
+                          h: "97334"
+                          param: vert
+                          w: "98400"
+                          x: "800"
+                          y: "1333"
+            h: "97334"
+            param: horz
+            w: "98400"
+            x: "800"
+            y: "1333"
+  h: "100000"
+  w: "100000"
+  x: "0"
+  y: "0"
+simple_id: "{5031DD02-C3E7-4C1D-A9A7-07AC76A804DA}"
+size:
+  maxheight: "600"
+  maxwidth: "1000"
+  minheight: "600"
+  minwidth: "1000"
+  sizing-mode: fixed

@@ -1,0 +1,5 @@
+name: 1. All Customers
+cols: "[excel-direct.42110.461293819448].[none:Customer Name:nk]"
+mark: Automatic
+rows: "[excel-direct.42110.461293819448].[sum:Sales:qk]"
+simple_id: "{5D702EB2-35E0-41D0-AD82-4598C874BB34}"

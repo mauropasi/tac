@@ -1,0 +1,10 @@
+name: 13. Create Customer Name List
+encodings:
+  text: "[excel-direct.42110.461293819448].[usr:Calculation_8710416125905485:qk:2]"
+filters:
+  - class: categorical
+        column: "[excel-direct.42110.461293819448].[none:Customer Name:nk]"
+        function: level-members
+mark: Automatic
+rows: "[excel-direct.42110.461293819448].[none:Customer Name:nk]"
+simple_id: "{16340ED2-5C39-4958-A8B4-67F5B9254567}"

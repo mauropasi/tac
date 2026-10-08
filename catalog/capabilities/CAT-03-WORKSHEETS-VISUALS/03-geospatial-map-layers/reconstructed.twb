@@ -1,0 +1,352 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2020.4.0 (20204.20.1106.0321)" source-platform="mac" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <Layers />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <ParameterAction />
+    <ParameterActionClearSelection />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource inline="true" name="Sample - Superstore">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Sample - Superstore" name="excel-direct.0ozsbj20cdelf51evvdk71kugqg0">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation type="collection" />
+        <cols>
+          <map key="[Category]" value="[Orders].[Category]" />
+          <map key="[City]" value="[Orders].[City]" />
+          <map key="[Country/Region]" value="[Orders].[Country/Region]" />
+          <map key="[Customer ID]" value="[Orders].[Customer ID]" />
+          <map key="[Customer Name]" value="[Orders].[Customer Name]" />
+          <map key="[Discount]" value="[Orders].[Discount]" />
+          <map key="[Order Date]" value="[Orders].[Order Date]" />
+          <map key="[Order ID (Returns)]" value="[Returns].[Order ID]" />
+          <map key="[Order ID]" value="[Orders].[Order ID]" />
+          <map key="[Person]" value="[People].[Person]" />
+          <map key="[Postal Code]" value="[Orders].[Postal Code]" />
+          <map key="[Product ID]" value="[Orders].[Product ID]" />
+          <map key="[Product Name]" value="[Orders].[Product Name]" />
+          <map key="[Profit]" value="[Orders].[Profit]" />
+          <map key="[Quantity]" value="[Orders].[Quantity]" />
+          <map key="[Region (People)]" value="[People].[Region]" />
+          <map key="[Region]" value="[Orders].[Region]" />
+          <map key="[Returned]" value="[Returns].[Returned]" />
+          <map key="[Row ID]" value="[Orders].[Row ID]" />
+          <map key="[Sales]" value="[Orders].[Sales]" />
+          <map key="[Segment]" value="[Orders].[Segment]" />
+          <map key="[Ship Date]" value="[Orders].[Ship Date]" />
+          <map key="[Ship Mode]" value="[Orders].[Ship Mode]" />
+          <map key="[State]" value="[Orders].[State]" />
+          <map key="[Sub-Category]" value="[Orders].[Sub-Category]" />
+        </cols>
+      </connection>
+      <column datatype="string" name="[Category]" role="dimension" type="nominal" />
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country/Region]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Customer ID]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Order ID (Returns)]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Postal Code]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Product ID]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Product Name]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Profit]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Region (People)]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Region]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Row ID]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column caption="Orders" datatype="table" name="[__tableau_internal_object_id__].[Orders_ECFCA1FB690A41FE803BC071773BA862]" role="measure" type="quantitative" />
+      <column caption="People" datatype="table" name="[__tableau_internal_object_id__].[People_D73023733B004CC1B3CB1ACF62F4A965]" role="measure" type="quantitative" />
+      <column caption="Returns" datatype="table" name="[__tableau_internal_object_id__].[Returns_2AA0FE4D737A4F63970131D0E7480A03]" role="measure" type="quantitative" />
+      <column caption="Profit Ratio" datatype="real" name="[Calculation_1368249927221915648]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Profit])/SUM([Sales])" />
+      </column>
+      <column caption="Text1" datatype="spatial" name="[Calculation_6572018555524775936]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    0.15,&#10;    0.37&#10;)" />
+      </column>
+      <column caption="Sales | Max Year" datatype="real" name="[Calculation_6572018555525296131]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF YEAR([Order Date]) = [Calculation_6572018555525382148]&#10;THEN [Sales]&#10;END" />
+      </column>
+      <column caption="Max Year" datatype="integer" name="[Calculation_6572018555525382148]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="{MAX(YEAR([Order Date]))}" />
+      </column>
+      <column caption="Year" datatype="integer" name="[Calculation_6572018555525709829]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="// Year&#10;DATEPART('year', [Order Date])" />
+      </column>
+      <column caption="Profit | Max Year" datatype="real" name="[Calculation_6572018555525890054]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calculation_6572018555525709829] = [Calculation_6572018555525382148]&#10;THEN [Profit]&#10;END" />
+      </column>
+      <column caption="Sales | Delta" datatype="real" name="[Calculation_6572018555526610955]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="(SUM([Calculation_6572018555525296131]) - SUM([Sales | Max Year (copy)_6572018555526254600]))&#10;/&#10;SUM([Sales | Max Year (copy)_6572018555526254600])" />
+      </column>
+      <column caption="Pr Bg" datatype="spatial" name="[Calculation_6572018555527372814]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    -.5,&#10;    CASE [Region]&#10;    WHEN 'West' THEN 1.85&#10;    WHEN 'East' THEN 2.15&#10;    END&#10;)" />
+      </column>
+      <column caption="Profit Ratio | Color" datatype="string" name="[Calculation_6572018555528073231]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="IF {FIXED [Sub-Category] : [Sales | Delta (copy) (copy)_6572018555526737933]} &gt; 0&#10;THEN &quot;Green&quot;&#10;ELSEIF {FIXED [Sub-Category] : [Sales | Delta (copy) (copy)_6572018555526737933]} = 0&#10;THEN &quot;Gray&quot;&#10;ELSE &quot;Red&quot;&#10;END" />
+      </column>
+      <column caption="Order Date | Max Month" datatype="datetime" name="[Calculation_6572018555528548369]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="DATETRUNC(&quot;month&quot;, {MAX([Order Date])})" />
+      </column>
+      <column caption="Calculation1" datatype="spatial" name="[Calculation_6572018555528708114]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    -.55,&#10;    DATEDIFF(&quot;month&quot;, DATETRUNC(&quot;month&quot;, [Order Date]), [Calculation_6572018555528548369])&#10;)" />
+      </column>
+      <column caption="Month Dots (Centered)" datatype="integer" name="[Calculation_6572018555529256982]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF 12 - DATEDIFF(&quot;month&quot;, DATETRUNC(&quot;month&quot;, [Order Date]), [Calculation_6572018555528548369]) &gt; 0&#10;THEN 6 - DATEDIFF(&quot;month&quot;, DATETRUNC(&quot;month&quot;, [Order Date]), [Calculation_6572018555528548369])&#10;END" />
+      </column>
+      <column caption="Month Dots | Sales" datatype="spatial" name="[Calculation_6572018555529449495]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    -.7,&#10;    [Calculation_6572018555529256982]/18&#10;)" />
+      </column>
+      <column caption="Profit | Delta | Month, Sub-Category" datatype="real" name="[Calculation_6572018555541340190]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="{ FIXED [Sub-Category], MONTH([Order Date]) : [Sales | Delta (copy)_6572018555526729740]}" />
+      </column>
+      <column caption="Profit | Delta | Month, Sub-Category | Normalized" datatype="real" name="[Calculation_6572018555541553183]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="([Calculation_6572018555541340190] - {FIXED [Sub-Category] : MIN([Calculation_6572018555541340190])})&#10;/&#10;({FIXED [Sub-Category] : MAX([Calculation_6572018555541340190])} - {FIXED [Sub-Category] : MIN([Calculation_6572018555541340190])})" />
+      </column>
+      <column caption="Sub-Category Label" datatype="spatial" name="[Calculation_6572018555550720033]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;.0,&#10;-1&#10;)" />
+      </column>
+      <column caption="LEFT([Category], 1)" datatype="string" name="[Calculation_6572018555551293477]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="LEFT([Category], 1)" />
+      </column>
+      <column caption="Table Label 1t" datatype="spatial" name="[Calculation_6572018555563958314]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    -.3,&#10;    -.3&#10;)" />
+      </column>
+      <column caption="Table Label 0h" datatype="spatial" name="[Calculation_6572018555565445177]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(0, -1.5)" />
+      </column>
+      <column caption="Sales Label" datatype="string" name="[Calculation_6572018555568443459]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Sales&quot;" />
+      </column>
+      <column caption="Profit Label" datatype="string" name="[Calculation_6572018555568603204]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Profit&quot;" />
+      </column>
+      <column caption="Profit Ratio Label" datatype="string" name="[Calculation_6572018555568832581]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Profit Ratio&quot;" />
+      </column>
+      <column caption="Calculation2" datatype="boolean" name="[Calculation_6572018555569651782]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="SIGN([Parameters].[Parameter 5]) = 1&#10;AND FLOOR([Parameters].[Parameter 4]) = 1" />
+      </column>
+      <column caption="SIGN([Arrow]) = 1 AND FLOOR([Col]) = 1" datatype="boolean" name="[Calculation_6572018555571699798]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="SIGN([Parameters].[Parameter 5]) = 1&#10;AND FLOOR([Parameters].[Parameter 4]) = 1" />
+      </column>
+      <column caption="Sort" datatype="real" name="[Calculation_6572018555574063195]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="CASE FLOOR([Parameters].[Parameter 4])&#10;WHEN -1 THEN SUM([Sales])&#10;WHEN 0 THEN SUM([Profit])&#10;WHEN 1 THEN [Calculation_1368249927221915648]&#10;END *&#10;SIGN([Parameters].[Parameter 5])" />
+      </column>
+      <column caption="TRUE" datatype="boolean" name="[Calculation_6572018555575390300]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="TRUE" />
+      </column>
+      <column caption="FALSE" datatype="boolean" name="[Calculation_6572018555575443549]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="FALSE" />
+      </column>
+      <column caption="Month Dots | Profit" datatype="spatial" name="[Month Dots | Sales (copy)_6572018555540025372]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    -0.9 + ([Calculation_6572018555541553183]*.4),&#10;    1 + ([Calculation_6572018555529256982]/18)&#10;)" />
+      </column>
+      <column datatype="date" name="[Order Date (Months)]" role="dimension" type="quantitative">
+        <calculation class="tableau" formula="DATE(DATETRUNC('month', [Order Date]))" />
+      </column>
+      <column caption="Pr Bg Label" datatype="spatial" name="[Pr Bg (copy)_6572018555531178011]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    -.5,&#10;    2&#10;)" />
+      </column>
+      <column caption="Manufacturer" datatype="string" name="[Product Name (group)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="" />
+      </column>
+      <column caption="Profit (bin)" datatype="integer" name="[Profit (bin)]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="[Profit]" />
+      </column>
+      <column caption="Profit Ratio | Color (copy)" datatype="string" name="[Profit Ratio | Color (copy)_6572018555549032480]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="IF {FIXED [Sub-Category] : [Sales | Delta (copy) (copy)_6572018555526737933]} &gt; 0&#10;THEN &quot;Green&quot;&#10;ELSEIF {FIXED [Sub-Category] : [Sales | Delta (copy) (copy)_6572018555526737933]} = 0&#10;THEN &quot;Gray&quot;&#10;ELSE &quot;Red&quot;&#10;END" />
+      </column>
+      <column caption="Profit Ratio | PriorYear" datatype="real" name="[Profit Ratio | Max Year (copy)_6572018555526402058]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Profit | Max Year (copy)_6572018555526336521])&#10;/&#10;SUM([Sales | Max Year (copy)_6572018555526254600])" />
+      </column>
+      <column caption="Profit | Prior Year" datatype="real" name="[Profit | Max Year (copy)_6572018555526336521]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calculation_6572018555525709829] = [Calculation_6572018555525382148] - 1&#10;THEN [Profit]&#10;END" />
+      </column>
+      <column caption="Profit Ratio | Delta" datatype="real" name="[Sales | Delta (copy) (copy)_6572018555526737933]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="([Sales | Max Year (copy)_6572018555526012935] - [Profit Ratio | Max Year (copy)_6572018555526402058])&#10;/&#10;[Profit Ratio | Max Year (copy)_6572018555526402058]" />
+      </column>
+      <column caption="Profit | Delta" datatype="real" name="[Sales | Delta (copy)_6572018555526729740]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="(SUM([Calculation_6572018555525890054]) - SUM([Profit | Max Year (copy)_6572018555526336521]))&#10;/&#10;ABS(SUM([Profit | Max Year (copy)_6572018555526336521]))" />
+      </column>
+      <column caption="Sales | Delta | Month, Category | &gt;0" datatype="boolean" name="[Sales | Delta (copy)_6572018555530317849]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="{FIXED MONTH([Order Date]), [Sub-Category]: [Calculation_6572018555526610955]} &gt; 0" />
+      </column>
+      <column caption="Profit Ratio | Max Year" datatype="real" name="[Sales | Max Year (copy)_6572018555526012935]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Calculation_6572018555525890054])&#10;/&#10;SUM([Calculation_6572018555525296131])" />
+      </column>
+      <column caption="Sales | Prior Year" datatype="real" name="[Sales | Max Year (copy)_6572018555526254600]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF YEAR([Order Date]) = [Calculation_6572018555525382148] - 1&#10;THEN [Sales]&#10;END" />
+      </column>
+      <column caption="Category Label" datatype="spatial" name="[Sub-Category Label (copy)_6572018555550879778]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;0               ,&#10;-1.4&#10;)" />
+      </column>
+      <column caption="Table Label 2b" datatype="spatial" name="[Table Label 1b (copy)_6572018555564507185]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    .3,&#10;    .7&#10;)" />
+      </column>
+      <column caption="Table Label 1v" datatype="spatial" name="[Table Label 1t (copy) (copy)_6572018555564159020]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    0,&#10;    -.3&#10;)" />
+      </column>
+      <column caption="Table Label 1b" datatype="spatial" name="[Table Label 1t (copy)_6572018555564150827]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    .3,&#10;    -.3&#10;)" />
+      </column>
+      <column caption="Table Label 2t" datatype="spatial" name="[Table Label 1t (copy)_6572018555564507183]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    -.3,&#10;    .7&#10;)" />
+      </column>
+      <column caption="Table Label 2v" datatype="spatial" name="[Table Label 1v (copy)_6572018555564507184]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    0,&#10;    .7&#10;)" />
+      </column>
+      <column caption="Table Label 3b" datatype="spatial" name="[Table Label 2b (copy)_6572018555564765234]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    .3,&#10;    1.7&#10;)" />
+      </column>
+      <column caption="Table Label 3t" datatype="spatial" name="[Table Label 2t (copy)_6572018555564765235]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    -.3,&#10;    1.7&#10;)" />
+      </column>
+      <column caption="Table Label 3v" datatype="spatial" name="[Table Label 2v (copy)_6572018555564765236]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    0,&#10;    1.7&#10;)" />
+      </column>
+      <column caption="Text2" datatype="spatial" name="[Text1 (copy)_6572018555524968449]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    0.15,&#10;    01.37&#10;)" />
+      </column>
+      <column caption="Text3" datatype="spatial" name="[Text2 (copy)_6572018555525156866]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAKEPOINT(&#10;    0.42,&#10;    2&#10;)" />
+      </column>
+    </datasource>
+    <datasource name="Parameters">
+      <column caption="Top Customers" datatype="integer" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="5">
+        <range granularity="5" max="20" min="5" />
+      </column>
+      <column caption="Profit Bin Size" datatype="integer" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="200">
+        <range granularity="50" max="200" min="50" />
+      </column>
+      <column caption="Measure Param" datatype="string" name="[Parameter 3]" param-domain-type="any" role="measure" type="nominal" value="&quot;1&quot;" />
+      <column caption="Col" datatype="real" name="[Parameter 4]" param-domain-type="any" role="measure" type="quantitative" value="-0.29999998386076798" />
+      <column caption="Arrow" datatype="real" name="[Parameter 5]" param-domain-type="any" role="measure" type="quantitative" value="-0.29999998394983984" />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Sheet 1">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+          </pane>
+        </panes>
+        <rows>([Sample - Superstore].[none:Sub-Category:nk] * [Sample - Superstore].[Latitude (generated)])</rows>
+        <cols>[Sample - Superstore].[Longitude (generated)]</cols>
+      </table>
+      <simple-id uuid="{C42BC6A2-2285-4805-8720-9D23D01D9995}" />
+    </worksheet>
+    <worksheet name="Sheet 2">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[Sample - Superstore].[none:Sub-Category:nk]" />
+              <lod column="[Sample - Superstore].[tmn:Order Date:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[Sample - Superstore].[sum:Calculation_6572018555541553183:qk]</rows>
+        <cols>[Sample - Superstore].[tmn:Order Date:qk]</cols>
+      </table>
+      <simple-id uuid="{55261644-64DE-40A1-A4BE-A1F70BB8A126}" />
+    </worksheet>
+    <worksheet name="Sheet 3">
+      <table>
+        <view>
+          <filter class="categorical" column="[Sample - Superstore].[Action (FALSE)]">
+            <groupfilter function="level-members" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[Sample - Superstore].[none:Calculation_6572018555575443549:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[Sample - Superstore].[Latitude (generated)]</rows>
+        <cols>[Sample - Superstore].[Longitude (generated)]</cols>
+      </table>
+      <simple-id uuid="{E9167B10-6EF0-402F-84AC-7BE3C7C0B91F}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Dashboard 1">
+      <size maxheight="1000" maxwidth="900" minheight="1000" minwidth="900" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="98400" id="2" param="horz" type-v2="layout-flow" w="98222" x="889" y="800">
+            <zone h="98400" id="3" type-v2="layout-basic" w="98222" x="889" y="800">
+              <zone h="93300" id="4" param="horz" type-v2="layout-flow" w="98222" x="889" y="5900">
+                <zone h="93300" id="5" type-v2="layout-basic" w="98222" x="889" y="5900">
+                  <zone h="93300" id="6" name="Sheet 1" type-v2="container" w="98222" x="889" y="5900" />
+                </zone>
+              </zone>
+              <zone h="5100" id="7" name="Sheet 3" type-v2="container" w="98222" x="889" y="800" />
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{8F395AAA-AE38-4B37-9EB3-E7FF3CD2EBEB}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="Sheet 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Sheet 2">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Sheet 3">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Dashboard 1">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

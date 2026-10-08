@@ -1,0 +1,39 @@
+name: federated.0ko8b2s1lujj0o16j1tbi1nl735r
+caption: Sheet1 (Placeholder Dataset)
+connection:
+  class: federated
+  named_connections:
+    - name: excel-direct.1snu2en0oc64sa12cut361axpzqg
+            caption: Placeholder Dataset
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    name: Sheet1
+    type: table
+    connection: excel-direct.1snu2en0oc64sa12cut361axpzqg
+    table: "[Sheet1$]"
+calculations:
+  - name: "[Calculation_1831276206701387776]"
+        caption: Current Year
+        type: ordinal
+        role: dimension
+        datatype: datetime
+        formula: "DATETRUNC('year',TODAY())"
+columns:
+  - name: "[__tableau_internal_object_id__].[Sheet1_BABF6D1D901B4574A636512FBB67D126]"
+        caption: Sheet1
+        type: quantitative
+        role: measure
+        datatype: table
+  - name: "[a]"
+        caption: A
+        type: quantitative
+        role: measure
+        datatype: integer
+inline: true

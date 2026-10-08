@@ -1,0 +1,8 @@
+name: 12. Configure Tooltips
+cols: "[excel-direct.42110.461293819448].[none:Customer Name:nk]"
+encodings:
+  color: "[excel-direct.42110.461293819448].[usr:Calculation_1480416110845355:nk:1]"
+  tooltip: "[excel-direct.42110.461293819448].[usr:Calculation_8710416125905485:qk]"
+mark: Automatic
+rows: "([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])"
+simple_id: "{8C22DC3B-7B25-459E-A7A3-57DD4B820CE1}"

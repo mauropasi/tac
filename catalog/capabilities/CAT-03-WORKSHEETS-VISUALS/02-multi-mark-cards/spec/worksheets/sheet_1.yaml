@@ -1,0 +1,9 @@
+name: Sheet 1
+cols: "([Sample - Superstore].[sum:Sales:qk] + [Sample - Superstore].[sum:Sales:qk])"
+filters:
+  - class: categorical
+        column: "[Sample - Superstore].[yr:Order Date:ok]"
+        function: union
+mark: Circle
+rows: "[Sample - Superstore].[none:Sub-Category:nk]"
+simple_id: "{7AB41C3E-E007-4BBD-ADC9-C1FD0339FBD4}"

@@ -1,0 +1,13 @@
+parameters:
+  - name: "[Parameter 1]"
+        caption: Period Param
+        type: nominal
+        role: measure
+        datatype: string
+        allowable_values:
+          - "\"Week\""
+          - "\"Month\""
+          - "\"Quarter\""
+          - "\"Year\""
+        param_domain_type: list
+        value: "\"Year\""

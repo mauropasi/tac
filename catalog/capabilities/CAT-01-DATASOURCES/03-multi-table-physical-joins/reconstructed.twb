@@ -1,0 +1,648 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build="2021.1.2 (20211.21.0511.0935)" source-platform="mac" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <WorksheetBackgroundTransparency />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource caption="Intelligence (Model + Data)" formatted-name="Intelligence (Model + Data)" inline="true" name="federated.1q3nywg04yehhj18mf9gw1399jgg">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Racial Bias in Football Commentary" name="google-sheets.1c0bioh1tthen61b85nux1faxife">
+            <connection class="google-sheets" cleaning="no" compat="no" dataRefreshTime="" googleSheetId="1TpMMUU9P7xjeyOUGme8n7k7fIi2AP1VOt704D-fDHAY" interpretationMode="8" mimeType="application/vnd.google-apps.spreadsheet" server-oauth="" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation join="inner" type="join" />
+      </connection>
+      <column datatype="string" name="[Dimension]" role="dimension" type="nominal" />
+      <column caption="Step 1 1" datatype="string" name="[Node0]" role="dimension" type="nominal" />
+      <column caption="Step 2 1" datatype="string" name="[Node1]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Node2]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Node3]" role="dimension" type="nominal" />
+      <column caption="Model" datatype="table" name="[__tableau_internal_object_id__].[Model_77F7AF7D5D204D44B76B480CE302CFE9]" role="measure" type="quantitative" />
+      <column caption="N0 Bar Position" datatype="real" name="[Calculation_1280329135011862]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="RUNNING_SUM(1/(SIZE()+1))+RUNNING_SUM([Calculation_1490329120836378]) - [Calculation_1490329120836378]" />
+      </column>
+      <column caption="Flow Size" datatype="real" name="[Calculation_1490329120836378]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Measure 1])/TOTAL(SUM([Measure 1]))*100" />
+      </column>
+      <column caption="Curve A Max" datatype="real" name="[Calculation_1490329122549987]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_8950329121202785] + (([Calculation_5790329121624550] - [Calculation_8950329121202785]) * ATTR([Curve]))" />
+      </column>
+      <column caption="Curve A Polygon" datatype="real" name="[Calculation_1880329122906425]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="CASE ATTR([Min or Max1])&#10;WHEN 'Min' THEN [Calculation_8830329122759423]&#10;WHEN 'Max' THEN [Calculation_1490329122549987]&#10;END" />
+      </column>
+      <column caption="RunRepeat Link" datatype="string" name="[Calculation_3570721246409973762]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;RunRepeat&quot;" />
+      </column>
+      <column caption="N1 Position" datatype="real" name="[Calculation_4020329132355237]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//[N1 Index] /(SIZE()+1)&#10;[Calculation_7670329132300220]" />
+      </column>
+      <column caption="N1 Bar Position" datatype="real" name="[Calculation_4500329135059284]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="RUNNING_SUM(1/(SIZE()+1))+RUNNING_SUM([Flow Size (copy)]) - [Flow Size (copy)]" />
+      </column>
+      <column caption="N1 Position Min" datatype="real" name="[Calculation_5360329121749052]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_5790329121624550] - [Flow Size (copy)]" />
+      </column>
+      <column caption="N1 Position Max" datatype="real" name="[Calculation_5790329121624550]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_4020329132355237] + RUNNING_SUM([Flow Size (copy)])" />
+      </column>
+      <column caption="N0 Position Min" datatype="real" name="[Calculation_7550329121355441]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_8950329121202785] - [Calculation_1490329120836378]" />
+      </column>
+      <column caption="N0 Position" datatype="real" name="[Calculation_7670329132300220]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_8260329132018285]/(Size()+1)" />
+      </column>
+      <column caption="N0 Index" datatype="integer" name="[Calculation_8260329132018285]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="INDEX()" />
+      </column>
+      <column caption="Curve A Min" datatype="real" name="[Calculation_8830329122759423]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_7550329121355441] + (([Calculation_5360329121749052] - [Calculation_7550329121355441]) * ATTR([Curve]))" />
+      </column>
+      <column caption="N0 Position Max" datatype="real" name="[Calculation_8950329121202785]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_7670329132300220] + RUNNING_SUM([Calculation_1490329120836378])" />
+      </column>
+      <column caption="Flow Size 2" datatype="real" name="[Flow Size (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Measure 2])/TOTAL(SUM([Measure 2]))*100" />
+      </column>
+    </datasource>
+    <datasource caption="Quality (Model + Data Quality)" formatted-name="Quality (Model + Data Quality)" inline="true" name="federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Racial Bias in Football Commentary" name="google-sheets.1c0bioh1tthen61b85nux1faxife (copy 2)">
+            <connection class="google-sheets" cleaning="no" compat="no" dataRefreshTime="" googleSheetId="1TpMMUU9P7xjeyOUGme8n7k7fIi2AP1VOt704D-fDHAY" interpretationMode="8" mimeType="application/vnd.google-apps.spreadsheet" server-oauth="" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation join="inner" type="join" />
+      </connection>
+      <column datatype="string" name="[Dimension]" role="dimension" type="nominal" />
+      <column caption="Step 1 1" datatype="string" name="[Node0]" role="dimension" type="nominal" />
+      <column caption="Step 2 1" datatype="string" name="[Node1]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Node2]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Node3]" role="dimension" type="nominal" />
+      <column caption="Model" datatype="table" name="[__tableau_internal_object_id__].[Model_77F7AF7D5D204D44B76B480CE302CFE9]" role="measure" type="quantitative" />
+      <column caption="N0 Bar Position" datatype="real" name="[Calculation_1280329135011862]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="RUNNING_SUM(1/(SIZE()+1))+RUNNING_SUM([Calculation_1490329120836378]) - [Calculation_1490329120836378]" />
+      </column>
+      <column caption="Flow Size" datatype="real" name="[Calculation_1490329120836378]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Measure 1])/TOTAL(SUM([Measure 1]))*100" />
+      </column>
+      <column caption="Curve A Max" datatype="real" name="[Calculation_1490329122549987]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_8950329121202785] + (([Calculation_5790329121624550] - [Calculation_8950329121202785]) * ATTR([Curve]))" />
+      </column>
+      <column caption="Curve A Polygon" datatype="real" name="[Calculation_1880329122906425]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="CASE ATTR([Min or Max1])&#10;WHEN 'Min' THEN [Calculation_8830329122759423]&#10;WHEN 'Max' THEN [Calculation_1490329122549987]&#10;END" />
+      </column>
+      <column caption="N1 Position" datatype="real" name="[Calculation_4020329132355237]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//[N1 Index] /(SIZE()+1)&#10;[Calculation_7670329132300220]" />
+      </column>
+      <column caption="N1 Bar Position" datatype="real" name="[Calculation_4500329135059284]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="RUNNING_SUM(1/(SIZE()+1))+RUNNING_SUM([Flow Size (copy)]) - [Flow Size (copy)]" />
+      </column>
+      <column caption="N1 Position Min" datatype="real" name="[Calculation_5360329121749052]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_5790329121624550] - [Flow Size (copy)]" />
+      </column>
+      <column caption="N1 Position Max" datatype="real" name="[Calculation_5790329121624550]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_4020329132355237] + RUNNING_SUM([Flow Size (copy)])" />
+      </column>
+      <column caption="N0 Position Min" datatype="real" name="[Calculation_7550329121355441]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_8950329121202785] - [Calculation_1490329120836378]" />
+      </column>
+      <column caption="N0 Position" datatype="real" name="[Calculation_7670329132300220]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_8260329132018285]/(Size()+1)" />
+      </column>
+      <column caption="N0 Index" datatype="integer" name="[Calculation_8260329132018285]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="INDEX()" />
+      </column>
+      <column caption="Curve A Min" datatype="real" name="[Calculation_8830329122759423]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_7550329121355441] + (([Calculation_5360329121749052] - [Calculation_7550329121355441]) * ATTR([Curve]))" />
+      </column>
+      <column caption="N0 Position Max" datatype="real" name="[Calculation_8950329121202785]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_7670329132300220] + RUNNING_SUM([Calculation_1490329120836378])" />
+      </column>
+      <column caption="Flow Size 2" datatype="real" name="[Flow Size (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Measure 2])/TOTAL(SUM([Measure 2]))*100" />
+      </column>
+    </datasource>
+    <datasource caption="Versatility (Model + Data Vers)" formatted-name="Versatility (Model + Data Vers)" inline="true" name="federated.1q3nywg04yehhj18mf9gw1399jgg (copy)">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Racial Bias in Football Commentary" name="google-sheets.1c0bioh1tthen61b85nux1faxife (copy)">
+            <connection class="google-sheets" cleaning="no" compat="no" dataRefreshTime="" googleSheetId="1TpMMUU9P7xjeyOUGme8n7k7fIi2AP1VOt704D-fDHAY" interpretationMode="8" mimeType="application/vnd.google-apps.spreadsheet" server-oauth="" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation join="inner" type="join" />
+      </connection>
+      <column datatype="string" name="[Dimension]" role="dimension" type="nominal" />
+      <column caption="Step 1 1" datatype="string" name="[Node0]" role="dimension" type="nominal" />
+      <column caption="Step 2 1" datatype="string" name="[Node1]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Node2]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Node3]" role="dimension" type="nominal" />
+      <column caption="Model" datatype="table" name="[__tableau_internal_object_id__].[Model_77F7AF7D5D204D44B76B480CE302CFE9]" role="measure" type="quantitative" />
+      <column caption="N0 Bar Position" datatype="real" name="[Calculation_1280329135011862]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="RUNNING_SUM(1/(SIZE()+1))+RUNNING_SUM([Calculation_1490329120836378]) - [Calculation_1490329120836378]" />
+      </column>
+      <column caption="Flow Size" datatype="real" name="[Calculation_1490329120836378]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Measure 1])/TOTAL(SUM([Measure 1]))*100" />
+      </column>
+      <column caption="Curve A Max" datatype="real" name="[Calculation_1490329122549987]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_8950329121202785] + (([Calculation_5790329121624550] - [Calculation_8950329121202785]) * ATTR([Curve]))" />
+      </column>
+      <column caption="Curve A Polygon" datatype="real" name="[Calculation_1880329122906425]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="CASE ATTR([Min or Max1])&#10;WHEN 'Min' THEN [Calculation_8830329122759423]&#10;WHEN 'Max' THEN [Calculation_1490329122549987]&#10;END" />
+      </column>
+      <column caption="N1 Position" datatype="real" name="[Calculation_4020329132355237]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//[N1 Index] /(SIZE()+1)&#10;[Calculation_7670329132300220]" />
+      </column>
+      <column caption="N1 Bar Position" datatype="real" name="[Calculation_4500329135059284]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="RUNNING_SUM(1/(SIZE()+1))+RUNNING_SUM([Flow Size (copy)]) - [Flow Size (copy)]" />
+      </column>
+      <column caption="N1 Position Min" datatype="real" name="[Calculation_5360329121749052]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_5790329121624550] - [Flow Size (copy)]" />
+      </column>
+      <column caption="N1 Position Max" datatype="real" name="[Calculation_5790329121624550]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_4020329132355237] + RUNNING_SUM([Flow Size (copy)])" />
+      </column>
+      <column caption="N0 Position Min" datatype="real" name="[Calculation_7550329121355441]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_8950329121202785] - [Calculation_1490329120836378]" />
+      </column>
+      <column caption="N0 Position" datatype="real" name="[Calculation_7670329132300220]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_8260329132018285]/(Size()+1)" />
+      </column>
+      <column caption="N0 Index" datatype="integer" name="[Calculation_8260329132018285]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="INDEX()" />
+      </column>
+      <column caption="Curve A Min" datatype="real" name="[Calculation_8830329122759423]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_7550329121355441] + (([Calculation_5360329121749052] - [Calculation_7550329121355441]) * ATTR([Curve]))" />
+      </column>
+      <column caption="N0 Position Max" datatype="real" name="[Calculation_8950329121202785]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_7670329132300220] + RUNNING_SUM([Calculation_1490329120836378])" />
+      </column>
+      <column caption="Flow Size 2" datatype="real" name="[Flow Size (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Measure 2])/TOTAL(SUM([Measure 2]))*100" />
+      </column>
+    </datasource>
+    <datasource caption="Work Rate (Model + Data Work Rate)" formatted-name="Work Rate (Model + Data Work Rate)" inline="true" name="federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Racial Bias in Football Commentary" name="google-sheets.1c0bioh1tthen61b85nux1faxife (copy 3)">
+            <connection class="google-sheets" cleaning="no" compat="no" dataRefreshTime="" googleSheetId="1TpMMUU9P7xjeyOUGme8n7k7fIi2AP1VOt704D-fDHAY" interpretationMode="8" mimeType="application/vnd.google-apps.spreadsheet" server-oauth="" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation join="inner" type="join" />
+      </connection>
+      <column datatype="string" name="[Dimension]" role="dimension" type="nominal" />
+      <column caption="Step 1 1" datatype="string" name="[Node0]" role="dimension" type="nominal" />
+      <column caption="Step 2 1" datatype="string" name="[Node1]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Node2]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Node3]" role="dimension" type="nominal" />
+      <column caption="Model" datatype="table" name="[__tableau_internal_object_id__].[Model_77F7AF7D5D204D44B76B480CE302CFE9]" role="measure" type="quantitative" />
+      <column caption="N0 Bar Position" datatype="real" name="[Calculation_1280329135011862]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="RUNNING_SUM(1/(SIZE()+1))+RUNNING_SUM([Calculation_1490329120836378]) - [Calculation_1490329120836378]" />
+      </column>
+      <column caption="Flow Size" datatype="real" name="[Calculation_1490329120836378]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Measure 1])/TOTAL(SUM([Measure 1]))*100" />
+      </column>
+      <column caption="Curve A Max" datatype="real" name="[Calculation_1490329122549987]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_8950329121202785] + (([Calculation_5790329121624550] - [Calculation_8950329121202785]) * ATTR([Curve]))" />
+      </column>
+      <column caption="Curve A Polygon" datatype="real" name="[Calculation_1880329122906425]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="CASE ATTR([Min or Max1])&#10;WHEN 'Min' THEN [Calculation_8830329122759423]&#10;WHEN 'Max' THEN [Calculation_1490329122549987]&#10;END" />
+      </column>
+      <column caption="N1 Position" datatype="real" name="[Calculation_4020329132355237]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="//[N1 Index] /(SIZE()+1)&#10;[Calculation_7670329132300220]" />
+      </column>
+      <column caption="N1 Bar Position" datatype="real" name="[Calculation_4500329135059284]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="RUNNING_SUM(1/(SIZE()+1))+RUNNING_SUM([Flow Size (copy)]) - [Flow Size (copy)]" />
+      </column>
+      <column caption="N1 Position Min" datatype="real" name="[Calculation_5360329121749052]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_5790329121624550] - [Flow Size (copy)]" />
+      </column>
+      <column caption="N1 Position Max" datatype="real" name="[Calculation_5790329121624550]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_4020329132355237] + RUNNING_SUM([Flow Size (copy)])" />
+      </column>
+      <column caption="N0 Position Min" datatype="real" name="[Calculation_7550329121355441]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_8950329121202785] - [Calculation_1490329120836378]" />
+      </column>
+      <column caption="N0 Position" datatype="real" name="[Calculation_7670329132300220]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_8260329132018285]/(Size()+1)" />
+      </column>
+      <column caption="N0 Index" datatype="integer" name="[Calculation_8260329132018285]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="INDEX()" />
+      </column>
+      <column caption="Curve A Min" datatype="real" name="[Calculation_8830329122759423]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_7550329121355441] + (([Calculation_5360329121749052] - [Calculation_7550329121355441]) * ATTR([Curve]))" />
+      </column>
+      <column caption="N0 Position Max" datatype="real" name="[Calculation_8950329121202785]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_7670329132300220] + RUNNING_SUM([Calculation_1490329120836378])" />
+      </column>
+      <column caption="Flow Size 2" datatype="real" name="[Flow Size (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Measure 2])/TOTAL(SUM([Measure 2]))*100" />
+      </column>
+    </datasource>
+    <datasource name="Parameters">
+      <column caption="Curve Function" datatype="string" name="[Whitespace (copy)]" param-domain-type="list" role="measure" type="nominal" value="&quot;Sine&quot;">
+        <members>
+          <member value="&quot;Sine&quot;" />
+          <member value="&quot;Sigmoid&quot;" />
+          <member value="&quot;Linear&quot;" />
+          <member value="&quot;Cubic&quot;" />
+          <member value="&quot;10t^3-15t^4+6t^5&quot;" />
+        </members>
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Inel Bar 1">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="GanttBar" />
+            <encodings>
+              <color column="[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:Dimension:nk]" />
+              <size column="[federated.1q3nywg04yehhj18mf9gw1399jgg].[usr:Calculation_1490329120836378:qk:2]" />
+              <text column="[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:Dimension:nk]" />
+              <tooltip column="[federated.1q3nywg04yehhj18mf9gw1399jgg].[attr:Dimension:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1q3nywg04yehhj18mf9gw1399jgg].[usr:Calculation_1280329135011862:qk:5]</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{3615A359-869A-405A-97B9-014F316794B9}" />
+    </worksheet>
+    <worksheet name="Intel Bar 2">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="GanttBar" />
+            <encodings>
+              <color column="[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:Dimension:nk]" />
+              <size column="[federated.1q3nywg04yehhj18mf9gw1399jgg].[usr:Flow Size (copy):qk:1]" />
+              <text column="[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:Dimension:nk]" />
+              <tooltip column="[federated.1q3nywg04yehhj18mf9gw1399jgg].[attr:Dimension:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1q3nywg04yehhj18mf9gw1399jgg].[usr:Calculation_4500329135059284:qk:2]</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{E75BEE13-9E25-4336-A004-44288B3BD4EA}" />
+    </worksheet>
+    <worksheet name="Intelligence">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Polygon" />
+            <encodings>
+              <color column="[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:Dimension:nk]" />
+              <lod column="[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:Min or Max1:nk]" />
+              <path column="[federated.1q3nywg04yehhj18mf9gw1399jgg].[sum:Path:qk]" />
+              <tooltip column="[federated.1q3nywg04yehhj18mf9gw1399jgg].[sum:Measure 2:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1q3nywg04yehhj18mf9gw1399jgg].[usr:Calculation_1880329122906425:qk:6]</rows>
+        <cols>[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:T:qk]</cols>
+      </table>
+      <simple-id uuid="{A62EF4D0-E72B-46E2-A44F-37156C0F6D91}" />
+    </worksheet>
+    <worksheet name="Quality">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Polygon" />
+            <encodings>
+              <color column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[none:Dimension:nk]" />
+              <lod column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[sum:Measure 2:qk]" />
+              <path column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[sum:Path:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[usr:Calculation_1880329122906425:qk:4]</rows>
+        <cols>[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[none:T:qk]</cols>
+      </table>
+      <simple-id uuid="{3295D0F5-A461-4CC9-84CB-CF396ECBD8BB}" />
+    </worksheet>
+    <worksheet name="Quality Bar 1">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="GanttBar" />
+            <encodings>
+              <color column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[none:Dimension:nk]" />
+              <size column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[usr:Calculation_1490329120836378:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[usr:Calculation_1280329135011862:qk]</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{3AFBD49E-F04F-492B-B3A2-052745D350A7}" />
+    </worksheet>
+    <worksheet name="Quality Bar 2">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="GanttBar" />
+            <encodings>
+              <color column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[none:Dimension:nk]" />
+              <size column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[usr:Flow Size (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 2)].[usr:Calculation_4500329135059284:qk]</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{D8C1EA3D-C39C-4CC2-8B38-E3E11B329519}" />
+    </worksheet>
+    <worksheet name="RunRepeat">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <text column="[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:Calculation_3570721246409973762:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{0A5330D0-603B-4A33-822B-DCB6555993AE}" />
+    </worksheet>
+    <worksheet name="Vers Bar 1">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="GanttBar" />
+            <encodings>
+              <color column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[none:Dimension:nk]" />
+              <size column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[usr:Calculation_1490329120836378:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[usr:Calculation_1280329135011862:qk:3]</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{85927C98-87E2-4972-9890-5D0E170DE79A}" />
+    </worksheet>
+    <worksheet name="Vers Bar 2">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="GanttBar" />
+            <encodings>
+              <color column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[none:Dimension:nk]" />
+              <size column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[usr:Flow Size (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[usr:Calculation_4500329135059284:qk]</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{DA2FFF8C-4DE8-492F-8060-230F5813DF42}" />
+    </worksheet>
+    <worksheet name="Versitility">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Polygon" />
+            <encodings>
+              <color column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[none:Dimension:nk]" />
+              <lod column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[sum:Measure 2:qk]" />
+              <path column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[sum:Path:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[usr:Calculation_1880329122906425:qk:9]</rows>
+        <cols>[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[none:T:qk]</cols>
+      </table>
+      <simple-id uuid="{0EA64825-97E1-4C8F-B232-553239672806}" />
+    </worksheet>
+    <worksheet name="Work Bar 1">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="GanttBar" />
+            <encodings>
+              <color column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[none:Dimension:nk]" />
+              <size column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[usr:Calculation_1490329120836378:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[usr:Calculation_1280329135011862:qk]</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{BCBB3C11-D34C-4CD6-A8E7-0C31C2331F29}" />
+    </worksheet>
+    <worksheet name="Work Bar 2">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="GanttBar" />
+            <encodings>
+              <color column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[none:Dimension:nk]" />
+              <size column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[usr:Flow Size (copy):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[usr:Calculation_4500329135059284:qk]</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{56D2A27B-B995-4D81-B7EF-C43EE7F0DA2E}" />
+    </worksheet>
+    <worksheet name="Work Rate">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Polygon" />
+            <encodings>
+              <color column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[none:Dimension:nk]" />
+              <lod column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[none:Min or Max1:nk]" />
+              <path column="[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[sum:Path:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[usr:Calculation_1880329122906425:qk:3]</rows>
+        <cols>[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[none:T:qk]</cols>
+      </table>
+      <simple-id uuid="{3EBC4E45-FF30-43EB-9261-BDC1D104E7F8}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Dashboard">
+      <size maxheight="950" maxwidth="1450" minheight="950" minwidth="1450" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="100000" id="2" param="Image/Untitled (84).png" type-v2="bitmap" w="100000" x="0" y="0" />
+        </zone>
+      </zones>
+      <simple-id uuid="{EDDFA26D-146A-4905-BE32-44D94BBC80CF}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="Inel Bar 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Intel Bar 2">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Intelligence">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Quality">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Quality Bar 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Quality Bar 2">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="RunRepeat">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Vers Bar 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Vers Bar 2">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Versitility">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Work Bar 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Work Bar 2">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Work Rate">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Dashboard">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

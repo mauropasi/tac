@@ -1,0 +1,15 @@
+name: Seg sales
+cols: "[Sample - Superstore].[sum:Sales:qk]"
+encodings:
+  lod: "[Sample - Superstore].[none:Calculation_2210141550260776967:ok]"
+filters:
+  - class: categorical
+        column: "[Sample - Superstore].[Action (Selected manufacturer)]"
+        function: level-members
+  - class: categorical
+        column: "[Sample - Superstore].[usr:Calculation_2210141550261555214:nk:7]"
+        function: member
+        member: "true"
+mark: Automatic
+rows: "[Sample - Superstore].[none:Segment:nk]"
+simple_id: "{581E8341-4AA9-475A-ABC1-3C43D40B2435}"

@@ -1,0 +1,9 @@
+name: Sheet 2
+cols: "[Superstore 2020.3].[sum:Calculation_144678181326909447:qk]"
+encodings:
+  color: "[Superstore 2020.3].[usr:Calculation_144678181327593482:nk]"
+  lod: "[Superstore 2020.3].[sum:2019 SC Sales (copy)_144678181327040520:qk]"
+  size: "[Superstore 2020.3].[usr:Calculation_144678181327151113:qk]"
+mark: GanttBar
+rows: "[Superstore 2020.3].[none:Sub-Category:nk]"
+simple_id: "{E49AEA98-E657-4871-80F2-69548F29DAB0}"

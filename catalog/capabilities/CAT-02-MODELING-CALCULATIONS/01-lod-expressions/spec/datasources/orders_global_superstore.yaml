@@ -1,0 +1,50 @@
+name: excel-direct.42052.775437488424
+caption: Orders (Global Superstore)
+connection:
+  class: excel-direct
+  relation:
+    name: Orders$
+    type: table
+    table: "[Orders$]"
+calculations:
+  - name: "[Calculation_5820204094301028]"
+        caption: Customer Acquisition Date
+        type: ordinal
+        role: dimension
+        datatype: date
+        formula: "{FIXED [Customer ID]: MIN([Order Date])}"
+  - name: "[Number of Records]"
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "1"
+columns:
+  - name: "[City]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Country]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Market]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Postal Code]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Row ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Sales]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[State]"
+        type: nominal
+        role: dimension
+        datatype: string
+inline: true

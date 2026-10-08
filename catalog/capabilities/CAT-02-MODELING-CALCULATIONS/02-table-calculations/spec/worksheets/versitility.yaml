@@ -1,0 +1,9 @@
+name: Versitility
+cols: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[none:T:qk]"
+encodings:
+  color: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[none:Dimension:nk]"
+  lod: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[sum:Measure 2:qk]"
+  path: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[sum:Path:qk]"
+mark: Polygon
+rows: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy)].[usr:Calculation_1880329122906425:qk:9]"
+simple_id: "{0EA64825-97E1-4C8F-B232-553239672806}"

@@ -1,0 +1,12 @@
+name: LEFT (all fact values)
+cols: "[fact_dogs+ (data_generator)].[:Measure Names]"
+encodings:
+  text: "[fact_dogs+ (data_generator)].[Multiple Values]"
+filters:
+  - class: categorical
+        column: "[fact_dogs+ (data_generator)].[:Measure Names]"
+        function: member
+        member: "[fact_dogs+ (data_generator)].[sum:HEIGHT:qk]"
+mark: Automatic
+rows: "([fact_dogs+ (data_generator)].[none:ID:ok] / [fact_dogs+ (data_generator)].[none:id:ok])"
+simple_id: "{1C982320-3A15-4348-9268-332A8F83AC1F}"

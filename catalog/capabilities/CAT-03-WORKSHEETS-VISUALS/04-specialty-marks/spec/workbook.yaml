@@ -1,0 +1,19 @@
+type: tableau_workbook
+version: "18.1"
+original_version: "18.1"
+source_build: 2021.1.0 (20211.21.0507.1603)
+change_manifest:
+  - IntuitiveSorting
+  - IntuitiveSorting_SP2
+  - MarkAnimation
+  - ObjectModelEncapsulateLegacy
+  - ObjectModelExtractV2
+  - ObjectModelTableType
+  - SchemaViewerObjectModel
+  - SheetIdentifierTracking
+  - SortTagCleanup
+  - WindowsPersistSimpleIdentifiers
+preferences:
+  attrib: {}
+  tag: preferences
+source_platform: mac

@@ -1,0 +1,25 @@
+type: tableau_workbook
+version: "18.1"
+original_version: "18.1"
+source_build: 2022.2.0 (20222.22.0812.0220)
+change_manifest:
+  - AnimationOnByDefault
+  - CustomReferenceLineTooltips
+  - IncludePhoneLayoutsOptOut
+  - IntuitiveSorting
+  - IntuitiveSorting_SP2
+  - MarkAnimation
+  - ObjectModelEncapsulateLegacy
+  - ObjectModelExtractV2
+  - ObjectModelTableType
+  - SchemaViewerObjectModel
+  - SetMembershipControl
+  - SheetIdentifierTracking
+  - SortTagCleanup
+  - WindowsPersistSimpleIdentifiers
+  - WorksheetBackgroundTransparency
+  - ZoneBackgroundTransparency
+preferences:
+  attrib: {}
+  tag: preferences
+source_platform: mac

@@ -1,0 +1,5 @@
+name: Sheet 1
+cols: "[Sample - Superstore].[Longitude (generated)]"
+mark: Text
+rows: "([Sample - Superstore].[none:Sub-Category:nk] * [Sample - Superstore].[Latitude (generated)])"
+simple_id: "{C42BC6A2-2285-4805-8720-9D23D01D9995}"

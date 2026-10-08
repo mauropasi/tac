@@ -1,0 +1,186 @@
+name: Sample - Superstore
+connection:
+  class: federated
+  cols_map:
+    "[Category]": "[Orders].[Category]"
+    "[City]": "[Orders].[City]"
+    "[Country/Region]": "[Orders].[Country/Region]"
+    "[Customer ID]": "[Orders].[Customer ID]"
+    "[Customer Name]": "[Orders].[Customer Name]"
+    "[Discount]": "[Orders].[Discount]"
+    "[Order Date]": "[Orders].[Order Date]"
+    "[Order ID (Returns)]": "[Returns].[Order ID]"
+    "[Order ID]": "[Orders].[Order ID]"
+    "[Person]": "[People].[Person]"
+    "[Postal Code]": "[Orders].[Postal Code]"
+    "[Product ID]": "[Orders].[Product ID]"
+    "[Product Name]": "[Orders].[Product Name]"
+    "[Profit]": "[Orders].[Profit]"
+    "[Quantity]": "[Orders].[Quantity]"
+    "[Region (People)]": "[People].[Region]"
+    "[Region]": "[Orders].[Region]"
+    "[Returned]": "[Returns].[Returned]"
+    "[Row ID]": "[Orders].[Row ID]"
+    "[Sales]": "[Orders].[Sales]"
+    "[Segment]": "[Orders].[Segment]"
+    "[Ship Date]": "[Orders].[Ship Date]"
+    "[Ship Mode]": "[Orders].[Ship Mode]"
+    "[State]": "[Orders].[State]"
+    "[Sub-Category]": "[Orders].[Sub-Category]"
+  named_connections:
+    - name: excel-direct.0ozsbj20cdelf51evvdk71kugqg0
+            caption: Sample - Superstore
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    type: collection
+calculations:
+  - name: "[Calculation_1004021278884564992]"
+        caption: INDEX() <= 10
+        type: nominal
+        role: measure
+        datatype: boolean
+        formula: INDEX() <= 10
+  - name: "[Calculation_1368249927221915648]"
+        caption: Profit Ratio
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "SUM([Profit])/SUM([Sales])"
+  - name: "[Calculation_1371627574410870786]"
+        caption: Calculation1
+        type: nominal
+        role: measure
+        datatype: boolean
+        formula: "RUNNING_SUM(SUM([Profit])) / RUNNING_SUM(TOTAL(SUM([Profit]))) <= .8"
+  - name: "[Calculation_1371627574413643784]"
+        caption: Calculation2
+        type: nominal
+        role: measure
+        datatype: boolean
+        formula: "SUM([Profit]) >= WINDOW_PERCENTILE(SUM([Profit]),.8)"
+  - name: "[Calculation_383087456850239488]"
+        caption: Top Profit Quantile
+        type: nominal
+        role: measure
+        datatype: boolean
+        formula: "SUM([Profit]) >= WINDOW_PERCENTILE(SUM([Profit]),.8)"
+  - name: "[Calculation_383087456852099075]"
+        caption: Calculation3
+        type: nominal
+        role: measure
+        datatype: boolean
+        formula: "WINDOW_SUM(RUNNING_SUM(SUM([Profit]))) <= .8"
+  - name: "[Calculation_383087456857370631]"
+        caption: Profit Rank
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "RANK(SUM([Profit]))"
+  - name: "[Calculation_913667777946537985]"
+        caption: Index
+        type: ordinal
+        role: measure
+        datatype: integer
+        formula: INDEX()
+  - name: "[INDEX() <= 10 (copy)_1004021278885761025]"
+        caption: Top or Bottom 10
+        type: nominal
+        role: measure
+        datatype: boolean
+        formula: INDEX() <= 10 OR LAST() < 10
+  - name: "[Product Name (group)]"
+        caption: Manufacturer
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: ""
+  - name: "[Profit (bin)]"
+        caption: Profit (bin)
+        type: ordinal
+        role: dimension
+        datatype: integer
+        formula: "[Profit]"
+columns:
+  - name: "[City]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Country/Region]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Customer ID]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Customer Name]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Order Date]"
+        type: ordinal
+        role: dimension
+        datatype: date
+  - name: "[Order ID (Returns)]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Order ID]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Postal Code]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Product ID]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Product Name]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Profit]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Region (People)]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Region]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Row ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[State]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[__tableau_internal_object_id__].[Orders_ECFCA1FB690A41FE803BC071773BA862]"
+        caption: Orders
+        type: quantitative
+        role: measure
+        datatype: table
+  - name: "[__tableau_internal_object_id__].[People_D73023733B004CC1B3CB1ACF62F4A965]"
+        caption: People
+        type: quantitative
+        role: measure
+        datatype: table
+  - name: "[__tableau_internal_object_id__].[Returns_2AA0FE4D737A4F63970131D0E7480A03]"
+        caption: Returns
+        type: quantitative
+        role: measure
+        datatype: table
+inline: true

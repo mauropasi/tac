@@ -1,0 +1,21 @@
+name: All Customers Ranked
+layout:
+  type: layout-basic
+  children:
+    - name: All CustomersX
+            type: container
+            h: "97778"
+            w: "98750"
+            x: "625"
+            y: "1111"
+  h: "100000"
+  w: "100000"
+  x: "0"
+  y: "0"
+simple_id: "{3530423E-B877-49F5-B815-420E8F820720}"
+size:
+  maxheight: "720"
+  maxwidth: "1280"
+  minheight: "720"
+  minwidth: "1280"
+  sizing-mode: fixed

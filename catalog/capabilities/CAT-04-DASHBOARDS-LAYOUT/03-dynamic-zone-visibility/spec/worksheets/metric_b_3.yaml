@@ -1,0 +1,7 @@
+name: Metric B - 3
+cols: "[Sample - Superstore].[usr:Calculation_1368249927221915648:qk]"
+encodings:
+  color: "[Sample - Superstore].[usr:Calculation_1368249927221915648:qk]"
+mark: Automatic
+rows: "[Sample - Superstore].[none:Sub-Category:nk]"
+simple_id: "{3FE6034F-9CA2-44A9-AF83-08BAC5212D9E}"

@@ -1,0 +1,5 @@
+name: 2. Sales Running Total
+cols: "[excel-direct.42110.461293819448].[none:Customer Name:nk]"
+mark: Automatic
+rows: "([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])"
+simple_id: "{86F6FF4B-0A27-42B5-8571-83E6FF6DC9A4}"

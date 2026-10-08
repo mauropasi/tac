@@ -1,0 +1,21 @@
+name: Top N
+layout:
+  type: layout-basic
+  children:
+    - name: Top NX
+            type: container
+            h: "97778"
+            w: "98750"
+            x: "625"
+            y: "1111"
+  h: "100000"
+  w: "100000"
+  x: "0"
+  y: "0"
+simple_id: "{D4E4C884-3155-4B89-99AF-D662D99C4959}"
+size:
+  maxheight: "720"
+  maxwidth: "1280"
+  minheight: "720"
+  minwidth: "1280"
+  sizing-mode: fixed

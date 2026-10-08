@@ -1,0 +1,62 @@
+name: federated.1is9jzz0lfd68i1g0ozmc1klbdeo
+caption: "Funnel & Donut Chart"
+connection:
+  class: federated
+  named_connections:
+    - name: excel-direct.1e3enn71yk5ehc1ad4cw70tyxzb2
+            caption: Sample - Superstore
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    name: Orders
+    type: table
+    connection: excel-direct.1e3enn71yk5ehc1ad4cw70tyxzb2
+    table: "[Orders$]"
+calculations:
+  - name: "[Calculation_475974239395528704]"
+        caption: Negative Profit
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "-[Profit]"
+columns:
+  - name: "[Category]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[City]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Country]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Postal Code]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Row ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[State]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Sub-Category]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[__tableau_internal_object_id__].[Orders_6C75EB7ED81D4830A1D0A9B63774E0DC]"
+        caption: Orders
+        type: quantitative
+        role: measure
+        datatype: table
+inline: true

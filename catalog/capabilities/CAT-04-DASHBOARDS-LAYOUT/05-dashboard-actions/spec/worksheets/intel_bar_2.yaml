@@ -1,0 +1,9 @@
+name: Intel Bar 2
+encodings:
+  color: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:Dimension:nk]"
+  size: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[usr:Flow Size (copy):qk:1]"
+  text: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[none:Dimension:nk]"
+  tooltip: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[attr:Dimension:nk]"
+mark: GanttBar
+rows: "[federated.1q3nywg04yehhj18mf9gw1399jgg].[usr:Calculation_4500329135059284:qk:2]"
+simple_id: "{E75BEE13-9E25-4336-A004-44288B3BD4EA}"

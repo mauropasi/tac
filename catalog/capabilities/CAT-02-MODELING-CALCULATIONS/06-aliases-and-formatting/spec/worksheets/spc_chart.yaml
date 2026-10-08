@@ -1,0 +1,28 @@
+name: SPC chart
+cols: "[QualityMetricsDataHW (local copy) (local copy)].[tmn:Period:qk]"
+encodings:
+  color: "[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_9530401102407406:nk]"
+  lod: "[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_3610328134004367:qk:1]"
+  text: "[QualityMetricsDataHW (local copy) (local copy)].[sum:Actual:qk]"
+  tooltip: "[QualityMetricsDataHW (local copy) (local copy)].[usr:SPC Label - Control Chart (copy):nk]"
+filters:
+  - class: categorical
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name (Extract))]"
+        function: level-members
+  - class: categorical
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name) 1]"
+        function: member
+        member: Pneumonia-Readmissions
+  - class: categorical
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[none:Calculation_256986657049190405:nk]"
+        function: member
+        member: "false"
+  - class: categorical
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]"
+        function: member
+        member: Quality
+  - class: quantitative
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]"
+mark: Automatic
+rows: "([QualityMetricsDataHW (local copy) (local copy)].[none:Measure Name:nk] * ([QualityMetricsDataHW (local copy) (local copy)].[sum:Actual:qk] + [QualityMetricsDataHW (local copy) (local copy)].[sum:Actual (copy 2):qk]))"
+simple_id: "{54D9291B-C1E6-4B52-A442-44B6D64424EE}"

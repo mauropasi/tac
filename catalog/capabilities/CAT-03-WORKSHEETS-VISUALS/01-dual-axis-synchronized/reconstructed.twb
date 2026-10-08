@@ -1,0 +1,554 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build="2023.1.0 (20231.23.0522.2044)" source-platform="mac" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences />
+  <datasources>
+    <datasource caption="Orders (Superstore - Sales)" formatted-name="Orders (Superstore - Sales)" inline="true" name="excel-direct.42110.461293819448">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Orders (Superstore - Sales)" name="excel-direct.42110.461293819448leaf">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation connection="excel-direct.42110.461293819448leaf" name="Orders$" table="[Orders$]" type="table" />
+      </connection>
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Customer ID]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Discount]" role="measure" type="quantitative" />
+      <column datatype="date" name="[Order Date]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[Order ID]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Order Priority]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Postal Code]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Product Base Margin]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Product Category]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Product Container]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Product Name]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Product Sub-Category]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Profit]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Quantity ordered new]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Row ID]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Sales]" role="measure" type="quantitative" />
+      <column datatype="date" name="[Ship Date]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Ship Mode]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Shipping Cost]" role="measure" type="quantitative" />
+      <column datatype="string" name="[State or Province]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Unit Price]" role="measure" type="quantitative" />
+      <column caption="% of Running Total" datatype="real" name="[Calculation1]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="RUNNING_SUM( SUM( [Sales] )) / TOTAL( SUM( [Sales] ))" />
+      </column>
+      <column caption="Label - Vertical Line Causes" datatype="string" name="[Calculation_1016687632079679488]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    &quot;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  &quot;&#10;END" />
+      </column>
+      <column caption="Crosses Causes Threshold Index" datatype="real" name="[Calculation_1016687632081211393]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="ROUND( [Calculation_5470416121001966] * [Parameters].[Parameter 2], 0 )" />
+      </column>
+      <column caption="Sales Running % Thresholds" datatype="string" name="[Calculation_1480416110845355]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF [Calculation_1898267307938168832] &lt; [Calculation_1016687632081211393] THEN&#10;    IF [Calculation_8710416125905485] &lt; [Calculation_1898267307938168832] THEN&#10;        &quot;Below Effects&quot;&#10;    ELSEIF [Calculation_8710416125905485] &gt;= [Calculation_1898267307938168832] AND [Calculation_8710416125905485] &lt; [Calculation_1016687632081211393] THEN&#10;        &quot;Between&quot;&#10;    ELSE&#10;        &quot;Above Causes&quot;&#10;    END&#10;ELSE&#10;    IF [Calculation_8710416125905485] &lt; [Calculation_1016687632081211393] THEN&#10;        &quot;Below Causes&quot;&#10;    ELSEIF [Calculation_8710416125905485] &gt;= [Calculation_1016687632081211393] AND [Calculation_8710416125905485] &lt; [Calculation_1898267307938168832] THEN&#10;        &quot;Between&quot;&#10;    ELSE&#10;        &quot;Above Effects&quot;&#10;    END&#10;END" />
+      </column>
+      <column caption="Crosses Effects Threshold Index" datatype="integer" name="[Calculation_1898267307938168832]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="WINDOW_MAX( IIF( [Calculation1] &lt;= [Parameters].[Parameter 1], [Calculation_8710416125905485], 0 ))" />
+      </column>
+      <column caption="% of Customer Count" datatype="real" name="[Calculation_4180416125549047]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_8710416125905485] / [Calculation_5470416121001966]" />
+      </column>
+      <column caption="Customer Count" datatype="integer" name="[Calculation_5470416121001966]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="TOTAL( COUNTD( [Customer ID] ))" />
+      </column>
+      <column caption="Customer Index" datatype="integer" name="[Calculation_8710416125905485]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="INDEX()" />
+      </column>
+      <column caption="Effects Threshold Indexes" datatype="integer" name="[Calculation_9110416111358866]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    [Calculation_8710416125905485]&#10;ELSEIF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    [Calculation_8710416125905485]&#10;END" />
+      </column>
+      <column caption="Label - Vertical Line Label Causes" datatype="real" name="[Label - Vertical Line Causes (copy)_1105633773544407043]" role="measure" type="ordinal">
+        <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1016687632081211393] THEN&#10;    [Parameters].[Parameter 2]&#10;END" />
+      </column>
+      <column caption="Label - Vertical Line Effects" datatype="string" name="[Label - Vertical Line Causes (copy)_1105633773546385412]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    &quot;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  &quot;&#10;END" />
+      </column>
+      <column caption="Label - Vertical Line Label Effects" datatype="real" name="[Label - Vertical Line Effects (copy)_1105633773544099842]" role="measure" type="ordinal">
+        <calculation class="tableau" formula="IF [Calculation_8710416125905485] = [Calculation_1898267307938168832] THEN&#10;    [Calculation_4180416125549047]&#10;END" />
+      </column>
+      <column datatype="integer" name="[Number of Records]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1" />
+      </column>
+    </datasource>
+    <datasource name="Parameters">
+      <column caption="Effects Threshold" datatype="real" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="0.79999999999999982">
+        <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+      </column>
+      <column caption="Causes Threshold" datatype="real" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="0.20000000000000001">
+        <range granularity="0.050000000000000003" max="1.0" min="0.0" />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="10. Add Vertical Line">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[excel-direct.42110.461293819448].[:Measure Names]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{37F64AB0-0BC7-460F-9A23-D57B6D1EAEB9}" />
+    </worksheet>
+    <worksheet name="11. Set Mark Coloring">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[excel-direct.42110.461293819448].[usr:Calculation_1480416110845355:nk:1]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{9CA58AF4-CF7C-41F3-8EB5-93A0478DBC59}" />
+    </worksheet>
+    <worksheet name="12. Add Labels &amp; Fit">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[excel-direct.42110.461293819448].[usr:Calculation_1480416110845355:nk:1]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{70C9F08A-25C6-4194-8F5E-44E5C7086476}" />
+    </worksheet>
+    <worksheet name="12. Configure Tooltips">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[excel-direct.42110.461293819448].[usr:Calculation_1480416110845355:nk:1]" />
+              <tooltip column="[excel-direct.42110.461293819448].[usr:Calculation_8710416125905485:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{8C22DC3B-7B25-459E-A7A3-57DD4B820CE1}" />
+    </worksheet>
+    <worksheet name="12. Final Cleanup">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[excel-direct.42110.461293819448].[usr:Calculation_1480416110845355:nk:1]" />
+              <tooltip column="[excel-direct.42110.461293819448].[usr:Calculation_8710416125905485:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{A45D39E1-D6EE-4A4C-BC5A-1CDD987799A8}" />
+    </worksheet>
+    <worksheet name="13. Create Customer Name List">
+      <table>
+        <view>
+          <filter class="categorical" column="[excel-direct.42110.461293819448].[none:Customer Name:nk]">
+            <groupfilter function="level-members" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <text column="[excel-direct.42110.461293819448].[usr:Calculation_8710416125905485:qk:2]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[excel-direct.42110.461293819448].[none:Customer Name:nk]</rows>
+        <cols />
+      </table>
+      <simple-id uuid="{16340ED2-5C39-4958-A8B4-67F5B9254567}" />
+    </worksheet>
+    <worksheet name="1. All Customers">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows>[excel-direct.42110.461293819448].[sum:Sales:qk]</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{5D702EB2-35E0-41D0-AD82-4598C874BB34}" />
+    </worksheet>
+    <worksheet name="2. Sales Running Total">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows>([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{86F6FF4B-0A27-42B5-8571-83E6FF6DC9A4}" />
+    </worksheet>
+    <worksheet name="3. Dual Axis">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[excel-direct.42110.461293819448].[:Measure Names]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{E4BD3BE6-72DA-49FE-84EB-62F13293CD8D}" />
+    </worksheet>
+    <worksheet name="4. Set Mark Types">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[excel-direct.42110.461293819448].[:Measure Names]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{2EEB5074-084E-4ABA-A639-B83CFFE9ED4E}" />
+    </worksheet>
+    <worksheet name="5. Add Effects Line">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[excel-direct.42110.461293819448].[:Measure Names]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{9EB2E0C8-F1F9-460B-88F3-A84CCE0C3A78}" />
+    </worksheet>
+    <worksheet name="6. Add Computations">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[excel-direct.42110.461293819448].[:Measure Names]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{AFA829E1-8DAF-4C84-8724-B146CBBF9E3A}" />
+    </worksheet>
+    <worksheet name="7. Compute Customer Measures">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[excel-direct.42110.461293819448].[:Measure Names]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{D926205F-A3CB-40CF-8968-35F4A4971A5A}" />
+    </worksheet>
+    <worksheet name="8. Compute Thresholds">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[excel-direct.42110.461293819448].[:Measure Names]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{B2FB6FA1-CB4D-403A-8D47-44CBB7C97F8E}" />
+    </worksheet>
+    <worksheet name="9. Create Vertical Line Calculations">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[excel-direct.42110.461293819448].[:Measure Names]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([excel-direct.42110.461293819448].[sum:Sales:qk] + [excel-direct.42110.461293819448].[usr:Calculation1:qk])</rows>
+        <cols>[excel-direct.42110.461293819448].[none:Customer Name:nk]</cols>
+      </table>
+      <simple-id uuid="{00686BAD-9ADF-4C2C-9FBB-6B83E402F44A}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Explanation">
+      <size maxheight="638" maxwidth="987" minheight="638" minwidth="987" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="38558" id="2" type-v2="text" w="98378" x="811" y="1254">
+            <formatted-text>
+              <run>Pareto charts are special-purpose charts that contain bars and lines and show individual contribution to the whole.
+
+Pareto charts are use to highlight the most important among a large set of factors. In a Pareto chart the individual contributions to the total are shown as bars while the cumulative % of total is represented by a line.
+
+In the example (at bottom), each cause given by late arrivers is shown as a blue column and organized from left to right with the most frequent excuse listed first. Additional excuses are presented in descending order of how often the excuse was reported as the cause for lateness.
+
+Over the top of these individual contributors is an orange line that calculates the running total of the excuses and then calculates the running total as a percentage of all reported excuses.
+
+The most common use of Pareto charts is with the Pareto principle, or better known as the "80/20 Rule", which states that roughly 80% of the outcome of a factor come from 20% of the causes. Pareto observed that 20% of the pea pods in his garden contained 80% of the total peas he harvested.
+
+This workbook will use Superstore Sales data and build a Pareto chart to determine which customers generate what percentage of total sales. Each step in the construction process is included as a separate, sequentially numbered sheet. On each sheet, at the bottom, captions are included with step-by-step instructions how to implement the advanced functionality within the Pareto chart.</run>
+            </formatted-text>
+          </zone>
+          <zone h="58934" id="3" param="Image/download.png" type-v2="bitmap" w="98378" x="811" y="39812" />
+        </zone>
+      </zones>
+      <simple-id uuid="{8E7A0120-C738-4BD8-ADCF-FC543313B018}" />
+    </dashboard>
+    <dashboard name="Sales by Customer Pareto">
+      <size maxheight="638" maxwidth="987" minheight="638" minwidth="987" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="97492" id="2" param="horz" type-v2="layout-flow" w="15501" x="83688" y="1254">
+            <zone h="97492" id="3" param="vert" type-v2="layout-flow" w="15501" x="83688" y="1254">
+              <zone h="4075" id="4" type-v2="text" w="15501" x="83688" y="1254">
+                <formatted-text>
+                  <run>Settings</run>
+                </formatted-text>
+              </zone>
+              <zone h="11285" id="5" param="[Parameters].[Parameter 2]" type-v2="paramctrl" w="15501" x="83688" y="5329" />
+              <zone h="11285" id="6" param="[Parameters].[Parameter 1]" type-v2="paramctrl" w="15501" x="83688" y="16614" />
+              <zone h="4702" id="7" type-v2="text" w="15501" x="83688" y="27899">
+                <formatted-text>
+                  <run>Find</run>
+                </formatted-text>
+              </zone>
+              <zone h="7680" id="8" name="13. Create Customer Name List" param="[excel-direct.42110.461293819448].[none:Customer Name:nk]" type-v2="filter" w="15501" x="83688" y="32601" />
+              <zone h="17555" id="9" name="13. Create Customer Name List" type-v2="container" w="15501" x="83688" y="40281" />
+              <zone h="4702" id="10" type-v2="text" w="15501" x="83688" y="57836">
+                <formatted-text>
+                  <run>Legend</run>
+                </formatted-text>
+              </zone>
+              <zone h="10658" id="11" name="12. Final Cleanup" param="[excel-direct.42110.461293819448].[usr:Calculation_1480416110845355:nk:1]" type-v2="color" w="15501" x="83688" y="62538" />
+            </zone>
+          </zone>
+          <zone h="97492" id="12" name="12. Final Cleanup" type-v2="container" w="82877" x="811" y="1254" />
+        </zone>
+      </zones>
+      <simple-id uuid="{FCC08D1D-6DC2-46CB-BE42-C50246E28BD8}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="10. Add Vertical Line">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="11. Set Mark Coloring">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="12. Add Labels &amp; Fit">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="12. Configure Tooltips">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="12. Final Cleanup">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="13. Create Customer Name List">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="1. All Customers">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="2. Sales Running Total">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="3. Dual Axis">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="4. Set Mark Types">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="5. Add Effects Line">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="6. Add Computations">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="7. Compute Customer Measures">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="8. Compute Thresholds">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="9. Create Vertical Line Calculations">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Explanation">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Sales by Customer Pareto">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

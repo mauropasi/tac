@@ -1,0 +1,9 @@
+name: Work Rate
+cols: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[none:T:qk]"
+encodings:
+  color: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[none:Dimension:nk]"
+  lod: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[none:Min or Max1:nk]"
+  path: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[sum:Path:qk]"
+mark: Polygon
+rows: "[federated.1q3nywg04yehhj18mf9gw1399jgg (copy 3)].[usr:Calculation_1880329122906425:qk:3]"
+simple_id: "{3EBC4E45-FF30-43EB-9261-BDC1D104E7F8}"

@@ -1,0 +1,12 @@
+name: Sales Trend
+cols: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[mn:Order Date:ok]"
+encodings:
+  color: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
+  tooltip: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[attr:Order Date (Months):qk]"
+filters:
+  - class: categorical
+        column: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]"
+        function: union
+mark: Automatic
+rows: "[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[sum:Sales:qk]"
+simple_id: "{AE7D125C-C1A1-4063-BF63-ED00631B2DB6}"

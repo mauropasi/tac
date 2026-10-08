@@ -1,0 +1,20 @@
+name: bar 7
+cols: "[QualityMetricsDataHW (local copy) (local copy)].[avg:Actual:qk]"
+encodings:
+  color: "[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1332221130382831632:qk]"
+  lod: "[QualityMetricsDataHW (local copy) (local copy)].[avg:Benchmark Percent (copy):qk]"
+  text: "[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_1114640968010264576:nk]"
+  tooltip: "[QualityMetricsDataHW (local copy) (local copy)].[attr:Population:nk]"
+filters:
+  - class: categorical
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]"
+        function: member
+        member: Quality
+  - class: categorical
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[none:Metric Number:ok]"
+        function: member
+        member: "7"
+  - class: quantitative
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]"
+mark: Automatic
+simple_id: "{9F9C4DCF-9D05-40B7-8689-CCE7F78D8620}"

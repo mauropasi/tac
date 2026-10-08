@@ -1,0 +1,217 @@
+name: Sample - Superstore
+connection:
+  class: federated
+  named_connections:
+    - name: excel-direct.0ozsbj20cdelf51evvdk71kugqg0
+            caption: Sample - Superstore
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+    - name: excel-direct.1a1tnlr12i3n1w1a2rjar085692d
+            caption: Tile Map
+            connection:
+              class: excel-direct
+              cleaning: "no"
+              compat: "no"
+              dataRefreshTime: ""
+              interpretationMode: "0"
+              validate: "no"
+              workgroup-auth-mode: as-is
+  relation:
+    type: collection
+calculations:
+  - name: "[Calculation_1368249927221915648]"
+        caption: Profit Ratio
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "SUM([Profit])/SUM([Sales])"
+  - name: "[Calculation_147985523036151810]"
+        caption: Avg Sales per Order
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "SUM([Sales])/COUNT([Order ID])"
+  - name: "[Calculation_147985523036528643]"
+        caption: Order Count
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "COUNTD([Order ID])"
+  - name: "[Calculation_147985523321769991]"
+        caption: Deselect
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: "''"
+  - name: "[Calculation_147985523340771340]"
+        caption: COLUMN
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "(index()-1)%(round(sqrt(size())))"
+  - name: "[Calculation_147985523340824589]"
+        caption: ROW
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: int((index()-1)/(round(sqrt(size()))))
+  - name: "[Calculation_54043249554685952]"
+        caption: p.Selected Region Sales
+        type: ordinal
+        role: dimension
+        datatype: real
+        formula: "IIF([Parameters].[Parameter 4]=[Region],[Sales],NULL)"
+  - name: "[Calculation_86553608309932032]"
+        caption: Metrics A Set
+        type: ordinal
+        role: dimension
+        datatype: real
+        formula: "0.0"
+  - name: "[Calculation_86553608310001665]"
+        caption: Metrics B Set
+        type: ordinal
+        role: dimension
+        datatype: real
+        formula: "0.0"
+  - name: "[Calculation_86553608310075394]"
+        caption: Metrics C Set
+        type: ordinal
+        role: dimension
+        datatype: real
+        formula: "0.0"
+  - name: "[Calculation_86553608310591491]"
+        caption: SIZE
+        type: quantitative
+        role: measure
+        datatype: integer
+        formula: "1"
+  - name: "[Calculation_86553608311640075]"
+        caption: Metric A Set Selected
+        type: nominal
+        role: dimension
+        datatype: boolean
+        formula: "[Parameters].[Parameter 3]=1"
+  - name: "[Metric Set A Selected (copy) (copy)_86553608312434701]"
+        caption: Metric C Set Selected
+        type: nominal
+        role: dimension
+        datatype: boolean
+        formula: "[Parameters].[Parameter 3]=3"
+  - name: "[Metric Set A Selected (copy)_86553608312426508]"
+        caption: Metric B Set Selected
+        type: nominal
+        role: dimension
+        datatype: boolean
+        formula: "[Parameters].[Parameter 3]=2"
+  - name: "[Product Name (group)]"
+        caption: Manufacturer
+        type: nominal
+        role: dimension
+        datatype: string
+        formula: ""
+  - name: "[Profit (bin)]"
+        caption: Profit (bin)
+        type: ordinal
+        role: dimension
+        datatype: integer
+        formula: "[Profit]"
+  - name: "[State (Columns) (copy)_147985523427840014]"
+        caption: State (Columns) (copy)
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "[State (Columns)]"
+  - name: "[p.Selected Region (copy 2)_147985523034288129]"
+        caption: p.Selected Region Color
+        type: nominal
+        role: dimension
+        datatype: boolean
+        formula: "[Parameters].[Parameter 4]=[Region]"
+  - name: "[p.Selected Region (copy)_147985523033034752]"
+        caption: p.Non Selected Region Sales
+        type: ordinal
+        role: dimension
+        datatype: real
+        formula: "IIF([Parameters].[Parameter 4]<>[Region],[Sales],NULL)"
+columns:
+  - name: "[City]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Country/Region]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Customer ID]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Customer Name]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Order Date]"
+        type: ordinal
+        role: dimension
+        datatype: date
+  - name: "[Postal Code]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Product ID]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Product Name]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Profit]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Region]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[Row ID]"
+        type: ordinal
+        role: dimension
+        datatype: integer
+  - name: "[Sales]"
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[Ship Mode]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[State Abbreviation]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[State/Province]"
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[__tableau_internal_object_id__].[Orders_ECFCA1FB690A41FE803BC071773BA862]"
+        caption: Orders
+        type: quantitative
+        role: measure
+        datatype: table
+  - name: "[__tableau_internal_object_id__].[Tile Map2_B52EAF90FF10412297705C697A7A6FCB]"
+        caption: Tile Map2
+        type: quantitative
+        role: measure
+        datatype: table
+  - name: "[﻿State]"
+        type: nominal
+        role: dimension
+        datatype: string
+inline: true

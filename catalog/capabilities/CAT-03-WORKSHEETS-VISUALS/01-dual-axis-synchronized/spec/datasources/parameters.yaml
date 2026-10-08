@@ -1,0 +1,23 @@
+parameters:
+  - name: "[Parameter 1]"
+        caption: Effects Threshold
+        type: quantitative
+        role: measure
+        datatype: real
+        param_domain_type: range
+        range:
+          granularity: "0.050000000000000003"
+          max: "1.0"
+          min: "0.0"
+        value: "0.79999999999999982"
+  - name: "[Parameter 2]"
+        caption: Causes Threshold
+        type: quantitative
+        role: measure
+        datatype: real
+        param_domain_type: range
+        range:
+          granularity: "0.050000000000000003"
+          max: "1.0"
+          min: "0.0"
+        value: "0.20000000000000001"

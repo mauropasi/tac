@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2020.3.1 (20203.20.0918.1727)" source-platform="mac" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+    <WorksheetBackgroundTransparency />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource caption="MM27MentalHealth Extract" formatted-name="MM27MentalHealth Extract" inline="true" name="federated.1fectec1k3u7561h1b6fp0h3erta">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="MM27MentalHealth" name="hyper.1e3neri1vozh8u13antho052huum">
+            <connection authentication="auth-none" author-locale="en_GB" class="hyper" dbname="Data/2020/MM27MentalHealth.hyper" default-settings="yes" sslmode="" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation connection="hyper.1e3neri1vozh8u13antho052huum" name="Extract" table="[Extract].[Extract]" type="table" />
+      </connection>
+      <column caption="Age Range" datatype="string" name="[Pivot Field Names]" role="dimension" type="nominal" />
+      <column caption="% with Symptoms" datatype="real" name="[Pivot Field Values]" role="measure" type="quantitative" />
+      <column caption="Extract" datatype="table" name="[__tableau_internal_object_id__].[Extract (Extract.Extract)_2BAE3A9B0A584D1489A169AAE369CC62]" role="measure" type="quantitative" />
+      <column caption="Men" datatype="real" name="[Calculation_144678181325627396]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="{ FIXED [Pivot Field Names] :&#10;SUM(IF [Gender]='Men' THEN [Pivot Field Values]&#10;END) }" />
+      </column>
+      <column caption="Difference" datatype="real" name="[Calculation_144678181325975558]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Men (copy)_144678181325901829])-SUM([Calculation_144678181325627396])" />
+      </column>
+      <column caption="Women" datatype="real" name="[Men (copy)_144678181325901829]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="{ FIXED [Pivot Field Names] :&#10;SUM(IF [Gender]='Women' THEN [Pivot Field Values]&#10;END) }" />
+      </column>
+    </datasource>
+    <datasource inline="true" name="Superstore 2020.3">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Sample - Superstore" name="excel-direct.0dm5mfx0e78ao11cozxco0swy60v">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation connection="excel-direct.0dm5mfx0e78ao11cozxco0swy60v" name="Orders" table="[Orders$]" type="table" />
+      </connection>
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country/Region]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Postal Code]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[Row ID]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column caption="Orders" datatype="table" name="[__tableau_internal_object_id__].[Orders_3B9DCEC99CE44BAE80DDC45774C4743C]" role="measure" type="quantitative" />
+      <column caption="2020 SC Sales" datatype="real" name="[2019 SC Sales (copy)_144678181327040520]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="{ FIXED [Sub-Category] : SUM(IF YEAR([Order Date])=2020 THEN [Sales] END) }" />
+      </column>
+      <column caption="2019 SC Sales" datatype="real" name="[Calculation_144678181326909447]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="{ FIXED [Sub-Category] : SUM(IF YEAR([Order Date])=2019 THEN [Sales] END) }" />
+      </column>
+      <column caption="2020 vs. 2019 Sales" datatype="real" name="[Calculation_144678181327151113]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([2019 SC Sales (copy)_144678181327040520])-SUM([Calculation_144678181326909447])" />
+      </column>
+      <column caption="Increased?" datatype="boolean" name="[Calculation_144678181327593482]" role="measure" type="nominal">
+        <calculation class="tableau" formula="[Calculation_144678181327151113]&gt;0" />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Sheet 1">
+      <table>
+        <view>
+          <filter class="categorical" column="[federated.1fectec1k3u7561h1b6fp0h3erta].[none:Gender:nk]">
+            <groupfilter function="member" member="&quot;All adults&quot;" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="GanttBar" />
+            <encodings>
+              <lod column="[federated.1fectec1k3u7561h1b6fp0h3erta].[sum:Men (copy)_144678181325901829:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1fectec1k3u7561h1b6fp0h3erta].[none:Pivot Field Names:nk]</rows>
+        <cols>([federated.1fectec1k3u7561h1b6fp0h3erta].[sum:Calculation_144678181325627396:qk] + [federated.1fectec1k3u7561h1b6fp0h3erta].[sum:Pivot Field Values:qk])</cols>
+      </table>
+      <simple-id uuid="{23A41613-D32F-4817-8995-DB929A72B89F}" />
+    </worksheet>
+    <worksheet name="Sheet 2">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="GanttBar" />
+            <encodings>
+              <color column="[Superstore 2020.3].[usr:Calculation_144678181327593482:nk]" />
+              <lod column="[Superstore 2020.3].[sum:2019 SC Sales (copy)_144678181327040520:qk]" />
+              <size column="[Superstore 2020.3].[usr:Calculation_144678181327151113:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[Superstore 2020.3].[none:Sub-Category:nk]</rows>
+        <cols>[Superstore 2020.3].[sum:Calculation_144678181326909447:qk]</cols>
+      </table>
+      <simple-id uuid="{E49AEA98-E657-4871-80F2-69548F29DAB0}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Examples">
+      <size maxheight="506" maxwidth="900" minheight="506" minwidth="900" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" param="horz" type-v2="layout-flow" w="100000" x="0" y="0">
+          <zone h="92094" id="2" name="Sheet 1" type-v2="container" w="47889" x="2222" y="3953" />
+          <zone h="92094" id="3" name="Sheet 2" type-v2="container" w="47667" x="50111" y="3953" />
+        </zone>
+      </zones>
+      <simple-id uuid="{1BAFD977-F596-4B82-A43B-1AB65B9D4477}" />
+    </dashboard>
+    <dashboard name="Title">
+      <size maxheight="506" maxwidth="900" minheight="506" minwidth="900" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" param="Image/Floating Bar Chart.png" type-v2="bitmap" w="100000" x="0" y="0" />
+      </zones>
+      <simple-id uuid="{E2FA6EB9-AFBF-42D6-81C9-A5FDC1AD07CC}" />
+    </dashboard>
+    <dashboard name="Video">
+      <size maxheight="506" maxwidth="900" minheight="506" minwidth="900" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" param="https://www.youtube.com/embed/wPduJZC9yns" type-v2="web" w="100000" x="0" y="0" />
+      </zones>
+      <simple-id uuid="{83C668EF-C2CA-420F-9E74-7867BE6BF87F}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="Sheet 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Sheet 2">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Examples">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Title">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Video">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

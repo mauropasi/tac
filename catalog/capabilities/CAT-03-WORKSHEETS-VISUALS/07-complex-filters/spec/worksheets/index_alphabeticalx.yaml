@@ -1,0 +1,10 @@
+name: Index AlphabeticalX
+cols: "([federated.1nu54aq0s6n92b1d4lf190hh3evf].[sum:Calculation_376613573027307526:qk] + [federated.1nu54aq0s6n92b1d4lf190hh3evf].[sum:Sales:qk])"
+filters:
+  - class: categorical
+        column: "[federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Calculation_376613573024980996:nk:7]"
+        function: member
+        member: Show
+mark: Bar
+rows: "[federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk]"
+simple_id: "{4BC7EEA0-E022-48BD-ABC8-BE40EF9A8F19}"

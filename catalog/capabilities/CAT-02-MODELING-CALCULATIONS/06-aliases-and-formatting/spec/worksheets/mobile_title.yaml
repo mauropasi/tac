@@ -1,0 +1,26 @@
+name: Mobile Title
+encodings:
+  lod: "[QualityMetricsDataHW (local copy) (local copy)].[usr:Calculation_3610328134004367:qk:1]"
+  tooltip: "[QualityMetricsDataHW (local copy) (local copy)].[sum:Actual (copy):qk]"
+filters:
+  - class: categorical
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name (Extract))]"
+        function: level-members
+  - class: categorical
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name) 1]"
+        function: member
+        member: Pneumonia-Readmissions
+  - class: categorical
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[Action (Measure Name)]"
+        function: level-members
+  - class: categorical
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[none:Dashboard Name:nk]"
+        function: member
+        member: Quality
+  - class: categorical
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[none:Measure Name:nk]"
+        function: level-members
+  - class: quantitative
+        column: "[QualityMetricsDataHW (local copy) (local copy)].[none:Period:qk]"
+mark: Shape
+simple_id: "{4D68E3F2-7A92-440A-BB78-A9D3E2913A75}"

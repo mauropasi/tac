@@ -1,0 +1,5 @@
+name: Multi join 1
+cols: "([federated.1va3zd204jvxuj190hc8n0dkg8at].[sum:Sales:qk] + ([federated.1va3zd204jvxuj190hc8n0dkg8at].[sum:Profit:qk] + [federated.1va3zd204jvxuj190hc8n0dkg8at].[sum:Target 2020 Qty:qk]))"
+mark: Automatic
+rows: "([federated.1va3zd204jvxuj190hc8n0dkg8at].[none:Category:nk] / [federated.1va3zd204jvxuj190hc8n0dkg8at].[none:Region:nk])"
+simple_id: "{69CA4FE6-0DD2-4B08-836B-94BBE9B87FCC}"

@@ -1,0 +1,10 @@
+name: RankX
+cols: "([federated.1nu54aq0s6n92b1d4lf190hh3evf].[sum:Calculation_376613573027307526:qk] + [federated.1nu54aq0s6n92b1d4lf190hh3evf].[sum:Sales:qk])"
+filters:
+  - class: categorical
+        column: "[federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Index Filter (copy)_376613573025316869:nk]"
+        function: member
+        member: Show
+mark: Bar
+rows: "([federated.1nu54aq0s6n92b1d4lf190hh3evf].[usr:Calculation_376613573030809609:ok] / [federated.1nu54aq0s6n92b1d4lf190hh3evf].[none:Customer Name:nk])"
+simple_id: "{BAA77F32-B903-4078-AD5D-5DEF8AB081F7}"

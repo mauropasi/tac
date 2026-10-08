@@ -1,0 +1,312 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2023.3.0 (20233.23.1108.1145)" source-platform="mac" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <BasicButtonObject />
+    <CascadingFilters />
+    <CascadingFiltersHamburgerUI />
+    <CollapsiblePane />
+    <LayerControlWidget />
+    <Layers />
+    <MapboxVectorStylesAndLayers />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+    <WorksheetBackgroundTransparency />
+    <ZoneBackgroundTransparency />
+    <ZoneFriendlyName />
+    <ZoneVisibilityControl />
+  </document-format-change-manifest>
+  <preferences />
+  <datasources>
+    <datasource caption="Sample - Superstore" formatted-name="Sample - Superstore" inline="true" name="federated.10nnk8d1vgmw8q17yu76u06pnbcj">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Sample - Superstore" name="excel-direct.0lad5au144tqkt16qnaz70tec6fn">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation type="collection" />
+        <cols>
+          <map key="[Category]" value="[Orders].[Category]" />
+          <map key="[City]" value="[Orders].[City]" />
+          <map key="[Country/Region]" value="[Orders].[Country/Region]" />
+          <map key="[Customer ID]" value="[Orders].[Customer ID]" />
+          <map key="[Customer Name]" value="[Orders].[Customer Name]" />
+          <map key="[Discount]" value="[Orders].[Discount]" />
+          <map key="[Order Date]" value="[Orders].[Order Date]" />
+          <map key="[Order ID (Returns)]" value="[Returns].[Order ID]" />
+          <map key="[Order ID]" value="[Orders].[Order ID]" />
+          <map key="[Postal Code]" value="[Orders].[Postal Code]" />
+          <map key="[Product ID]" value="[Orders].[Product ID]" />
+          <map key="[Product Name]" value="[Orders].[Product Name]" />
+          <map key="[Profit]" value="[Orders].[Profit]" />
+          <map key="[Quantity]" value="[Orders].[Quantity]" />
+          <map key="[Region (People)]" value="[People].[Region]" />
+          <map key="[Region]" value="[Orders].[Region]" />
+          <map key="[Regional Manager]" value="[People].[Regional Manager]" />
+          <map key="[Returned]" value="[Returns].[Returned]" />
+          <map key="[Row ID]" value="[Orders].[Row ID]" />
+          <map key="[Sales]" value="[Orders].[Sales]" />
+          <map key="[Segment]" value="[Orders].[Segment]" />
+          <map key="[Ship Date]" value="[Orders].[Ship Date]" />
+          <map key="[Ship Mode]" value="[Orders].[Ship Mode]" />
+          <map key="[State/Province]" value="[Orders].[State/Province]" />
+          <map key="[Sub-Category]" value="[Orders].[Sub-Category]" />
+        </cols>
+      </connection>
+      <column datatype="string" name="[:Measure Names]" role="dimension" type="nominal">
+        <aliases>
+          <alias key="&quot;[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[ctd:Customer Name:qk]&quot;" value="Count of Customers" />
+        </aliases>
+      </column>
+      <column datatype="string" name="[Category]" role="dimension" type="nominal" />
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country/Region]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Discount]" role="measure" type="quantitative" />
+      <column datatype="date" name="[Order Date]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Order ID (Returns)]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Order ID]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Postal Code]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Product Name]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Profit]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Region (People)]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Region]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Row ID]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Sales]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Segment]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Ship Mode]" role="dimension" type="nominal" />
+      <column datatype="string" name="[State/Province]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Sub-Category]" role="dimension" type="nominal" />
+      <column caption="Orders" datatype="table" name="[__tableau_internal_object_id__].[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]" role="measure" type="quantitative" />
+      <column caption="People" datatype="table" name="[__tableau_internal_object_id__].[People_37AF7429D04E4916914EED91681E5975]" role="measure" type="quantitative" />
+      <column caption="Returns" datatype="table" name="[__tableau_internal_object_id__].[Returns_11818460B7524AB795D23E763C65D6BC]" role="measure" type="quantitative" />
+      <column caption="Days to Ship Actual" datatype="integer" name="[Calculation_0831103151444568]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="DATEDIFF('day',[Order Date],[Ship Date])" />
+      </column>
+      <column caption="Window Max" datatype="boolean" name="[Calculation_1858297824386854912]" role="measure" type="nominal">
+        <calculation class="tableau" formula="WINDOW_MAX(COUNT([__tableau_internal_object_id__].[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9]))=COUNT([__tableau_internal_object_id__].[Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9])" />
+      </column>
+      <column caption="Sales Forecast" datatype="real" name="[Calculation_5421109230915137]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Sales]*(1-[Parameters].[Parameter 2])*(1+[Parameters].[Parameter 1])" />
+      </column>
+      <column caption="Ship Status" datatype="string" name="[Calculation_6401103171259723]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="if [Calculation_0831103151444568]&gt; [Calculation_6861103170623145] then &quot;Shipped Late&quot;&#10;elseIF [Calculation_0831103151444568]= [Calculation_6861103170623145] then &quot;Shipped On Time&quot;&#10;Else &quot;Shipped Early&quot; end" />
+      </column>
+      <column caption="Days to Ship Scheduled" datatype="integer" name="[Calculation_6861103170623145]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="CASE  [Ship Mode]&#10;WHEN &quot;Same Day&quot; THEN 0&#10;WHEN &quot;First Class&quot; THEN 1&#10;WHEN &quot;Second Class&quot; THEN 3&#10;WHEN &quot;Standard Class&quot; THEN 6&#10;END" />
+      </column>
+      <column caption="Order Profitable?" datatype="boolean" name="[Calculation_9060122104947471]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="{fixed [Order ID]:sum([Profit])}&gt;0&#10;// calculates the profit at the order level" />
+      </column>
+      <column caption="Sales per Customer" datatype="real" name="[Calculation_9321103144526191]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="Sum([Sales])/countD([Customer Name])" />
+      </column>
+      <column caption="Profit Ratio" datatype="real" name="[Calculation_9921103144103743]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="sum([Profit])/sum([Sales])" />
+      </column>
+      <column caption="Units estimate" datatype="real" name="[Sales est (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="ROUND([Quantity]*(1-[Parameters].[Parameter 2])*(1+[Parameters].[Parameter 1]),0)" />
+      </column>
+      <column caption="Profit per Order" datatype="real" name="[Sales per Customer (copy)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="Sum([Profit])/countD([Order ID])" />
+      </column>
+    </datasource>
+    <datasource name="Parameters">
+      <column caption="New Business Growth" datatype="real" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="0.59999999999999998">
+        <range granularity="0.01" max="1.0" min="0.0" />
+      </column>
+      <column caption="Churn Rate" datatype="real" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="0.064000000000000001">
+        <range granularity="0.001" max="0.25" min="0.0" />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="sales by month">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows>([federated.10nnk8d1vgmw8q17yu76u06pnbcj].[sum:Sales:qk] + [federated.10nnk8d1vgmw8q17yu76u06pnbcj].[sum:Sales:qk])</rows>
+        <cols>[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[tmn:Order Date:qk]</cols>
+      </table>
+      <simple-id uuid="{FB1C9ABD-0AE0-4D24-A6C1-13141AACB082}" />
+    </worksheet>
+    <worksheet name="sales by segment">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows>[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[none:Segment:nk]</rows>
+        <cols>([federated.10nnk8d1vgmw8q17yu76u06pnbcj].[sum:Sales:qk] + [federated.10nnk8d1vgmw8q17yu76u06pnbcj].[sum:Sales:qk])</cols>
+      </table>
+      <simple-id uuid="{B147745A-1C70-49B0-A5A5-C7123BE97D20}" />
+    </worksheet>
+    <worksheet name="sales by state">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <lod column="[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[none:State/Province:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[Latitude (generated)]</rows>
+        <cols>[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[Longitude (generated)]</cols>
+      </table>
+      <simple-id uuid="{3D96FAB5-B95B-418A-B9DC-CA512BC2270A}" />
+    </worksheet>
+    <worksheet name="ship status">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows>[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[none:Calculation_6401103171259723:nk]</rows>
+        <cols>([federated.10nnk8d1vgmw8q17yu76u06pnbcj].[__tableau_internal_object_id__].[cnt:Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9:qk] + [federated.10nnk8d1vgmw8q17yu76u06pnbcj].[__tableau_internal_object_id__].[cnt:Orders_6D2EF74F348B46BDA976A7AEEA6FB5C9:qk])</cols>
+      </table>
+      <simple-id uuid="{09DEE8D2-4E10-4460-9EEF-B5EE13401795}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Floating">
+      <size maxheight="800" maxwidth="1000" minheight="800" minwidth="1000" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="14000" id="2" type-v2="text" w="100000" x="0" y="0">
+            <formatted-text>
+              <run>Collapsible Filter MenuÆ
+Demo for CCC TUG Office Hours. This viz uses aÆ floating containerÆ to show/hide filters.</run>
+            </formatted-text>
+          </zone>
+          <zone h="86000" id="3" param="horz" type-v2="layout-flow" w="100000" x="0" y="14000">
+            <zone h="86000" id="4" param="vert" type-v2="layout-flow" w="100000" x="0" y="14000">
+              <zone h="43000" id="5" param="horz" type-v2="layout-flow" w="100000" x="0" y="14000">
+                <zone h="43000" id="6" name="sales by month" type-v2="container" w="50000" x="0" y="14000" />
+                <zone h="43000" id="7" name="sales by state" type-v2="container" w="50000" x="50000" y="14000" />
+              </zone>
+              <zone h="43000" id="8" param="horz" type-v2="layout-flow" w="100000" x="0" y="57000">
+                <zone h="43000" id="9" name="ship status" type-v2="container" w="50000" x="0" y="57000" />
+                <zone h="43000" id="10" name="sales by segment" type-v2="container" w="50000" x="50000" y="57000" />
+              </zone>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{4C5A69ED-2D45-4216-ACBC-C9E74A0D4C0E}" />
+    </dashboard>
+    <dashboard name="Tiled">
+      <size maxheight="800" maxwidth="1000" minheight="800" minwidth="1000" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="14000" id="2" type-v2="text" w="100000" x="0" y="0">
+            <formatted-text>
+              <run>Collapsible Filter MenuÆ
+Demo for CCC TUG Office Hours. This viz uses a tiled container to show/hide filters.</run>
+            </formatted-text>
+          </zone>
+          <zone h="86000" id="3" param="horz" type-v2="layout-flow" w="100000" x="0" y="14000">
+            <zone h="86000" id="4" param="vert" type-v2="layout-flow" w="100000" x="0" y="14000">
+              <zone h="43000" id="5" param="horz" type-v2="layout-flow" w="100000" x="0" y="14000">
+                <zone h="43000" id="6" name="sales by month" type-v2="container" w="50000" x="0" y="14000" />
+                <zone h="43000" id="7" name="sales by state" type-v2="container" w="50000" x="50000" y="14000" />
+              </zone>
+              <zone h="43000" id="8" param="horz" type-v2="layout-flow" w="100000" x="0" y="57000">
+                <zone h="43000" id="9" name="ship status" type-v2="container" w="50000" x="0" y="57000" />
+                <zone h="43000" id="10" name="sales by segment" type-v2="container" w="50000" x="50000" y="57000" />
+              </zone>
+            </zone>
+            <zone h="86000" id="11" param="vert" type-v2="layout-flow" w="20200" x="79800" y="14000">
+              <zone h="4625" id="12" type-v2="text" w="15100" x="81300" y="18500">
+                <formatted-text>
+                  <run>Filter data by:</run>
+                </formatted-text>
+              </zone>
+              <zone h="7500" id="13" name="sales by month" param="[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[yr:Order Date:ok]" type-v2="filter" w="15100" x="81300" y="23125" />
+              <zone h="125" id="14" type-v2="empty" w="15100" x="81300" y="30625" />
+              <zone h="7500" id="15" name="sales by month" param="[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[none:Region:nk]" type-v2="filter" w="15100" x="81300" y="30750" />
+              <zone h="125" id="16" type-v2="empty" w="15100" x="81300" y="38250" />
+              <zone h="7500" id="17" name="sales by month" param="[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[none:Category:nk]" type-v2="filter" w="15100" x="81300" y="38375" />
+              <zone h="125" id="18" type-v2="empty" w="15100" x="81300" y="45875" />
+              <zone h="7500" id="19" name="sales by month" param="[federated.10nnk8d1vgmw8q17yu76u06pnbcj].[none:Sub-Category:nk]" type-v2="filter" w="15100" x="81300" y="46000" />
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{2F667273-0B37-4501-BE04-FC3692C78084}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="sales by month">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="sales by segment">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="sales by state">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="ship status">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Floating">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Tiled">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

@@ -1,0 +1,487 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2023.2.0 (20232.23.0728.0952)" source-platform="mac" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <CascadingFiltersHamburgerUI />
+    <DatagraphCoreV1 />
+    <DatagraphNodeDashboardZoneVisibilityV1 />
+    <DatagraphNodeSingleValueFieldV1 />
+    <HideSortControls />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MapboxVectorStylesAndLayers />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <ParameterAction />
+    <ParameterActionClearSelection />
+    <PatternedLineMarks />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+    <WorksheetBackgroundTransparency />
+    <ZoneFriendlyName />
+    <ZoneVisibilityControl />
+  </document-format-change-manifest>
+  <preferences />
+  <datasources>
+    <datasource inline="true" name="Sample - Superstore">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Sample - Superstore" name="excel-direct.0ozsbj20cdelf51evvdk71kugqg0">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+          <named-connection caption="Tile Map" name="excel-direct.1a1tnlr12i3n1w1a2rjar085692d">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation type="collection" />
+      </connection>
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country/Region]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Customer ID]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Customer Name]" role="dimension" type="nominal" />
+      <column datatype="date" name="[Order Date]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Postal Code]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Product ID]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Product Name]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Profit]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Region]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Row ID]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Sales]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Ship Mode]" role="dimension" type="nominal" />
+      <column datatype="string" name="[State Abbreviation]" role="dimension" type="nominal" />
+      <column datatype="string" name="[State/Province]" role="dimension" type="nominal" />
+      <column caption="Orders" datatype="table" name="[__tableau_internal_object_id__].[Orders_ECFCA1FB690A41FE803BC071773BA862]" role="measure" type="quantitative" />
+      <column caption="Tile Map2" datatype="table" name="[__tableau_internal_object_id__].[Tile Map2_B52EAF90FF10412297705C697A7A6FCB]" role="measure" type="quantitative" />
+      <column datatype="string" name="[﻿State]" role="dimension" type="nominal" />
+      <column caption="Profit Ratio" datatype="real" name="[Calculation_1368249927221915648]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Profit])/SUM([Sales])" />
+      </column>
+      <column caption="Avg Sales per Order" datatype="real" name="[Calculation_147985523036151810]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Sales])/COUNT([Order ID])" />
+      </column>
+      <column caption="Order Count" datatype="integer" name="[Calculation_147985523036528643]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="COUNTD([Order ID])" />
+      </column>
+      <column caption="Deselect" datatype="string" name="[Calculation_147985523321769991]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="''" />
+      </column>
+      <column caption="COLUMN" datatype="real" name="[Calculation_147985523340771340]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="(index()-1)%(round(sqrt(size())))" />
+      </column>
+      <column caption="ROW" datatype="integer" name="[Calculation_147985523340824589]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="int((index()-1)/(round(sqrt(size()))))" />
+      </column>
+      <column caption="p.Selected Region Sales" datatype="real" name="[Calculation_54043249554685952]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="IIF([Parameters].[Parameter 4]=[Region],[Sales],NULL)" />
+      </column>
+      <column caption="Metrics A Set" datatype="real" name="[Calculation_86553608309932032]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="0.0" />
+      </column>
+      <column caption="Metrics B Set" datatype="real" name="[Calculation_86553608310001665]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="0.0" />
+      </column>
+      <column caption="Metrics C Set" datatype="real" name="[Calculation_86553608310075394]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="0.0" />
+      </column>
+      <column caption="SIZE" datatype="integer" name="[Calculation_86553608310591491]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1" />
+      </column>
+      <column caption="Metric A Set Selected" datatype="boolean" name="[Calculation_86553608311640075]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="[Parameters].[Parameter 3]=1" />
+      </column>
+      <column caption="Metric C Set Selected" datatype="boolean" name="[Metric Set A Selected (copy) (copy)_86553608312434701]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="[Parameters].[Parameter 3]=3" />
+      </column>
+      <column caption="Metric B Set Selected" datatype="boolean" name="[Metric Set A Selected (copy)_86553608312426508]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="[Parameters].[Parameter 3]=2" />
+      </column>
+      <column caption="Manufacturer" datatype="string" name="[Product Name (group)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="" />
+      </column>
+      <column caption="Profit (bin)" datatype="integer" name="[Profit (bin)]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="[Profit]" />
+      </column>
+      <column caption="State (Columns) (copy)" datatype="real" name="[State (Columns) (copy)_147985523427840014]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[State (Columns)]" />
+      </column>
+      <column caption="p.Selected Region Color" datatype="boolean" name="[p.Selected Region (copy 2)_147985523034288129]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="[Parameters].[Parameter 4]=[Region]" />
+      </column>
+      <column caption="p.Non Selected Region Sales" datatype="real" name="[p.Selected Region (copy)_147985523033034752]" role="dimension" type="ordinal">
+        <calculation class="tableau" formula="IIF([Parameters].[Parameter 4]&lt;&gt;[Region],[Sales],NULL)" />
+      </column>
+    </datasource>
+    <datasource name="Parameters">
+      <column caption="Top Customers" datatype="integer" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="5">
+        <range granularity="5" max="20" min="5" />
+      </column>
+      <column caption="Profit Bin Size" datatype="integer" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="200">
+        <range granularity="50" max="200" min="50" />
+      </column>
+      <column caption="Metric Set Selection" datatype="real" name="[Parameter 3]" param-domain-type="list" role="measure" type="quantitative" value="1.">
+        <members>
+          <member value="1." />
+          <member value="2." />
+          <member value="3." />
+        </members>
+      </column>
+      <column caption="Region" datatype="string" name="[Parameter 4]" param-domain-type="list" role="measure" type="nominal" value="&quot;West&quot;">
+        <members>
+          <member value="&quot;Central&quot;" />
+          <member value="&quot;East&quot;" />
+          <member value="&quot;South&quot;" />
+          <member value="&quot;West&quot;" />
+        </members>
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Metric A - 1">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[Sample - Superstore].[none:p.Selected Region (copy 2)_147985523034288129:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[Sample - Superstore].[sum:Sales:qk]</rows>
+        <cols>[Sample - Superstore].[none:Region:nk]</cols>
+      </table>
+      <simple-id uuid="{07599276-C81C-45A1-B2FB-4AAC5F9414FF}" />
+    </worksheet>
+    <worksheet name="Metric A - 2">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows>([Sample - Superstore].[sum:Calculation_54043249554685952:qk] + [Sample - Superstore].[sum:p.Selected Region (copy)_147985523033034752:qk])</rows>
+        <cols>[Sample - Superstore].[tmn:Order Date:qk]</cols>
+      </table>
+      <simple-id uuid="{D02D7D53-7576-48B5-B2A2-59EDDDAF5831}" />
+    </worksheet>
+    <worksheet name="Metric A - 3">
+      <table>
+        <view>
+          <filter class="categorical" column="[Sample - Superstore].[:Measure Names]">
+            <groupfilter function="union" />
+          </filter>
+          <filter class="categorical" column="[Sample - Superstore].[none:Customer Name:nk]">
+            <groupfilter function="end" />
+          </filter>
+          <filter class="categorical" column="[Sample - Superstore].[none:p.Selected Region (copy 2)_147985523034288129:nk]">
+            <groupfilter function="member" member="&quot;true&quot;" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <text column="[Sample - Superstore].[Multiple Values]" />
+              <tooltip column="[Sample - Superstore].[usr:Calculation_147985523036528643:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[Sample - Superstore].[none:Customer Name:nk]</rows>
+        <cols>[Sample - Superstore].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid="{0E6E59D2-0AD7-45DF-948F-369A499FD45C}" />
+    </worksheet>
+    <worksheet name="Metric B - 1">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Square" />
+            <encodings>
+              <color column="[Sample - Superstore].[usr:Calculation_1368249927221915648:qk]" />
+              <lod column="[Sample - Superstore].[__tableau_internal_object_id__].[cnt:Orders_ECFCA1FB690A41FE803BC071773BA862:qk]" />
+              <text column="[Sample - Superstore].[none:State Abbreviation:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[Sample - Superstore].[sum:State (rows):qk]</rows>
+        <cols>[Sample - Superstore].[sum:State (Columns) (copy)_147985523427840014:qk]</cols>
+      </table>
+      <simple-id uuid="{C3A4BD52-0D30-4386-8061-DE693A49EE63}" />
+    </worksheet>
+    <worksheet name="Metric B - 2">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Pie" />
+          </pane>
+        </panes>
+        <rows />
+        <cols>([Sample - Superstore].[usr:Calculation_147985523327217673:qk] + [Sample - Superstore].[usr:Calculation_147985523327217673:qk])</cols>
+      </table>
+      <simple-id uuid="{7EDFC8A0-821C-40EE-94F6-4A5BBCE0B8B9}" />
+    </worksheet>
+    <worksheet name="Metric B - 3">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[Sample - Superstore].[usr:Calculation_1368249927221915648:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[Sample - Superstore].[none:Sub-Category:nk]</rows>
+        <cols>[Sample - Superstore].[usr:Calculation_1368249927221915648:qk]</cols>
+      </table>
+      <simple-id uuid="{3FE6034F-9CA2-44A9-AF83-08BAC5212D9E}" />
+    </worksheet>
+    <worksheet name="Metric C - 1">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{42C56FAF-3C73-4D6E-960F-C8054FC14AAD}" />
+    </worksheet>
+    <worksheet name="Metric C - 2">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{3B672FDA-1462-45AA-8EB4-B15D805396DB}" />
+    </worksheet>
+    <worksheet name="Metric C - 3">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{EC51D645-2C66-408C-B055-4E34C3D76B2F}" />
+    </worksheet>
+    <worksheet name="Tab Labels">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Shape" />
+            <encodings>
+              <lod column="[Sample - Superstore].[none:Calculation_147985523321769991:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>([Sample - Superstore].[min:Calculation_86553608309932032:qk] + ([Sample - Superstore].[min:Calculation_86553608310001665:qk] + [Sample - Superstore].[min:Calculation_86553608310075394:qk]))</cols>
+      </table>
+      <simple-id uuid="{E9CE692C-57B0-4FAC-872C-EC31F7710699}" />
+    </worksheet>
+    <worksheet name="Tabs">
+      <table>
+        <view>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="GanttBar" />
+            <encodings>
+              <lod column="[Sample - Superstore].[none:Calculation_147985523321769991:nk]" />
+              <size column="[Sample - Superstore].[sum:Calculation_86553608310591491:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>([Sample - Superstore].[min:Calculation_86553608309932032:qk] + ([Sample - Superstore].[min:Calculation_86553608310001665:qk] + [Sample - Superstore].[min:Calculation_86553608310075394:qk]))</cols>
+      </table>
+      <simple-id uuid="{5781323D-098D-44DB-9123-562C71A209EF}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Tabs and DZV">
+      <size maxheight="600" maxwidth="1000" minheight="600" minwidth="1000" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="97334" id="2" param="horz" type-v2="layout-flow" w="98400" x="800" y="1333">
+            <zone h="97334" id="3" param="vert" type-v2="layout-flow" w="98400" x="800" y="1333">
+              <zone h="8334" id="4" type-v2="text" w="98400" x="800" y="1333">
+                <formatted-text>
+                  <run>How to Create Parameter-Driven Tabs in Tableau</run>
+                </formatted-text>
+              </zone>
+              <zone h="4666" id="5" type-v2="text" w="98400" x="800" y="9667">
+                <formatted-text>
+                  <run>Select a metric set to view 3 new charts. Customize this view and learn how to create tabs by visiting my blog at vizzendata.com.</run>
+                </formatted-text>
+              </zone>
+              <zone h="1834" id="6" type-v2="empty" w="98400" x="800" y="14333" />
+              <zone h="5000" id="7" name="Tab Labels" type-v2="container" w="98400" x="800" y="16167" />
+              <zone h="3667" id="8" name="Tabs" type-v2="container" w="98400" x="800" y="21167" />
+              <zone h="69827" id="9" param="horz" type-v2="layout-flow" w="98400" x="800" y="24834">
+                <zone h="69667" id="10" name="Metric A - 1" type-v2="container" w="32800" x="800" y="25000" />
+                <zone h="69667" id="11" name="Metric A - 2" type-v2="container" w="32800" x="33600" y="25000" />
+                <zone h="69667" id="12" name="Metric A - 3" type-v2="container" w="32800" x="66400" y="25000" />
+              </zone>
+              <zone h="69822" id="13" param="horz" type-v2="layout-flow" w="98400" x="800" y="24834">
+                <zone h="69834" id="14" name="Metric B - 1" type-v2="container" w="32800" x="800" y="24833" />
+                <zone h="69834" id="15" name="Metric B - 2" type-v2="container" w="32800" x="33600" y="24833" />
+                <zone h="69834" id="16" name="Metric B - 3" type-v2="container" w="32800" x="66400" y="24833" />
+              </zone>
+              <zone h="70000" id="17" param="horz" type-v2="layout-flow" w="98400" x="800" y="24667">
+                <zone h="68666" id="18" name="Metric C - 1" type-v2="container" w="32533" x="1200" y="25334" />
+                <zone h="68666" id="19" name="Metric C - 2" type-v2="container" w="32533" x="33733" y="25334" />
+                <zone h="68666" id="20" name="Metric C - 3" type-v2="container" w="32533" x="66266" y="25334" />
+              </zone>
+              <zone h="4000" id="21" type-v2="text" w="98400" x="800" y="94661">
+                <formatted-text>
+                  <run>Idea developed by Lindsay Betzendahl  |  @ZenDollData</run>
+                </formatted-text>
+              </zone>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{5031DD02-C3E7-4C1D-A9A7-07AC76A804DA}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="Metric A - 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Metric A - 2">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Metric A - 3">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Metric B - 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Metric B - 2">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Metric B - 3">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Metric C - 1">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Metric C - 2">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Metric C - 3">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Tab Labels">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Tabs">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Tabs and DZV">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>

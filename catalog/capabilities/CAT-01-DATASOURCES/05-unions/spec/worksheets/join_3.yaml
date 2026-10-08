@@ -1,0 +1,6 @@
+name: Join 3
+encodings:
+  text: "[federated.1hso9y00ot563a148di6n05a5gnf].[sum:Profit:qk]"
+mark: Automatic
+rows: "([federated.1hso9y00ot563a148di6n05a5gnf].[none:Order ID:nk] / ([federated.1hso9y00ot563a148di6n05a5gnf].[none:Alpha Code:nk] / [federated.1hso9y00ot563a148di6n05a5gnf].[none:Beta Code:nk]))"
+simple_id: "{19959DE9-0BDE-49EF-9EFA-BA8DF30EFFFF}"

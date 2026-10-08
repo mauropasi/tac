@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2020.2.0 (20202.20.0415.1946)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource caption="Orders (Sample - Superstore)" formatted-name="Orders (Sample - Superstore)" inline="true" name="federated.1vj50ys1fu9fum12bg3fy1ulg9qa">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Sample - Superstore" name="excel-direct.0078p740yw7kcc0zwn1a602pojdy">
+            <connection class="excel-direct" cleaning="no" compat="no" dataRefreshTime="" interpretationMode="0" validate="no" workgroup-auth-mode="as-is" />
+          </named-connection>
+        </named-connections>
+        <relation connection="excel-direct.0078p740yw7kcc0zwn1a602pojdy" name="Orders" table="[Orders$]" type="table" />
+      </connection>
+      <column datatype="string" name="[City]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Country/Region]" role="dimension" type="nominal" />
+      <column datatype="date" name="[Order Date]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[Postal Code]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Product Name]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Profit]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Row ID]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Sales]" role="measure" type="quantitative" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column caption="Orders" datatype="table" name="[__tableau_internal_object_id__].[Orders_E0019885797F417996FB72C0907A6BA2]" role="measure" type="quantitative" />
+      <column caption="Placeholder" datatype="integer" name="[Calculation_332422002547265536]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="MIN(1)" />
+      </column>
+      <column caption="Top Bottom Label" datatype="string" name="[Calculation_332422002560135175]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="IF [Top 10 Sales (copy)]&#10;THEN &quot;Top 10&quot;&#10;ELSE &quot;Bottom 10&quot;&#10;END" />
+      </column>
+      <column datatype="date" name="[Order Date (Months)]" role="dimension" type="quantitative">
+        <calculation class="tableau" formula="DATE(DATETRUNC('month', [Order Date]))" />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Profit Trend">
+      <table>
+        <view>
+          <filter class="categorical" column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]">
+            <groupfilter function="union" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]" />
+              <tooltip column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[attr:Order Date (Months):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[sum:Profit:qk]</rows>
+        <cols>[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[mn:Order Date:ok]</cols>
+      </table>
+      <simple-id uuid="{AD882C5C-0B9F-47A5-99F7-2656A5E11448}" />
+    </worksheet>
+    <worksheet name="Profit YTD">
+      <table>
+        <view>
+          <filter class="quantitative" column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[pcdf:sum:Sales:qk:1]" />
+          <filter class="categorical" column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]">
+            <groupfilter function="range" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <color column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]" />
+              <text column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[usr:Calculation_332422002551394306:qk:1]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]</rows>
+        <cols>[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[usr:Calculation_332422002547265536:qk]</cols>
+      </table>
+      <simple-id uuid="{20DCE9CC-C8A4-4982-BAB0-8D659E353F7D}" />
+    </worksheet>
+    <worksheet name="Sales Trend">
+      <table>
+        <view>
+          <filter class="categorical" column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]">
+            <groupfilter function="union" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+            <encodings>
+              <color column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]" />
+              <tooltip column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[attr:Order Date (Months):qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[sum:Sales:qk]</rows>
+        <cols>[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[mn:Order Date:ok]</cols>
+      </table>
+      <simple-id uuid="{AE7D125C-C1A1-4063-BF63-ED00631B2DB6}" />
+    </worksheet>
+    <worksheet name="Sales YTD">
+      <table>
+        <view>
+          <filter class="quantitative" column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[pcdf:sum:Sales:qk:1]" />
+          <filter class="categorical" column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]">
+            <groupfilter function="range" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <color column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]" />
+              <text column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[pcdf:sum:Sales:qk:1]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]</rows>
+        <cols>[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[usr:Calculation_332422002547265536:qk]</cols>
+      </table>
+      <simple-id uuid="{E6338AD8-0386-4521-BF44-D37CFF732BE6}" />
+    </worksheet>
+    <worksheet name="Top 10 Products by Sales">
+      <table>
+        <view>
+          <filter class="categorical" column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[Top 10 Sales]" />
+          <filter class="categorical" column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]">
+            <groupfilter function="union" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows>[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[none:Product Name:nk]</rows>
+        <cols>[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[sum:Sales:qk]</cols>
+      </table>
+      <simple-id uuid="{DD393727-3ACB-45B4-8D0D-B257586A8D32}" />
+    </worksheet>
+    <worksheet name="Top &amp; Bottom 10 Products by Profit">
+      <table>
+        <view>
+          <filter class="categorical" column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[Set 1]" />
+          <filter class="categorical" column="[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[yr:Order Date:ok]">
+            <groupfilter function="union" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows>([federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[none:Calculation_332422002560135175:nk] / [federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[none:Product Name:nk])</rows>
+        <cols>[federated.1vj50ys1fu9fum12bg3fy1ulg9qa].[sum:Profit:qk]</cols>
+      </table>
+      <simple-id uuid="{3A2A5556-187F-4A8C-A43E-E25504C0770F}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Solution">
+      <size maxheight="800" maxwidth="1200" minheight="800" minwidth="1200" sizing-mode="fixed" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="92250" id="2" param="horz" type-v2="layout-flow" w="98666" x="667" y="1000">
+            <zone h="92250" id="3" param="horz" type-v2="layout-flow" w="98666" x="667" y="1000">
+              <zone h="92250" id="4" type-v2="layout-basic" w="98666" x="667" y="1000">
+                <zone h="46125" id="5" param="horz" type-v2="layout-flow" w="98666" x="667" y="1000">
+                  <zone h="46125" id="6" param="horz" type-v2="layout-flow" w="98666" x="667" y="1000">
+                    <zone h="46125" id="7" param="vert" type-v2="layout-flow" w="98666" x="667" y="1000">
+                      <zone h="4375" id="8" type-v2="text" w="98666" x="667" y="1000">
+                        <formatted-text>
+                          <run>#WOW2020 Week 21</run>
+                        </formatted-text>
+                      </zone>
+                      <zone h="41750" id="9" param="horz" type-v2="layout-flow" w="98666" x="667" y="5375">
+                        <zone h="41750" id="10" name="Sales YTD" type-v2="container" w="32916" x="667" y="5375" />
+                        <zone h="41750" id="11" name="Sales Trend" type-v2="container" w="32917" x="33583" y="5375" />
+                        <zone h="41750" id="12" name="Top 10 Products by Sales" type-v2="container" w="32833" x="66500" y="5375" />
+                      </zone>
+                    </zone>
+                  </zone>
+                </zone>
+                <zone h="46125" id="13" param="horz" type-v2="layout-flow" w="98666" x="667" y="47125">
+                  <zone h="46125" id="14" name="Profit YTD" type-v2="container" w="32916" x="667" y="47125" />
+                  <zone h="46125" id="15" name="Profit Trend" type-v2="container" w="32917" x="33583" y="47125" />
+                  <zone h="46125" id="16" name="Top &amp; Bottom 10 Products by Profit" type-v2="container" w="32833" x="66500" y="47125" />
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone h="5750" id="17" type-v2="text" w="98666" x="667" y="93250">
+            <formatted-text>
+              <run>WOW2020 Week 21Æ
+Challenge: @_Lorna_Brown | Solution: @MrEvilEye</run>
+            </formatted-text>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{F1289F42-C09D-499F-8037-FCC4B2E9B5FF}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="Profit Trend">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Profit YTD">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Sales Trend">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Sales YTD">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Top 10 Products by Sales">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="worksheet" name="Top &amp; Bottom 10 Products by Profit">
+      <viewpoints />
+      <active />
+    </window>
+    <window class="dashboard" name="Solution">
+      <viewpoints />
+      <active />
+    </window>
+  </windows>
+  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
+    <explanation-types />
+  </explain-data>
+</workbook>
