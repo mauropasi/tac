@@ -351,7 +351,7 @@
           <groupfilter function="level-members" level="[none:Reference:nk]" />
         </groupfilter>
       </group>
-      <extract count="-1" enabled="true" object-id="" units="records">
+      <extract count="-1" enabled="true" units="records">
         <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="Data/Extracts/QualityMetricsDataHW _local copy.hyper" default-settings="yes" schema="Extract" sslmode="" update-time="05/19/2019 04:41:21 AM">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <refresh>

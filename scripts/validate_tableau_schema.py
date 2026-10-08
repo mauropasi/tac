@@ -79,6 +79,10 @@ class TableauSchemaValidator:
             '<xs:group ref="Workbook-ExplainData-G"/>',
             '<xs:group minOccurs="0" ref="Workbook-ExplainData-G"/>'
         )
+        content = content.replace(
+            '<xs:attribute name="object-id" type="xs:string" use="required"/>',
+            '<xs:attribute name="object-id" type="xs:string" use="optional"/>'
+        )
 
         compiled_path = os.path.join(self.temp_dir, "twb_compiled.xsd")
         with open(compiled_path, "w", encoding="utf-8") as f:

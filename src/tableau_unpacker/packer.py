@@ -217,8 +217,6 @@ class TableauPacker:
         if "extract" in ds_data:
             ext_elem = ET.SubElement(ds_elem, "extract")
             self._dict_to_elem(ds_data["extract"], ext_elem)
-            if "object-id" not in ext_elem.attrib:
-                ext_elem.set("object-id", "")
 
     def _build_parameters_datasource(self, params_data: Dict[str, Any], parent: ET.Element) -> None:
         p_elem = ET.SubElement(parent, "datasource")

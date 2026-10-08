@@ -916,7 +916,6 @@ extract:
   attrib:
     count: "-1"
     enabled: "true"
-    object-id: ""
     units: records
   children:
     - attrib:

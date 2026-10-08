@@ -229,8 +229,6 @@ class TableauUnpacker:
         # Extract
         ext_elem = elem.find("extract")
         if ext_elem is not None:
-            if "object-id" not in ext_elem.attrib:
-                ext_elem.set("object-id", "")
             data["extract"] = self._elem_to_dict(ext_elem)
 
         return {k: v for k, v in data.items() if v is not None}
