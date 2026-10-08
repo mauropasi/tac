@@ -1,6 +1,270 @@
 type: tableau_workbook
 version: "18.1"
 source_build: 2019.2.0 (20192.19.0515.1630)
+actions:
+  attrib: {}
+  children:
+    - attrib:
+              name: "[Action1]"
+              caption: Back to Main Dashboard
+            children:
+              - attrib:
+                            auto-clear: "true"
+                          tag: activation
+              - attrib:
+                            type: datasource
+                            datasource: Encounter Level Quality Measures (CQDORDS_Prod)
+                          children:
+                            - attrib:
+                                              name: Core Measure OFI
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: ECRI Opportunity
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: INFO
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: LOS Opportunity
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: "Outcome Dashboard: Quality Measures "
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: Physician Name
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: PSIs
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: RAMI Opportunity
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: Readmits
+                                            tag: exclude-sheet
+                          tag: source
+              - attrib:
+                            caption: Back to Main Dashboard
+                            delimiter: ","
+                            escape: \
+                            expression: "tsl:Physician%20Scorecard%3A%20Quality%20Measures?"
+                            include-null: "true"
+                            multi-select: "true"
+                            url-escape: "true"
+                          tag: link
+              - attrib:
+                            command: "tsc:tsl-filter"
+                          children:
+                            - attrib:
+                                              name: target
+                                              value: "Physician Scorecard: Quality Measures"
+                                            tag: param
+                          tag: command
+            tag: action
+    - attrib:
+              name: "[Action6]"
+              caption: Dashboard
+            children:
+              - attrib:
+                            type: sheet
+                            dashboard: Executive KPI Dashboard
+                          children:
+                            - attrib:
+                                              name: spark 1
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 3
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 7
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 11
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 2
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 4
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 5
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 6
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 8
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 9
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 10
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 12
+                                            tag: exclude-sheet
+                          tag: source
+              - attrib:
+                            caption: Dashboard
+                            expression: "<[Dashboard]>"
+                          tag: link
+            tag: action
+    - attrib:
+              name: "[Action7]"
+              caption: Reference Material
+            children:
+              - attrib:
+                            type: sheet
+                            dashboard: Executive KPI Dashboard
+                          children:
+                            - attrib:
+                                              name: spark 1
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 3
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 7
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 11
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 2
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 4
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 5
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 6
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 8
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 9
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 10
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 12
+                                            tag: exclude-sheet
+                          tag: source
+              - attrib:
+                            caption: Reference Material
+                            expression: "<[Reference]>"
+                          tag: link
+            tag: action
+    - attrib:
+              name: "[Action8]"
+              caption: SPC Chart
+            children:
+              - attrib:
+                            type: sheet
+                            dashboard: Executive KPI Dashboard
+                          children:
+                            - attrib:
+                                              name: spark 1
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 3
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 7
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 11
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 2
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 4
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 5
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 6
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 8
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 9
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 10
+                                            tag: exclude-sheet
+                            - attrib:
+                                              name: spark 12
+                                            tag: exclude-sheet
+                          tag: source
+              - attrib:
+                            caption: SPC Chart
+                            delimiter: ","
+                            escape: \
+                            expression: "tsl:SPC%20Chart?%5BQualityMetricsDataHW%20%28local%20copy%29%20%28local%20copy%29%5D.%5BMeasure%20Name%5D~s0=<[Measure Name]~na>"
+                            include-null: "true"
+                            multi-select: "true"
+                            url-escape: "true"
+                          tag: link
+              - attrib:
+                            command: "tsc:tsl-filter"
+                          children:
+                            - attrib:
+                                              name: target
+                                              value: SPC Chart
+                                            tag: param
+                          tag: command
+            tag: action
+    - attrib: {}
+            children:
+              - attrib:
+                            name: QualityMetricsDataHW (local copy) (local copy)
+                            caption: KPIs
+                          tag: datasource
+            tag: datasources
+    - attrib:
+              datasource: QualityMetricsDataHW (local copy) (local copy)
+            children:
+              - attrib:
+                            name: "[Dashboard]"
+                            caption: Dashboard
+                            type: nominal
+                            role: dimension
+                            datatype: string
+                          tag: column
+              - attrib:
+                            name: "[Measure Name]"
+                            caption: Measure Name
+                            type: nominal
+                            role: dimension
+                            datatype: string
+                          children:
+                            - attrib: {}
+                                            children:
+                                              - attrib:
+                                                                    key: "\"HCAHPS Communication with MDs\""
+                                                                    value: HCAHPS Comm. with MDs
+                                                                  tag: alias
+                                            tag: aliases
+                          tag: column
+              - attrib:
+                            name: "[Reference]"
+                            caption: Reference
+                            type: nominal
+                            role: dimension
+                            datatype: string
+                          tag: column
+            tag: datasource-dependencies
+  tag: actions
 change_manifest:
   - AutoCreateAndUpdateDSDPhoneLayouts
   - SheetIdentifierTracking
@@ -19,3 +283,4 @@ preferences:
             tag: preference
   tag: preferences
 source_platform: win
+style_theme: clean

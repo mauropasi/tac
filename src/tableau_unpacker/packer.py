@@ -55,7 +55,12 @@ class TableauPacker:
             pref_elem = ET.SubElement(root, "preferences")
             self._dict_to_elem(wb_meta["preferences"], pref_elem)
 
-        # 3. Datasources & Parameters
+        # 3. Style-theme
+        if "style_theme" in wb_meta:
+            st_elem = ET.SubElement(root, "style-theme")
+            st_elem.set("name", str(wb_meta["style_theme"]))
+
+        # 4. Datasources & Parameters
         datasources_elem = ET.SubElement(root, "datasources")
         ds_dir = os.path.join(self.input_dir, "datasources")
         
@@ -79,7 +84,12 @@ class TableauPacker:
                     ds_data = load_yaml(f.read())
                     self._build_datasource_elem(ds_data, datasources_elem)
 
-        # 4. Worksheets
+        # 5. Actions (dashboard and worksheet interactive filters)
+        if "actions" in wb_meta:
+            act_elem = ET.SubElement(root, "actions")
+            self._dict_to_elem(wb_meta["actions"], act_elem)
+
+        # 6. Worksheets
         worksheets_elem = ET.SubElement(root, "worksheets")
         ws_dir = os.path.join(self.input_dir, "worksheets")
         if os.path.exists(ws_dir):

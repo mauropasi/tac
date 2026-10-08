@@ -91,10 +91,20 @@ class TableauUnpacker:
         if manifest_elem is not None:
             wb_meta["change_manifest"] = [child.tag for child in list(manifest_elem)]
 
+        # Style-theme
+        st_elem = self.root.find("style-theme")
+        if st_elem is not None:
+            wb_meta["style_theme"] = st_elem.get("name", "clean")
+
         # Preferences
         pref_elem = self.root.find("preferences")
         if pref_elem is not None:
             wb_meta["preferences"] = self._elem_to_dict(pref_elem)
+
+        # Actions
+        actions_elem = self.root.find("actions")
+        if actions_elem is not None:
+            wb_meta["actions"] = self._elem_to_dict(actions_elem)
 
         meta_path = os.path.join(output_dir, "workbook.yaml")
         with open(meta_path, "w", encoding="utf-8") as f:
