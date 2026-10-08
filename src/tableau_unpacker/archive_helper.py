@@ -22,7 +22,13 @@ class ArchiveHelper:
         return False
 
     @classmethod
-    def unbundle(cls, archive_path: str, output_dir: str, save_as_original: bool = True) -> Dict[str, Any]:
+    def unbundle(
+        cls,
+        archive_path: str,
+        output_dir: str,
+        save_as_original: bool = True,
+        assets_subdir: Optional[str] = "assets",
+    ) -> Dict[str, Any]:
         """Extract a packaged Tableau workbook or datasource into XML and assets.
 
         Args:
@@ -30,6 +36,8 @@ class ArchiveHelper:
             output_dir: Directory where extracted files will be written.
             save_as_original: If True, saves XML as original.twb or original.tds.
                              Otherwise preserves original XML filename.
+            assets_subdir: Subdirectory within output_dir for assets (e.g. 'assets').
+                           If None, extracts directly into output_dir.
 
         Returns:
             Dict containing 'xml_path', 'xml_type' ('twb' | 'tds'), and 'assets' list.
@@ -52,7 +60,7 @@ class ArchiveHelper:
         extracted_xml_path = None
         xml_type = None
         extracted_assets = []
-        assets_dir = os.path.join(output_dir, "assets")
+        assets_dir = os.path.join(output_dir, assets_subdir) if assets_subdir else output_dir
 
         with zipfile.ZipFile(archive_path, "r") as z:
             # First pass: find the primary XML document

@@ -117,33 +117,37 @@ def scan_and_verify_capabilities(capabilities_base: str = "catalog/capabilities"
             for sf in subfolders:
                 total_caps += 1
                 sf_path = os.path.join(cat_path, sf)
-                # Find test files (prefer original.twb/tds, ignore reconstructed.*)
-                test_candidates = [
-                    f for f in os.listdir(sf_path)
-                    if f.endswith((".twb", ".tds", ".twbx", ".tdsx")) and not f.startswith("reconstructed.")
-                ]
-
-                if not test_candidates:
-                    missing_caps += 1
-                    status_str = "⚪ PENDING (No test file)"
-                    results[f"{cat}/{sf}"] = {"status": "PENDING"}
+                # Check for tac/original.twb or tac/original.tds first
+                tac_orig_twb = os.path.join(sf_path, "tac", "original.twb")
+                tac_orig_tds = os.path.join(sf_path, "tac", "original.tds")
+                
+                if os.path.exists(tac_orig_twb):
+                    test_file = tac_orig_twb
+                elif os.path.exists(tac_orig_tds):
+                    test_file = tac_orig_tds
                 else:
-                    if "original.twb" in test_candidates:
-                        chosen_file = "original.twb"
-                    elif "original.tds" in test_candidates:
-                        chosen_file = "original.tds"
-                    else:
-                        chosen_file = test_candidates[0]
-                    test_file = os.path.join(sf_path, chosen_file)
-                    res = verify_file(test_file, validator=validator)
-                    results[f"{cat}/{sf}"] = res
-                    if res["status"] == "PASS":
-                        passed_caps += 1
-                        status_str = f"🟢 PASS ({res['files_checked']} YAMLs, Idempotent, XSD Valid)"
-                    else:
-                        failed_caps += 1
-                        detail = res.get("error") or res.get("discrepancies") or res.get("schema_errors", [])[:2]
-                        status_str = f"🔴 {res.get('status')} ({detail})"
+                    # Fallback to root test files
+                    test_candidates = [
+                        f for f in os.listdir(sf_path)
+                        if f.endswith((".twb", ".tds", ".twbx", ".tdsx")) and not f.startswith("reconstructed.")
+                    ]
+                    if not test_candidates:
+                        missing_caps += 1
+                        status_str = "⚪ PENDING (No test file)"
+                        results[f"{cat}/{sf}"] = {"status": "PENDING"}
+                        print(f"  [{sf}] -> {status_str}")
+                        continue
+                    test_file = os.path.join(sf_path, test_candidates[0])
+
+                res = verify_file(test_file, validator=validator)
+                results[f"{cat}/{sf}"] = res
+                if res["status"] == "PASS":
+                    passed_caps += 1
+                    status_str = f"🟢 PASS ({res['files_checked']} YAMLs, Idempotent, XSD Valid)"
+                else:
+                    failed_caps += 1
+                    detail = res.get("error") or res.get("discrepancies") or res.get("schema_errors", [])[:2]
+                    status_str = f"🔴 {res.get('status')} ({detail})"
 
                 print(f"  [{sf}] -> {status_str}")
 
