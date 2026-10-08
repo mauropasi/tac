@@ -1,0 +1,61 @@
+caption: Snowflake Revenue Model
+type: tableau_datasource
+version: "18.1"
+connection:
+  authentication: oauth
+  class: federated
+  cols_map:
+    "[arr_amount]": "[fct_mrr].[arr]"
+    "[customer_id]": "[fct_mrr].[customer_id]"
+    "[mrr_amount]": "[fct_mrr].[mrr]"
+    "[plan_tier]": "[fct_mrr].[plan_tier]"
+  dbname: FINANCE_DB
+  named_connections:
+    - name: snowflake.prod
+            caption: Snowflake Prod
+            connection:
+              class: snowflake
+              dbname: FINANCE_DB
+              schema: ANALYTICS
+              server: acme.snowflakecomputing.com
+              warehouse: REPORTING_WH
+  relation:
+    name: fct_mrr
+    type: table
+    connection: snowflake.prod
+    table: "[ANALYTICS].[fct_monthly_recurring_revenue]"
+  server: acme.snowflakecomputing.com
+  username: dbt_user
+calculations:
+  - name: "[Calculation_ArrRatio]"
+        caption: ARR to MRR Ratio
+        type: quantitative
+        role: measure
+        datatype: real
+        formula: "SUM([arr_amount]) / SUM([mrr_amount])"
+columns:
+  - name: "[customer_id]"
+        caption: Customer ID
+        type: nominal
+        role: dimension
+        datatype: string
+  - name: "[mrr_amount]"
+        caption: Monthly Recurring Revenue
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[arr_amount]"
+        caption: Annual Recurring Revenue
+        type: quantitative
+        role: measure
+        datatype: real
+  - name: "[plan_tier]"
+        caption: Plan Tier
+        type: nominal
+        role: dimension
+        datatype: string
+        aliases:
+          ENT: Enterprise Tier
+          SMB: "Small & Medium Business"
+formatted_name: Snowflake Revenue Model
+inline: true

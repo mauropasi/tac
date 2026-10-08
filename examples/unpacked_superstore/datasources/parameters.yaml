@@ -1,0 +1,12 @@
+parameters:
+  - name: "[Parameter_Growth]"
+        caption: Growth Target
+        type: quantitative
+        role: measure
+        datatype: real
+        param_domain_type: range
+        range:
+          max: "2.0"
+          min: "0.5"
+          step: "0.05"
+        value: "1.15"

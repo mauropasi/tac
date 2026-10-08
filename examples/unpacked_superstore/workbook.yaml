@@ -1,0 +1,11 @@
+type: tableau_workbook
+version: "18.1"
+original_version: "18.1"
+source_build: 2024.1.0 (20241.24.0208.0337)
+change_manifest:
+  - SheetIdentifierTracking
+  - WindowsPersistSimpleIdentifiers
+preferences:
+  attrib: {}
+  tag: preferences
+source_platform: mac
