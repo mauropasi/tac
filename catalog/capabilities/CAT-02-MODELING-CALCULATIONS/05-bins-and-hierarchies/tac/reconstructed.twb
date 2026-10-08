@@ -97,7 +97,4 @@
       <active />
     </window>
   </windows>
-  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
-    <explanation-types />
-  </explain-data>
 </workbook>

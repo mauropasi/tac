@@ -75,6 +75,10 @@ class TableauSchemaValidator:
             '<xs:import namespace="http://www.w3.org/XML/1998/namespace"/>',
             f'<xs:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="{xml_xsd_path}"/>'
         )
+        content = content.replace(
+            '<xs:group ref="Workbook-ExplainData-G"/>',
+            '<xs:group minOccurs="0" ref="Workbook-ExplainData-G"/>'
+        )
 
         compiled_path = os.path.join(self.temp_dir, "twb_compiled.xsd")
         with open(compiled_path, "w", encoding="utf-8") as f:

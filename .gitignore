@@ -7,6 +7,10 @@ __pycache__/
 catalog/tableau_public/inspected/
 catalog/unpacked/
 
+# Tableau Desktop lock and recovery files
+.~*
+*.twbr
+
 # OS generated files
 .DS_Store
 .DS_Store?

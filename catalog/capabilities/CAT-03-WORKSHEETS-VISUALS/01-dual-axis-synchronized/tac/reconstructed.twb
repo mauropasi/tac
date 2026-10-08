@@ -548,7 +548,4 @@ This workbook will use Superstore Sales data and build a Pareto chart to determi
       <active />
     </window>
   </windows>
-  <explain-data enabled-for-viewer="true" extreme-values-enabled-for-all="true">
-    <explanation-types />
-  </explain-data>
 </workbook>

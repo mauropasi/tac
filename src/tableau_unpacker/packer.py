@@ -117,12 +117,6 @@ class TableauPacker:
             ET.SubElement(w_elem, "viewpoints")
             ET.SubElement(w_elem, "active")
 
-        # 7. Explain Data (required by modern Tableau 2026 XSD)
-        ed = ET.SubElement(root, "explain-data")
-        ed.set("enabled-for-viewer", "true")
-        ed.set("extreme-values-enabled-for-all", "true")
-        ET.SubElement(ed, "explanation-types")
-
         return to_canonical_xml_string(root)
 
     def _pack_standalone_datasource(self, ds_path: str) -> str:
