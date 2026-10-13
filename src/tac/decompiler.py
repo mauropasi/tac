@@ -357,6 +357,10 @@ class TableauDecompiler:
 
         for col in elem.findall("column"):
             raw_name = col.get("name", "")
+            datatype = col.get("datatype", "")
+            if datatype == "table" or "__tableau_internal_object_id__" in raw_name:
+                continue
+
             caption = col.get("caption")
             calc_elem = col.find("calculation")
 

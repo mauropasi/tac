@@ -365,6 +365,11 @@ class TableauCompiler:
             aliases_elem.set("enabled", "yes")
 
         for col in col_items:
+            col_name = str(col.get("name", ""))
+            col_dt = str(col.get("datatype", col.get("data_type", ""))).lower()
+            if col_dt == "table" or "__tableau_internal_object_id__" in col_name:
+                continue
+
             col_elem = ET.SubElement(ds_elem, "column")
             for attr in ["caption", "datatype", "name", "role", "type"]:
                 if attr in col:
@@ -621,6 +626,8 @@ class TableauCompiler:
         if "extract" in ds_data:
             ext_elem = ET.SubElement(ds_elem, "extract")
             self._dict_to_elem(ds_data["extract"], ext_elem)
+            if "object-id" in ext_elem.attrib:
+                del ext_elem.attrib["object-id"]
 
         # Layout
         if "layout" in ds_data:
