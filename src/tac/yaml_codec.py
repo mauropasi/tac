@@ -382,6 +382,8 @@ def _parse_scalar(val: str) -> Any:
         return []
     elif val == "{}":
         return {}
+    elif val.startswith("{") and val.endswith("}"):
+        return _parse_flow_mapping(val)
     elif val.startswith("[") and val.endswith("]"):
         return _parse_flow_sequence(val)
     try:
@@ -390,6 +392,53 @@ def _parse_scalar(val: str) -> Any:
         return int(val)
     except ValueError:
         return val
+
+
+def _parse_flow_mapping(val: str) -> Any:
+    """Parse an inline YAML flow mapping such as {data_type: int, role: measure}."""
+    try:
+        parsed = json.loads(val)
+        if isinstance(parsed, dict):
+            return parsed
+    except ValueError:
+        pass
+
+    inner = val[1:-1].strip()
+    if not inner:
+        return {}
+
+    items: List[str] = []
+    buf: List[str] = []
+    quote = None
+    depth = 0
+    for ch in inner:
+        if quote:
+            buf.append(ch)
+            if ch == quote:
+                quote = None
+        elif ch in (chr(34), chr(39)):
+            quote = ch
+            buf.append(ch)
+        elif ch in ("{", "["):
+            depth += 1
+            buf.append(ch)
+        elif ch in ("}", "]"):
+            depth -= 1
+            buf.append(ch)
+        elif ch == "," and depth == 0:
+            items.append("".join(buf).strip())
+            buf = []
+        else:
+            buf.append(ch)
+    if buf:
+        items.append("".join(buf).strip())
+
+    result = {}
+    for pair in items:
+        if ":" in pair:
+            k, v = pair.split(":", 1)
+            result[_clean_key(k.strip())] = _parse_scalar(v.strip())
+    return result
 
 
 def _parse_flow_sequence(val: str) -> Any:
@@ -424,7 +473,8 @@ def _parse_flow_sequence(val: str) -> Any:
             buf.append(ch)
     items.append("".join(buf))
 
-    # A single unquoted token without commas is more likely an identifier than a list.
-    if len(items) == 1 and not items[0].strip().startswith((chr(34), chr(39))):
+    # An unquoted single token starting with Calculation_ or Parameter_ is a Tableau internal identifier
+    if len(items) == 1 and items[0].strip().startswith(("Calculation_", "Parameter_")):
         return val
-    return [_parse_scalar(item) for item in items if item.strip()]
+
+    return [_parse_scalar(item.strip()) for item in items if item.strip()]

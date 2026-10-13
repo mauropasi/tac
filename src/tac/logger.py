@@ -73,3 +73,6 @@ def configure_logging(verbose: bool = False, debug: bool = False, log_file: Opti
         )
         logger.addHandler(file_handler)
         logger.info(f"Logging diagnostics to file: {log_file}")
+
+
+logger = get_logger()

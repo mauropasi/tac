@@ -232,9 +232,7 @@ class TableauCompiler:
     def _populate_datasource(self, ds_data: Dict[str, Any], ds_elem: ET.Element) -> None:
         val_errors = validate_datasource(ds_data)
         if val_errors:
-            critical = [e for e in val_errors if "duplicate" in e.lower() or "invalid" in e.lower()]
-            if critical:
-                raise ValueError(f"Datasource '{ds_data.get('name')}' validation error: {'; '.join(critical)}")
+            raise ValueError(f"Datasource '{ds_data.get('name', 'unnamed')}' validation error: {'; '.join(val_errors)}")
 
         # Connection
         if "connection" in ds_data:
@@ -462,14 +460,21 @@ class TableauCompiler:
             if "default_format" in calc:
                 calc_col.set("default-format", str(calc["default_format"]))
 
+            calc_cls = calc.get("class", "tableau")
             calc_tag = ET.SubElement(calc_col, "calculation")
-            calc_tag.set("class", "tableau")
+            calc_tag.set("class", str(calc_cls))
 
-            # Resolve slug references in formula using safe lexical token scanning
             formula = calc.get("formula", "")
-            if slug_to_id:
-                formula = resolve_formula_references(formula, slug_to_id)
-            calc_tag.set("formula", formula)
+            if formula:
+                if slug_to_id:
+                    formula = resolve_formula_references(formula, slug_to_id)
+                calc_tag.set("formula", formula)
+
+            if "column" in calc:
+                col_ref = str(calc["column"])
+                if not col_ref.startswith("["):
+                    col_ref = f"[{col_ref}]"
+                calc_tag.set("column", col_ref)
 
         # Column instances under datasource
         for ci in ds_data.get("column_instances", []):
@@ -527,10 +532,38 @@ class TableauCompiler:
                 flt_elem.set("column", target_f)
                 if "formula" in f_val:
                     flt_elem.set("formula", f_val["formula"])
-                if "values" in f_val:
-                    for v in f_val["values"]:
-                        v_elem = ET.SubElement(flt_elem, "groupfilter")
-                        v_elem.set("member", str(v))
+                if "values" in f_val and isinstance(f_val["values"], list):
+                    behavior = f_val.get("behavior", "include")
+                    values = f_val["values"]
+                    if behavior == "exclude":
+                        root_gf = ET.SubElement(flt_elem, "groupfilter")
+                        root_gf.set("function", "except")
+                        root_gf.set("user:ui-domain", "relevant")
+                        root_gf.set("user:ui-enumeration", "exclusive")
+                        root_gf.set("user:ui-marker", "enumerate")
+                        lvl_gf = ET.SubElement(root_gf, "groupfilter")
+                        lvl_gf.set("function", "level-members")
+                        lvl_gf.set("level", target_f)
+                        union_gf = ET.SubElement(root_gf, "groupfilter")
+                        union_gf.set("function", "union")
+                        for v in values:
+                            v_elem = ET.SubElement(union_gf, "groupfilter")
+                            v_elem.set("function", "member")
+                            v_elem.set("level", target_f)
+                            v_str = f'"{v}"' if not (isinstance(v, str) and v.startswith('"')) else v
+                            v_elem.set("member", v_str)
+                    else:
+                        root_gf = ET.SubElement(flt_elem, "groupfilter")
+                        root_gf.set("function", "union")
+                        root_gf.set("user:ui-domain", "database")
+                        root_gf.set("user:ui-enumeration", "inclusive")
+                        root_gf.set("user:ui-marker", "enumerate")
+                        for v in values:
+                            v_elem = ET.SubElement(root_gf, "groupfilter")
+                            v_elem.set("function", "member")
+                            v_elem.set("level", target_f)
+                            v_str = f'"{v}"' if not (isinstance(v, str) and v.startswith('"')) else v
+                            v_elem.set("member", v_str)
 
         # Drill-paths / Hierarchies
         if "hierarchies" in ds_data:
@@ -593,6 +626,11 @@ class TableauCompiler:
         if "layout" in ds_data:
             l_elem = ET.SubElement(ds_elem, "layout")
             self._dict_to_elem(ds_data["layout"], l_elem)
+        elif has_field_folders or (isinstance(ds_data.get("folders"), list) and ds_data["folders"]):
+            l_elem = ET.SubElement(ds_elem, "layout")
+            l_elem.set("dim-ordering", "alphabetic")
+            l_elem.set("measure-ordering", "alphabetic")
+            l_elem.set("show-structure", "false")
 
         # Style
         if "style" in ds_data:
@@ -603,6 +641,14 @@ class TableauCompiler:
         if "semantic_values" in ds_data:
             sem_elem = ET.SubElement(ds_elem, "semantic-values")
             self._dict_to_elem(ds_data["semantic_values"], sem_elem)
+
+        # Date options
+        date_opts = ds_data.get("date_options") or ds_data.get("date-options")
+        if date_opts and isinstance(date_opts, dict):
+            do_elem = ET.SubElement(ds_elem, "date-options")
+            for k, v in date_opts.items():
+                attr_name = k.replace("_", "-")
+                do_elem.set(attr_name, str(v))
 
         # Object Graph
         if "object_graph" in ds_data:

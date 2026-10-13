@@ -120,7 +120,8 @@ def validate_datasource(ds_data: Dict[str, Any]) -> List[str]:
     if isinstance(calcs, dict):
         for c_slug, c_info in calcs.items():
             if isinstance(c_info, dict):
-                if not c_info.get("formula"):
+                calc_cls = c_info.get("class", "tableau")
+                if calc_cls not in ("categorical-bin", "bin") and not c_info.get("formula"):
                     errors.append(f"Calculation '{c_slug}' is missing required field 'formula'.")
                 r = c_info.get("role")
                 if r and str(r).lower() not in valid_roles:
@@ -173,6 +174,67 @@ def validate_datasource(ds_data: Dict[str, Any]) -> List[str]:
             errors.append(f"SEM-ID-001 Duplicate field slug: '{col_name}' declared in both columns and calculations.")
 
     all_field_slugs = col_slugs.union(calc_slugs)
+    if isinstance(cols, dict):
+        for s, c in cols.items():
+            if isinstance(c, dict):
+                for k in ["label", "name", "id", "remote_name"]:
+                    v = c.get(k)
+                    if v:
+                        all_field_slugs.add(str(v).strip("[]"))
+                        all_field_slugs.add(str(v))
+    elif isinstance(cols, list):
+        for c in cols:
+            if isinstance(c, dict):
+                for k in ["label", "name", "id", "caption", "remote_name"]:
+                    v = c.get(k)
+                    if v:
+                        all_field_slugs.add(str(v).strip("[]"))
+                        all_field_slugs.add(str(v))
+    if isinstance(calcs, dict):
+        for s, c in calcs.items():
+            if isinstance(c, dict):
+                for k in ["label", "name", "id", "caption"]:
+                    v = c.get(k)
+                    if v:
+                        all_field_slugs.add(str(v).strip("[]"))
+                        all_field_slugs.add(str(v))
+    elif isinstance(calcs, list):
+        for c in calcs:
+            if isinstance(c, dict):
+                for k in ["label", "name", "id", "caption"]:
+                    v = c.get(k)
+                    if v:
+                        all_field_slugs.add(str(v).strip("[]"))
+                        all_field_slugs.add(str(v))
+
+    # Include physical warehouse fields from connection schema / metadata_records / cols_map
+    conn = ds_data.get("connection", {})
+    if isinstance(conn, dict):
+        mr = conn.get("metadata_records", {})
+        if isinstance(mr, dict):
+            def _extract_mr_fields(node):
+                if isinstance(node, dict):
+                    tag = node.get("tag", "")
+                    if tag in ("local-name", "remote-name", "remote-alias") and node.get("text"):
+                        val = str(node["text"]).strip("[]")
+                        all_field_slugs.add(val)
+                        all_field_slugs.add(f"[{val}]")
+                    for child in node.get("children", []):
+                        _extract_mr_fields(child)
+            _extract_mr_fields(mr)
+        elif isinstance(mr, list):
+            for rec in mr:
+                if isinstance(rec, dict):
+                    for k in ["local_name", "remote_name", "name"]:
+                        if rec.get(k):
+                            val = str(rec[k]).strip("[]")
+                            all_field_slugs.add(val)
+                            all_field_slugs.add(f"[{val}]")
+        cols_map = conn.get("cols_map", {})
+        if isinstance(cols_map, dict):
+            for k, v in cols_map.items():
+                all_field_slugs.add(str(k).strip("[]"))
+                all_field_slugs.add(str(v).split(".")[-1].strip("[]"))
 
     # 4. SEM-REF-001: Hierarchy field reference validity
     hierarchies = ds_data.get("hierarchies")
@@ -264,19 +326,22 @@ def validate_spec_path(target_path: str) -> Dict[str, List[str]]:
                 with open(f_path, "r", encoding="utf-8") as f:
                     data = load_yaml(f.read())
             if isinstance(data, dict):
-                # Run semantic validator
-                errs = validate_datasource(data)
-                # If pydantic is available, also run strict model validation
-                try:
-                    from .schema.base import HAS_PYDANTIC
-                    from .schema.datasource import DataSource
-                    if HAS_PYDANTIC and ("columns" in data or "calculations" in data or "connection" in data):
-                        DataSource.model_validate(data)
-                except Exception as pydantic_err:
-                    errs.append(f"Schema validation error: {pydantic_err}")
-                results[f_path] = errs
+                if not data:
+                    results[f_path] = ["Specification must be a non-empty mapping/dictionary."]
+                else:
+                    # Run semantic validator
+                    errs = validate_datasource(data)
+                    # If pydantic is available, also run strict model validation
+                    try:
+                        from .schema.base import HAS_PYDANTIC
+                        from .schema.datasource import DataSource
+                        if HAS_PYDANTIC and ("columns" in data or "calculations" in data or "connection" in data):
+                            DataSource.model_validate(data)
+                    except Exception as pydantic_err:
+                        errs.append(f"Schema validation error: {pydantic_err}")
+                    results[f_path] = errs
             else:
-                results[f_path] = []
+                results[f_path] = ["Specification must be a non-empty mapping/dictionary."]
         except Exception as e:
             results[f_path] = [f"Failed to parse YAML: {e}"]
 

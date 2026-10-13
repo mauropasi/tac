@@ -8,6 +8,7 @@ from .base import (
     Cardinality,
     ReferentialIntegrity,
     Field,
+    field_validator,
     model_validator,
 )
 from .calculations import (
@@ -119,6 +120,12 @@ class Relationship(StrictModel):
     on_right: str = Field(..., description="Right table join field")
     cardinality: Cardinality = Cardinality.MANY_TO_ONE
     referential_integrity: ReferentialIntegrity = ReferentialIntegrity.SOME
+
+    @field_validator("cardinality", mode="before")
+    def normalize_cardinality(cls, v: Any) -> Any:
+        if isinstance(v, str):
+            return v.replace("-", "_").lower()
+        return v
 
 
 class DataModel(StrictModel):

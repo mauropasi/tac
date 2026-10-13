@@ -135,3 +135,73 @@ class ArchiveHelper:
                         z.write(full_path, arcname=rel_path)
 
         return os.path.abspath(output_archive_path)
+
+    @classmethod
+    def bundle_datasources(
+        cls,
+        decompiled_dir: str,
+        output_dir: str,
+        assets_dir: Optional[str] = None,
+    ) -> List[str]:
+        """Compile each datasource found in decompiled_dir and bundle into separate .tdsx archives.
+
+        Iterates through decompiled_dir/datasources/ (or standalone datasource.yaml),
+        compiles each datasource (skipping parameters.yaml), locates matching extract assets,
+        and packages each into <output_dir>/<ds_slug>_reconstructed.tdsx.
+
+        Args:
+            decompiled_dir: Directory containing decompiled specs.
+            output_dir: Target directory where packaged .tdsx archives will be saved.
+            assets_dir: Optional path to directory containing extracted assets.
+
+        Returns:
+            List of generated .tdsx archive paths.
+        """
+        import tempfile
+        from .compiler import TableauCompiler
+        from .logger import logger
+
+        os.makedirs(output_dir, exist_ok=True)
+        effective_assets = assets_dir
+        if not effective_assets:
+            candidates = [
+                os.path.join(decompiled_dir, "assets"),
+                os.path.join(os.path.dirname(decompiled_dir), "assets"),
+                os.path.join(os.path.dirname(decompiled_dir), "unbundled"),
+                os.path.join(os.path.dirname(os.path.dirname(decompiled_dir)), "unbundled"),
+            ]
+            for cand in candidates:
+                if os.path.isdir(cand) and os.path.exists(os.path.join(cand, "Data")):
+                    effective_assets = cand
+                    break
+                elif os.path.isdir(cand) and any(fname.endswith(".hyper") for _, _, fnames in os.walk(cand) for fname in fnames):
+                    effective_assets = cand
+                    break
+
+        ds_files = []
+        ds_subdir = os.path.join(decompiled_dir, "datasources")
+        if os.path.isdir(ds_subdir):
+            for fname in sorted(os.listdir(ds_subdir)):
+                if fname.endswith(".yaml") and fname != "parameters.yaml":
+                    ds_files.append(os.path.join(ds_subdir, fname))
+        elif os.path.isfile(os.path.join(decompiled_dir, "datasource.yaml")):
+            ds_files.append(os.path.join(decompiled_dir, "datasource.yaml"))
+
+        bundled_paths = []
+        for ds_path in ds_files:
+            ds_stem = os.path.splitext(os.path.basename(ds_path))[0]
+            logger.debug("Compiling datasource spec: %s", ds_path)
+            compiler = TableauCompiler(ds_path)
+            xml_str = compiler.compile()
+
+            with tempfile.TemporaryDirectory() as tmp_dir:
+                tmp_tds = os.path.join(tmp_dir, f"{ds_stem}.tds")
+                with open(tmp_tds, "w", encoding="utf-8") as f:
+                    f.write(xml_str)
+
+                out_archive = os.path.join(output_dir, f"{ds_stem}_reconstructed.tdsx")
+                archive_path = cls.bundle(tmp_tds, out_archive, assets_dir=effective_assets)
+                logger.info("Successfully bundled datasource %s -> %s", ds_stem, archive_path)
+                bundled_paths.append(archive_path)
+
+        return bundled_paths

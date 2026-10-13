@@ -61,6 +61,12 @@ def main(args: List[str] = None) -> int:
     bundle_parser.add_argument("output_archive", help="Path to target .twbx or .tac archive")
     bundle_parser.add_argument("--assets", help="Optional path to assets directory")
 
+    # 4b. Bundle individual datasources
+    bds_parser = subparsers.add_parser("bundle-datasources", help="Compile and bundle all datasources into separate .tdsx archives")
+    bds_parser.add_argument("source", help="Directory containing modular YAML specs (e.g. datasources/*.yaml)")
+    bds_parser.add_argument("output_dir", help="Target directory for output <ds>_reconstructed.tdsx archives")
+    bds_parser.add_argument("--assets", help="Optional path to extracted assets directory")
+
     # 5. Clean command
     clean_parser = subparsers.add_parser("clean", help="Strip thumbnails and volatile window noise from a .twb in-place")
     clean_parser.add_argument("source", help="Path to .twb file to clean")
@@ -88,6 +94,8 @@ def main(args: List[str] = None) -> int:
             return cmd_unbundle(parsed_args.archive, parsed_args.output_dir)
         elif parsed_args.command == "bundle":
             return cmd_bundle(parsed_args.xml_file, parsed_args.output_archive, parsed_args.assets)
+        elif parsed_args.command == "bundle-datasources":
+            return cmd_bundle_datasources(parsed_args.source, parsed_args.output_dir, parsed_args.assets)
         elif parsed_args.command == "clean":
             return cmd_clean(parsed_args.source, parsed_args.output)
         elif parsed_args.command == "diff":
@@ -148,12 +156,29 @@ def cmd_unbundle(archive_path: str, output_dir: str) -> int:
 
 def cmd_bundle(xml_file: str, output_archive: str, assets_dir: str = None) -> int:
     if not os.path.exists(xml_file):
-        print(f"Error: XML file '{xml_file}' not found.", file=sys.stderr)
+        print(f"Error: Path '{xml_file}' not found.", file=sys.stderr)
         return 1
+
+    # If source is a directory with multiple datasources, route to bundle_datasources
+    if os.path.isdir(xml_file) and (os.path.isdir(os.path.join(xml_file, "datasources")) or os.path.isfile(os.path.join(xml_file, "datasource.yaml"))):
+        return cmd_bundle_datasources(xml_file, output_archive, assets_dir=assets_dir)
 
     print(f"Bundling {xml_file} -> {output_archive}")
     archive_path = ArchiveHelper.bundle(xml_file, output_archive, assets_dir=assets_dir)
     print(f"Successfully created archive: {archive_path}")
+    return 0
+
+
+def cmd_bundle_datasources(source: str, output_dir: str, assets_dir: str = None) -> int:
+    if not os.path.exists(source):
+        print(f"Error: Source directory '{source}' not found.", file=sys.stderr)
+        return 1
+
+    print(f"Bundling individual datasources from {source} -> {output_dir}/")
+    archives = ArchiveHelper.bundle_datasources(source, output_dir, assets_dir=assets_dir)
+    print(f"Successfully generated {len(archives)} datasource archive(s):")
+    for arc in archives:
+        print(f"  ✓ {arc}")
     return 0
 
 

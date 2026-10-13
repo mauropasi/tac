@@ -18,6 +18,10 @@ from .base import (
 class Column(StrictModel):
     """Physical database column override."""
 
+    table: Optional[str] = Field(
+        None,
+        description="Logical table slug this column belongs to in multi-table models",
+    )
     remote_name: Optional[str] = Field(
         None,
         description="Remote warehouse column name (defaults to slug if omitted)",

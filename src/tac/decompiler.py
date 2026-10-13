@@ -235,6 +235,11 @@ class TableauDecompiler:
         if folders:
             data["folders"] = folders
 
+        # Date options
+        date_opts_elem = elem.find("date-options")
+        if date_opts_elem is not None and date_opts_elem.attrib:
+            data["date_options"] = {k.replace("-", "_"): v for k, v in date_opts_elem.attrib.items()}
+
         # 2. Connection & Model
         conn_elem = elem.find("connection")
         cols_mapping = {}
@@ -295,7 +300,7 @@ class TableauDecompiler:
                     second_ep = r.find("second-end-point")
                     left_tbl = first_ep.get("object-id", "") if first_ep is not None else ""
                     right_tbl = second_ep.get("object-id", "") if second_ep is not None else ""
-                    expr = r.find("expression")
+                    expr = r.find(".//expression")
                     operator = "="
                     on_left = ""
                     on_right = ""
@@ -312,8 +317,8 @@ class TableauDecompiler:
                         "on_left": on_left,
                         "on_right": on_right,
                     }
-                    if second_ep is not None and second_ep.get("unique-key") == "true":
-                        rel_dict["cardinality"] = "many-to-one"
+                    if second_ep is not None and (second_ep.get("unique-key") == "true" or second_ep.get("is-db-set-unique-key") == "true"):
+                        rel_dict["cardinality"] = "many_to_one"
                     relationships.append(rel_dict)
             if model_tables:
                 data["model"] = {
@@ -386,6 +391,11 @@ class TableauDecompiler:
                     "data_type": col.get("datatype", "real"),
                     "type": col.get("type", "quantitative"),
                 }
+                calc_cls = calc_elem.get("class", "tableau")
+                if calc_cls != "tableau":
+                    c_dict["class"] = calc_cls
+                    if calc_elem.get("column"):
+                        c_dict["column"] = calc_elem.get("column", "").strip("[]")
                 if caption:
                     c_dict["label"] = caption
                 if calc_id:
@@ -531,8 +541,12 @@ class TableauDecompiler:
             hierarchies = {}
             for dp in drill_paths.findall("drill-path"):
                 h_name = dp.get("name", "Hierarchy")
-                h_slug = calc_slugify(h_name)
-                h_fields = [calc_slugify(f.text.strip("[]")) for f in dp.findall("field") if f.text and f.text.strip()]
+                h_slug = slugify(h_name)
+                h_fields = []
+                for f in dp.findall("field"):
+                    if f.text and f.text.strip():
+                        raw_f = f.text.strip("[]")
+                        h_fields.append(raw_to_slug.get(raw_f, slugify(raw_f)))
                 hierarchies[h_slug] = {"label": h_name, "fields": h_fields}
             if hierarchies:
                 data["hierarchies"] = hierarchies
@@ -615,6 +629,11 @@ class TableauDecompiler:
                     "role": col.get("role"),
                     "type": col.get("type"),
                 }
+                calc_cls = calc_elem.get("class", "tableau")
+                if calc_cls != "tableau":
+                    calc_dict["class"] = calc_cls
+                    if calc_elem.get("column"):
+                        calc_dict["column"] = calc_elem.get("column", "").strip("[]")
                 if caption:
                     calc_dict["name"] = caption
                 if col.get("hidden") == "true":
