@@ -16,7 +16,10 @@ class TableauCompiler:
         self._zone_id_counter = 1
 
     def compile(self) -> str:
-        """Compile directory into canonical Tableau XML string."""
+        """Compile directory or single YAML spec into canonical Tableau XML string."""
+        if os.path.isfile(self.input_dir):
+            return self._pack_standalone_datasource(self.input_dir)
+
         wb_meta_path = os.path.join(self.input_dir, "workbook.yaml")
         ds_standalone_path = os.path.join(self.input_dir, "datasource.yaml")
 

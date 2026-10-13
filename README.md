@@ -59,34 +59,87 @@ No runtime dependencies are required. You can also run from a checkout without i
 
 ---
 
-## Quickstart
+## Quickstart with Examples
+
+The repository includes a ready-to-use, IP-safe example based on generic Superstore data:
+- `examples/superstore.yaml`: Clean, human-authored datasource specification
+- `examples/superstore.tds`: Compiled standalone Tableau Data Source XML
+- `examples/superstore.tdsx`: Packaged Tableau Data Source bundle with embedded extract
+
+### 1. Author and Compile
 
 ```bash
-# 1. Decompile a data source into YAML
-tac decompile my_datasource.tds ./specs
+# Validate your YAML specification
+tac validate examples/superstore.yaml
 
-# 2. Edit ./specs/datasource.yaml (in your editor, a PR, or a pipeline)
-
-# 3. Validate the specs
-tac validate ./specs
-
-# 4. Compile back into a Tableau data source
-tac compile ./specs ./my_datasource.tds
+# Compile YAML directly into a standalone .tds file
+tac compile examples/superstore.yaml ./output/superstore.tds
 ```
 
-`tac compile` runs validation first and aborts on critical errors (duplicate or invalid slugs). `tac validate` reports every finding standalone, which suits CI.
+### 2. Decompile Existing Tableau Sources
+
+```bash
+# Decompile a .tds into clean YAML specs
+tac decompile examples/superstore.tds ./specs
+
+# Or preserve Tableau's exact internal calculation IDs (e.g. [Calculation_...])
+tac decompile examples/superstore.tds ./specs --preserve-ids
+```
+
+`tac compile` runs semantic validation first and aborts on critical errors (duplicate or invalid slugs). `tac validate` reports every finding standalone, which is ideal for CI/CD gates.
+
+---
+
+## Working with Packaged Data Sources (`.tdsx`) and the Bundler
+
+### Why the Bundler Matters for Extract-Based Sources
+
+A standalone `.tds` file only stores metadata and connection parameters. When a data source connects to a local Tableau Hyper extract (`.hyper`), the `.tds` references a relative file path (e.g. `Data/Extracts/superstore.hyper`).
+
+If the `.hyper` extract file is missing from that exact relative location, or if the data source connects to an asset that **cannot be refreshed** (such as static extracts or production databases inaccessible from local machines), Tableau Desktop cannot open the `.tds` and errors out immediately.
+
+`tac unbundle` and `tac bundle` solve this by treating `.tdsx` archives as first-class citizens:
+
+1. **Unbundle**: Extracts the primary `.tds` XML and packages all embedded assets (`.hyper` extracts, shapes, images) into an `assets/` directory.
+2. **Decompile & Iterate**: Modify calculations, folders, descriptions, or metadata cleanly in YAML.
+3. **Compile & Re-bundle**: Re-packages the generated `.tds` together with the `assets/` directory back into a `.tdsx`.
+
+This lets you test your compiled data sources directly in Tableau Desktop offline, even when the data cannot be refreshed.
+
+### End-to-End Walkthrough
+
+```bash
+# 1. Unbundle the packaged archive into XML and assets
+tac unbundle examples/superstore.tdsx ./extracted_superstore
+
+# 2. Decompile the extracted TDS into human-readable YAML
+tac decompile ./extracted_superstore/original.tds ./specs
+
+# 3. Edit ./specs/datasource.yaml (e.g. update formulas or add KPIs), then validate
+tac validate ./specs
+
+# 4. Compile the updated YAML spec into a new TDS
+tac compile ./specs ./output/superstore.tds
+
+# 5. Re-bundle into a self-contained TDSX with the original .hyper extract asset
+tac bundle ./output/superstore.tds ./output/superstore.tdsx --assets ./extracted_superstore/assets
+```
+
+The resulting `output/superstore.tdsx` can be opened immediately in Tableau Desktop with all data intact.
+
+---
 
 ### Commands
 
 | Command | Description |
 | :--- | :--- |
-| `tac decompile <source> <output_dir>` | Decompile a `.tds` into modular YAML specs |
-| `tac compile <source_dir> <output_file>` | Compile YAML specs into a `.tds` |
-| `tac validate <path>` | Validate a spec file or directory (semantic rules, plus strict schema checks when `pydantic` is installed) |
-| `tac unbundle <archive> <output_dir>` | Extract a packaged archive (`.tdsx`, `.twbx`) into XML and assets |
-| `tac bundle <xml_file> <output_archive> [--assets DIR]` | Package XML and assets into an archive |
-| `tac clean <source> [-o OUT]` | Strip noise (thumbnails, window state) from a `.twb` |
-| `tac diff <dir_a> <dir_b>` | Compare two decompiled spec directories |
+| `tac decompile <source> <output_dir> [--preserve-ids]` | Decompile a `.tds` into modular YAML specs. Use `--preserve-ids` to retain internal XML calculation IDs. |
+| `tac compile <source> <output_file>` | Compile modular YAML specs (or a single `.yaml` file) into a `.tds`. |
+| `tac validate <path>` | Validate a spec file or directory (semantic rules, plus strict schema checks when `pydantic` is installed). |
+| `tac unbundle <archive> <output_dir>` | Extract a packaged archive (`.tdsx`, `.twbx`) into XML and `assets/`. |
+| `tac bundle <xml_file> <output_archive> [--assets DIR]` | Package a `.tds` and assets into a `.tdsx` container for testing. |
+| `tac clean <source> [-o OUT]` | Strip noise (thumbnails, window state) from a `.twb`. |
+| `tac diff <dir_a> <dir_b>` | Compare two decompiled spec directories. |
 
 ---
 
@@ -110,8 +163,8 @@ tac compile ./specs ./my_datasource.tds
 from tac import DatasourceDecompiler, DatasourceCompiler, validate_spec_path
 from tac.schema import DataSource  # typed models for the datasource spec
 
-# Decompile
-DatasourceDecompiler.from_file("my_datasource.tds").decompile("specs")
+# Decompile (optionally pass preserve_ids=True)
+DatasourceDecompiler.from_file("my_datasource.tds", preserve_ids=True).decompile("specs")
 
 # Validate (returns {file: [errors]})
 results = validate_spec_path("specs")

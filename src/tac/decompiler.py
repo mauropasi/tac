@@ -25,13 +25,19 @@ def calc_slugify(value: str) -> str:
 class TableauDecompiler:
     """Decompiles Tableau Workbooks (.twb) and Data Sources (.tds) into human-readable YAML specs."""
 
-    def __init__(self, xml_content: str, assets: Optional[Dict[str, bytes]] = None):
+    def __init__(
+        self,
+        xml_content: str,
+        assets: Optional[Dict[str, bytes]] = None,
+        preserve_ids: bool = False,
+    ):
         self.xml_content = xml_content
         self.root = ET.fromstring(xml_content)
         self.assets = assets or {}
+        self.preserve_ids = preserve_ids
 
     @classmethod
-    def from_file(cls, filepath: str) -> "TableauDecompiler":
+    def from_file(cls, filepath: str, preserve_ids: bool = False) -> "TableauDecompiler":
         if zipfile.is_zipfile(filepath):
             assets = {}
             primary_xml = None
@@ -50,10 +56,10 @@ class TableauDecompiler:
                         break
             if not primary_xml:
                 raise ValueError(f"No .twb or .tds found in packaged archive '{filepath}'.")
-            return cls(primary_xml, assets=assets)
+            return cls(primary_xml, assets=assets, preserve_ids=preserve_ids)
         else:
             with open(filepath, "r", encoding="utf-8") as f:
-                return cls(f.read())
+                return cls(f.read(), preserve_ids=preserve_ids)
 
     def decompile(self, output_dir: str) -> Dict[str, Any]:
         """Deconstruct document into output directory and return manifest of created artifacts."""
@@ -293,7 +299,10 @@ class TableauDecompiler:
 
             if calc_elem is not None:
                 formula = calc_elem.get("formula", "").strip()
-                if raw_name == "[Number of Records]":
+                if self.preserve_ids:
+                    slug = calc_slugify(caption or raw_name.strip("[]"))
+                    calc_id = raw_name
+                elif raw_name == "[Number of Records]":
                     slug = "number_of_records"
                     calc_id = "[Number of Records]"
                 elif raw_name.startswith("[Calculation_"):
@@ -443,7 +452,10 @@ class TableauDecompiler:
                 calc_dict["formula"] = formula
 
                 # Determine slug and whether explicit 'id' is required
-                if name == "[Number of Records]":
+                if self.preserve_ids:
+                    slug = calc_slugify(caption or name.strip("[]"))
+                    calc_dict["id"] = name
+                elif name == "[Number of Records]":
                     slug = "number_of_records"
                     calc_dict["id"] = "[Number of Records]"
                 elif name.startswith("[Calculation_"):
@@ -817,6 +829,6 @@ class DatasourceDecompiler:
     """Dedicated decompiler for Tableau Data Sources (.tds / .tdsx)."""
 
     @classmethod
-    def from_file(cls, filepath: str) -> TableauDecompiler:
-        return TableauDecompiler.from_file(filepath)
+    def from_file(cls, filepath: str, preserve_ids: bool = False) -> TableauDecompiler:
+        return TableauDecompiler.from_file(filepath, preserve_ids=preserve_ids)
 

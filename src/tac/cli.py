@@ -35,10 +35,11 @@ def main(args: List[str] = None) -> int:
     decompile_parser = subparsers.add_parser("decompile", help="Decompile a .twb or .tds XML file into modular YAML specs")
     decompile_parser.add_argument("source", help="Path to input .twb or .tds XML file")
     decompile_parser.add_argument("output_dir", help="Directory where modular YAML specs will be written")
+    decompile_parser.add_argument("--preserve-ids", action="store_true", help="Preserve internal Tableau XML IDs in calculations instead of human-friendly slugs")
 
     # 2. Compile
     compile_parser = subparsers.add_parser("compile", help="Compile modular YAML specs into a .twb or .tds XML file")
-    compile_parser.add_argument("source_dir", help="Directory containing modular YAML specs")
+    compile_parser.add_argument("source", help="Directory containing modular YAML specs, or a single YAML datasource spec")
     compile_parser.add_argument("output_file", help="Path to destination .twb or .tds XML file")
 
     # 3. Unbundle (archive extraction)
@@ -69,9 +70,9 @@ def main(args: List[str] = None) -> int:
     parsed_args = parser.parse_args(args)
 
     if parsed_args.command == "decompile":
-        return cmd_decompile(parsed_args.source, parsed_args.output_dir)
+        return cmd_decompile(parsed_args.source, parsed_args.output_dir, preserve_ids=parsed_args.preserve_ids)
     elif parsed_args.command == "compile":
-        return cmd_compile(parsed_args.source_dir, parsed_args.output_file)
+        return cmd_compile(parsed_args.source, parsed_args.output_file)
     elif parsed_args.command == "unbundle":
         return cmd_unbundle(parsed_args.archive, parsed_args.output_dir)
     elif parsed_args.command == "bundle":
@@ -86,13 +87,13 @@ def main(args: List[str] = None) -> int:
     return 0
 
 
-def cmd_decompile(source: str, output_dir: str) -> int:
+def cmd_decompile(source: str, output_dir: str, preserve_ids: bool = False) -> int:
     if not os.path.exists(source):
         print(f"Error: Source file '{source}' not found.", file=sys.stderr)
         return 1
 
     print(f"Decompiling {source} -> {output_dir}/")
-    decompiler = TableauDecompiler.from_file(source)
+    decompiler = TableauDecompiler.from_file(source, preserve_ids=preserve_ids)
     res = decompiler.decompile(output_dir)
     print(f"Successfully decompiled {len(res['files'])} modular specs ({res['type']}):")
     for f in res["files"]:
@@ -100,13 +101,13 @@ def cmd_decompile(source: str, output_dir: str) -> int:
     return 0
 
 
-def cmd_compile(source_dir: str, output_file: str) -> int:
-    if not os.path.isdir(source_dir):
-        print(f"Error: Directory '{source_dir}' not found.", file=sys.stderr)
+def cmd_compile(source: str, output_file: str) -> int:
+    if not os.path.exists(source):
+        print(f"Error: Source '{source}' not found.", file=sys.stderr)
         return 1
 
-    print(f"Compiling {source_dir}/ -> {output_file}")
-    compiler = TableauCompiler(source_dir)
+    print(f"Compiling {source} -> {output_file}")
+    compiler = TableauCompiler(source)
     xml_content = compiler.compile()
 
     os.makedirs(os.path.dirname(os.path.abspath(output_file)), exist_ok=True)

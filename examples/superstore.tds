@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<datasource formatted-name="Sample - Superstore" inline="true" version="1.0" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <connection authentication="oauth" class="federated" dbname="Data/Extracts/superstore.hyper">
+    <named-connections>
+      <named-connection caption="Hyper Connection" name="hyper.main">
+        <connection class="hyper" dbname="Data/Extracts/superstore.hyper" />
+      </named-connection>
+    </named-connections>
+    <relation connection="hyper.main" name="orders" table="[orders]" type="table" />
+    <cols>
+      <map key="[category]" value="[orders].[Category]" />
+      <map key="[city]" value="[orders].[City]" />
+      <map key="[country]" value="[orders].[Country]" />
+      <map key="[customer_id]" value="[orders].[Customer ID]" />
+      <map key="[customer_name]" value="[orders].[Customer Name]" />
+      <map key="[discount]" value="[orders].[Discount]" />
+      <map key="[order_date]" value="[orders].[Order Date]" />
+      <map key="[order_id]" value="[orders].[Order ID]" />
+      <map key="[profit]" value="[orders].[Profit]" />
+      <map key="[quantity]" value="[orders].[Quantity]" />
+      <map key="[region]" value="[orders].[Region]" />
+      <map key="[sales]" value="[orders].[Sales]" />
+      <map key="[segment]" value="[orders].[Segment]" />
+      <map key="[ship_mode]" value="[orders].[Ship Mode]" />
+      <map key="[state]" value="[orders].[State]" />
+      <map key="[sub_category]" value="[orders].[Sub-Category]" />
+    </cols>
+  </connection>
+  <column caption="Order ID" datatype="string" name="[order_id]" role="dimension" />
+  <column caption="Order Date" datatype="date" name="[order_date]" role="dimension" />
+  <column caption="Ship Mode" datatype="string" name="[ship_mode]" role="dimension" />
+  <column caption="Customer ID" datatype="string" name="[customer_id]" role="dimension" />
+  <column caption="Customer Name" datatype="string" name="[customer_name]" role="dimension" />
+  <column caption="Segment" datatype="string" name="[segment]" role="dimension" />
+  <column caption="Country" datatype="string" name="[country]" role="dimension" semantic-role="country" />
+  <column caption="Region" datatype="string" name="[region]" role="dimension" />
+  <column caption="State" datatype="string" name="[state]" role="dimension" semantic-role="state" />
+  <column caption="City" datatype="string" name="[city]" role="dimension" semantic-role="city" />
+  <column caption="Category" datatype="string" name="[category]" role="dimension" />
+  <column caption="Sub-Category" datatype="string" name="[sub_category]" role="dimension" />
+  <column aggregation="sum" caption="Sales" datatype="real" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[sales]" role="measure" />
+  <column aggregation="sum" caption="Profit" datatype="real" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[profit]" role="measure" />
+  <column aggregation="sum" caption="Quantity" datatype="integer" name="[quantity]" role="measure" />
+  <column aggregation="avg" caption="Discount" datatype="real" default-format="p0.0%" name="[discount]" role="measure" />
+  <column caption="Profit Ratio" datatype="real" default-format="p0.0%" name="[Calculation_profit_ratio]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="SUM([profit]) / SUM([sales])" />
+  </column>
+  <column caption="Profitability Status" datatype="string" name="[Calculation_is_profitable]" role="dimension" type="nominal">
+    <calculation class="tableau" formula="IF SUM([profit]) &gt; 0 THEN 'Profitable' ELSE 'Loss' END" />
+  </column>
+  <drill-paths>
+    <drill-path name="Location Hierarchy">
+      <field>[country]</field>
+      <field>[region]</field>
+      <field>[state]</field>
+      <field>[city]</field>
+    </drill-path>
+  </drill-paths>
+  <folder name="Sales &amp; Margin">
+    <folder-item name="[category]" type="field" />
+    <folder-item name="[sub_category]" type="field" />
+    <folder-item name="[sales]" type="field" />
+    <folder-item name="[profit]" type="field" />
+    <folder-item name="[quantity]" type="field" />
+    <folder-item name="[discount]" type="field" />
+  </folder>
+  <folder name="Customer &amp; Geography">
+    <folder-item name="[customer_id]" type="field" />
+    <folder-item name="[customer_name]" type="field" />
+    <folder-item name="[segment]" type="field" />
+    <folder-item name="[country]" type="field" />
+    <folder-item name="[region]" type="field" />
+    <folder-item name="[state]" type="field" />
+    <folder-item name="[city]" type="field" />
+  </folder>
+  <folder name="Order Details">
+    <folder-item name="[order_id]" type="field" />
+    <folder-item name="[order_date]" type="field" />
+    <folder-item name="[ship_mode]" type="field" />
+  </folder>
+  <folder name="KPIs">
+    <folder-item name="[Calculation_profit_ratio]" type="field" />
+    <folder-item name="[Calculation_is_profitable]" type="field" />
+  </folder>
+</datasource>
