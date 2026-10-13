@@ -281,6 +281,38 @@ def validate_datasource(ds_data: Dict[str, Any]) -> List[str]:
                 else:
                     filtered_fields[target_f] = f_slug
 
+    # 7. Physical relation integrity
+    conn = ds_data.get("connection", {})
+    if isinstance(conn, dict):
+        rel = conn.get("relation")
+        if isinstance(rel, dict):
+            rel_type = rel.get("type") or rel.get("attrib", {}).get("type")
+            if rel_type in ("join", "collection"):
+                children = rel.get("children", [])
+                if not children and "left" not in rel and "right" not in rel:
+                    errors.append(f"Connection relation '{rel_type}' must not be empty (requires child relations or left/right tables).")
+
+    # 8. Extract integrity
+    ext = ds_data.get("extract")
+    if isinstance(ext, dict):
+        if "object-id" in ext or "object-id" in ext.get("attrib", {}):
+            errors.append("Extract definition must not contain workbook-internal 'object-id' attribute.")
+
+    # 9. Virtual column integrity
+    cols_data = ds_data.get("columns", {})
+    if isinstance(cols_data, dict):
+        for c_slug, c_val in cols_data.items():
+            if isinstance(c_val, dict):
+                dt = c_val.get("datatype") or c_val.get("data_type")
+                if dt == "table" or "__tableau_internal_object_id__" in str(c_val.get("name", "")):
+                    errors.append(f"Column '{c_slug}' contains internal virtual column marker (datatype='{dt}').")
+    elif isinstance(cols_data, list):
+        for c in cols_data:
+            if isinstance(c, dict):
+                dt = c.get("datatype") or c.get("data_type")
+                if dt == "table" or "__tableau_internal_object_id__" in str(c.get("name", "")):
+                    errors.append(f"Column '{c.get('name')}' contains internal virtual column marker (datatype='{dt}').")
+
     return errors
 
 

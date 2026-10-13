@@ -212,7 +212,7 @@ class TableauCompiler:
             root.set("formatted-name", ds_data["name"])
         root.set("inline", "true")
 
-        self._populate_datasource(ds_data, root)
+        self._populate_datasource(ds_data, root, is_standalone=True)
         return to_canonical_xml_string(root)
 
     def _build_datasource_elem(self, ds_data: Dict[str, Any], parent: ET.Element) -> ET.Element:
@@ -226,13 +226,33 @@ class TableauCompiler:
         if "version" in ds_data:
             ds_elem.set("version", str(ds_data["version"]))
 
-        self._populate_datasource(ds_data, ds_elem)
+        self._populate_datasource(ds_data, ds_elem, is_standalone=False)
         return ds_elem
 
-    def _populate_datasource(self, ds_data: Dict[str, Any], ds_elem: ET.Element) -> None:
+    def _populate_datasource(self, ds_data: Dict[str, Any], ds_elem: ET.Element, is_standalone: bool = False) -> None:
         val_errors = validate_datasource(ds_data)
         if val_errors:
             raise ValueError(f"Datasource '{ds_data.get('name', 'unnamed')}' validation error: {'; '.join(val_errors)}")
+
+        # 0. Document Format Change Manifest (required for modern multi-table / object-model features)
+        has_object_graph = "object_graph" in ds_data or (
+            "model" in ds_data
+            and "tables" in ds_data.get("model", {})
+            and len(ds_data["model"]["tables"]) > 1
+        )
+        manifest_tags = ds_data.get("change_manifest") or []
+        if (is_standalone or has_object_graph) and not manifest_tags:
+            manifest_tags = [
+                "ObjectModelEncapsulateLegacy",
+                "ObjectModelExtractV2",
+                "ObjectModelRelationshipPerfOptions",
+                "ObjectModelTableType",
+                "SchemaViewerObjectModel",
+            ]
+        if manifest_tags and (is_standalone or "change_manifest" in ds_data):
+            man_elem = ET.SubElement(ds_elem, "document-format-change-manifest")
+            for tag in manifest_tags:
+                ET.SubElement(man_elem, tag)
 
         # Connection
         if "connection" in ds_data:
@@ -317,12 +337,16 @@ class TableauCompiler:
 
                 if "relation" in conn_data:
                     rel = conn_data["relation"]
-                    rel_elem = ET.SubElement(conn_elem, "relation")
-                    for k, v in rel.items():
-                        if k != "query":
-                            rel_elem.set(k, str(v))
-                    if "query" in rel:
-                        rel_elem.text = rel["query"]
+                    if isinstance(rel, dict) and "tag" in rel:
+                        rel_elem = ET.SubElement(conn_elem, rel.get("tag", "relation"))
+                        self._dict_to_elem(rel, rel_elem)
+                    elif isinstance(rel, dict):
+                        rel_elem = ET.SubElement(conn_elem, "relation")
+                        for k, v in rel.items():
+                            if k != "query":
+                                rel_elem.set(k, str(v))
+                        if "query" in rel:
+                            rel_elem.text = rel["query"]
 
                 if "cols_map" in conn_data:
                     cols_elem = ET.SubElement(conn_elem, "cols")
@@ -633,10 +657,16 @@ class TableauCompiler:
         if "layout" in ds_data:
             l_elem = ET.SubElement(ds_elem, "layout")
             self._dict_to_elem(ds_data["layout"], l_elem)
+            if "dim-percentage" not in l_elem.attrib:
+                l_elem.set("dim-percentage", "0.65")
+            if "measure-percentage" not in l_elem.attrib:
+                l_elem.set("measure-percentage", "0.35")
         elif has_field_folders or (isinstance(ds_data.get("folders"), list) and ds_data["folders"]):
             l_elem = ET.SubElement(ds_elem, "layout")
             l_elem.set("dim-ordering", "alphabetic")
             l_elem.set("measure-ordering", "alphabetic")
+            l_elem.set("dim-percentage", "0.65")
+            l_elem.set("measure-percentage", "0.35")
             l_elem.set("show-structure", "false")
 
         # Style

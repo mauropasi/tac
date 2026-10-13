@@ -785,6 +785,10 @@ class TableauDecompiler:
         # Layout
         layout_elem = elem.find("layout")
         if layout_elem is not None:
+            if "dim-percentage" not in layout_elem.attrib:
+                layout_elem.attrib["dim-percentage"] = "0.65"
+            if "measure-percentage" not in layout_elem.attrib:
+                layout_elem.attrib["measure-percentage"] = "0.35"
             data["layout"] = self._elem_to_dict(layout_elem)
 
         # Style
@@ -834,13 +838,16 @@ class TableauDecompiler:
         if named_conns:
             conn_data["named_connections"] = named_conns
 
-        # Relation (table or custom SQL)
+        # Relation (table, collection, join, or custom SQL)
         relation = conn.find("relation")
         if relation is not None:
-            rel_dict = {k: v for k, v in relation.attrib.items()}
-            if relation.text and relation.text.strip():
-                rel_dict["query"] = relation.text.strip()
-            conn_data["relation"] = rel_dict
+            if list(relation):
+                conn_data["relation"] = self._elem_to_dict(relation)
+            else:
+                rel_dict = {k: v for k, v in relation.attrib.items()}
+                if relation.text and relation.text.strip():
+                    rel_dict["query"] = relation.text.strip()
+                conn_data["relation"] = rel_dict
 
         # Column mappings
         cols_elem = conn.find("cols")
