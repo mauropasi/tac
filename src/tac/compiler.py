@@ -824,3 +824,15 @@ class TableauCompiler:
             self._dict_to_elem(child, c_elem)
 
 
+class DatasourceCompiler:
+    """Dedicated compiler for Tableau Data Sources (.tds / .tdsx)."""
+
+    def __init__(self, input_path: str):
+        self.input_path = input_path
+        self._underlying = TableauCompiler(input_path if os.path.isdir(input_path) else os.path.dirname(input_path))
+
+    def compile(self) -> str:
+        if os.path.isfile(self.input_path):
+            return self._underlying._pack_standalone_datasource(self.input_path)
+        return self._underlying.compile()
+

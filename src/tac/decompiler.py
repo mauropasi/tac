@@ -812,3 +812,11 @@ class TableauDecompiler:
             res["text"] = elem.text.strip()
         return res
 
+
+class DatasourceDecompiler:
+    """Dedicated decompiler for Tableau Data Sources (.tds / .tdsx)."""
+
+    @classmethod
+    def from_file(cls, filepath: str) -> TableauDecompiler:
+        return TableauDecompiler.from_file(filepath)
+

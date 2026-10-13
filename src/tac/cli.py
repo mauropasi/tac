@@ -14,13 +14,14 @@ if __package__ is None or __package__ == "":
     from tac.compiler import TableauCompiler
     from tac.archive_helper import ArchiveHelper
     from tac.xml_normalizer import strip_thumbnails, normalize_windows, to_canonical_xml_string
-    from tac.yaml_codec import load_yaml
+    from tac.validator import validate_spec_path
 else:
     from .decompiler import TableauDecompiler
     from .compiler import TableauCompiler
     from .archive_helper import ArchiveHelper
     from .xml_normalizer import strip_thumbnails, normalize_windows, to_canonical_xml_string
     from .yaml_codec import load_yaml
+    from .validator import validate_spec_path
 
 
 def main(args: List[str] = None) -> int:
@@ -61,6 +62,10 @@ def main(args: List[str] = None) -> int:
     diff_parser.add_argument("dir_a", help="First directory (base)")
     diff_parser.add_argument("dir_b", help="Second directory (target)")
 
+    # 7. Validate command
+    validate_parser = subparsers.add_parser("validate", help="Validate modular YAML specs for semantic and schema correctness")
+    validate_parser.add_argument("path", help="Path to YAML file or directory of specs to validate")
+
     parsed_args = parser.parse_args(args)
 
     if parsed_args.command == "decompile":
@@ -75,6 +80,8 @@ def main(args: List[str] = None) -> int:
         return cmd_clean(parsed_args.source, parsed_args.output)
     elif parsed_args.command == "diff":
         return cmd_diff(parsed_args.dir_a, parsed_args.dir_b)
+    elif parsed_args.command == "validate":
+        return cmd_validate(parsed_args.path)
 
     return 0
 
@@ -186,5 +193,28 @@ def cmd_diff(dir_a: str, dir_b: str) -> int:
     return 0
 
 
+def cmd_validate(path: str) -> int:
+    results = validate_spec_path(path)
+    total_errors = 0
+    total_files = len(results)
+
+    print(f"Validating {path} ({total_files} file(s) checked):")
+    for f_path, errs in results.items():
+        if not errs:
+            print(f"  ✓ {f_path}: VALID")
+        else:
+            total_errors += len(errs)
+            print(f"  ✗ {f_path}: {len(errs)} error(s)")
+            for e in errs:
+                print(f"      - {e}")
+
+    if total_errors > 0:
+        print(f"\nValidation failed with {total_errors} error(s).", file=sys.stderr)
+        return 1
+    print("\nAll specs passed validation successfully.")
+    return 0
+
+
 if __name__ == "__main__":
     sys.exit(main())
+
