@@ -79,20 +79,25 @@ def main(args: List[str] = None) -> int:
     configure_logging(verbose=parsed_args.verbose, debug=parsed_args.debug, log_file=parsed_args.log_file)
     logger.debug("Executing command: %s", parsed_args.command)
 
-    if parsed_args.command == "decompile":
-        return cmd_decompile(parsed_args.source, parsed_args.output_dir, preserve_ids=parsed_args.preserve_ids)
-    elif parsed_args.command == "compile":
-        return cmd_compile(parsed_args.source, parsed_args.output_file)
-    elif parsed_args.command == "unbundle":
-        return cmd_unbundle(parsed_args.archive, parsed_args.output_dir)
-    elif parsed_args.command == "bundle":
-        return cmd_bundle(parsed_args.xml_file, parsed_args.output_archive, parsed_args.assets)
-    elif parsed_args.command == "clean":
-        return cmd_clean(parsed_args.source, parsed_args.output)
-    elif parsed_args.command == "diff":
-        return cmd_diff(parsed_args.dir_a, parsed_args.dir_b)
-    elif parsed_args.command == "validate":
-        return cmd_validate(parsed_args.path)
+    try:
+        if parsed_args.command == "decompile":
+            return cmd_decompile(parsed_args.source, parsed_args.output_dir, preserve_ids=parsed_args.preserve_ids)
+        elif parsed_args.command == "compile":
+            return cmd_compile(parsed_args.source, parsed_args.output_file)
+        elif parsed_args.command == "unbundle":
+            return cmd_unbundle(parsed_args.archive, parsed_args.output_dir)
+        elif parsed_args.command == "bundle":
+            return cmd_bundle(parsed_args.xml_file, parsed_args.output_archive, parsed_args.assets)
+        elif parsed_args.command == "clean":
+            return cmd_clean(parsed_args.source, parsed_args.output)
+        elif parsed_args.command == "diff":
+            return cmd_diff(parsed_args.dir_a, parsed_args.dir_b)
+        elif parsed_args.command == "validate":
+            return cmd_validate(parsed_args.path)
+    except Exception as err:
+        logger.debug("Command failed with exception", exc_info=True)
+        print(f"Error: {err}", file=sys.stderr)
+        return 1
 
     return 0
 

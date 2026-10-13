@@ -27,24 +27,25 @@ TABLEAU_TYPE_MAP = {
 
 
 def resolve_formula_references(formula: str, slug_to_id: Dict[str, str]) -> str:
-    """Safely replace [slug] with target_id in formula without modifying string literals.
+    """Safely replace [slug] with target_id in formula without modifying comments or string literals.
     
-    Tokens are scanned to distinguish string literals ('...', "...") from bracketed
-    field identifier tokens ([identifier]).
+    Tokens are scanned to distinguish line/block comments (//, /* */),
+    string literals ('...', "..."), and bracketed field identifier tokens ([identifier]).
     """
     if not formula or not slug_to_id:
         return formula
 
-    pattern = re.compile(r"('([^'\\]|\\.)*'|\"([^\"\\]|\\.)*\"|\[[^\]]+\])")
+    pattern = re.compile(r"(//[^\n]*|/\*[\s\S]*?\*/|'([^'\\]|\\.)*'|\"([^\"\\]|\\.)*\"|\[[^\]]+\])")
 
     def replacer(match):
         token = match.group(0)
-        # String literal: leave untouched
-        if token.startswith(("'", '"')):
+        # Comments and string literals: leave untouched
+        if token.startswith(("//", "/*", "'", '"')):
             return token
         inner = token[1:-1]
         if inner in slug_to_id:
-            return slug_to_id[inner]
+            target = slug_to_id[inner]
+            return target if target.startswith("[") else f"[{target}]"
         return token
 
     return pattern.sub(replacer, formula)
@@ -201,7 +202,8 @@ class TableauCompiler:
 
         root = ET.Element("datasource")
         root.set("xmlns:user", "http://www.tableausoftware.com/xml/user")
-        root.set("version", str(ds_data.get("version", "18.1")))
+        # Modern Tableau TDS XML standard engine version
+        root.set("version", "18.1")
         if "formatted_name" in ds_data:
             root.set("formatted-name", ds_data["formatted_name"])
         elif "label" in ds_data:
@@ -615,6 +617,13 @@ class TableauCompiler:
             dst_elem = ET.SubElement(ds_elem, "data-source-tree")
             self._dict_to_elem(ds_data["data_source_tree"], dst_elem)
 
+        # Parameters note for standalone .tds
+        if "parameters" in ds_data:
+            logger.warning(
+                "Datasource '%s' defines parameters. Note that standalone Tableau .tds files do not embed parameters (parameters are scoped to .twb workbooks in Tableau).",
+                ds_data.get("name", "datasource"),
+            )
+
     def _build_physical_relation(
         self,
         ps: Dict[str, Any],
@@ -635,20 +644,28 @@ class TableauCompiler:
             expr = ET.SubElement(clause, "expression")
             expr.set("op", ps.get("operator", "="))
 
+            left_info = ps.get("left", {})
+            right_info = ps.get("right", {})
+            left_tbl = left_info.get("table_name", f"{name}_left")
+            right_tbl = right_info.get("table_name", f"{name}_right")
+
             left_field = ps.get("on_left", "")
-            if not left_field.startswith("["):
+            if "." not in left_field:
+                left_field = f"[{left_tbl}].[{left_field.strip('[]')}]"
+            elif not left_field.startswith("["):
                 left_field = f"[{left_field}]"
+
             right_field = ps.get("on_right", "")
-            if not right_field.startswith("["):
+            if "." not in right_field:
+                right_field = f"[{right_tbl}].[{right_field.strip('[]')}]"
+            elif not right_field.startswith("["):
                 right_field = f"[{right_field}]"
 
             ET.SubElement(expr, "expression").set("op", left_field)
             ET.SubElement(expr, "expression").set("op", right_field)
 
-            left_info = ps.get("left", {})
-            self._build_physical_relation(left_info, left_info.get("table_name", f"{name}_left"), nc_name, join_elem, default_schema)
-            right_info = ps.get("right", {})
-            self._build_physical_relation(right_info, right_info.get("table_name", f"{name}_right"), nc_name, join_elem, default_schema)
+            self._build_physical_relation(left_info, left_tbl, nc_name, join_elem, default_schema)
+            self._build_physical_relation(right_info, right_tbl, nc_name, join_elem, default_schema)
             return join_elem
 
         elif rel_type == "custom_sql":
@@ -700,11 +717,19 @@ class TableauCompiler:
                 expr_elem = ET.SubElement(rel_item, "expression")
                 expr_elem.set("op", r.get("operator", "="))
 
-                left_f = r.get("on_left", "")
-                if not left_f.startswith("["):
+                left_tbl = r.get("left_table", "")
+                right_tbl = r.get("right_table", "")
+                left_f = r.get("on_left", "").strip("[]")
+                right_f = r.get("on_right", "").strip("[]")
+
+                if "." not in left_f:
+                    left_f = f"[{left_tbl}].[{left_f}]"
+                elif not left_f.startswith("["):
                     left_f = f"[{left_f}]"
-                right_f = r.get("on_right", "")
-                if not right_f.startswith("["):
+
+                if "." not in right_f:
+                    right_f = f"[{right_tbl}].[{right_f}]"
+                elif not right_f.startswith("["):
                     right_f = f"[{right_f}]"
 
                 ET.SubElement(expr_elem, "expression").set("op", left_f)

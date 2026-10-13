@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional
 from .yaml_codec import dump_yaml
 from .xml_normalizer import strip_thumbnails, normalize_windows, normalize_uuid
+from .compiler import resolve_formula_references
 
 
 def slugify(value: str) -> str:
@@ -262,31 +263,88 @@ class TableauDecompiler:
                 }
                 data["connection"] = {k: v for k, v in c_dict.items() if v is not None}
 
-            rel_elem = conn_elem.find("relation")
-            if rel_elem is not None:
-                rel_name = rel_elem.get("name", "main_table")
-                tbl_raw = rel_elem.get("table", "")
-                parts = [p.strip("[]") for p in tbl_raw.split(".") if p]
-                tbl_name = parts[-1] if parts else rel_name
-                schema_name = parts[-2] if len(parts) >= 2 else None
-                data["model"] = {
-                    "tables": {
-                        rel_name: {
-                            "label": rel_name,
-                            "physical_structure": {
-                                "type": "table",
-                                "table_name": tbl_name,
-                            }
-                        }
-                    }
-                }
-                if schema_name:
-                    data["model"]["tables"][rel_name]["physical_structure"]["schema"] = schema_name
-
             cols_map_elem = conn_elem.find("cols")
             if cols_map_elem is not None:
                 for m in cols_map_elem.findall("map"):
                     cols_mapping[m.get("key")] = m.get("value")
+
+        # 3. Model topology (Tableau 2020.2+ object-graph or legacy single table/collection/join)
+        og_elem = elem.find("object-graph")
+        if og_elem is not None:
+            model_tables = {}
+            objects_elem = og_elem.find("objects")
+            if objects_elem is not None:
+                for obj in objects_elem.findall("object"):
+                    obj_id = obj.get("id")
+                    obj_caption = obj.get("caption")
+                    props = obj.find("properties")
+                    rel = props.find("relation") if props is not None else None
+                    if rel is not None:
+                        ps = self._parse_physical_relation(rel)
+                    else:
+                        ps = {"type": "table", "table_name": obj_id}
+                    model_tables[obj_id] = {
+                        "label": obj_caption or obj_id,
+                        "physical_structure": ps,
+                    }
+            relationships = []
+            rels_elem = og_elem.find("relationships")
+            if rels_elem is not None:
+                for r in rels_elem.findall("relationship"):
+                    first_ep = r.find("first-end-point")
+                    second_ep = r.find("second-end-point")
+                    left_tbl = first_ep.get("object-id", "") if first_ep is not None else ""
+                    right_tbl = second_ep.get("object-id", "") if second_ep is not None else ""
+                    expr = r.find("expression")
+                    operator = "="
+                    on_left = ""
+                    on_right = ""
+                    if expr is not None:
+                        operator = expr.get("op", "=")
+                        sub_exprs = expr.findall("expression")
+                        if len(sub_exprs) >= 2:
+                            on_left = sub_exprs[0].get("op", "")
+                            on_right = sub_exprs[1].get("op", "")
+                    rel_dict = {
+                        "left_table": left_tbl,
+                        "right_table": right_tbl,
+                        "operator": operator,
+                        "on_left": on_left,
+                        "on_right": on_right,
+                    }
+                    if second_ep is not None and second_ep.get("unique-key") == "true":
+                        rel_dict["cardinality"] = "many-to-one"
+                    relationships.append(rel_dict)
+            if model_tables:
+                data["model"] = {
+                    "tables": model_tables,
+                }
+                if relationships:
+                    data["model"]["relationships"] = relationships
+        elif conn_elem is not None:
+            rel_elem = conn_elem.find("relation")
+            if rel_elem is not None:
+                if rel_elem.get("type") == "collection":
+                    model_tables = {}
+                    for child_rel in rel_elem.findall("relation"):
+                        c_name = child_rel.get("name", "table")
+                        ps = self._parse_physical_relation(child_rel)
+                        model_tables[c_name] = {
+                            "label": c_name,
+                            "physical_structure": ps,
+                        }
+                    data["model"] = {"tables": model_tables}
+                else:
+                    rel_name = rel_elem.get("name", "main_table")
+                    ps = self._parse_physical_relation(rel_elem)
+                    data["model"] = {
+                        "tables": {
+                            rel_name: {
+                                "label": rel_name,
+                                "physical_structure": ps,
+                            }
+                        }
+                    }
 
         # 3. Columns & Calculations
         columns = {}
@@ -305,16 +363,15 @@ class TableauDecompiler:
                 elif raw_name == "[Number of Records]":
                     slug = "number_of_records"
                     calc_id = "[Number of Records]"
+                elif caption:
+                    slug = calc_slugify(caption)
+                    calc_id = raw_name if raw_name != f"[Calculation_{slug}]" else None
                 elif raw_name.startswith("[Calculation_"):
                     inner = raw_name[1:-1][len("Calculation_"):]
-                    if not inner.isdigit() and re.match(r"^[a-zA-Z0-9_]+$", inner):
-                        slug = calc_slugify(inner)
-                        calc_id = None
-                    else:
-                        slug = calc_slugify(caption or inner)
-                        calc_id = raw_name
+                    slug = calc_slugify(inner)
+                    calc_id = None if not inner.isdigit() else raw_name
                 else:
-                    slug = calc_slugify(caption or raw_name.strip("[]"))
+                    slug = calc_slugify(raw_name.strip("[]"))
                     calc_id = raw_name
 
                 base_slug = slug
@@ -391,12 +448,84 @@ class TableauDecompiler:
 
                 columns[slug] = {k: v for k, v in c_dict.items() if v is not None}
 
+        # Build field mapping for rewriting formula calculation references
+        raw_to_slug = {}
+        for slug, c_info in columns.items():
+            raw_to_slug[slug] = slug
+            if "remote_name" in c_info:
+                raw_to_slug[c_info["remote_name"]] = slug
+        for slug, calc_info in calculations.items():
+            raw_to_slug[slug] = slug
+            if "id" in calc_info:
+                clean_id = calc_info["id"].strip("[]")
+                raw_to_slug[clean_id] = slug
+            if "label" in calc_info:
+                raw_to_slug[calc_info["label"]] = slug
+
+        # Rewrite formulas using human-readable field slugs
+        for slug, calc_info in calculations.items():
+            if "formula" in calc_info:
+                calc_info["formula"] = resolve_formula_references(calc_info["formula"], raw_to_slug)
+
         if columns:
             data["columns"] = columns
         if calculations:
             data["calculations"] = calculations
 
-        # 4. Hierarchies
+        # 4. Sets and Groups
+        groups = {}
+        sets = {}
+        for g in elem.findall("group"):
+            g_name = g.get("name", "").strip("[]")
+            g_caption = g.get("caption")
+            slug = calc_slugify(g_caption or g_name)
+            if g.get("{http://www.tableausoftware.com/xml/user}ui-builder") == "filter-group" or g.get("user:ui-builder") == "filter-group":
+                target_field = g.get("field", "").strip("[]")
+                members = [m.get("value") for m in g.findall("member") if m.get("value") is not None]
+                s_dict = {
+                    "field": raw_to_slug.get(target_field, target_field),
+                    "members": members,
+                }
+                if g_caption:
+                    s_dict["label"] = g_caption
+                sets[slug] = s_dict
+            else:
+                grp_items = {}
+                for gi in g.findall("group-item"):
+                    gi_name = gi.get("name", "")
+                    members = [m.get("value") for m in gi.findall("member") if m.get("value") is not None]
+                    grp_items[gi_name] = members
+                if grp_items:
+                    g_dict = {"groups": grp_items}
+                    if g_caption:
+                        g_dict["label"] = g_caption
+                    target_field = g.get("field", "").strip("[]")
+                    if target_field:
+                        g_dict["field"] = raw_to_slug.get(target_field, target_field)
+                    groups[slug] = g_dict
+        if sets:
+            data["sets"] = sets
+        if groups:
+            data["groups"] = groups
+
+        # 5. Filters
+        filters = {}
+        for flt in elem.findall("filter"):
+            col_target = flt.get("column", "").strip("[]")
+            if not col_target:
+                continue
+            flt_slug = calc_slugify(col_target)
+            flt_dict = {"field": raw_to_slug.get(col_target, col_target)}
+            if flt.get("formula"):
+                flt_dict["formula"] = resolve_formula_references(flt.get("formula"), raw_to_slug)
+            gf_members = [gf.get("member") for gf in flt.findall(".//groupfilter") if gf.get("member")]
+            if gf_members:
+                flt_dict["values"] = gf_members
+            filters[flt_slug] = flt_dict
+        if filters:
+            data["filters"] = filters
+
+        # 6. Hierarchies
         drill_paths = elem.find("drill-paths")
         if drill_paths is not None:
             hierarchies = {}
@@ -409,6 +538,53 @@ class TableauDecompiler:
                 data["hierarchies"] = hierarchies
 
         return data
+
+    def _parse_physical_relation(self, rel_elem: ET.Element) -> Dict[str, Any]:
+        """Parse physical relation into table, custom SQL, or join specification."""
+        rel_type = rel_elem.get("type", "table")
+        if rel_type == "join":
+            join_type = rel_elem.get("join", "inner")
+            clause = rel_elem.find("clause")
+            operator = "="
+            on_left = ""
+            on_right = ""
+            if clause is not None:
+                expr = clause.find("expression")
+                if expr is not None:
+                    operator = expr.get("op", "=")
+                    sub_exprs = expr.findall("expression")
+                    if len(sub_exprs) >= 2:
+                        on_left = sub_exprs[0].get("op", "")
+                        on_right = sub_exprs[1].get("op", "")
+            child_rels = [c for c in list(rel_elem) if c.tag == "relation"]
+            left_struct = self._parse_physical_relation(child_rels[0]) if len(child_rels) > 0 else {}
+            right_struct = self._parse_physical_relation(child_rels[1]) if len(child_rels) > 1 else {}
+            return {
+                "type": "join",
+                "join_type": join_type,
+                "operator": operator,
+                "on_left": on_left,
+                "on_right": on_right,
+                "left": left_struct,
+                "right": right_struct,
+            }
+        elif rel_type in ("text", "custom_sql"):
+            return {
+                "type": "custom_sql",
+                "query": rel_elem.text.strip() if rel_elem.text else "",
+            }
+        else:
+            tbl_raw = rel_elem.get("table", "")
+            parts = [p.strip("[]") for p in tbl_raw.split(".") if p]
+            tbl_name = parts[-1] if parts else rel_elem.get("name", "")
+            schema_name = parts[-2] if len(parts) >= 2 else rel_elem.get("schema")
+            res: Dict[str, Any] = {
+                "type": "table",
+                "table_name": tbl_name,
+            }
+            if schema_name:
+                res["schema"] = schema_name
+            return res
 
 
     def _parse_datasource(self, elem: ET.Element) -> Dict[str, Any]:

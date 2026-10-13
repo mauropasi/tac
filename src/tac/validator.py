@@ -4,7 +4,32 @@ Validates calculations, datasources, and referential integrity before compilatio
 """
 
 import re
-from typing import Any, Dict, List, Set, Union
+from typing import Any, Dict, List, Optional, Set, Union
+
+
+def _strip_comments_and_strings(expr: str) -> str:
+    """Strip single-line comments, block comments, and quoted string literals from formula."""
+    pattern = re.compile(r"(//[^\n]*|/\*[\s\S]*?\*/|'([^'\\]|\\.)*'|\"([^\"\\]|\\.)*\")")
+    return pattern.sub("", expr)
+
+
+def _check_delimiter_balance(expr: str) -> Optional[str]:
+    """Check balanced nesting of (), [], and {} (for LOD expressions), ignoring comments & strings."""
+    cleaned = _strip_comments_and_strings(expr)
+    stack = []
+    pairs = {')': '(', ']': '[', '}': '{'}
+    for ch in cleaned:
+        if ch in '([{':
+            stack.append(ch)
+        elif ch in ')]}':
+            if not stack:
+                return f"unmatched closing '{ch}'"
+            top = stack.pop()
+            if top != pairs[ch]:
+                return f"mismatched '{top}' and '{ch}'"
+    if stack:
+        return f"unclosed '{stack[-1]}'"
+    return None
 
 
 def validate_calculations(calculations: Union[Dict[str, Any], List[Dict[str, Any]]]) -> List[str]:
@@ -51,10 +76,9 @@ def validate_calculations(calculations: Union[Dict[str, Any], List[Dict[str, Any
             # 4. Formula bracket balance
             formula = calc.get("formula", "")
             if formula:
-                if formula.count("[") != formula.count("]"):
-                    errors.append(f"Calculation '{slug}' has unmatched brackets in formula: {formula}")
-                if formula.count("(") != formula.count(")"):
-                    errors.append(f"Calculation '{slug}' has unmatched parentheses in formula: {formula}")
+                balance_err = _check_delimiter_balance(formula)
+                if balance_err:
+                    errors.append(f"Calculation '{slug}' syntax error: {balance_err} in formula: {formula}")
 
     elif isinstance(calculations, list):
         for idx, calc in enumerate(calculations):
@@ -67,16 +91,65 @@ def validate_calculations(calculations: Union[Dict[str, Any], List[Dict[str, Any
 
 
 def validate_datasource(ds_data: Dict[str, Any]) -> List[str]:
-    """Validate a datasource spec dictionary against Tier 2 semantic rules."""
+    """Validate a datasource spec dictionary against Tier 2 semantic rules and structural requirements."""
     errors = []
 
-    # 1. Calculation validations
+    # Parameter spec file
+    if "parameters" in ds_data and not ds_data.get("columns") and not ds_data.get("connection") and not ds_data.get("model"):
+        return errors
+
+    # 1. Structural checks
+    if not (ds_data.get("name") or ds_data.get("caption") or ds_data.get("formatted_name")):
+        errors.append("Datasource missing required identifier ('name' or 'caption').")
+
+    valid_roles = {"dimension", "measure"}
+    valid_types = {"string", "int", "integer", "real", "float", "number", "date", "datetime", "bool", "boolean", "spatial"}
+
+    cols = ds_data.get("columns")
+    if isinstance(cols, dict):
+        for c_slug, c_info in cols.items():
+            if isinstance(c_info, dict):
+                r = c_info.get("role")
+                if r and str(r).lower() not in valid_roles:
+                    errors.append(f"Column '{c_slug}' has invalid role '{r}'. Must be 'dimension' or 'measure'.")
+                dt = c_info.get("data_type") or c_info.get("datatype")
+                if dt and str(dt).lower() not in valid_types:
+                    errors.append(f"Column '{c_slug}' has invalid data_type '{dt}'.")
+
+    calcs = ds_data.get("calculations")
+    if isinstance(calcs, dict):
+        for c_slug, c_info in calcs.items():
+            if isinstance(c_info, dict):
+                if not c_info.get("formula"):
+                    errors.append(f"Calculation '{c_slug}' is missing required field 'formula'.")
+                r = c_info.get("role")
+                if r and str(r).lower() not in valid_roles:
+                    errors.append(f"Calculation '{c_slug}' has invalid role '{r}'. Must be 'dimension' or 'measure'.")
+                dt = c_info.get("data_type") or c_info.get("datatype")
+                if dt and str(dt).lower() not in valid_types:
+                    errors.append(f"Calculation '{c_slug}' has invalid data_type '{dt}'.")
+
+    model = ds_data.get("model")
+    if isinstance(model, dict):
+        tables = model.get("tables", {})
+        if not tables:
+            errors.append("Model defined but has no tables.")
+        relationships = model.get("relationships", [])
+        if isinstance(relationships, list):
+            for idx, rel in enumerate(relationships):
+                lt = rel.get("left_table")
+                rt = rel.get("right_table")
+                if not lt or lt not in tables:
+                    errors.append(f"Relationship index {idx} references unknown left_table '{lt}'.")
+                if not rt or rt not in tables:
+                    errors.append(f"Relationship index {idx} references unknown right_table '{rt}'.")
+
+    # 2. Calculation validations
     if "calculations" in ds_data:
         errors.extend(validate_calculations(ds_data["calculations"]))
 
-    # 2. SEM-ID-001: Disjoint Field Slugs (columns and calculations must not collide)
+    # 3. SEM-ID-001: Disjoint Field Slugs (columns and calculations must not collide)
     col_slugs: Set[str] = set()
-    cols = ds_data.get("columns")
     if isinstance(cols, dict):
         col_slugs = set(cols.keys())
     elif isinstance(cols, list):
@@ -86,7 +159,6 @@ def validate_datasource(ds_data: Dict[str, Any]) -> List[str]:
                 col_slugs.add(n)
 
     calc_slugs: Set[str] = set()
-    calcs = ds_data.get("calculations")
     if isinstance(calcs, dict):
         calc_slugs = set(calcs.keys())
     elif isinstance(calcs, list):
@@ -102,7 +174,7 @@ def validate_datasource(ds_data: Dict[str, Any]) -> List[str]:
 
     all_field_slugs = col_slugs.union(calc_slugs)
 
-    # 3. SEM-REF-001: Hierarchy field reference validity
+    # 4. SEM-REF-001: Hierarchy field reference validity
     hierarchies = ds_data.get("hierarchies")
     if isinstance(hierarchies, dict):
         for h_slug, h_data in hierarchies.items():
@@ -118,7 +190,7 @@ def validate_datasource(ds_data: Dict[str, Any]) -> List[str]:
                 if clean_f not in all_field_slugs and f not in all_field_slugs:
                     errors.append(f"SEM-REF-001 Hierarchy '{h_name}' references undeclared field '{f}'.")
 
-    # 4. SEM-REF-002: Sets and Groups target field validity
+    # 5. SEM-REF-002: Sets and Groups target field validity
     sets = ds_data.get("sets")
     if isinstance(sets, dict):
         for s_slug, s_data in sets.items():
@@ -133,7 +205,7 @@ def validate_datasource(ds_data: Dict[str, Any]) -> List[str]:
             if target_dim and target_dim.strip("[]") not in all_field_slugs:
                 errors.append(f"SEM-REF-002 Group '{g_slug}' targets undeclared field '{target_dim}'.")
 
-    # 5. SEM-FLT-001: At most 1 filter per field
+    # 6. SEM-FLT-001: At most 1 filter per field
     filters = ds_data.get("filters")
     if isinstance(filters, dict):
         filtered_fields: Dict[str, str] = {}
@@ -184,8 +256,13 @@ def validate_spec_path(target_path: str) -> Dict[str, List[str]]:
 
     for f_path in files_to_check:
         try:
-            with open(f_path, "r", encoding="utf-8") as f:
-                data = load_yaml(f.read())
+            if f_path.endswith((".tds", ".twb")):
+                from .decompiler import TableauDecompiler
+                decompiler = TableauDecompiler.from_file(f_path)
+                data = decompiler._parse_datasource_dsl(decompiler.root)
+            else:
+                with open(f_path, "r", encoding="utf-8") as f:
+                    data = load_yaml(f.read())
             if isinstance(data, dict):
                 # Run semantic validator
                 errs = validate_datasource(data)

@@ -346,8 +346,27 @@ def _clean_key(k: str) -> str:
     return k
 
 
-def _parse_scalar(val: str) -> Any:
+def _strip_inline_comment(val: str) -> str:
     val = val.strip()
+    if not val:
+        return val
+    if val.startswith('"'):
+        end_idx = val.find('"', 1)
+        while end_idx != -1 and val[end_idx - 1] == '\\':
+            end_idx = val.find('"', end_idx + 1)
+        if end_idx != -1 and " #" in val[end_idx:]:
+            return val[:end_idx + 1].strip()
+    elif val.startswith("'"):
+        end_idx = val.find("'", 1)
+        if end_idx != -1 and " #" in val[end_idx:]:
+            return val[:end_idx + 1].strip()
+    elif " #" in val:
+        val = val.split(" #", 1)[0].strip()
+    return val
+
+
+def _parse_scalar(val: str) -> Any:
+    val = _strip_inline_comment(val)
     if val == "null" or val == "~":
         return None
     elif val == "true":
