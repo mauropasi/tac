@@ -15,6 +15,7 @@ if __package__ is None or __package__ == "":
     from tac.archive_helper import ArchiveHelper
     from tac.xml_normalizer import strip_thumbnails, normalize_windows, to_canonical_xml_string
     from tac.validator import validate_spec_path
+    from tac.logger import get_logger, configure_logging
 else:
     from .decompiler import TableauDecompiler
     from .compiler import TableauCompiler
@@ -22,6 +23,9 @@ else:
     from .xml_normalizer import strip_thumbnails, normalize_windows, to_canonical_xml_string
     from .yaml_codec import load_yaml
     from .validator import validate_spec_path
+    from .logger import get_logger, configure_logging
+
+logger = get_logger()
 
 
 def main(args: List[str] = None) -> int:
@@ -29,6 +33,10 @@ def main(args: List[str] = None) -> int:
         prog="tac",
         description="Tableau as Code (tac): define Tableau data sources (.tds) as YAML, validate them, and compile them deterministically.",
     )
+    parser.add_argument("-v", "--verbose", action="store_true", help="Enable verbose progress logging")
+    parser.add_argument("--debug", action="store_true", help="Enable detailed diagnostic debug logging (includes timestamps and line numbers)")
+    parser.add_argument("--log-file", help="Path to write diagnostic log file for troubleshooting and error capture")
+
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     # 1. Decompile
@@ -68,6 +76,8 @@ def main(args: List[str] = None) -> int:
     validate_parser.add_argument("path", help="Path to YAML file or directory of specs to validate")
 
     parsed_args = parser.parse_args(args)
+    configure_logging(verbose=parsed_args.verbose, debug=parsed_args.debug, log_file=parsed_args.log_file)
+    logger.debug("Executing command: %s", parsed_args.command)
 
     if parsed_args.command == "decompile":
         return cmd_decompile(parsed_args.source, parsed_args.output_dir, preserve_ids=parsed_args.preserve_ids)

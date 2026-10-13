@@ -217,6 +217,92 @@ class TestTac(unittest.TestCase):
             self.assertTrue(calc_val["id"].startswith("[") and calc_val["id"].endswith("]"))
 
 
+    def test_multi_table_and_metadata_records(self):
+        """Verify that multi-table models synthesize <object-graph> and <metadata-records>."""
+        multi_table_yaml = os.path.join(self.test_dir, "multi_table.yaml")
+        spec = {
+            "name": "multi_table_model",
+            "version": "1.0",
+            "connection": {
+                "type": "snowflake",
+                "database": "EDW",
+                "schema": "ANALYTICS",
+            },
+            "model": {
+                "tables": {
+                    "orders": {
+                        "label": "Orders",
+                        "physical_structure": {"type": "table", "table_name": "FACT_ORDERS"},
+                    },
+                    "customers": {
+                        "label": "Customers",
+                        "physical_structure": {"type": "table", "table_name": "DIM_CUSTOMERS"},
+                    },
+                },
+                "relationships": [
+                    {
+                        "left_table": "orders",
+                        "right_table": "customers",
+                        "on_left": "customer_id",
+                        "operator": "=",
+                        "on_right": "customer_id",
+                        "cardinality": "many_to_one",
+                    }
+                ],
+            },
+            "columns": {
+                "order_id": {"data_type": "string", "role": "dimension", "table": "orders"},
+                "sales": {"data_type": "real", "role": "measure", "table": "orders"},
+                "customer_name": {"data_type": "string", "role": "dimension", "table": "customers"},
+            },
+        }
+        with open(multi_table_yaml, "w") as f:
+            f.write(dump_yaml(spec))
+
+        compiler = TableauCompiler(multi_table_yaml)
+        xml_content = compiler.compile()
+
+        root = ET.fromstring(xml_content)
+        # Verify object-graph exists
+        og = root.find("object-graph")
+        self.assertIsNotNone(og, "<object-graph> must be generated for multi-table models")
+        objs = og.find("objects").findall("object")
+        self.assertEqual(len(objs), 2)
+        rels = og.find("relationships").findall("relationship")
+        self.assertEqual(len(rels), 1)
+
+        # Verify metadata-records synthesized
+        mr = root.find(".//metadata-records")
+        self.assertIsNotNone(mr, "<metadata-records> must be synthesized for offline column introspection")
+        records = mr.findall("metadata-record")
+        self.assertEqual(len(records), 3)
+
+    def test_formula_token_resolution(self):
+        """Verify that formula identifier replacement respects string literals and token boundaries."""
+        from tac.compiler import resolve_formula_references
+        slug_to_id = {
+            "profit": "[Calculation_P]",
+            "sales": "[Calculation_S]",
+            "region": "[Calculation_R]",
+        }
+        formula = "IF [region] = '[profit]' THEN 'Sales: [sales]' ELSE 'Standard' END + [profit]"
+        resolved = resolve_formula_references(formula, slug_to_id)
+        # '[profit]' inside quotes must NOT be replaced
+        self.assertIn("'[profit]'", resolved)
+        # '[sales]' inside quotes must NOT be replaced
+        self.assertIn("'Sales: [sales]'", resolved)
+        # Active identifiers must be replaced
+        self.assertIn("[Calculation_R]", resolved)
+        self.assertIn("[Calculation_P]", resolved)
+
+    def test_cli_logging_flags(self):
+        """Verify CLI executes cleanly with --verbose and --debug flags."""
+        ret = cli_main(["--verbose", "validate", self.sample_tds])
+        self.assertEqual(ret, 0)
+        ret = cli_main(["--debug", "validate", self.sample_tds])
+        self.assertEqual(ret, 0)
+
+
 if __name__ == "__main__":
     unittest.main()
 

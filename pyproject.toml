@@ -25,6 +25,9 @@ dependencies = []
 [project.optional-dependencies]
 # Enables strict schema validation in `tac validate`.
 schema = ["pydantic>=2"]
+# Enables standard YAML parser with comment preservation.
+yaml = ["ruamel.yaml>=0.17"]
+all = ["pydantic>=2", "ruamel.yaml>=0.17"]
 
 [project.scripts]
 tac = "tac.cli:main"

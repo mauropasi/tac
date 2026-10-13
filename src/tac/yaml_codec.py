@@ -107,11 +107,22 @@ def _dump_string(s: str, indent_level: int) -> str:
     return s
 
 
+try:
+    import ruamel.yaml as _ruamel_yaml
+except ImportError:
+    _ruamel_yaml = None
+
+try:
+    import yaml as _pyyaml
+except ImportError:
+    _pyyaml = None
+
+
 def load_yaml(yaml_str: str) -> Any:
     """Parse YAML / JSON string into Python objects.
     
-    Handles JSON (which is valid YAML 1.2) as well as common indented YAML
-    with lists, dicts, strings, numbers, and block scalars (|).
+    If ruamel.yaml or PyYAML is installed, delegates to standard parser.
+    Otherwise uses built-in zero-dependency parser with block scalar (|) support.
     """
     cleaned = yaml_str.strip()
     if not cleaned:
@@ -123,7 +134,24 @@ def load_yaml(yaml_str: str) -> Any:
     except Exception:
         pass
 
-    # Simple line-by-line YAML parser
+    # Try standard ruamel.yaml / PyYAML if installed
+    if _ruamel_yaml is not None:
+        try:
+            ryaml = _ruamel_yaml.YAML(typ="safe")
+            res = ryaml.load(yaml_str)
+            if res is not None:
+                return res
+        except Exception:
+            pass
+    elif _pyyaml is not None:
+        try:
+            res = _pyyaml.safe_load(yaml_str)
+            if res is not None:
+                return res
+        except Exception:
+            pass
+
+    # Built-in zero-dependency line parser
     lines = yaml_str.split("\n")
     return _parse_yaml_lines(lines, 0)[0]
 

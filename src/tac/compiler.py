@@ -1,11 +1,53 @@
 """Tableau Compiler: Compiles modular YAML specifications into valid, deterministic .twb and .tds files."""
 
 import os
+import re
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional
 from .yaml_codec import load_yaml
 from .xml_normalizer import to_canonical_xml_string, normalize_uuid
 from .validator import validate_datasource
+from .logger import get_logger
+
+logger = get_logger()
+
+# Tableau Type Mapping: (remote_type_int, local_type_str, default_agg_str)
+TABLEAU_TYPE_MAP = {
+    "string": ("129", "string", "Count"),
+    "integer": ("20", "integer", "Sum"),
+    "int": ("20", "integer", "Sum"),
+    "real": ("5", "real", "Sum"),
+    "float": ("5", "real", "Sum"),
+    "number": ("5", "real", "Sum"),
+    "date": ("7", "date", "Year"),
+    "datetime": ("135", "datetime", "Year"),
+    "boolean": ("11", "boolean", "Count"),
+    "bool": ("11", "boolean", "Count"),
+}
+
+
+def resolve_formula_references(formula: str, slug_to_id: Dict[str, str]) -> str:
+    """Safely replace [slug] with target_id in formula without modifying string literals.
+    
+    Tokens are scanned to distinguish string literals ('...', "...") from bracketed
+    field identifier tokens ([identifier]).
+    """
+    if not formula or not slug_to_id:
+        return formula
+
+    pattern = re.compile(r"('([^'\\]|\\.)*'|\"([^\"\\]|\\.)*\"|\[[^\]]+\])")
+
+    def replacer(match):
+        token = match.group(0)
+        # String literal: leave untouched
+        if token.startswith(("'", '"')):
+            return token
+        inner = token[1:-1]
+        if inner in slug_to_id:
+            return slug_to_id[inner]
+        return token
+
+    return pattern.sub(replacer, formula)
 
 
 class TableauCompiler:
@@ -211,6 +253,7 @@ class TableauCompiler:
                 nc_parent = ET.SubElement(conn_elem, "named-connections")
                 nc_elem = ET.SubElement(nc_parent, "named-connection")
                 nc_name = f"{conn_type}.main"
+                self._current_nc_name = nc_name
                 nc_elem.set("name", nc_name)
                 nc_elem.set("caption", f"{conn_type.title()} Connection")
                 inner = ET.SubElement(nc_elem, "connection")
@@ -219,37 +262,66 @@ class TableauCompiler:
                     if field in conn_data:
                         inner.set(attr, str(conn_data[field]))
 
-                # Synthesize relation from model
+                # Synthesize relation and model topology
                 if "model" in ds_data and "tables" in ds_data["model"]:
                     tables_map = ds_data["model"]["tables"]
                     first_tbl_slug = list(tables_map.keys())[0] if tables_map else "relation_1"
-                    first_tbl_info = tables_map.get(first_tbl_slug, {})
-                    ps = first_tbl_info.get("physical_structure", {})
 
-                    rel_elem = ET.SubElement(conn_elem, "relation")
-                    rel_elem.set("connection", nc_name)
-                    rel_elem.set("name", first_tbl_slug)
-                    if ps.get("type") == "table":
-                        t_name = ps.get("table_name", first_tbl_slug)
-                        s_name = ps.get("schema", conn_data.get("schema"))
-                        rel_elem.set("table", f"[{s_name}].[{t_name}]" if s_name else f"[{t_name}]")
-                        rel_elem.set("type", "table")
-                    elif ps.get("type") == "custom_sql":
-                        rel_elem.set("type", "text")
-                        rel_elem.text = ps.get("query", "")
+                    if len(tables_map) <= 1:
+                        # Single-table model
+                        first_tbl_info = tables_map.get(first_tbl_slug, {})
+                        ps = first_tbl_info.get("physical_structure", {})
+                        rel_elem = ET.SubElement(conn_elem, "relation")
+                        rel_elem.set("connection", nc_name)
+                        rel_elem.set("name", first_tbl_slug)
+                        if ps.get("type") == "table":
+                            t_name = ps.get("table_name", first_tbl_slug)
+                            s_name = ps.get("schema", conn_data.get("schema"))
+                            rel_elem.set("table", f"[{s_name}].[{t_name}]" if s_name else f"[{t_name}]")
+                            rel_elem.set("type", "table")
+                        elif ps.get("type") == "custom_sql":
+                            rel_elem.set("type", "text")
+                            rel_elem.text = ps.get("query", "")
+                        else:
+                            rel_elem.set("type", "table")
+                            rel_elem.set("table", f"[{first_tbl_slug}]")
                     else:
-                        rel_elem.set("type", "table")
-                        rel_elem.set("table", f"[{first_tbl_slug}]")
+                        # Multi-table collection relation
+                        logger.debug("Synthesizing multi-table relation collection for %d tables", len(tables_map))
+                        rel_elem = ET.SubElement(conn_elem, "relation")
+                        rel_elem.set("name", "collection")
+                        rel_elem.set("type", "collection")
+                        for t_slug, t_info in tables_map.items():
+                            ps = t_info.get("physical_structure", {})
+                            child_rel = ET.SubElement(rel_elem, "relation")
+                            child_rel.set("connection", nc_name)
+                            child_rel.set("name", t_slug)
+                            if ps.get("type") == "table":
+                                t_name = ps.get("table_name", t_slug)
+                                s_name = ps.get("schema", conn_data.get("schema"))
+                                child_rel.set("table", f"[{s_name}].[{t_name}]" if s_name else f"[{t_name}]")
+                                child_rel.set("type", "table")
+                            elif ps.get("type") == "custom_sql":
+                                child_rel.set("type", "text")
+                                child_rel.text = ps.get("query", "")
+                            else:
+                                child_rel.set("type", "table")
+                                child_rel.set("table", f"[{t_slug}]")
 
                     cols_elem = ET.SubElement(conn_elem, "cols")
                     raw_cols = ds_data.get("columns", {})
                     col_keys = list(raw_cols.keys()) if isinstance(raw_cols, dict) else [c.get("name", "").strip("[]") for c in raw_cols]
                     for k in sorted(col_keys):
                         c_spec = raw_cols.get(k, {}) if isinstance(raw_cols, dict) else {}
+                        tbl_target = c_spec.get("table") or first_tbl_slug
                         rem = c_spec.get("remote_name") or k
                         map_elem = ET.SubElement(cols_elem, "map")
                         map_elem.set("key", f"[{k}]")
-                        map_elem.set("value", f"[{first_tbl_slug}].[{rem}]")
+                        map_elem.set("value", f"[{tbl_target}].[{rem}]")
+
+                    # Synthesize <metadata-records> if not provided
+                    if "metadata_records" not in conn_data and raw_cols:
+                        self._synthesize_metadata_records(raw_cols, conn_elem, first_tbl_slug)
             else:
                 for attr in ["class", "dbname", "server", "username", "authentication"]:
                     if attr in conn_data:
@@ -416,12 +488,10 @@ class TableauCompiler:
             calc_tag = ET.SubElement(calc_col, "calculation")
             calc_tag.set("class", "tableau")
 
-            # Resolve slug references in formula if any
+            # Resolve slug references in formula using safe lexical token scanning
             formula = calc.get("formula", "")
             if slug_to_id:
-                for s, target_id in slug_to_id.items():
-                    if f"[{s}]" in formula and target_id != f"[{s}]":
-                        formula = formula.replace(f"[{s}]", target_id)
+                formula = resolve_formula_references(formula, slug_to_id)
             calc_tag.set("formula", formula)
 
         # Column instances under datasource
@@ -561,11 +631,110 @@ class TableauCompiler:
         if "object_graph" in ds_data:
             og_elem = ET.SubElement(ds_elem, "object-graph")
             self._dict_to_elem(ds_data["object_graph"], og_elem)
+        elif "model" in ds_data and "tables" in ds_data["model"] and len(ds_data["model"]["tables"]) > 1:
+            nc_name = getattr(self, "_current_nc_name", "main")
+            self._synthesize_object_graph(ds_data["model"], nc_name, ds_elem)
 
         # Data Source Tree
         if "data_source_tree" in ds_data:
             dst_elem = ET.SubElement(ds_elem, "data-source-tree")
             self._dict_to_elem(ds_data["data_source_tree"], dst_elem)
+
+    def _synthesize_object_graph(self, model: Dict[str, Any], nc_name: str, parent: ET.Element) -> None:
+        """Synthesize Tableau 2020.2+ <object-graph> for multi-table logical models."""
+        tables_map = model.get("tables", {})
+        relationships_list = model.get("relationships", [])
+
+        if not tables_map:
+            return
+
+        logger.debug("Synthesizing <object-graph> for %d tables and %d relationships", len(tables_map), len(relationships_list))
+        og_elem = ET.SubElement(parent, "object-graph")
+        objects_elem = ET.SubElement(og_elem, "objects")
+
+        for t_slug, t_info in tables_map.items():
+            obj_elem = ET.SubElement(objects_elem, "object")
+            obj_elem.set("id", t_slug)
+            obj_elem.set("caption", t_info.get("label") or t_slug.replace("_", " ").title())
+
+            props_elem = ET.SubElement(obj_elem, "properties")
+            props_elem.set("context", "")
+
+            ps = t_info.get("physical_structure", {})
+            rel_elem = ET.SubElement(props_elem, "relation")
+            rel_elem.set("connection", nc_name)
+            rel_elem.set("name", t_slug)
+            if ps.get("type") == "table":
+                t_name = ps.get("table_name", t_slug)
+                s_name = ps.get("schema")
+                rel_elem.set("table", f"[{s_name}].[{t_name}]" if s_name else f"[{t_name}]")
+                rel_elem.set("type", "table")
+            elif ps.get("type") == "custom_sql":
+                rel_elem.set("type", "text")
+                rel_elem.text = ps.get("query", "")
+            else:
+                rel_elem.set("type", "table")
+                rel_elem.set("table", f"[{t_slug}]")
+
+        if relationships_list:
+            rels_elem = ET.SubElement(og_elem, "relationships")
+            for r in relationships_list:
+                rel_item = ET.SubElement(rels_elem, "relationship")
+
+                expr_elem = ET.SubElement(rel_item, "expression")
+                expr_elem.set("op", r.get("operator", "="))
+
+                left_f = r.get("on_left", "")
+                if not left_f.startswith("["):
+                    left_f = f"[{left_f}]"
+                right_f = r.get("on_right", "")
+                if not right_f.startswith("["):
+                    right_f = f"[{right_f}]"
+
+                ET.SubElement(expr_elem, "expression").set("op", left_f)
+                ET.SubElement(expr_elem, "expression").set("op", right_f)
+
+                first_ep = ET.SubElement(rel_item, "first-end-point")
+                first_ep.set("object-id", r.get("left_table", ""))
+
+                second_ep = ET.SubElement(rel_item, "second-end-point")
+                second_ep.set("object-id", r.get("right_table", ""))
+                card = r.get("cardinality", "")
+                if "one" in str(card).lower():
+                    second_ep.set("unique-key", "true")
+
+    def _synthesize_metadata_records(self, raw_cols: Any, parent_conn: ET.Element, default_table: str) -> None:
+        """Synthesize Tableau <metadata-records> for offline column introspection."""
+        if not raw_cols:
+            return
+
+        logger.debug("Synthesizing <metadata-records> for offline introspection")
+        mr_elem = ET.SubElement(parent_conn, "metadata-records")
+        col_items = []
+        if isinstance(raw_cols, dict):
+            for k in sorted(raw_cols.keys()):
+                col_items.append((k, raw_cols[k]))
+        elif isinstance(raw_cols, list):
+            for item in raw_cols:
+                col_items.append((item.get("name", "").strip("[]"), item))
+
+        for idx, (slug, c_spec) in enumerate(col_items):
+            dt = str(c_spec.get("data_type", "string")).lower()
+            rem_type, loc_type, def_agg = TABLEAU_TYPE_MAP.get(dt, ("129", "string", "Count"))
+            rem_name = c_spec.get("remote_name") or slug
+            tbl_target = c_spec.get("table") or default_table
+
+            rec = ET.SubElement(mr_elem, "metadata-record")
+            rec.set("class", "column")
+            ET.SubElement(rec, "remote-name").text = rem_name
+            ET.SubElement(rec, "remote-type").text = rem_type
+            ET.SubElement(rec, "local-name").text = f"[{slug}]"
+            ET.SubElement(rec, "parent-name").text = f"[{tbl_target}]"
+            ET.SubElement(rec, "remote-alias").text = rem_name
+            ET.SubElement(rec, "ordinal").text = str(idx)
+            ET.SubElement(rec, "local-type").text = loc_type
+            ET.SubElement(rec, "aggregation").text = str(c_spec.get("aggregation", def_agg)).title()
+            ET.SubElement(rec, "contains-null").text = "true"
 
 
     def _build_parameters_datasource(self, params_data: Dict[str, Any], parent: ET.Element) -> None:
