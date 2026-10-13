@@ -1,4 +1,4 @@
-"""Command-line interface for Tableau Unpacker & BI as Code toolkit."""
+"""Command-line interface for Tableau as Code (tac) toolkit."""
 
 import argparse
 import os
@@ -10,14 +10,14 @@ if __package__ is None or __package__ == "":
     import os
     import sys
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from tableau_unpacker.unpacker import TableauUnpacker, TableauDeconstructor
-    from tableau_unpacker.packer import TableauPacker, TableauReconstructor
-    from tableau_unpacker.archive_helper import ArchiveHelper
-    from tableau_unpacker.xml_normalizer import strip_thumbnails, normalize_windows, to_canonical_xml_string
-    from tableau_unpacker.yaml_codec import load_yaml
+    from tac.decompiler import TableauDecompiler
+    from tac.compiler import TableauCompiler
+    from tac.archive_helper import ArchiveHelper
+    from tac.xml_normalizer import strip_thumbnails, normalize_windows, to_canonical_xml_string
+    from tac.yaml_codec import load_yaml
 else:
-    from .unpacker import TableauUnpacker, TableauDeconstructor
-    from .packer import TableauPacker, TableauReconstructor
+    from .decompiler import TableauDecompiler
+    from .compiler import TableauCompiler
     from .archive_helper import ArchiveHelper
     from .xml_normalizer import strip_thumbnails, normalize_windows, to_canonical_xml_string
     from .yaml_codec import load_yaml
@@ -25,20 +25,20 @@ else:
 
 def main(args: List[str] = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="tabpack",
-        description="Tableau as Code: BI as Code toolkit for Tableau Workbooks (.twb) and Datasources (.tds)",
+        prog="tac",
+        description="Tableau as Code (tac): BI as Code toolkit for Tableau Workbooks (.twb) and Datasources (.tds)",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    # 1. Deconstruct (alias: unpack)
-    deconstruct_parser = subparsers.add_parser("deconstruct", aliases=["unpack"], help="Deconstruct a .twb or .tds XML file into modular YAML specs")
-    deconstruct_parser.add_argument("source", help="Path to input .twb or .tds XML file")
-    deconstruct_parser.add_argument("output_dir", help="Directory where modular YAML specs will be written")
+    # 1. Decompile
+    decompile_parser = subparsers.add_parser("decompile", help="Decompile a .twb or .tds XML file into modular YAML specs")
+    decompile_parser.add_argument("source", help="Path to input .twb or .tds XML file")
+    decompile_parser.add_argument("output_dir", help="Directory where modular YAML specs will be written")
 
-    # 2. Reconstruct (alias: pack)
-    reconstruct_parser = subparsers.add_parser("reconstruct", aliases=["pack"], help="Reconstruct modular YAML specs back into a .twb or .tds XML file")
-    reconstruct_parser.add_argument("source_dir", help="Directory containing modular YAML specs")
-    reconstruct_parser.add_argument("output_file", help="Path to destination .twb or .tds XML file")
+    # 2. Compile
+    compile_parser = subparsers.add_parser("compile", help="Compile modular YAML specs into a .twb or .tds XML file")
+    compile_parser.add_argument("source_dir", help="Directory containing modular YAML specs")
+    compile_parser.add_argument("output_file", help="Path to destination .twb or .tds XML file")
 
     # 3. Unbundle (archive extraction)
     unbundle_parser = subparsers.add_parser("unbundle", help="Extract a packaged Tableau archive (.twbx/.tdsx) into XML and assets")
@@ -57,16 +57,16 @@ def main(args: List[str] = None) -> int:
     clean_parser.add_argument("--output", "-o", help="Optional output path (defaults to overwriting source)")
 
     # 6. Diff command
-    diff_parser = subparsers.add_parser("diff", help="Compare two deconstructed workbook directories")
+    diff_parser = subparsers.add_parser("diff", help="Compare two decompiled workbook directories")
     diff_parser.add_argument("dir_a", help="First directory (base)")
     diff_parser.add_argument("dir_b", help="Second directory (target)")
 
     parsed_args = parser.parse_args(args)
 
-    if parsed_args.command in ("deconstruct", "unpack"):
-        return cmd_deconstruct(parsed_args.source, parsed_args.output_dir)
-    elif parsed_args.command in ("reconstruct", "pack"):
-        return cmd_reconstruct(parsed_args.source_dir, parsed_args.output_file)
+    if parsed_args.command == "decompile":
+        return cmd_decompile(parsed_args.source, parsed_args.output_dir)
+    elif parsed_args.command == "compile":
+        return cmd_compile(parsed_args.source_dir, parsed_args.output_file)
     elif parsed_args.command == "unbundle":
         return cmd_unbundle(parsed_args.archive, parsed_args.output_dir)
     elif parsed_args.command == "bundle":
@@ -79,31 +79,28 @@ def main(args: List[str] = None) -> int:
     return 0
 
 
-def cmd_deconstruct(source: str, output_dir: str) -> int:
+def cmd_decompile(source: str, output_dir: str) -> int:
     if not os.path.exists(source):
         print(f"Error: Source file '{source}' not found.", file=sys.stderr)
         return 1
 
-    print(f"Deconstructing {source} -> {output_dir}/")
-    deconstructor = TableauDeconstructor.from_file(source)
-    res = deconstructor.deconstruct(output_dir)
-    print(f"Successfully deconstructed {len(res['files'])} modular specs ({res['type']}):")
+    print(f"Decompiling {source} -> {output_dir}/")
+    decompiler = TableauDecompiler.from_file(source)
+    res = decompiler.decompile(output_dir)
+    print(f"Successfully decompiled {len(res['files'])} modular specs ({res['type']}):")
     for f in res["files"]:
         print(f"  ✓ {f}")
     return 0
 
 
-cmd_unpack = cmd_deconstruct
-
-
-def cmd_reconstruct(source_dir: str, output_file: str) -> int:
+def cmd_compile(source_dir: str, output_file: str) -> int:
     if not os.path.isdir(source_dir):
         print(f"Error: Directory '{source_dir}' not found.", file=sys.stderr)
         return 1
 
-    print(f"Reconstructing {source_dir}/ -> {output_file}")
-    reconstructor = TableauReconstructor(source_dir)
-    xml_content = reconstructor.reconstruct()
+    print(f"Compiling {source_dir}/ -> {output_file}")
+    compiler = TableauCompiler(source_dir)
+    xml_content = compiler.compile()
 
     os.makedirs(os.path.dirname(os.path.abspath(output_file)), exist_ok=True)
     with open(output_file, "w", encoding="utf-8") as f:
@@ -111,9 +108,6 @@ def cmd_reconstruct(source_dir: str, output_file: str) -> int:
 
     print(f"Successfully generated {output_file} ({len(xml_content.encode('utf-8'))} bytes)")
     return 0
-
-
-cmd_pack = cmd_reconstruct
 
 
 def cmd_unbundle(archive_path: str, output_dir: str) -> int:

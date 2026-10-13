@@ -43,15 +43,32 @@ def normalize_windows(root: ET.Element) -> None:
     
     # Iterate through child window elements
     for window in list(windows):
-        # Retain name and class, but strip volatile active coordinates and selection IDs
         win_class = window.get("class", "worksheet")
-        name = window.get("name")
+        if win_class not in ("worksheet", "dashboard"):
+            windows.remove(window)
+            continue
         
-        # Clear volatile child tags like viewpoints, active selection, cards sizing
-        window.clear()
-        window.set("class", win_class)
-        if name:
-            window.set("name", name)
+        # Only retain valid XSD window attributes: class, name, maximized
+        allowed_attrs = {"class", "name", "maximized"}
+        for k in list(window.attrib.keys()):
+            if k not in allowed_attrs:
+                del window.attrib[k]
+        
+        # Retain functional elements (viewpoints, cards, active, device-preview, simple-id)
+        # Clear only transient interactive state (selection, coordinates)
+        for child in list(window):
+            if child.tag not in ("viewpoints", "viewpoint", "active", "device-preview", "cards", "simple-id"):
+                window.remove(child)
+
+        # For worksheet windows: ensure cards precedes active according to XSD sequence
+        if win_class == "worksheet" and window.find("cards") is None:
+            cards = ET.Element("cards")
+            window.insert(0, cards)
+
+        # For dashboard windows: ensure viewpoints precedes active according to XSD sequence
+        if win_class == "dashboard" and window.find("viewpoints") is None:
+            vp = ET.Element("viewpoints")
+            window.insert(0, vp)
 
 
 def canonicalize_element(elem: ET.Element) -> None:
@@ -61,8 +78,11 @@ def canonicalize_element(elem: ET.Element) -> None:
     elem.attrib.clear()
     elem.attrib.update(sorted_attrib)
 
-    # Clean text whitespace if element only contains whitespace
-    if elem.text and not elem.text.strip():
+    # Clean text whitespace if element only contains whitespace and is not a leaf content element
+    if list(elem):
+        if elem.text and not elem.text.strip():
+            elem.text = None
+    elif elem.text and not elem.text.strip() and elem.tag not in ("run", "query", "formula", "comment"):
         elem.text = None
     if elem.tail and not elem.tail.strip():
         elem.tail = None
@@ -100,7 +120,7 @@ def format_xml(elem: ET.Element, level: int = 0) -> str:
     attr_str = f" {' '.join(attrs)}" if attrs else ""
 
     children = list(elem)
-    text = elem.text.strip() if elem.text and elem.text.strip() else None
+    text = elem.text
 
     if not children and not text:
         return f"{indent}<{tag}{attr_str} />\n"
