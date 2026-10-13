@@ -274,9 +274,9 @@ class TableauDecompiler:
                     cols_mapping[m.get("key")] = m.get("value")
 
         # 3. Model topology (Tableau 2020.2+ object-graph or legacy single table/collection/join)
+        model_tables: Dict[str, Any] = {}
         og_elem = elem.find("object-graph")
         if og_elem is not None:
-            model_tables = {}
             objects_elem = og_elem.find("objects")
             if objects_elem is not None:
                 for obj in objects_elem.findall("object"):
@@ -434,9 +434,17 @@ class TableauDecompiler:
 
                 mapped_val = cols_mapping.get(raw_name)
                 if mapped_val:
-                    remote_col = mapped_val.split(".")[-1].strip("[]")
-                    if remote_col != slug:
-                        c_dict["remote_name"] = remote_col
+                    parts = [p.strip("[]") for p in mapped_val.split(".")]
+                    if len(parts) >= 2:
+                        tbl_part, remote_col = parts[0], parts[1]
+                        if tbl_part and (not model_tables or tbl_part != list(model_tables.keys())[0]):
+                            c_dict["table"] = tbl_part
+                        if remote_col != slug:
+                            c_dict["remote_name"] = remote_col
+                    else:
+                        remote_col = parts[0]
+                        if remote_col != slug:
+                            c_dict["remote_name"] = remote_col
                 elif inner != slug:
                     c_dict["remote_name"] = inner
 
@@ -532,7 +540,24 @@ class TableauDecompiler:
             flt_dict = {"field": raw_to_slug.get(col_target, col_target)}
             if flt.get("formula"):
                 flt_dict["formula"] = resolve_formula_references(flt.get("formula"), raw_to_slug)
-            gf_members = [gf.get("member") for gf in flt.findall(".//groupfilter") if gf.get("member")]
+
+            # Detect exclude / exclusive enumeration
+            root_gf = flt.find("groupfilter")
+            if root_gf is not None and (
+                root_gf.get("function") == "except"
+                or root_gf.get("{http://www.tableausoftware.com/xml/user}ui-enumeration") == "exclusive"
+                or root_gf.get("user:ui-enumeration") == "exclusive"
+            ):
+                flt_dict["behavior"] = "exclude"
+
+            gf_members = []
+            for gf in flt.findall(".//groupfilter"):
+                m = gf.get("member")
+                if m is not None:
+                    # Strip surrounding double quotes if present
+                    if m.startswith('"') and m.endswith('"') and len(m) >= 2:
+                        m = m[1:-1]
+                    gf_members.append(m)
             if gf_members:
                 flt_dict["values"] = gf_members
             filters[flt_slug] = flt_dict
@@ -622,6 +647,11 @@ class TableauDecompiler:
         columns = []
         calculations = {}
         for col in elem.findall("column"):
+            col_name = col.get("name", "")
+            col_dt = col.get("datatype", "")
+            if col_dt == "table" or "__tableau_internal_object_id__" in col_name:
+                continue
+
             calc_elem = col.find("calculation")
             if calc_elem is not None:
                 name = col.get("name", "")
@@ -748,6 +778,8 @@ class TableauDecompiler:
         # Extract
         ext_elem = elem.find("extract")
         if ext_elem is not None:
+            if "object-id" in ext_elem.attrib:
+                del ext_elem.attrib["object-id"]
             data["extract"] = self._elem_to_dict(ext_elem)
 
         # Layout

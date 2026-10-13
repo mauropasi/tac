@@ -201,10 +201,29 @@ def cmd_clean(source: str, output: str = None) -> int:
 
 def cmd_diff(dir_a: str, dir_b: str) -> int:
     print(f"Comparing {dir_a} vs {dir_b}:")
-    # Scan worksheets, datasources, calculations
-    categories = ["datasources", "worksheets", "dashboards"]
     diff_found = False
 
+    # 1. Compare top-level specs (datasource.yaml, workbook.yaml)
+    top_files = ["datasource.yaml", "workbook.yaml"]
+    for tf in top_files:
+        fa_path = os.path.join(dir_a, tf)
+        fb_path = os.path.join(dir_b, tf)
+        exists_a = os.path.isfile(fa_path)
+        exists_b = os.path.isfile(fb_path)
+        if exists_a and not exists_b:
+            diff_found = True
+            print(f"  - Removed {tf}")
+        elif not exists_a and exists_b:
+            diff_found = True
+            print(f"  + Added {tf}")
+        elif exists_a and exists_b:
+            with open(fa_path, "r", encoding="utf-8") as fa, open(fb_path, "r", encoding="utf-8") as fb:
+                if fa.read() != fb.read():
+                    diff_found = True
+                    print(f"  ~ Modified {tf}")
+
+    # 2. Scan modular subdirectories (datasources, worksheets, dashboards)
+    categories = ["datasources", "worksheets", "dashboards"]
     for cat in categories:
         path_a = os.path.join(dir_a, cat)
         path_b = os.path.join(dir_b, cat)

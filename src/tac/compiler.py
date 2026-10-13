@@ -767,7 +767,9 @@ class TableauCompiler:
             for r in relationships_list:
                 rel_item = ET.SubElement(rels_elem, "relationship")
 
-                expr_elem = ET.SubElement(rel_item, "expression")
+                clause_elem = ET.SubElement(rel_item, "clause")
+                clause_elem.set("type", "join")
+                expr_elem = ET.SubElement(clause_elem, "expression")
                 expr_elem.set("op", r.get("operator", "="))
 
                 left_tbl = r.get("left_table", "")
@@ -793,8 +795,11 @@ class TableauCompiler:
 
                 second_ep = ET.SubElement(rel_item, "second-end-point")
                 second_ep.set("object-id", r.get("right_table", ""))
-                card = r.get("cardinality", "")
-                if "one" in str(card).lower():
+
+                card = str(r.get("cardinality", "many_to_one")).lower().replace("-", "_")
+                if card in ("one_to_many", "one_to_one"):
+                    first_ep.set("unique-key", "true")
+                if card in ("many_to_one", "one_to_one"):
                     second_ep.set("unique-key", "true")
 
     def _synthesize_metadata_records(self, raw_cols: Any, parent_conn: ET.Element, default_table: str) -> None:

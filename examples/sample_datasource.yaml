@@ -52,6 +52,7 @@ folders:
 
 columns:
   customer_id:
+    table: customers
     remote_name: "CUST_ID"
     data_type: string
     role: dimension
@@ -59,6 +60,7 @@ columns:
     folder: "Customer Profiling"
 
   customer_segment:
+    table: customers
     remote_name: "SEGMENT_CODE"
     data_type: string
     role: dimension

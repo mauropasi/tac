@@ -260,4 +260,5 @@
     <folder-item name="[Calculation_profit_ratio]" type="field" />
     <folder-item name="[Calculation_is_profitable]" type="field" />
   </folder>
+  <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="false" />
 </datasource>
