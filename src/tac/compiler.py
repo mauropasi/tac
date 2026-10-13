@@ -267,24 +267,12 @@ class TableauCompiler:
                     tables_map = ds_data["model"]["tables"]
                     first_tbl_slug = list(tables_map.keys())[0] if tables_map else "relation_1"
 
+                    default_schema = conn_data.get("schema")
                     if len(tables_map) <= 1:
                         # Single-table model
                         first_tbl_info = tables_map.get(first_tbl_slug, {})
                         ps = first_tbl_info.get("physical_structure", {})
-                        rel_elem = ET.SubElement(conn_elem, "relation")
-                        rel_elem.set("connection", nc_name)
-                        rel_elem.set("name", first_tbl_slug)
-                        if ps.get("type") == "table":
-                            t_name = ps.get("table_name", first_tbl_slug)
-                            s_name = ps.get("schema", conn_data.get("schema"))
-                            rel_elem.set("table", f"[{s_name}].[{t_name}]" if s_name else f"[{t_name}]")
-                            rel_elem.set("type", "table")
-                        elif ps.get("type") == "custom_sql":
-                            rel_elem.set("type", "text")
-                            rel_elem.text = ps.get("query", "")
-                        else:
-                            rel_elem.set("type", "table")
-                            rel_elem.set("table", f"[{first_tbl_slug}]")
+                        self._build_physical_relation(ps, first_tbl_slug, nc_name, conn_elem, default_schema)
                     else:
                         # Multi-table collection relation
                         logger.debug("Synthesizing multi-table relation collection for %d tables", len(tables_map))
@@ -293,20 +281,7 @@ class TableauCompiler:
                         rel_elem.set("type", "collection")
                         for t_slug, t_info in tables_map.items():
                             ps = t_info.get("physical_structure", {})
-                            child_rel = ET.SubElement(rel_elem, "relation")
-                            child_rel.set("connection", nc_name)
-                            child_rel.set("name", t_slug)
-                            if ps.get("type") == "table":
-                                t_name = ps.get("table_name", t_slug)
-                                s_name = ps.get("schema", conn_data.get("schema"))
-                                child_rel.set("table", f"[{s_name}].[{t_name}]" if s_name else f"[{t_name}]")
-                                child_rel.set("type", "table")
-                            elif ps.get("type") == "custom_sql":
-                                child_rel.set("type", "text")
-                                child_rel.text = ps.get("query", "")
-                            else:
-                                child_rel.set("type", "table")
-                                child_rel.set("table", f"[{t_slug}]")
+                            self._build_physical_relation(ps, t_slug, nc_name, rel_elem, default_schema)
 
                     cols_elem = ET.SubElement(conn_elem, "cols")
                     raw_cols = ds_data.get("columns", {})
@@ -640,6 +615,60 @@ class TableauCompiler:
             dst_elem = ET.SubElement(ds_elem, "data-source-tree")
             self._dict_to_elem(ds_data["data_source_tree"], dst_elem)
 
+    def _build_physical_relation(
+        self,
+        ps: Dict[str, Any],
+        name: str,
+        nc_name: str,
+        parent: ET.Element,
+        default_schema: Optional[str] = None,
+    ) -> ET.Element:
+        """Build a single table, custom SQL, or physical join relation element."""
+        rel_type = ps.get("type", "table")
+        if rel_type == "join":
+            join_elem = ET.SubElement(parent, "relation")
+            join_elem.set("type", "join")
+            join_elem.set("join", ps.get("join_type", "inner"))
+
+            clause = ET.SubElement(join_elem, "clause")
+            clause.set("type", "join")
+            expr = ET.SubElement(clause, "expression")
+            expr.set("op", ps.get("operator", "="))
+
+            left_field = ps.get("on_left", "")
+            if not left_field.startswith("["):
+                left_field = f"[{left_field}]"
+            right_field = ps.get("on_right", "")
+            if not right_field.startswith("["):
+                right_field = f"[{right_field}]"
+
+            ET.SubElement(expr, "expression").set("op", left_field)
+            ET.SubElement(expr, "expression").set("op", right_field)
+
+            left_info = ps.get("left", {})
+            self._build_physical_relation(left_info, left_info.get("table_name", f"{name}_left"), nc_name, join_elem, default_schema)
+            right_info = ps.get("right", {})
+            self._build_physical_relation(right_info, right_info.get("table_name", f"{name}_right"), nc_name, join_elem, default_schema)
+            return join_elem
+
+        elif rel_type == "custom_sql":
+            rel_elem = ET.SubElement(parent, "relation")
+            rel_elem.set("connection", nc_name)
+            rel_elem.set("name", name)
+            rel_elem.set("type", "text")
+            rel_elem.text = ps.get("query", "")
+            return rel_elem
+
+        else:
+            rel_elem = ET.SubElement(parent, "relation")
+            rel_elem.set("connection", nc_name)
+            rel_elem.set("name", name)
+            rel_elem.set("type", "table")
+            t_name = ps.get("table_name", name)
+            s_name = ps.get("schema", default_schema)
+            rel_elem.set("table", f"[{s_name}].[{t_name}]" if s_name else f"[{t_name}]")
+            return rel_elem
+
     def _synthesize_object_graph(self, model: Dict[str, Any], nc_name: str, parent: ET.Element) -> None:
         """Synthesize Tableau 2020.2+ <object-graph> for multi-table logical models."""
         tables_map = model.get("tables", {})
@@ -661,20 +690,7 @@ class TableauCompiler:
             props_elem.set("context", "")
 
             ps = t_info.get("physical_structure", {})
-            rel_elem = ET.SubElement(props_elem, "relation")
-            rel_elem.set("connection", nc_name)
-            rel_elem.set("name", t_slug)
-            if ps.get("type") == "table":
-                t_name = ps.get("table_name", t_slug)
-                s_name = ps.get("schema")
-                rel_elem.set("table", f"[{s_name}].[{t_name}]" if s_name else f"[{t_name}]")
-                rel_elem.set("type", "table")
-            elif ps.get("type") == "custom_sql":
-                rel_elem.set("type", "text")
-                rel_elem.text = ps.get("query", "")
-            else:
-                rel_elem.set("type", "table")
-                rel_elem.set("table", f"[{t_slug}]")
+            self._build_physical_relation(ps, t_slug, nc_name, props_elem, ps.get("schema"))
 
         if relationships_list:
             rels_elem = ET.SubElement(og_elem, "relationships")

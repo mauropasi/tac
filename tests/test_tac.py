@@ -277,6 +277,49 @@ class TestTac(unittest.TestCase):
         records = mr.findall("metadata-record")
         self.assertEqual(len(records), 3)
 
+    def test_physical_join_compilation(self):
+        """Verify that physical join structures synthesize nested <relation type='join'> elements."""
+        join_yaml = os.path.join(self.test_dir, "join_table.yaml")
+        spec = {
+            "name": "physical_join_model",
+            "version": "1.0",
+            "connection": {"type": "postgres", "database": "analytics"},
+            "model": {
+                "tables": {
+                    "combined_orders": {
+                        "label": "Orders with Customers",
+                        "physical_structure": {
+                            "type": "join",
+                            "join_type": "inner",
+                            "on_left": "customer_id",
+                            "operator": "=",
+                            "on_right": "customer_id",
+                            "left": {"type": "table", "table_name": "orders"},
+                            "right": {"type": "table", "table_name": "customers"},
+                        },
+                    }
+                }
+            },
+            "columns": {
+                "order_id": {"data_type": "string", "role": "dimension"},
+                "customer_id": {"data_type": "string", "role": "dimension"},
+            },
+        }
+        with open(join_yaml, "w") as f:
+            f.write(dump_yaml(spec))
+
+        compiler = TableauCompiler(join_yaml)
+        xml_content = compiler.compile()
+
+        root = ET.fromstring(xml_content)
+        join_rel = root.find(".//relation[@type='join']")
+        self.assertIsNotNone(join_rel, "Physical join must synthesize a <relation type='join'> element")
+        self.assertEqual(join_rel.get("join"), "inner")
+        clause = join_rel.find("clause")
+        self.assertIsNotNone(clause)
+        child_rels = join_rel.findall("relation")
+        self.assertEqual(len(child_rels), 2)
+
     def test_formula_token_resolution(self):
         """Verify that formula identifier replacement respects string literals and token boundaries."""
         from tac.compiler import resolve_formula_references
