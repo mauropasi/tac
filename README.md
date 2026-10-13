@@ -1,105 +1,137 @@
-# Tableau as Code (`tac`): BI as Code for Tableau
+# tac: Tableau as Code
 
-> Decompile monolithic Tableau Workbooks (`.twb`) and Datasources (`.tds`) into modular, human-readable YAML specifications for clean Git Pull Requests and deterministic CI/CD compilation.
+> Define Tableau data sources as clean, human-readable YAML. Validate them, review them in Git, and compile them into `.tds` files deterministically.
 
----
-
-## The Problem
-Tableau’s native `.twb` XML format is notoriously hostile to version control:
-- **Base64 Raster Churn**: Every workbook save regenerates `<thumbnails>` containing thousands of lines of base64 PNG data. A one-pixel change generates a 1,500-line Git diff.
-- **Transient UI Jitter**: Changing monitors or screen DPI alters `<windows>` coordinates, splitter positions, and selection IDs.
-- **Monolithic Entanglement**: Data connections, calculations, worksheets, and dashboard layout containers are merged into a single multi-thousand-line XML file, making merge conflicts nearly impossible to resolve.
-
-## The Solution
-`tac` decompiles `.twb` and `.tds` files into a modular, Git-friendly structure:
-
-```
-my_workbook/
-├── workbook.yaml                 # Root properties, versions, change-manifest
-├── datasources/
-│   ├── superstore_analytics.yaml # Connections, relations, columns, calculations
-│   └── parameters.yaml           # Parameter definitions, ranges, allowable values
-├── worksheets/
-│   ├── sales_by_region.yaml      # Marks, shelves (rows/cols), encodings, filters
-│   └── profit_overview.yaml
-└── dashboards/
-    └── executive_summary.yaml    # Layout containers (vert/horiz), sizes, widgets
-```
-
-### Git Diff: Before vs. After
-Changing a single calculated field formula:
-- **Raw `.twb`**: **+1,540 / -1,538 lines** (thumbnails replaced, window viewport coordinates shifted, XML tags churned).
-- **With `tac`**: **+2 / -1 lines** in `datasources/superstore_analytics.yaml`:
-  ```diff
-  - formula: SUM([profit]) / SUM([sales])
-  + formula: SUM([profit]) / NULLIF(SUM([sales]), 0)
-  ```
+`tac` turns a Tableau data source (`.tds`) into a small set of readable, diffable YAML specs and back. Workbook support (`.twb`) is planned and will build on the same foundation.
 
 ---
 
-## Quickstart & CLI Usage
+## Why
 
-### 1. Decompile a Workbook
-```bash
-python3 -m tac.cli decompile examples/sample_superstore.twb ./decompiled_superstore
+Tableau's native XML is hostile to version control:
+
+- **Noise**: GUIDs, ordering, and generated attributes change on every save.
+- **Opacity**: calculations, relationships, and folders are buried in nested XML.
+- **No review path**: a one-line formula change becomes an unreadable diff.
+
+With `tac`, a data source is a YAML file keyed by clean slugs:
+
+```yaml
+name: snowflake_revenue_model
+connection:
+  type: snowflake
+  database: FINANCE_DB
+  schema: ANALYTICS
+  server: acme.snowflakecomputing.com
+  warehouse: REPORTING_WH
+columns:
+  customer_id:
+    type: nominal
+    role: dimension
+    data_type: string
+    label: Customer ID
+calculations:
+  arrratio:
+    type: quantitative
+    role: measure
+    data_type: real
+    label: ARR to MRR Ratio
+    formula: "SUM([arr_amount]) / SUM([mrr_amount])"
 ```
 
-### 2. Edit Specs in Code / Git
-Edit formulas, parameters, shelves, or container layouts directly in VS Code or through an automated dbt pipeline or AI agent.
+Changing a formula is a one-line diff:
 
-### 3. Compile Back into a Tableau Workbook
-```bash
-python3 -m tac.cli compile ./decompiled_superstore ./compiled_superstore.twb
+```diff
+-    formula: "SUM([arr_amount]) / SUM([mrr_amount])"
++    formula: "SUM([arr_amount]) / NULLIF(SUM([mrr_amount]), 0)"
 ```
 
-### 4. Clean an Existing Workbook In-Place
-Strips `<thumbnails>` and normalizes transient window noise without full decomposition:
+---
+
+## Installation
+
 ```bash
-python3 -m tac.cli clean my_dashboard.twb -o clean_dashboard.twb
+pip install .            # from a checkout; installs the `tac` command
+pip install ".[schema]"  # also installs pydantic for strict schema validation
 ```
 
-### 5. Compare Two Decompiled Versions
+No runtime dependencies are required. You can also run from a checkout without installing: `PYTHONPATH=src python3 -m tac --help`.
+
+---
+
+## Quickstart
+
 ```bash
-python3 -m tac.cli diff ./decompiled_v1 ./decompiled_v2
+# 1. Decompile a data source into YAML
+tac decompile my_datasource.tds ./specs
+
+# 2. Edit ./specs/datasource.yaml (in your editor, a PR, or a pipeline)
+
+# 3. Validate the specs
+tac validate ./specs
+
+# 4. Compile back into a Tableau data source
+tac compile ./specs ./my_datasource.tds
 ```
+
+`tac compile` runs validation first and aborts on critical errors (duplicate or invalid slugs). `tac validate` reports every finding standalone, which suits CI.
+
+### Commands
+
+| Command | Description |
+| :--- | :--- |
+| `tac decompile <source> <output_dir>` | Decompile a `.tds` into modular YAML specs |
+| `tac compile <source_dir> <output_file>` | Compile YAML specs into a `.tds` |
+| `tac validate <path>` | Validate a spec file or directory (semantic rules, plus strict schema checks when `pydantic` is installed) |
+| `tac unbundle <archive> <output_dir>` | Extract a packaged archive (`.tdsx`, `.twbx`) into XML and assets |
+| `tac bundle <xml_file> <output_archive> [--assets DIR]` | Package XML and assets into an archive |
+| `tac clean <source> [-o OUT]` | Strip noise (thumbnails, window state) from a `.twb` |
+| `tac diff <dir_a> <dir_b>` | Compare two decompiled spec directories |
+
+---
+
+## Validation
+
+`tac validate` checks, among other things:
+
+- Unique, well-formed calculation slugs and display names
+- No slug collisions between columns and calculations
+- Balanced brackets and parentheses in formulas
+- Hierarchies, sets, and groups referencing declared fields only
+- At most one filter per field
+
+`compile` runs these checks automatically and stops on critical errors.
 
 ---
 
 ## Python API
 
 ```python
-from tac import TableauCompiler, TableauDecompiler
+from tac import DatasourceDecompiler, DatasourceCompiler, validate_spec_path
+from tac.schema import DataSource  # typed models for the datasource spec
 
 # Decompile
-decompiler = TableauDecompiler.from_file("my_workbook.twb")
-decompiler.decompile("my_workbook_specs")
+DatasourceDecompiler.from_file("my_datasource.tds").decompile("specs")
+
+# Validate (returns {file: [errors]})
+results = validate_spec_path("specs")
 
 # Compile
-compiler = TableauCompiler("my_workbook_specs")
-xml_content = compiler.compile()
-with open("compiled_workbook.twb", "w") as f:
-    f.write(xml_content)
+xml = DatasourceCompiler("specs").compile()
+with open("my_datasource.tds", "w", encoding="utf-8") as f:
+    f.write(xml)
 ```
+
+`tac.datasources` re-exports the datasource-focused API in one place.
 
 ---
 
-## Running the Automated Test Suite
+## Status
 
-```bash
-PYTHONPATH=src python3 -m unittest discover -s tests -v
-```
+- **v0.1**: data sources (`.tds` / `.tdsx`).
+- **Planned**: workbooks, worksheets, and dashboards, built on the same schema package (`tac.schema`).
 
-The test suite validates:
-1. Complete decomposition and compilation of `.twb` and standalone `.tds` files.
-2. Canonical XML compilation.
-3. Complete **round-trip idempotence**: `decompile(compile(decompile(wb))) == decompile(wb)`.
-4. Command-line interface operation.
+## Requirements
 
----
-
-## Documentation
-- [`notes.md`](./notes.md): Core vision and problem statement.
-- [`docs/ecosystem_and_market_landscape.md`](./docs/ecosystem_and_market_landscape.md): In-depth comparison of official Tableau tools, community open-source (`cwtwb`, `tableau_tools`), and enterprise platforms (`Wiiisdom Ops`).
-- [`docs/tableau_schema_deep_dive.md`](./docs/tableau_schema_deep_dive.md): Comprehensive analysis of Tableau XML tags, schemas, and noise suppression techniques.
-- [`docs/architecture_and_design.md`](./docs/architecture_and_design.md): Technical design, schema models, and determinism guarantees.
-- [`docs/datasource_architecture_decisions.md`](./docs/datasource_architecture_decisions.md): Architecture Decision Record (ADR) on Tableau as Code (TaC) datasource specifications, archetypes, and deterministic IDs.
+- Python 3.9+
+- Optional: `pydantic` v2 for strict schema validation in `tac validate` (`pip install ".[schema]"`)

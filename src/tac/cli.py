@@ -27,7 +27,7 @@ else:
 def main(args: List[str] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="tac",
-        description="Tableau as Code (tac): BI as Code toolkit for Tableau Workbooks (.twb) and Datasources (.tds)",
+        description="Tableau as Code (tac): define Tableau data sources (.tds) as YAML, validate them, and compile them deterministically.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 

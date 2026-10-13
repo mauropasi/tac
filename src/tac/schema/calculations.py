@@ -105,6 +105,9 @@ class Parameter(StrictModel):
     default: Any = Field(..., description="Initial / default value")
     label: Optional[str] = Field(None, description="UI caption")
     description: Optional[str] = Field(None, description="Documentation tooltip")
+    format: Optional[str] = Field(
+        None, description="Number or date display format string"
+    )
     options: Optional[List[Any]] = Field(
         None, description="Allowable list of values"
     )

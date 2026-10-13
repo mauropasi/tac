@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tac"
+dynamic = ["version"]
+description = "Tableau as Code: define Tableau data sources as clean YAML, validate them, and compile them deterministically."
+readme = "README.md"
+requires-python = ">=3.9"
+keywords = ["tableau", "bi-as-code", "tds", "yaml", "analytics-engineering"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Build Tools",
+]
+# Runtime has zero required dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+# Enables strict schema validation in `tac validate`.
+schema = ["pydantic>=2"]
+
+[project.scripts]
+tac = "tac.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "tac.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

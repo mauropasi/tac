@@ -335,9 +335,49 @@ def _parse_scalar(val: str) -> Any:
         return []
     elif val == "{}":
         return {}
+    elif val.startswith("[") and val.endswith("]"):
+        return _parse_flow_sequence(val)
     try:
         if "." in val:
             return float(val)
         return int(val)
     except ValueError:
         return val
+
+
+def _parse_flow_sequence(val: str) -> Any:
+    """Parse an inline YAML flow sequence such as ["a", "b"] or [a, b, 1].
+
+    Falls back to the raw string if the value is not a well-formed sequence
+    (for example an unquoted bracketed identifier like [Calculation_123]).
+    """
+    try:
+        parsed = json.loads(val)
+        if isinstance(parsed, list):
+            return parsed
+    except ValueError:
+        pass
+
+    inner = val[1:-1]
+    items: List[str] = []
+    buf: List[str] = []
+    quote = None
+    for ch in inner:
+        if quote:
+            buf.append(ch)
+            if ch == quote:
+                quote = None
+        elif ch in (chr(34), chr(39)):
+            quote = ch
+            buf.append(ch)
+        elif ch == ",":
+            items.append("".join(buf))
+            buf = []
+        else:
+            buf.append(ch)
+    items.append("".join(buf))
+
+    # A single unquoted token without commas is more likely an identifier than a list.
+    if len(items) == 1 and not items[0].strip().startswith((chr(34), chr(39))):
+        return val
+    return [_parse_scalar(item) for item in items if item.strip()]

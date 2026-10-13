@@ -3,6 +3,13 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+# Packaging / virtualenvs
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+
 # Staging inspection caches
 catalog/tableau_public/inspected/
 catalog/unpacked/
