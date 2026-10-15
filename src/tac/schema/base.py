@@ -29,6 +29,9 @@ try:
 except ImportError:
     HAS_PYDANTIC = False
 
+    def ConfigDict(**kwargs):
+        return kwargs
+
     class StrictModel:
         """Fallback lightweight model when pydantic is not installed."""
 
@@ -117,3 +120,18 @@ class Cardinality(str, Enum):
 class ReferentialIntegrity(str, Enum):
     ALL = "all"
     SOME = "some"
+
+
+class GeographicRole(str, Enum):
+    COUNTRY = "country"
+    STATE = "state"
+    CITY = "city"
+    ZIP_CODE = "zip_code"
+    POSTAL_CODE = "postal_code"
+    COUNTY = "county"
+    AREA_CODE = "area_code"
+    CBSA_MSA = "cbsa_msa"
+    CONGRESSIONAL_DISTRICT = "congressional_district"
+    AIRPORT = "airport"
+    LATITUDE = "latitude"
+    LONGITUDE = "longitude"

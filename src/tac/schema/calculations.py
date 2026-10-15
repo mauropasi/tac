@@ -10,6 +10,7 @@ from .base import (
     VisualType,
     Aggregation,
     FilterBehavior,
+    GeographicRole,
     Field,
     AliasChoices,
 )
@@ -44,8 +45,12 @@ class Column(StrictModel):
     format: Optional[str] = Field(
         None, description="Number or date display format string"
     )
-    geographic_role: Optional[str] = Field(
-        None, description="Geographic role mapping"
+    geographic_role: Optional[Union[GeographicRole, str]] = Field(
+        None,
+        description=(
+            "Geographic role slug: country, state, city, zip_code, county, "
+            "area_code, cbsa_msa, congressional_district, airport, latitude, longitude"
+        ),
     )
     sort: Optional[Dict[str, Any]] = Field(
         None, description="Member sort order configuration"
@@ -92,6 +97,25 @@ class Calculation(StrictModel):
             "Legacy Tableau internal GUID [Calculation_...] for zero-break"
             " overwrites"
         ),
+    )
+    class_: Optional[str] = Field(
+        None,
+        validation_alias=AliasChoices("class", "class_"),
+        description="Calculation class: tableau, categorical-bin, bin",
+    )
+    column: Optional[str] = Field(None, description="Source column for bin calculations")
+    new_bin: Optional[bool] = Field(
+        None,
+        validation_alias=AliasChoices("new_bin", "new-bin"),
+        description="Flag indicating modern Tableau 10+ group usable in calculations",
+    )
+    bins: Optional[Dict[str, List[Any]]] = Field(None, description="Categorical bin groups")
+    decimals: Optional[Union[int, str]] = Field(None, description="Decimals for bin calculation")
+    peg: Optional[Union[int, str]] = Field(None, description="Peg for bin calculation")
+    size_parameter: Optional[str] = Field(
+        None,
+        validation_alias=AliasChoices("size_parameter", "size-parameter"),
+        description="Parameter reference for dynamic bin size",
     )
     hidden: bool = Field(False, description="Hide field from data pane")
 
@@ -146,8 +170,8 @@ class Set(StrictModel):
 class Group(StrictModel):
     """Categorical member grouping."""
 
-    field: str = Field(
-        ...,
+    field: Optional[str] = Field(
+        None,
         validation_alias=AliasChoices("field", "source_field"),
         description="Target dimension slug",
     )

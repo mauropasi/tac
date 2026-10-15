@@ -1,124 +1,152 @@
 <?xml version='1.0' encoding='utf-8' ?>
-<workbook original-version='18.1' source-build='2024.1.0 (20241.24.0208.0337)' source-platform='mac' version='18.1' xml:base='http://localhost' xmlns:user='http://www.tableausoftware.com/xml/user'>
+<workbook original-version="18.1" source-build="2024.1.0 (20241.24.0208.0337)" source-platform="mac" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
   <document-format-change-manifest>
     <SheetIdentifierTracking />
     <WindowsPersistSimpleIdentifiers />
   </document-format-change-manifest>
   <preferences />
   <datasources>
-    <datasource caption='Superstore Analytics' formatted-name='Superstore Analytics' inline='true' name='federated.0superstore'>
-      <connection authentication='sqlproxy' class='federated' dbname='analytics_prod' server='dw.internal.corp' username='tableau_svc'>
-        <named-connections>
-          <named-connection caption='Postgres Warehouse' name='postgres.warehouse'>
-            <connection class='postgres' dbname='analytics_prod' server='dw.internal.corp' username='tableau_svc' />
-          </named-connection>
-        </named-connections>
-        <relation connection='postgres.warehouse' name='fact_orders' table='[public].[fact_orders]' type='table' />
-        <cols>
-          <map key='[order_id]' value='[fact_orders].[order_id]' />
-          <map key='[region]' value='[fact_orders].[region]' />
-          <map key='[sales]' value='[fact_orders].[sales]' />
-          <map key='[profit]' value='[fact_orders].[profit]' />
-        </cols>
-      </connection>
-      <column caption='Order ID' datatype='string' name='[order_id]' role='dimension' type='nominal' />
-      <column caption='Sales' datatype='real' name='[sales]' role='measure' type='quantitative' />
-      <column caption='Profit' datatype='real' name='[profit]' role='measure' type='quantitative' />
-      <column caption='Region' datatype='string' name='[region]' role='dimension' type='nominal'>
-        <aliases>
-          <alias key='&quot;NA&quot;' value='North America' />
-          <alias key='&quot;EMEA&quot;' value='Europe &amp; Middle East' />
-        </aliases>
-      </column>
-      <column caption='Profit Ratio' datatype='real' name='[Calculation_ProfitRatio]' role='measure' type='quantitative'>
-        <calculation class='tableau' formula='SUM([profit]) / SUM([sales])' />
-      </column>
-      <column caption='High Value Order' datatype='boolean' name='[Calculation_HighValue]' role='dimension' type='nominal'>
-        <calculation class='tableau' formula='IF [sales] &gt; 1000 THEN TRUE ELSE FALSE END' />
+    <datasource hasconnection="false" inline="true" name="Parameters">
+      <aliases enabled="yes" />
+      <column caption="Growth Target" datatype="real" name="[Parameter_Growth]" param-domain-type="range" role="measure" type="quantitative" value="1.15">
+        <calculation class="tableau" formula="1.15" />
+        <range granularity="0.05" max="2.0" min="0.5" />
       </column>
     </datasource>
-    <datasource name='Parameters' role='parameter'>
-      <column caption='Growth Target' datatype='real' name='[Parameter_Growth]' param-domain-type='range' role='measure' type='quantitative' value='1.15'>
-        <range max='2.0' min='0.5' step='0.05' />
+    <datasource caption="Superstore Analytics" inline="true" name="federated.0superstore">
+      <connection authentication="sqlproxy" class="federated" dbname="analytics_prod" server="dw.internal.corp" username="tableau_svc">
+        <named-connections>
+          <named-connection caption="Postgres Warehouse" name="postgres.warehouse">
+            <connection class="postgres" dbname="analytics_prod" server="dw.internal.corp" username="tableau_svc" />
+          </named-connection>
+        </named-connections>
+        <relation connection="postgres.warehouse" name="fact_orders" table="[public].[fact_orders]" type="table" />
+        <cols>
+          <map key="[order_id]" value="[fact_orders].[order_id]" />
+          <map key="[profit]" value="[fact_orders].[profit]" />
+          <map key="[region]" value="[fact_orders].[region]" />
+          <map key="[sales]" value="[fact_orders].[sales]" />
+        </cols>
+      </connection>
+      <column caption="Order ID" datatype="string" name="[order_id]" role="dimension" type="nominal" />
+      <column caption="Sales" datatype="real" name="[sales]" role="measure" type="quantitative" />
+      <column caption="Profit" datatype="real" name="[profit]" role="measure" type="quantitative" />
+      <column caption="Region" datatype="string" name="[region]" role="dimension" type="nominal">
+        <aliases>
+          <alias key="&quot;EMEA&quot;" value="Europe &amp; Middle East" />
+          <alias key="&quot;NA&quot;" value="North America" />
+        </aliases>
+      </column>
+      <column caption="Profit Ratio" datatype="real" name="[Calculation_ProfitRatio]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([profit]) / SUM([sales])" />
+      </column>
+      <column caption="High Value Order" datatype="boolean" name="[Calculation_HighValue]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="IF [sales] &gt; 1000 THEN TRUE ELSE FALSE END" />
       </column>
     </datasource>
   </datasources>
   <worksheets>
-    <worksheet name='Sales by Region'>
+    <worksheet name="Profit Overview">
       <table>
         <view>
-          <filter class='categorical' column='[federated.0superstore].[region]'>
-            <groupfilter function='member' member='&quot;North America&quot;' />
-          </filter>
+          <aggregation value="true" />
         </view>
+        <style />
         <panes>
-          <pane id='0'>
-            <mark class='bar' />
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
             <encodings>
-              <color column='[federated.0superstore].[region]' />
-              <tooltip column='[federated.0superstore].[sales]' />
-            </encodings>
-          </pane>
-        </panes>
-        <rows>[federated.0superstore].[sum:sales:qk]</rows>
-        <cols>[federated.0superstore].[none:region:nk]</cols>
-      </table>
-    </worksheet>
-    <worksheet name='Profit Overview'>
-      <table>
-        <view />
-        <panes>
-          <pane id='0'>
-            <mark class='line' />
-            <encodings>
-              <color column='[federated.0superstore].[Calculation_ProfitRatio]' />
+              <color column="[federated.0superstore].[Calculation_ProfitRatio]" />
             </encodings>
           </pane>
         </panes>
         <rows>[federated.0superstore].[sum:profit:qk]</rows>
         <cols>[federated.0superstore].[none:order_id:nk]</cols>
       </table>
+      <simple-id uuid="{2bf82a50-9554-5f30-aa64-71a942d759dc}" />
+    </worksheet>
+    <worksheet name="Sales by Region">
+      <table>
+        <view>
+          <filter class="categorical" column="[federated.0superstore].[region]">
+            <groupfilter function="member" member="&quot;North America&quot;" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="0">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.0superstore].[region]" />
+              <tooltip column="[federated.0superstore].[sales]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.0superstore].[sum:sales:qk]</rows>
+        <cols>[federated.0superstore].[none:region:nk]</cols>
+      </table>
+      <simple-id uuid="{55acab61-83be-5016-89f1-117e4ee1c822}" />
     </worksheet>
   </worksheets>
   <dashboards>
-    <dashboard name='Executive Summary'>
-      <size maxheight='800' maxwidth='1200' minheight='800' minwidth='1200' sizing-mode='fixed' />
+    <dashboard name="Executive Summary">
+      <size maxheight="800" maxwidth="1200" minheight="800" minwidth="1200" sizing-mode="fixed" />
       <zones>
-        <zone id='1' type-v2='layout-basic'>
-          <zone id='2' param='vert' type-v2='layout-flow'>
-            <zone id='3' type-v2='text'>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="100000" id="2" param="vert" type-v2="layout-flow" w="100000" x="0" y="0">
+            <zone h="100000" id="3" type-v2="text" w="100000" x="0" y="0">
               <formatted-text>
                 <run>Executive Performance Summary</run>
               </formatted-text>
             </zone>
-            <zone id='4' param='horiz' type-v2='layout-flow'>
-              <zone id='5' name='Sales by Region' type-v2='widget' />
-              <zone id='6' name='Profit Overview' type-v2='widget' />
+            <zone h="100000" id="4" param="horiz" type-v2="layout-flow" w="100000" x="0" y="0">
+              <zone h="100000" id="5" name="Sales by Region" type-v2="widget" w="100000" x="0" y="0" />
+              <zone h="100000" id="6" name="Profit Overview" type-v2="widget" w="100000" x="0" y="0" />
             </zone>
           </zone>
         </zone>
       </zones>
+      <simple-id uuid="{ec3a0206-7d16-5fa4-8fd3-ddd9dc7723f9}" />
     </dashboard>
   </dashboards>
   <windows>
-    <window class='worksheet' name='Sales by Region'>
+    <window class="worksheet" name="Profit Overview">
       <cards>
-        <edge name='left'>
-          <strip size='160'>
-            <card type='pages' />
-            <card type='filters' />
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
           </strip>
         </edge>
       </cards>
     </window>
-    <window class='dashboard' name='Executive Summary'>
-      <viewpoints />
-      <active id='5' />
+    <window class="worksheet" name="Sales by Region">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="dashboard" name="Executive Summary">
+      <viewpoints>
+        <viewpoint name="Sales by Region">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Profit Overview">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+      <active id="-1" />
     </window>
   </windows>
-  <thumbnails>
-    <thumbnail height='144' name='Sales by Region' width='192'>
-      iVBORw0KGgoAAAANSUhEUgAAAMAAAACQCAYAAABz5r7nAAAgAElEQVR4nO2deXxUVfbHv3eruqur995p0ulOOp1Od0LIQshGQkiAQFhFBAQXHHERVFRknHEZ13FmXEYddxxnRseZGcfRnXFAZ9xQUZBFtiBLkBAIIel0Oul9q7r3d/94lVRCgKTp9P5+Pv3oqq469733nffcc885F5RSljNnzpw5c4bY9/YKnDlz5sy5Z3PGADlz5szxMcaeOHPmzPEzxpg4c+bM8TPGmDhz5szxM8aYOHPmzPEz/h9Y07k8wS69HQAAAABJRU5ErkJggg==
-    </thumbnail>
-  </thumbnails>
 </workbook>

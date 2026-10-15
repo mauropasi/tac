@@ -178,8 +178,25 @@ class ArchiveHelper:
                     effective_assets = cand
                     break
 
-        ds_files = []
+        from .yaml_codec import load_yaml
+
         ds_subdir = os.path.join(decompiled_dir, "datasources")
+
+        # Check for parameters.yaml
+        params_file = os.path.join(ds_subdir, "parameters.yaml") if os.path.isdir(ds_subdir) else os.path.join(decompiled_dir, "parameters.yaml")
+        available_params = []
+        if os.path.isfile(params_file):
+            try:
+                with open(params_file, "r", encoding="utf-8") as pf:
+                    p_doc = load_yaml(pf.read())
+                    if isinstance(p_doc, dict):
+                        available_params = p_doc.get("parameters", [])
+                    elif isinstance(p_doc, list):
+                        available_params = p_doc
+            except Exception as e:
+                logger.debug("Could not parse parameters.yaml: %s", e)
+
+        ds_files = []
         if os.path.isdir(ds_subdir):
             for fname in sorted(os.listdir(ds_subdir)):
                 if fname.endswith(".yaml") and fname != "parameters.yaml":
@@ -191,8 +208,49 @@ class ArchiveHelper:
         for ds_path in ds_files:
             ds_stem = os.path.splitext(os.path.basename(ds_path))[0]
             logger.debug("Compiling datasource spec: %s", ds_path)
-            compiler = TableauCompiler(ds_path)
-            xml_str = compiler.compile()
+            with open(ds_path, "r", encoding="utf-8") as f:
+                ds_content = f.read()
+                ds_data = load_yaml(ds_content)
+
+            # Associate relevant parameters with this datasource (duplicating across datasources if present in workbook)
+            if available_params and "parameters" not in ds_data:
+                if isinstance(available_params, dict):
+                    matched_dict = {}
+                    for p_slug, p_info in available_params.items():
+                        p_id = p_info.get("id", f"[{p_slug}]") if isinstance(p_info, dict) else f"[{p_slug}]"
+                        p_lbl = p_info.get("label", p_slug) if isinstance(p_info, dict) else p_slug
+                        p_inner = p_id.strip("[]")
+                        if (
+                            p_slug in ds_content
+                            or p_id in ds_content
+                            or p_inner in ds_content
+                            or p_lbl in ds_content
+                        ):
+                            matched_dict[p_slug] = p_info
+                    ds_data["parameters"] = matched_dict if matched_dict else available_params
+                elif isinstance(available_params, list):
+                    matched_params = []
+                    for p in available_params:
+                        if isinstance(p, dict):
+                            p_name = p.get("name", "")
+                            p_caption = p.get("caption", "")
+                        elif isinstance(p, str):
+                            p_name = p
+                            p_caption = p
+                        else:
+                            continue
+                        p_inner = p_name.strip("[]")
+
+                        if (
+                            (p_name and p_name in ds_content)
+                            or (p_inner and p_inner in ds_content)
+                            or (p_caption and p_caption in ds_content)
+                        ):
+                            matched_params.append(p)
+                    ds_data["parameters"] = matched_params if matched_params else available_params
+
+            compiler = TableauCompiler(decompiled_dir)
+            xml_str = compiler.pack_datasource_data(ds_data)
 
             with tempfile.TemporaryDirectory() as tmp_dir:
                 tmp_tds = os.path.join(tmp_dir, f"{ds_stem}.tds")

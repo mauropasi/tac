@@ -1,5 +1,6 @@
 version: "1.0"
 name: "retail_sales_analytics"
+caption: "Snowflake Revenue Model"
 description: "Core sales, profit, and customer analytical model for enterprise reporting."
 
 date_options:

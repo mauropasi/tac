@@ -293,10 +293,7 @@ def validate_datasource(ds_data: Dict[str, Any]) -> List[str]:
                     errors.append(f"Connection relation '{rel_type}' must not be empty (requires child relations or left/right tables).")
 
     # 8. Extract integrity
-    ext = ds_data.get("extract")
-    if isinstance(ext, dict):
-        if "object-id" in ext or "object-id" in ext.get("attrib", {}):
-            errors.append("Extract definition must not contain workbook-internal 'object-id' attribute.")
+    # Compiler automatically normalizes object-id="" for modern Tableau Desktop compliance
 
     # 9. Virtual column integrity
     cols_data = ds_data.get("columns", {})

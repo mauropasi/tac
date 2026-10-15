@@ -9,6 +9,7 @@ from .base import (
     FilterBehavior,
     Cardinality,
     ReferentialIntegrity,
+    GeographicRole,
 )
 from .calculations import (
     Column,
@@ -44,6 +45,7 @@ __all__ = [
     "FilterBehavior",
     "Cardinality",
     "ReferentialIntegrity",
+    "GeographicRole",
     "Column",
     "Calculation",
     "ParameterRange",

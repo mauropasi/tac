@@ -28,9 +28,9 @@ def verify_file(filepath: str, validator: Optional[TableauSchemaValidator] = Non
         packed_file = os.path.join(temp_dir, "recompiled.twb" if filepath.endswith(".twb") else "recompiled.tds")
         dir_2 = os.path.join(temp_dir, "cycle_2")
 
-        # 1. Decompile source
+        # 1. Decompile source (using lossless AST for byte-level idempotence verification)
         u1 = TableauDecompiler.from_file(filepath)
-        res1 = u1.decompile(dir_1)
+        res1 = u1.decompile(dir_1, format="ast")
 
         # 2. Compile to XML
         compiler = TableauCompiler(dir_1)
@@ -40,7 +40,7 @@ def verify_file(filepath: str, validator: Optional[TableauSchemaValidator] = Non
 
         # 3. Decompile recompiled
         u2 = TableauDecompiler.from_file(packed_file)
-        res2 = u2.decompile(dir_2)
+        res2 = u2.decompile(dir_2, format="ast")
 
         # 4. Compare all YAML files between dir_1 and dir_2
         discrepancies = []

@@ -80,20 +80,12 @@ class TableauSchemaValidator:
             '<xs:group minOccurs="0" ref="Workbook-ExplainData-G"/>'
         )
         content = content.replace(
-            '<xs:attribute name="object-id" type="xs:string" use="required"/>',
-            '<xs:attribute name="object-id" type="xs:string" use="optional"/>'
-        )
-        content = content.replace(
-            '<xs:element minOccurs="0" name="folders-common" type="FieldFolders-CT"/>',
-            '<xs:element minOccurs="0" maxOccurs="unbounded" name="folder" type="FieldFolder-CT"/>\n      <xs:element minOccurs="0" name="folders-common" type="FieldFolders-CT"/>'
+            '<xs:group ref="PaneSpecification-View-G"/>',
+            '<xs:group minOccurs="0" ref="PaneSpecification-View-G"/>'
         )
         content = content.replace(
             '<xs:complexType name="FieldFolder-CT">\n    <xs:group ref="FolderItems-G"/>\n    <xs:attribute name="name" type="xs:string" use="required"/>\n    <xs:attribute name="layered" type="xs:boolean"/>\n  </xs:complexType>',
             '<xs:complexType name="FieldFolder-CT">\n    <xs:group ref="FolderItems-G"/>\n    <xs:attribute name="name" type="xs:string" use="required"/>\n    <xs:attribute name="layered" type="xs:boolean"/>\n    <xs:attribute name="role" type="xs:string"/>\n  </xs:complexType>'
-        )
-        content = content.replace(
-            '<xs:attributeGroup name="LayoutPercentages-AG">',
-            '<xs:attributeGroup name="LayoutPercentages-AG">\n    <xs:attribute name="dim-percentage" type="Float-ST"/>\n    <xs:attribute name="measure-percentage" type="Float-ST"/>\n    <xs:attribute name="user-set-layout" type="xs:boolean"/>'
         )
         content = content.replace(
             '</xs:schema>',
@@ -108,7 +100,20 @@ class TableauSchemaValidator:
 
     def validate_file(self, xml_filepath: str) -> Dict[str, Any]:
         """Validate an XML file using native xmllint and Tableau Desktop compatibility checks."""
-        cmd = ["xmllint", "--noout", "--schema", self.compiled_xsd_path, xml_filepath]
+        import zipfile
+        target_xml = xml_filepath
+        temp_extracted = None
+        ext = os.path.splitext(xml_filepath)[1].lower()
+        if ext in (".tdsx", ".twbx") and zipfile.is_zipfile(xml_filepath):
+            with zipfile.ZipFile(xml_filepath, "r") as z:
+                xml_members = [m for m in z.namelist() if m.endswith((".tds", ".twb")) and not m.startswith("__MACOSX/")]
+                if xml_members:
+                    temp_extracted = os.path.join(self.temp_dir, f"extracted_{os.path.basename(xml_members[0])}")
+                    with open(temp_extracted, "wb") as f_out:
+                        f_out.write(z.read(xml_members[0]))
+                    target_xml = temp_extracted
+
+        cmd = ["xmllint", "--noout", "--schema", self.compiled_xsd_path, target_xml]
         res = subprocess.run(cmd, capture_output=True, text=True)
 
         is_valid = res.returncode == 0
@@ -122,6 +127,12 @@ class TableauSchemaValidator:
         if compat_errors:
             is_valid = False
             errors.extend(compat_errors)
+
+        if temp_extracted and os.path.exists(temp_extracted):
+            try:
+                os.remove(temp_extracted)
+            except OSError:
+                pass
 
         return {
             "valid": is_valid,
@@ -143,10 +154,20 @@ class TableauSchemaValidator:
 
 def validate_desktop_compatibility(xml_filepath: str) -> list[str]:
     """Validate that the XML will load cleanly in Tableau Desktop without schema/DTD errors."""
+    import zipfile
     errors = []
     try:
-        tree = ET.parse(xml_filepath)
-        root = tree.getroot()
+        ext = os.path.splitext(xml_filepath)[1].lower()
+        if ext in (".tdsx", ".twbx") and zipfile.is_zipfile(xml_filepath):
+            with zipfile.ZipFile(xml_filepath, "r") as z:
+                xml_members = [m for m in z.namelist() if m.endswith((".tds", ".twb")) and not m.startswith("__MACOSX/")]
+                if not xml_members:
+                    return ["Archive does not contain any .tds or .twb XML file."]
+                xml_content = z.read(xml_members[0])
+                root = ET.fromstring(xml_content)
+        else:
+            tree = ET.parse(xml_filepath)
+            root = tree.getroot()
 
         datasources = [root] if root.tag == "datasource" else root.findall(".//datasources/datasource")
 
@@ -160,13 +181,13 @@ def validate_desktop_compatibility(xml_filepath: str) -> list[str]:
         for ds in datasources:
             ds_name = ds.get("name") or ds.get("formatted-name") or ds.get("caption") or "unnamed"
 
-            # 2. Check layout percentages
+            # 2. Check layout percentages (modern Tableau forbids legacy dim-percentage / measure-percentage)
             layout = ds.find("layout")
             if layout is not None:
-                if "dim-percentage" not in layout.attrib and "dim-percentage-v2" not in layout.attrib:
-                    errors.append(f"Datasource '{ds_name}': <layout> missing required attribute 'dim-percentage'")
-                if "measure-percentage" not in layout.attrib and "measure-percentage-v2" not in layout.attrib:
-                    errors.append(f"Datasource '{ds_name}': <layout> missing required attribute 'measure-percentage'")
+                if "dim-percentage" in layout.attrib:
+                    errors.append(f"Datasource '{ds_name}': <layout> has undeclared legacy attribute 'dim-percentage' (not allowed in modern Tableau)")
+                if "measure-percentage" in layout.attrib:
+                    errors.append(f"Datasource '{ds_name}': <layout> has undeclared legacy attribute 'measure-percentage' (not allowed in modern Tableau)")
 
             # 3. Check for empty joins / empty collections in connection/relation
             rel = ds.find("connection/relation")
@@ -181,10 +202,58 @@ def validate_desktop_compatibility(xml_filepath: str) -> list[str]:
                 if col.get("datatype") == "table" or "__tableau_internal_object_id__" in col_name:
                     errors.append(f"Datasource '{ds_name}': contains internal virtual table column '{col_name}'")
 
-            # 5. Check extract object-id
-            ext = ds.find("extract")
-            if ext is not None and "object-id" in ext.attrib:
-                errors.append(f"Datasource '{ds_name}': <extract> has forbidden 'object-id' attribute")
+            # 5. Check extract attributes
+            ext_elem = ds.find("extract")
+            if ext_elem is not None:
+                if "object-id" not in ext_elem.attrib:
+                    errors.append(f"Datasource '{ds_name}': <extract> missing required attribute 'object-id'")
+                if "user-specific" in ext_elem.attrib:
+                    errors.append(f"Datasource '{ds_name}': <extract> has undeclared attribute 'user-specific' (rejected by Tableau Desktop)")
+
+            # 6. Check folder encapsulation
+            if ds.find("folder") is not None:
+                errors.append(f"Datasource '{ds_name}': <folder> element is not allowed directly under datasource (must use <folders-common>)")
+
+            # 6. Check for deprecated legacy connections that trigger "Upgrade Data Source" modal dialog
+            for nc in ds.findall(".//named-connection"):
+                inner = nc.find("connection")
+                if inner is not None:
+                    c_cls = inner.get("class", "")
+                    if c_cls == "excel":
+                        errors.append(f"Datasource '{ds_name}': contains deprecated legacy connection class='excel' (prompts 'Upgrade Data Source' modal). Use 'excel-direct'.")
+                    elif c_cls in ("text", "csv"):
+                        errors.append(f"Datasource '{ds_name}': contains deprecated legacy connection class='{c_cls}' (prompts 'Upgrade Data Source' modal). Use 'textscan'.")
+
+            # 7. Check aggregation enumeration (Tableau C++ parser enforces exact case: Avg, Sum, CountD, etc.)
+            valid_desktop_aggs = {"Sum", "Avg", "Count", "CountD", "Min", "Max", "Median", "None", "Attribute", "Stdev", "StdevP", "Var", "VarP", "User"}
+            for col in ds.findall("column"):
+                agg_val = col.get("aggregation")
+                if agg_val and agg_val not in valid_desktop_aggs:
+                    errors.append(
+                        f"Datasource '{ds_name}', column '{col.get('name')}': aggregation='{agg_val}' is invalid. "
+                        f"Tableau Desktop requires exact C++ enumeration: {sorted(valid_desktop_aggs)}"
+                    )
+
+            # 8. Check categorical-bin references existing column
+            all_col_names = {c.get("name") for c in ds.findall("column") if c.get("name")}
+            for col in ds.findall("column"):
+                calc = col.find("calculation")
+                if calc is not None and calc.get("class") == "categorical-bin":
+                    src_col = calc.get("column")
+                    if src_col and src_col not in all_col_names:
+                        errors.append(
+                            f"Datasource '{ds_name}', column '{col.get('name')}': categorical-bin references non-existent column '{src_col}'"
+                        )
+
+            # 9. Check sets have target member / level
+            for grp in ds.findall("group"):
+                ui_builder = grp.get("{http://www.tableausoftware.com/xml/user}ui-builder") or grp.get("user:ui-builder")
+                if ui_builder == "filter-group":
+                    gf_empty = grp.find(".//groupfilter[@function='empty-level']")
+                    if gf_empty is not None and not gf_empty.get("member"):
+                        errors.append(
+                            f"Datasource '{ds_name}', set '{grp.get('name')}': empty-level groupfilter is missing required 'member' attribute"
+                        )
 
     except Exception as e:
         errors.append(f"XML parse error during compatibility check: {e}")

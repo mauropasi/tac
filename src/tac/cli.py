@@ -4,7 +4,7 @@ import argparse
 import os
 import sys
 import xml.etree.ElementTree as ET
-from typing import List
+from typing import List, Optional
 
 if __package__ is None or __package__ == "":
     import os
@@ -127,6 +127,17 @@ def cmd_decompile(source: str, output_dir: str, preserve_ids: bool = False) -> i
 def cmd_compile(source: str, output_file: str) -> int:
     if not os.path.exists(source):
         print(f"Error: Source '{source}' not found.", file=sys.stderr)
+        return 1
+
+    if output_file.lower().endswith((".tdsx", ".twbx")):
+        xml_ext = ".tds" if output_file.lower().endswith(".tdsx") else ".twb"
+        print(
+            f"Error: 'tac compile' generates Tableau XML ({xml_ext}).\n"
+            f"To package into a compressed archive with assets ({output_file}), run:\n"
+            f"  1. tac compile {source} <output{xml_ext}>\n"
+            f"  2. tac bundle <output{xml_ext}> {output_file} [--assets <assets_dir>]",
+            file=sys.stderr,
+        )
         return 1
 
     print(f"Compiling {source} -> {output_file}")

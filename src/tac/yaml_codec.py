@@ -34,7 +34,7 @@ def dump_yaml(data: Any, indent_level: int = 0) -> str:
                     first_line, *rest = child_dump[len("  " * (indent_level + 1)):].split("\n")
                     lines.append(f"{indent}- {first_line}")
                     for r in rest:
-                        lines.append(f"  {indent}{r}")
+                        lines.append(r)
                 else:
                     lines.append(f"{indent}-\n{child_dump}")
             else:
@@ -154,6 +154,9 @@ def load_yaml(yaml_str: str) -> Any:
     # Built-in zero-dependency line parser
     lines = yaml_str.split("\n")
     return _parse_yaml_lines(lines, 0)[0]
+
+
+parse_yaml = load_yaml
 
 
 def _parse_yaml_lines(lines: List[str], current_indent: int) -> tuple[Any, int]:

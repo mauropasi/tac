@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 
 from tac import TableauDecompiler, TableauCompiler
 from tac.xml_normalizer import strip_thumbnails, normalize_windows
-from tac.yaml_codec import dump_yaml, load_yaml
+from tac.yaml_codec import dump_yaml, load_yaml, parse_yaml
 from tac.cli import main as cli_main
 
 
@@ -41,9 +41,9 @@ class TestTac(unittest.TestCase):
             ds_data = load_yaml(f.read())
             self.assertEqual(ds_data["caption"], "Superstore Analytics")
             if isinstance(ds_data["calculations"], dict):
-                calcs = {c.get("name", k): c for k, c in ds_data["calculations"].items()}
+                calcs = {c.get("label") or c.get("name") or k: c for k, c in ds_data["calculations"].items()}
             else:
-                calcs = {c.get("caption", c.get("name")): c for c in ds_data["calculations"]}
+                calcs = {c.get("label", c.get("caption", c.get("name"))): c for c in ds_data["calculations"]}
             self.assertIn("Profit Ratio", calcs)
             self.assertEqual(calcs["Profit Ratio"]["formula"], "SUM([profit]) / SUM([sales])")
 
@@ -51,7 +51,8 @@ class TestTac(unittest.TestCase):
         with open(os.path.join(decompiled_dir, "datasources", "parameters.yaml")) as f:
             p_data = load_yaml(f.read())
             self.assertEqual(len(p_data["parameters"]), 1)
-            self.assertEqual(p_data["parameters"][0]["caption"], "Growth Target")
+            p_entry = p_data["parameters"]["growth_target"] if isinstance(p_data["parameters"], dict) else p_data["parameters"][0]
+            self.assertEqual(p_entry.get("label") or p_entry.get("caption"), "Growth Target")
 
         # Verify worksheet shelves and marks
         with open(os.path.join(decompiled_dir, "worksheets", "sales_by_region.yaml")) as f:
@@ -416,10 +417,12 @@ class TestTac(unittest.TestCase):
 
         self.assertIn("model", data)
         self.assertIn("tables", data["model"])
-        self.assertIn("orders_obj", data["model"]["tables"])
-        ps = data["model"]["tables"]["orders_obj"]["physical_structure"]
+        self.assertIn("orders", data["model"]["tables"])
+        ps = data["model"]["tables"]["orders"]["physical_structure"]
         self.assertEqual(ps["type"], "join")
         self.assertEqual(ps["join_type"], "inner")
+        self.assertEqual(ps["on_left"], "cust_id")
+        self.assertEqual(ps["on_right"], "cust_id")
 
         # Verify formula was rewritten using human-readable slug instead of [Calculation_Profit]
         pr_calc = data["calculations"]["profit_ratio"]
@@ -456,6 +459,99 @@ class TestTac(unittest.TestCase):
         self.assertEqual(len(archives), 1)
         self.assertTrue(archives[0].endswith("ds_alpha_reconstructed.tdsx"))
         self.assertTrue(os.path.exists(archives[0]))
+
+        # Verify parameter dependencies are compiled into the standalone .tds
+        import zipfile
+        import xml.etree.ElementTree as ET
+        with zipfile.ZipFile(archives[0], "r") as zf:
+            tds_name = [n for n in zf.namelist() if n.endswith(".tds")][0]
+            root = ET.fromstring(zf.read(tds_name).decode("utf-8"))
+            dep = root.find(".//datasource-dependencies[@datasource='Parameters']")
+            self.assertIsNotNone(dep, "Parameters datasource-dependencies should be emitted in standalone datasource")
+            p_col = dep.find("column[@name='[p1]']")
+            self.assertIsNotNone(p_col, "Parameter column [p1] should be present in dependencies")
+            self.assertEqual(p_col.get("value"), "1")
+
+
+    def test_aggregation_enumeration_normalization(self):
+        """Verify that column aggregations are normalized to Tableau C++ enums (Avg, Sum, CountD)."""
+        from tac.naming import normalize_slug_to_aggregation, normalize_aggregation_to_slug
+
+        self.assertEqual(normalize_slug_to_aggregation("avg"), "Avg")
+        self.assertEqual(normalize_slug_to_aggregation("countd"), "CountD")
+        self.assertEqual(normalize_slug_to_aggregation("sum"), "Sum")
+        self.assertEqual(normalize_aggregation_to_slug("Avg"), "avg")
+        self.assertEqual(normalize_aggregation_to_slug("CountD"), "countd")
+
+        # Compile datasource with aggregation: avg
+        spec = {
+            "name": "agg_test",
+            "columns": {
+                "discount": {"data_type": "real", "role": "measure", "aggregation": "avg"}
+            }
+        }
+        spec_file = os.path.join(self.test_dir, "agg_test.yaml")
+        with open(spec_file, "w") as f:
+            f.write(dump_yaml(spec))
+
+        xml_str = TableauCompiler(spec_file).compile()
+        root = ET.fromstring(xml_str)
+        col = root.find(".//column[@name='[discount]']")
+        self.assertIsNotNone(col)
+        self.assertEqual(col.get("aggregation"), "Avg", "aggregation must be TitleCase 'Avg' for Tableau C++ parser")
+
+    def test_categorical_bin_and_set_member_resolution(self):
+        """Verify that categorical-bin column references and empty-level set members resolve properly."""
+        spec = {
+            "name": "set_bin_test",
+            "columns": {
+                "product_name": {
+                    "data_type": "string",
+                    "role": "dimension",
+                    "remote_name": "Product Name",
+                },
+                "category": {
+                    "data_type": "string",
+                    "role": "dimension",
+                    "remote_name": "Category",
+                },
+            },
+            "calculations": {
+                "manufacturer": {
+                    "class": "categorical-bin",
+                    "column": "Product Name",
+                    "id": "[Product Name (group)]",
+                    "label": "Manufacturer",
+                }
+            },
+            "sets": {
+                "category_set": {
+                    "field": "category",
+                    "id": "[Category set]",
+                    "label": "Category set",
+                    "members": [],
+                }
+            },
+        }
+        spec_file = os.path.join(self.test_dir, "set_bin_test.yaml")
+        with open(spec_file, "w") as f:
+            f.write(dump_yaml(spec))
+
+        xml_str = TableauCompiler(spec_file).compile()
+        root = ET.fromstring(xml_str)
+
+        # Check bin calculation
+        bin_calc = root.find(".//column[@name='[Product Name (group)]']/calculation")
+        self.assertIsNotNone(bin_calc)
+        self.assertEqual(bin_calc.get("column"), "[Product Name]", "categorical-bin must reference compiled column ID")
+
+        # Check set
+        grp = root.find(".//group[@name='[Category set]']")
+        self.assertIsNotNone(grp)
+        gf = grp.find("groupfilter")
+        self.assertIsNotNone(gf)
+        self.assertEqual(gf.get("function"), "empty-level")
+        self.assertEqual(gf.get("member"), "[Category]", "empty-level set groupfilter must have target column member")
 
 
 if __name__ == "__main__":

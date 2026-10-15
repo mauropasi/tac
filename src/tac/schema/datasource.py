@@ -5,9 +5,11 @@ from __future__ import annotations
 from typing import Any, Dict, List, Literal, Optional, Union
 from .base import (
     StrictModel,
+    ConfigDict,
     Cardinality,
     ReferentialIntegrity,
     Field,
+    AliasChoices,
     field_validator,
     model_validator,
 )
@@ -61,9 +63,11 @@ class ExtractRefreshConfig(StrictModel):
 class ExtractConfig(StrictModel):
     """Tableau Hyper extract settings."""
 
+    model_config = ConfigDict(extra="allow")
+
     enabled: bool = Field(True, description="Enable extract mode vs live query")
     refresh: Optional[ExtractRefreshConfig] = None
-    aggregate_visible: bool = Field(
+    aggregate_visible: Optional[bool] = Field(
         False, description="Aggregate dimensions to visible levels in views"
     )
 
@@ -143,12 +147,17 @@ class DataSource(StrictModel):
     """Root Tableau Data Source Specification (.tds / .tdsx)."""
 
     name: str = Field(..., description="Published data source name")
+    id: Optional[str] = Field(None, description="Underlying XML name or connection identifier")
     version: Optional[str] = Field("1.0", description="Schema version indicator")
-    label: Optional[str] = Field(None, description="Human display caption for data source")
+    label: Optional[str] = Field(
+        None,
+        validation_alias=AliasChoices("label", "caption"),
+        description="Human display caption for data source",
+    )
     description: Optional[str] = Field(None, description="Documentation description")
     date_options: Optional[Dict[str, Any]] = Field(None, description="Fiscal year and week start settings")
     connection: Optional[ConnectionConfig] = None
-    extract: Optional[ExtractConfig] = None
+    extract: Optional[Union[ExtractConfig, Dict[str, Any]]] = None
     model: Optional[DataModel] = None
 
     folders: List[str] = Field(
@@ -177,6 +186,18 @@ class DataSource(StrictModel):
     filters: Dict[str, FilterItem] = Field(
         default_factory=dict, description="Data source & RLS security filters"
     )
+
+    @model_validator(mode="before")
+    @classmethod
+    def normalize_caption_field(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            if "caption" in data and "label" not in data:
+                data = dict(data)
+                data["label"] = data.pop("caption")
+            elif "caption" in data and "label" in data:
+                data = dict(data)
+                data.pop("caption", None)
+        return data
 
     @model_validator(mode="after")
     def validate_cross_entity_rules(self) -> DataSource:
