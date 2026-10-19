@@ -49,6 +49,7 @@ The following components were used strictly for exploratory reverse-engineering,
 | `scripts/upload_to_tableau.py` | Experimental cloud upload script (relies on credentials) |
 | `scripts/verify_capabilities.py` | Local capabilities verification (points to local `catalog/`) |
 | `scripts/run_capabilities.py` | Local capabilities harness (points to local `catalog/`) |
+| `scripts/test_in_tableau.py` | Local GUI test runner invoking macOS Tableau Desktop via LaunchServices |
 | `catalog/` | 500+ MB of downloaded Tableau Public `.twbx` archives and local runs |
 | `external/` | Vendor schemas repository checkout |
 | `tableau_cloud.yaml` / `tableau_cloud.example.yaml` | Cloud credential experiments |
