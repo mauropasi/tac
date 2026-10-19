@@ -77,11 +77,14 @@ class ArchiveHelper:
                 f.write(z.read(primary_xml))
 
             # Second pass: extract assets (hyper extracts, shapes, images)
+            assets_dir_abs = os.path.abspath(assets_dir)
             for item in z.infolist():
                 if item.filename == primary_xml or item.is_dir():
                     continue
-                # Save into assets/ preserving directory structure
-                target_path = os.path.join(assets_dir, item.filename)
+                # Save into assets/ preserving directory structure with path traversal validation
+                target_path = os.path.abspath(os.path.join(assets_dir, item.filename))
+                if os.path.commonpath([assets_dir_abs, target_path]) != assets_dir_abs:
+                    raise ValueError(f"Security: archive entry '{item.filename}' attempts path traversal outside destination.")
                 os.makedirs(os.path.dirname(target_path), exist_ok=True)
                 with open(target_path, "wb") as f:
                     f.write(z.read(item.filename))
@@ -212,20 +215,30 @@ class ArchiveHelper:
                 ds_content = f.read()
                 ds_data = load_yaml(ds_content)
 
-            # Associate relevant parameters with this datasource (duplicating across datasources if present in workbook)
+            # Associate relevant parameters with this datasource
             if available_params and "parameters" not in ds_data:
+                calcs = ds_data.get("calculations", {})
+                formulas = []
+                if isinstance(calcs, dict):
+                    for c in calcs.values():
+                        if isinstance(c, dict) and "formula" in c:
+                            formulas.append(c["formula"])
+                elif isinstance(calcs, list):
+                    for c in calcs:
+                        if isinstance(c, dict) and "formula" in c:
+                            formulas.append(c["formula"])
+
                 if isinstance(available_params, dict):
                     matched_dict = {}
                     for p_slug, p_info in available_params.items():
                         p_id = p_info.get("id", f"[{p_slug}]") if isinstance(p_info, dict) else f"[{p_slug}]"
                         p_lbl = p_info.get("label", p_slug) if isinstance(p_info, dict) else p_slug
                         p_inner = p_id.strip("[]")
-                        if (
-                            p_slug in ds_content
-                            or p_id in ds_content
-                            or p_inner in ds_content
-                            or p_lbl in ds_content
-                        ):
+                        is_ref = any(
+                            (f"[{p_slug}]" in f or f"[{p_inner}]" in f or f"[{p_lbl}]" in f or f"[Parameters].[{p_inner}]" in f)
+                            for f in formulas
+                        )
+                        if is_ref:
                             matched_dict[p_slug] = p_info
                     ds_data["parameters"] = matched_dict if matched_dict else available_params
                 elif isinstance(available_params, list):

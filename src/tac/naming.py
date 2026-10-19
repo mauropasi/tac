@@ -3,18 +3,27 @@
 import re
 from typing import Dict, Optional
 
-# Tableau Type Mapping: (remote_type_int, local_type_str, default_agg_str)
+# Standard Windows OLE DB / ADO Data Type Constants used by Tableau XML metadata-records.
+# Reference: Microsoft OLE DB Programmer's Reference - DBTYPE Enumeration
+DBTYPE_STR = "129"          # Variable-length string
+DBTYPE_I4 = "20"            # 4-byte two's-complement integer
+DBTYPE_R8 = "5"             # Double-precision floating-point number
+DBTYPE_DATE = "7"           # Date stored as double (days since 30 Dec 1899)
+DBTYPE_DBTIMESTAMP = "135"  # Combined date/time structure
+DBTYPE_BOOL = "11"          # Boolean VARIANT_BOOL
+
+# Mapping: (remote_type_ole_db, local_type_str, default_agg_str)
 TABLEAU_TYPE_MAP = {
-    "string": ("129", "string", "Count"),
-    "integer": ("20", "integer", "Sum"),
-    "int": ("20", "integer", "Sum"),
-    "real": ("5", "real", "Sum"),
-    "float": ("5", "real", "Sum"),
-    "number": ("5", "real", "Sum"),
-    "date": ("7", "date", "Year"),
-    "datetime": ("135", "datetime", "Year"),
-    "boolean": ("11", "boolean", "Count"),
-    "bool": ("11", "boolean", "Count"),
+    "string": (DBTYPE_STR, "string", "Count"),
+    "integer": (DBTYPE_I4, "integer", "Sum"),
+    "int": (DBTYPE_I4, "integer", "Sum"),
+    "real": (DBTYPE_R8, "real", "Sum"),
+    "float": (DBTYPE_R8, "real", "Sum"),
+    "number": (DBTYPE_R8, "real", "Sum"),
+    "date": (DBTYPE_DATE, "date", "Year"),
+    "datetime": (DBTYPE_DBTIMESTAMP, "datetime", "Year"),
+    "boolean": (DBTYPE_BOOL, "boolean", "Count"),
+    "bool": (DBTYPE_BOOL, "boolean", "Count"),
 }
 
 

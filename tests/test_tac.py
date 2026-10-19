@@ -553,6 +553,21 @@ class TestTac(unittest.TestCase):
         self.assertEqual(gf.get("function"), "empty-level")
         self.assertEqual(gf.get("member"), "[Category]", "empty-level set groupfilter must have target column member")
 
+    def test_zip_slip_prevention(self):
+        """Verify that ArchiveHelper.unbundle rejects malicious archive entries attempting path traversal."""
+        import zipfile
+        from tac.archive_helper import ArchiveHelper
+
+        malicious_zip = os.path.join(self.test_dir, "malicious.tdsx")
+        with zipfile.ZipFile(malicious_zip, "w") as z:
+            z.writestr("datasource.tds", "<datasource />")
+            z.writestr("../../evil.txt", "malicious payload")
+
+        out_dir = os.path.join(self.test_dir, "safe_extract")
+        with self.assertRaises(ValueError) as ctx:
+            ArchiveHelper.unbundle(malicious_zip, out_dir)
+        self.assertIn("path traversal", str(ctx.exception))
+
 
 if __name__ == "__main__":
     unittest.main()

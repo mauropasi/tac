@@ -196,8 +196,11 @@ class TableauDecompiler(
         # Write assets if present
         if self.assets:
             assets_dir = os.path.join(output_dir, "assets")
+            assets_dir_abs = os.path.abspath(assets_dir)
             for rel_path, data in self.assets.items():
-                target_asset = os.path.join(assets_dir, rel_path)
+                target_asset = os.path.abspath(os.path.join(assets_dir, rel_path))
+                if os.path.commonpath([assets_dir_abs, target_asset]) != assets_dir_abs:
+                    raise ValueError(f"Security: archive asset '{rel_path}' attempts path traversal.")
                 os.makedirs(os.path.dirname(target_asset), exist_ok=True)
                 with open(target_asset, "wb") as f:
                     f.write(data)

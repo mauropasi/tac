@@ -27,3 +27,7 @@ catalog/unpacked/
 # External reference repositories (read-only)
 external/*
 !external/README.md
+
+# Local credentials and catalog (not shipped in release)
+tableau_cloud*.yaml
+catalog/

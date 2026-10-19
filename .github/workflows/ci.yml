@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, "release/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package (zero-dependency core)
+        run: |
+          python -m pip install --upgrade pip
+          pip install .
+
+      - name: Run unit test suite (zero external dependencies)
+        run: |
+          PYTHONPATH=src python -m unittest discover tests
+
+      - name: Install schema validation extras
+        run: |
+          pip install .[schema,yaml]
+
+      - name: Run validation tests with schema extras
+        run: |
+          PYTHONPATH=src python -m unittest discover tests
+          python -m tac validate examples/superstore.yaml
+          python -m tac validate examples/sample_datasource.yaml
+          python -m tac validate examples/unpacked_datasource/
+          python -m tac validate examples/unpacked_superstore/

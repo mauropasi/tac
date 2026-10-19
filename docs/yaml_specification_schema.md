@@ -1,6 +1,6 @@
-# Tableau Unpacker YAML Format Specification
+# Tableau as Code (`tac`) YAML Format Specification
 
-This document defines the complete schema of the modular YAML format produced and compiled by **`tabpack`** (`Tableau Unpacker`).
+This document defines the schema of the modular YAML format produced and compiled by **`tac`** (`Tableau as Code`).
 
 ---
 

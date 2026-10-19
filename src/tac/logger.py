@@ -26,19 +26,13 @@ def get_logger() -> logging.Logger:
         _logger.setLevel(level)
 
         if not _logger.handlers:
-            handler = logging.StreamHandler(sys.stderr)
-            formatter = logging.Formatter(
-                fmt="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-                datefmt="%H:%M:%S",
-            )
-            handler.setFormatter(formatter)
-            _logger.addHandler(handler)
+            _logger.addHandler(logging.NullHandler())
 
     return _logger
 
 
 def configure_logging(verbose: bool = False, debug: bool = False, log_file: Optional[str] = None) -> None:
-    """Configure logging verbosity and optional file output."""
+    """Configure logging verbosity and optional file output for CLI execution."""
     logger = get_logger()
 
     if debug:
@@ -50,17 +44,32 @@ def configure_logging(verbose: bool = False, debug: bool = False, log_file: Opti
 
     logger.setLevel(level)
 
-    # Update console handler level
+    # Attach or update console handler
+    console_handler = None
     for handler in logger.handlers:
         if isinstance(handler, logging.StreamHandler) and not isinstance(handler, logging.FileHandler):
-            handler.setLevel(level)
-            if debug:
-                handler.setFormatter(
-                    logging.Formatter(
-                        fmt="%(asctime)s.%(msecs)03d [%(levelname)s] [%(filename)s:%(lineno)d] %(message)s",
-                        datefmt="%H:%M:%S",
-                    )
-                )
+            console_handler = handler
+            break
+
+    if console_handler is None:
+        console_handler = logging.StreamHandler(sys.stderr)
+        logger.addHandler(console_handler)
+
+    console_handler.setLevel(level)
+    if debug:
+        console_handler.setFormatter(
+            logging.Formatter(
+                fmt="%(asctime)s.%(msecs)03d [%(levelname)s] [%(filename)s:%(lineno)d] %(message)s",
+                datefmt="%H:%M:%S",
+            )
+        )
+    else:
+        console_handler.setFormatter(
+            logging.Formatter(
+                fmt="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+                datefmt="%H:%M:%S",
+            )
+        )
 
     if log_file:
         file_handler = logging.FileHandler(log_file, encoding="utf-8")

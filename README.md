@@ -1,5 +1,9 @@
 # tac: Tableau as Code
 
+[![CI](https://github.com/a-g-y/tac/actions/workflows/ci.yml/badge.svg)](https://github.com/a-g-y/tac/actions)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 > Define Tableau data sources as clean, human-readable YAML. Validate them, review them in Git, and compile them into `.tds` files deterministically.
 
 `tac` turns a Tableau data source (`.tds`) into a small set of readable, diffable YAML specs and back. Workbook support (`.twb`) is planned and will build on the same foundation.
@@ -186,5 +190,5 @@ with open("my_datasource.tds", "w", encoding="utf-8") as f:
 
 ## Requirements
 
-- Python 3.9+
+- Python 3.10+
 - Optional: `pydantic` v2 for strict schema validation in `tac validate` (`pip install ".[schema]"`)

@@ -8,9 +8,9 @@
 
 ## 1. Context & Motivation
 
-In the initial implementation of `tableau_unpacker`, workbooks and datasources were deconstructed via 1:1 XML Abstract Syntax Tree (AST) translation into YAML. While this proved round-trip idempotence and Tableau 2026 XSD schema compliance across all 28 capability suites, the resulting YAML for real-world datasources was bloated and unmaintainable:
+In the initial prototype, workbooks and datasources were deconstructed via 1:1 XML Abstract Syntax Tree (AST) translation into YAML. While this proved round-trip idempotence and Tableau 2026 XSD schema compliance across capability suites, the resulting YAML for real-world datasources was bloated and unmaintainable:
 
-* A single flatfile datasource ([`kpis.yaml`](file:///Users/agy/Documents/github/coding_projects/tableau_unpacker/catalog/capabilities/CAT-01-DATASOURCES/01-local-flatfile/tac/spec/datasources/kpis.yaml)) spanned **3,648 lines**.
+* A single flatfile datasource (`kpis.yaml`) spanned **3,648 lines**.
 * **~48% (~1,735 lines)** consisted of machine-generated `<metadata-records>` describing physical schema descriptors (`remote-type`, `local-type`, `ordinal`, `collation`, `contains-null`).
 * **~11% (394 lines)** consisted of nested XML AST trees for `folder-item` elements.
 * **~6% (210 lines)** consisted of derivative `<column-instance>` tags.
@@ -170,7 +170,7 @@ The reconstructor (`TableauPacker`) synthesizes verbose XML elements on the fly:
 
 ## 3. Summary of Line Count Impact
 
-Applying this architecture to the reference flatfile capability ([`CAT-01-DATASOURCES/01-local-flatfile`](file:///Users/agy/Documents/github/coding_projects/tableau_unpacker/catalog/capabilities/CAT-01-DATASOURCES/01-local-flatfile)):
+Applying this architecture to the reference flatfile capability (`CAT-01-DATASOURCES/01-local-flatfile`):
 
 | Component | Legacy AST (`kpis.yaml`) | Modular TaC Architecture | Reduction |
 | :--- | :--- | :--- | :--- |

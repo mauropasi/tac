@@ -1,4 +1,4 @@
-# Architecture & Technical Design: Tableau Unpacker (`tabpack`)
+# Architecture & Technical Design: Tableau as Code (`tac`)
 
 ## 1. System Objective
 

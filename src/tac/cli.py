@@ -3,27 +3,17 @@
 import argparse
 import os
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from typing import List, Optional
 
-if __package__ is None or __package__ == "":
-    import os
-    import sys
-    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from tac.decompiler import TableauDecompiler
-    from tac.compiler import TableauCompiler
-    from tac.archive_helper import ArchiveHelper
-    from tac.xml_normalizer import strip_thumbnails, normalize_windows, to_canonical_xml_string
-    from tac.validator import validate_spec_path
-    from tac.logger import get_logger, configure_logging
-else:
-    from .decompiler import TableauDecompiler
-    from .compiler import TableauCompiler
-    from .archive_helper import ArchiveHelper
-    from .xml_normalizer import strip_thumbnails, normalize_windows, to_canonical_xml_string
-    from .yaml_codec import load_yaml
-    from .validator import validate_spec_path
-    from .logger import get_logger, configure_logging
+from .decompiler import TableauDecompiler
+from .compiler import TableauCompiler
+from .archive_helper import ArchiveHelper
+from .xml_normalizer import strip_thumbnails, normalize_windows, to_canonical_xml_string
+from .yaml_codec import load_yaml
+from .validator import validate_spec_path
+from .logger import get_logger, configure_logging
 
 logger = get_logger()
 
@@ -202,8 +192,17 @@ def cmd_clean(source: str, output: str = None) -> int:
     normalize_windows(root)
     clean_xml = to_canonical_xml_string(root)
 
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(clean_xml)
+    out_dir = os.path.dirname(os.path.abspath(out_path)) or "."
+    tmp_path = None
+    try:
+        with tempfile.NamedTemporaryFile("w", dir=out_dir, delete=False, encoding="utf-8") as tmp:
+            tmp.write(clean_xml)
+            tmp_path = tmp.name
+        os.replace(tmp_path, out_path)
+    except Exception:
+        if tmp_path and os.path.exists(tmp_path):
+            os.remove(tmp_path)
+        raise
 
     status = "stripped thumbnails & normalized windows" if stripped else "normalized windows"
     print(f"Cleaned {out_path} ({status})")

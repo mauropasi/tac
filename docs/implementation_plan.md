@@ -1,4 +1,4 @@
-# Implementation Plan: Real-World Tableau BI-as-Code Engine (`tabpack`)
+# Implementation Plan: Real-World Tableau BI-as-Code Engine (`tac`)
 
 ## 1. Context & Motivation
 
