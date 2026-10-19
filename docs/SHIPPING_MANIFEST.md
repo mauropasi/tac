@@ -22,7 +22,7 @@
   * `sample_datasource.yaml`, `sample_datasource.tds`
   * `sample_superstore.twb`
   * `unpacked_datasource/`, `unpacked_superstore/`
-* `docs/` — Public architectural, format, and semantic specifications (with zero local machine paths).
+* `docs/` — Public architectural, format, and semantic specifications (`yaml_specification_schema.md`, `SEMANTIC_SPECIFICATION.md`, `architecture_and_design.md`, `SHIPPING_MANIFEST.md`). Internal project history, market analyses, and ADR records are isolated in `docs/project/`.
 * `pyproject.toml` — Modern PEP 517/621 packaging metadata (strictly scoped, no dead dependencies).
 * `LICENSE` — Standard MIT open-source license.
 * `README.md` — User documentation with CI, Python version, and License badges.
