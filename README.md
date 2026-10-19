@@ -163,9 +163,8 @@ The resulting `output/superstore.tdsx` can be opened immediately in Tableau Desk
 
 ## Documentation
 
-- **[YAML Specification & Schema Reference](docs/yaml_specification_schema.md)**: Syntax reference for connections, columns, calculations, relationships, and hierarchies.
-- **[Semantic Specification](docs/SEMANTIC_SPECIFICATION.md)**: Formal rules for calculation resolution, type mappings, and deterministic AST normalization.
-- **[Architecture & Design](docs/architecture_and_design.md)**: Deep dive into the compiler, decompiler, and AST pipeline.
+- **[Data Source Schema Reference](docs/schema_reference.md)**: Syntax reference for database connections, tables, columns, calculations, and extracts.
+- **[Architecture & Design](docs/architecture.md)**: Deep dive into the compiler, normalizer, and AST pipeline.
 
 ---
 
