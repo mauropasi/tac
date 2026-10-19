@@ -13,6 +13,9 @@ venv/
 # Staging inspection caches
 catalog/tableau_public/inspected/
 catalog/unpacked/
+catalog/capabilities/**/runs/
+catalog/capabilities/runs/
+catalog/runs/
 
 # Tableau Desktop lock and recovery files
 .~*
@@ -28,6 +31,10 @@ catalog/unpacked/
 external/*
 !external/README.md
 
-# Local credentials and catalog (not shipped in release)
-tableau_cloud*.yaml
-catalog/
+# Credentials & secrets
+tableau_cloud.yaml
+tableau_credentials.yaml
+.env
+.env.*
+!.env.example
+!tableau_cloud.example.yaml
