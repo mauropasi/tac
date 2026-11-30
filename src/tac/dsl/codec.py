@@ -278,6 +278,19 @@ except ImportError:
     _pyyaml = None
 
 
+def _normalize_yaml_scalars(obj: Any) -> Any:
+    """Convert YAML-1.1 date/datetime scalars to ISO-8601 strings to match built-in parser."""
+    import datetime
+
+    if isinstance(obj, (datetime.datetime, datetime.date)):
+        return obj.isoformat()
+    if isinstance(obj, list):
+        return [_normalize_yaml_scalars(item) for item in obj]
+    if isinstance(obj, dict):
+        return {k: _normalize_yaml_scalars(v) for k, v in obj.items()}
+    return obj
+
+
 def load_yaml(yaml_str: str) -> Any:
     """Parse YAML / JSON string into Python objects.
     
@@ -300,14 +313,14 @@ def load_yaml(yaml_str: str) -> Any:
             ryaml = _ruamel_yaml.YAML(typ="safe")
             res = ryaml.load(yaml_str)
             if res is not None:
-                return res
+                return _normalize_yaml_scalars(res)
         except Exception:
             pass
     elif _pyyaml is not None:
         try:
             res = _pyyaml.safe_load(yaml_str)
             if res is not None:
-                return res
+                return _normalize_yaml_scalars(res)
         except Exception:
             pass
 

@@ -202,17 +202,23 @@ class TestTac(unittest.TestCase):
         self.assertTrue(res["xml_path"].endswith("original.twb"))
 
     def test_yaml_flow_sequences(self):
-        """Inline flow sequences parse as lists; bracketed identifiers stay strings."""
+        """Inline flow sequences parse as lists; quoted bracketed identifiers stay strings."""
         data = load_yaml(
             'a: ["United States", "Canada"]\n'
             "b: [x, y, 3]\n"
             "c: []\n"
-            "d: [Calculation_123]\n"
+            'd: "[Calculation_123]"\n'
         )
         self.assertEqual(data["a"], ["United States", "Canada"])
         self.assertEqual(data["b"], ["x", "y", 3])
         self.assertEqual(data["c"], [])
         self.assertEqual(data["d"], "[Calculation_123]")
+
+        # Built-in zero-dependency fallback also preserves unquoted [Identifier] strings
+        from tac.dsl.codec import _parse_yaml_lines
+
+        fallback_data, _ = _parse_yaml_lines(["d: [Calculation_123]"], 0)
+        self.assertEqual(fallback_data["d"], "[Calculation_123]")
 
         # Strings containing brackets round-trip because dump_yaml quotes them.
         original = {"ref": "[Calculation_123]", "items": ["a", "b"]}
