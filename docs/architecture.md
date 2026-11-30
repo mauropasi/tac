@@ -2,183 +2,167 @@
 
 ## 1. System Objective
 
-To enable true **BI as Code** on top of Tableau by:
-1. **Decomposing** monolithic `.twb` (Workbook) and `.tds` (Datasource) XML documents into human-readable, modular YAML specifications.
-2. **Eliminating Git noise** caused by volatile non-functional elements (base64 raster thumbnails, transient window viewport coordinates, attribute churn).
-3. **Deterministically compiling** the modular YAML specifications back into 100% valid, functionally equivalent Tableau XML artifacts.
-4. **Enabling automated headless pipelines**: allowing AI agents, dbt hooks, and software engineers to edit calculations, metrics, or connections directly in Git Pull Requests without clickops in Tableau Desktop.
+`tac` treats declarative YAML as the source of truth for Tableau:
+1. **Author** data sources (connections, logical/physical tables, columns, calculations, parameters, filters) in clean, slug-keyed YAML.
+2. **Validate** specifications before compilation via zero-dependency semantic/referential checks and optional `pydantic` closed-schema validation.
+3. **Compile** YAML specifications deterministically into canonical, XSD-compliant Tableau XML (`.tds`), free of volatile GUID or attribute-order churn.
+4. **Bootstrap** existing `.tds` / `.tdsx` assets into YAML (`tac decompile`) as a one-time onboarding path so teams never start from a blank file.
 
 ---
 
-## 2. Component Architecture
+## 2. Pipeline Architecture
 
+```text
+  ┌─────────────────────────────────────────┐     ┌─────────────────────────┐
+  │       Declarative YAML Spec(s)          │◄────┤  Existing .tds / .tdsx  │
+  │  (Git PRs, AI agents, dbt / CI hooks)   │     │   (One-time bootstrap   │
+  └────────────────────┬────────────────────┘     │    via `tac decompile`) │
+                       │                          └────────────┬────────────┘
+                       ▼                                       │
+  ┌─────────────────────────────────────────┐                  │
+  │           Validation Layer              │                  │ `xml_to_ir()`
+  │  1. Semantic & referential rules        │                  │ + `ir_to_dsl()`
+  │     (slugs, `()[]{}` balance, refs)     │                  │
+  │  2. Strict Pydantic schema (optional)   │                  │
+  └────────────────────┬────────────────────┘                  │
+                       │ `dsl_to_ir()`                         │
+                       ▼                                       │
+  ┌─────────────────────────────────────────┐                  │
+  │     Intermediate Representation (IR)    │◄─────────────────┘
+  │  - Decouples YAML syntax from XML       │
+  │  - Resolves `[slug]` -> XML identifiers │
+  │  - Enforces Desktop & Cloud VizQL rules │
+  │  - Synthesizes `<metadata-records>`     │
+  └────────────────────┬────────────────────┘
+                       │ `emit_datasource_ir()`
+                       ▼
+  ┌─────────────────────────────────────────┐
+  │   XML Emitter & Canonicalizer Layer     │
+  │  - Strict Tableau XSD element sequence  │
+  │  - Deterministic attribute sorting      │
+  └────────────────────┬────────────────────┘
+                       │
+                       ▼
+  ┌─────────────────────────────────────────┐
+  │         Canonical `.tds` XML            │
+  │  (Optional `.tdsx` ZIP via `tac bundle` │
+  │   or publish via Tableau REST API)      │
+  └─────────────────────────────────────────┘
 ```
-                          ┌───────────────────────────┐
-                          │   Monolithic Tableau File │
-                          │       (.twb / .tds)       │
-                          └─────────────┬─────────────┘
-                                        │
-                                        ▼
-                          ┌───────────────────────────┐
-                          │    XML Normalizer Layer   │
-                          │  - Strip <thumbnails>     │
-                          │  - Sanitize <windows>     │
-                          │  - Canonicalize ordering  │
-                          └─────────────┬─────────────┘
-                                        │
-                                        ▼
-                          ┌───────────────────────────┐
-                          │   Decomposition Engine    │
-                          │        (Unpacker)         │
-                          └─────────────┬─────────────┘
-                                        │
-      ┌──────────────────┬──────────────┴─────┬──────────────────┐
-      ▼                  ▼                    ▼                  ▼
-┌───────────────┐ ┌───────────────┐  ┌────────────────┐  ┌───────────────┐
-│ workbook.yaml │ │ datasources/  │  │  worksheets/   │  │  dashboards/  │
-│ (metadata,    │ │ - sales.yaml  │  │ - sales_by_    │  │ - executive_  │
-│  manifest,    │ │ - params.yaml │  │   region.yaml  │  │   summary.yaml│
-│  preferences) │ │               │  │ - trends.yaml  │  │ (layout tree) │
-└───────┬───────┘ └───────┬───────┘  └────────┬───────┘  └───────┬───────┘
-        │                 │                   │                  │
-        └─────────────────┼───────────────────┴──────────────────┘
-                          │
-                          ▼
-            [ Pull Request / Git Version Control ]
-            - Review clear 2-line formula diffs
-            - Automated CI validation
-                          │
-                          ▼
-             ┌─────────────────────────┐
-             │   Compilation Engine    │
-             │        (Packer)         │
-             └────────────┬────────────┘
-                          │
-                          ▼
-             ┌─────────────────────────┐
-             │ Canonical .twb / .tds   │
-             │ (Deployed via REST API) │
-             └─────────────────────────┘
-```
+
+### Pipeline Module Map
+
+Each pipeline stage maps 1-to-1 to a clean module under `src/tac/`:
+
+| Stage | Direction | Module | Entrypoint |
+| :--- | :--- | :--- | :--- |
+| **1. Validate YAML** | `YAML -> Errors` | `src/tac/dsl/validator.py` | `validate_datasource()` |
+| **2. Parse YAML** | `YAML -> IR` | `src/tac/compiler/datasource/dsl_to_ir.py` | `dsl_to_ir()` |
+| **3. Domain Models** | Typed `@dataclass` IR | `src/tac/ir/schema/` | `DataSourceIR` |
+| **4. Engine Rules** | `IR -> IR` (in-place) | `src/tac/ir/rules.py` | `enforce_engine_invariants()` |
+| **5. Emit XML** | `IR -> XML` | `src/tac/compiler/datasource/ir_to_xml.py` | `emit_datasource_ir()` |
+| **6. Parse XML** | `XML -> IR` | `src/tac/decompiler/datasource/xml_to_ir.py` | `xml_to_ir()` |
+| **7. Emit YAML** | `IR -> YAML` | `src/tac/decompiler/datasource/ir_to_dsl.py` | `ir_to_dsl()` |
+| **8. Archive Packaging** | `Archive <-> Files` | `src/tac/bundler.py` | `ArchiveHelper` |
 
 ---
 
-## 3. Modular Specification Schema
+## 3. Specification Modules
 
-### 3.1 `workbook.yaml`
-Stores global document attributes and feature flags:
-```yaml
-type: tableau_workbook
-version: "18.1"
-source_build: "2024.1.0 (20241.24.0208.0337)"
-source_platform: mac
-change_manifest:
-  - SheetIdentifierTracking
-  - WindowsPersistSimpleIdentifiers
-preferences: {}
-```
+### 3.1 Standalone or Embedded Data Source (`<name>.yaml` / `datasource.yaml`)
+Encapsulates connection details, logical/physical tables, columns, aliases, and calculations using clean slugs (see [Data Sources Guide & Schema Reference](datasources.md) for the complete specification):
 
-### 3.2 `datasources/<slug>.yaml`
-Encapsulates connection details, relations, columns, aliases, and calculations:
 ```yaml
-name: federated.0superstore
+name: superstore_analytics
 caption: Superstore Analytics
 connection:
-  class: federated
+  type: postgres
   server: dw.internal.corp
-  dbname: analytics_prod
-  relation:
-    name: fact_orders
-    table: "[public].[fact_orders]"
-    type: table
+  database: analytics_prod
+tables:
+  fact_orders:
+    model: fact_orders
+models:
+  fact_orders:
+    type: source_table
+    table_name: fact_orders
+    schema: public
 columns:
-  - name: "[region]"
-    caption: Region
-    datatype: string
+  region:
+    data_type: string
     role: dimension
-    type: nominal
+    label: Region
     aliases:
       NA: North America
+  sales:
+    data_type: real
+    role: measure
+    aggregation: sum
+    label: Sales
+  profit:
+    data_type: real
+    role: measure
+    aggregation: sum
+    label: Profit
 calculations:
-  - name: "[Calculation_ProfitRatio]"
-    caption: Profit Ratio
-    datatype: real
+  profit_ratio:
+    data_type: real
     role: measure
     type: quantitative
+    label: Profit Ratio
     formula: |
       SUM([profit])
       /
       NULLIF(SUM([sales]), 0)
 ```
 
-### 3.3 `datasources/parameters.yaml`
-Extracts all parameters into an easily discoverable spec:
+### 3.2 `parameters.yaml`
+Global parameters can be declared inline under `parameters:` or extracted into a modular `parameters.yaml` file:
+
 ```yaml
 parameters:
-  - name: "[Parameter_Growth]"
-    caption: Growth Target
-    datatype: real
-    role: measure
-    type: quantitative
-    param_domain_type: range
-    value: "1.15"
+  growth_target:
+    data_type: real
+    value: 1.15
+    domain_type: range
+    label: Growth Target
     range:
-      min: "0.5"
-      max: "2.0"
-      step: "0.05"
+      min: 0.5
+      max: 2.0
+      granularity: 0.05
 ```
 
-### 3.4 `worksheets/<slug>.yaml`
-Captures visualization logic:
-```yaml
-name: Sales by Region
-mark: bar
-rows: "[federated.0superstore].[sum:sales:qk]"
-cols: "[federated.0superstore].[none:region:nk]"
-encodings:
-  color: "[federated.0superstore].[region]"
-  tooltip: "[federated.0superstore].[sales]"
-filters:
-  - class: categorical
-    column: "[federated.0superstore].[region]"
-    function: member
-    member: North America
-```
-
-### 3.5 `dashboards/<slug>.yaml`
-Preserves layout hierarchies and container structures:
-```yaml
-name: Executive Summary
-size:
-  maxwidth: "1200"
-  maxheight: "800"
-  minwidth: "1200"
-  minheight: "800"
-  sizing-mode: fixed
-layout:
-  type: layout-basic
-  children:
-    - type: layout-flow
-      param: vert
-      children:
-        - type: text
-          text: Executive Performance Summary
-        - type: layout-flow
-          param: horiz
-          children:
-            - type: widget
-              name: Sales by Region
-            - type: widget
-              name: Profit Overview
-```
+### 3.3 Workbook Modules *(WIP — see [Workbooks](workbooks.md))*
+Compiler and decompiler workbook pipeline modules (`src/tac/{compiler,decompiler}/workbook/`) orchestrate modular `.twb` decomposition across `workbook.yaml`, `datasources/`, `worksheets/`, and `dashboards/` via `WorkbookIR`, delegating embedded datasource transformations directly to the datasource pipeline via composition ahead of formal `v0.2` worksheet/dashboard schema stabilization.
 
 ---
 
-## 4. Determinism & Round-Trip Invariants
+## 4. Determinism & Engineering Invariants
 
 | Invariant | Description | Verification Method |
 | :--- | :--- | :--- |
-| **Idempotence** | `unpack(pack(unpack(wb))) == unpack(wb)` | Verified via `test_roundtrip_idempotence` (YAML byte-for-byte identical across cycles). |
-| **Functional Equivalence** | A packed `.twb` opens in Tableau Desktop and renders identical views without schema errors. | Schema conformance & ElementTree structural validation. |
-| **Noise Suppression** | Strips `<thumbnails>` and transient window positions on unpack. | Clean Git diffs without megabyte-scale base64 churn. |
-| **Zero Dependencies** | Built using pure Python standard library (`xml.etree.ElementTree`, `json`, `re`). | Zero dependency drift; works out of the box in restricted CI runners. |
+| **Deterministic Compilation** | Compiling the same YAML spec always produces byte-for-byte identical XML. | Sorted XML attributes, sorted metadata records, canonical XSD sequence. |
+| **Bootstrap Idempotence** | `decompile(compile(decompile(src))) == decompile(src)` | Verified via `test_roundtrip_idempotence` in `tests/test_tac.py`. |
+| **Desktop Compatibility** | Compiled `.tds` artifacts conform to Tableau's strict element ordering (`<connection>`, `<aliases>`, `<column>`, `<group>`, `<drill-paths>`, `<folders-common>`, `<extract>`, `<layout>`). | Validated against Tableau 2020.2+ `<object-graph>` & `<metadata-records>` rules. |
+| **Zero Core Dependencies** | Built on Python's standard library (`xml.etree.ElementTree`, `zipfile`, `json`, `re`). | Runs out of the box in restricted CI runners; `pydantic` and `ruamel.yaml` are optional extras. |
+
+---
+
+## 5. Public Contract & Design Philosophy: CLI-First
+
+`tac` follows a **CLI-first, Declarative-first** product philosophy (modeled after `dbt`, `terraform`, and `ruff`):
+
+### 5.1 What is Public (SemVer Guaranteed)
+1. **The YAML Specification**: The syntax, schema keys, and semantic rules for `.yaml` data sources (and future workbook/dashboard specs).
+2. **The Command Line Interface**: Command names, flags, exit codes (`0` for success, non-zero for validation/compile errors), and stdout/stderr behavior for `tac validate`, `tac compile`, `tac decompile`, `tac bundle`, `tac unbundle`.
+
+### 5.2 What is Internal (No Public Python SDK)
+- All Python modules under `src/tac/` exist strictly to implement the CLI and compiler pipeline.
+- Classes, methods, and internal functions are not guaranteed as a public API contract across versions.
+- Python codebases integrating with `tac` should invoke the CLI via subprocess, container, or CI/CD step rather than importing internal classes.
+
+### 5.3 Engineering Invariant for Future Features
+When adding new capabilities (e.g., worksheets, dashboards, project manifests):
+1. **Start with the YAML**: Design the cleanest, most diff-friendly declarative syntax.
+2. **Expose via CLI**: Wire the feature into `tac validate`, `tac compile`, and `tac decompile`.
+3. **Do not build fluent Python builders**: Do not spend engineering effort designing programmatic Python builder APIs (e.g., `WorkbookBuilder()`). The YAML file *is* the source of truth.

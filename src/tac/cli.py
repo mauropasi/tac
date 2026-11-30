@@ -1,24 +1,20 @@
-"""Command-line interface for Tableau as Code (tac) toolkit."""
+"""Command-line interface for Tableau as Code (tac)."""
 
 import argparse
 import os
 import sys
-import tempfile
-import xml.etree.ElementTree as ET
 from typing import List, Optional
 
-from .decompiler import TableauDecompiler
-from .compiler import TableauCompiler
-from .archive_helper import ArchiveHelper
-from .xml_normalizer import strip_thumbnails, normalize_windows, to_canonical_xml_string
-from .yaml_codec import load_yaml
-from .validator import validate_spec_path
-from .logger import get_logger, configure_logging
+from .decompiler import TableauDecompiler, DatasourceDecompiler
+from .compiler import TableauCompiler, DatasourceCompiler
+from .bundler import ArchiveHelper
+from .dsl.validator import validate_spec_path
+from .utils.logger import get_logger, configure_logging
 
 logger = get_logger()
 
 
-def main(args: List[str] = None) -> int:
+def main(args: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="tac",
         description="Tableau as Code (tac): define Tableau data sources (.tds) as YAML, validate them, and compile them deterministically.",
@@ -29,69 +25,54 @@ def main(args: List[str] = None) -> int:
 
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    # 1. Decompile
-    decompile_parser = subparsers.add_parser("decompile", help="Decompile a .twb or .tds XML file into modular YAML specs")
-    decompile_parser.add_argument("source", help="Path to input .twb or .tds XML file")
-    decompile_parser.add_argument("output_dir", help="Directory where modular YAML specs will be written")
-    decompile_parser.add_argument("--preserve-ids", action="store_true", help="Preserve internal Tableau XML IDs in calculations instead of human-friendly slugs")
+    # 1. Validate
+    init_parser = subparsers.add_parser("init", help="Scaffold a new datasource YAML spec")
+    init_parser.add_argument("name", help="Datasource name / output directory (or .yaml file with --single)")
+    init_parser.add_argument("--single", action="store_true", help="Create a single-file YAML spec instead of sources.yaml + semantics.yaml")
+
+    validate_parser = subparsers.add_parser("validate", help="Validate YAML datasource specs for semantic and schema correctness")
+    validate_parser.add_argument("path", help="Path to YAML spec file or directory of specs to validate")
 
     # 2. Compile
-    compile_parser = subparsers.add_parser("compile", help="Compile modular YAML specs into a .twb or .tds XML file")
-    compile_parser.add_argument("source", help="Directory containing modular YAML specs, or a single YAML datasource spec")
-    compile_parser.add_argument("output_file", help="Path to destination .twb or .tds XML file")
+    compile_parser = subparsers.add_parser("compile", help="Compile a YAML datasource spec (or spec directory) into a deterministic .tds file")
+    compile_parser.add_argument("source", help="Path to YAML datasource spec file or modular spec directory")
+    compile_parser.add_argument("output_file", help="Path to destination .tds XML file")
 
-    # 3. Unbundle (archive extraction)
-    unbundle_parser = subparsers.add_parser("unbundle", help="Extract a packaged Tableau archive (.twbx/.tdsx) into XML and assets")
-    unbundle_parser.add_argument("archive", help="Path to .twbx or .tdsx archive")
-    unbundle_parser.add_argument("output_dir", help="Directory to extract raw XML and assets")
+    # 3. Decompile (migration / cold-start helper)
+    decompile_parser = subparsers.add_parser("decompile", help="Bootstrap YAML specs from an existing .tds or .tdsx file")
+    decompile_parser.add_argument("source", help="Path to existing .tds or .tdsx file")
+    decompile_parser.add_argument("output_dir", help="Directory where YAML specs will be written")
+    decompile_parser.add_argument("--preserve-ids", action="store_true", help="Preserve internal Tableau XML IDs on calculations for downstream workbook compatibility")
+    decompile_parser.add_argument("--single", action="store_true", help="Emit a single datasource.yaml instead of sources.yaml + semantics.yaml")
 
     # 4. Bundle (archive creation)
-    bundle_parser = subparsers.add_parser("bundle", help="Package a Tableau XML file and assets into a .twbx or .tac archive")
-    bundle_parser.add_argument("xml_file", help="Path to .twb or .tds XML file")
-    bundle_parser.add_argument("output_archive", help="Path to target .twbx or .tac archive")
-    bundle_parser.add_argument("--assets", help="Optional path to assets directory")
+    bundle_parser = subparsers.add_parser("bundle", help="Package a compiled .tds XML file and local assets into a .tdsx archive")
+    bundle_parser.add_argument("xml_file", help="Path to .tds XML file")
+    bundle_parser.add_argument("output_archive", help="Path to target .tdsx archive")
+    bundle_parser.add_argument("--assets", help="Optional path to local assets directory (e.g. Data/Extracts/*.hyper)")
 
-    # 4b. Bundle individual datasources
-    bds_parser = subparsers.add_parser("bundle-datasources", help="Compile and bundle all datasources into separate .tdsx archives")
-    bds_parser.add_argument("source", help="Directory containing modular YAML specs (e.g. datasources/*.yaml)")
-    bds_parser.add_argument("output_dir", help="Target directory for output <ds>_reconstructed.tdsx archives")
-    bds_parser.add_argument("--assets", help="Optional path to extracted assets directory")
-
-    # 5. Clean command
-    clean_parser = subparsers.add_parser("clean", help="Strip thumbnails and volatile window noise from a .twb in-place")
-    clean_parser.add_argument("source", help="Path to .twb file to clean")
-    clean_parser.add_argument("--output", "-o", help="Optional output path (defaults to overwriting source)")
-
-    # 6. Diff command
-    diff_parser = subparsers.add_parser("diff", help="Compare two decompiled workbook directories")
-    diff_parser.add_argument("dir_a", help="First directory (base)")
-    diff_parser.add_argument("dir_b", help="Second directory (target)")
-
-    # 7. Validate command
-    validate_parser = subparsers.add_parser("validate", help="Validate modular YAML specs for semantic and schema correctness")
-    validate_parser.add_argument("path", help="Path to YAML file or directory of specs to validate")
+    # 5. Unbundle (archive extraction)
+    unbundle_parser = subparsers.add_parser("unbundle", help="Extract a packaged Tableau archive (.tdsx) into XML and assets/")
+    unbundle_parser.add_argument("archive", help="Path to .tdsx archive")
+    unbundle_parser.add_argument("output_dir", help="Directory to extract raw XML and assets")
 
     parsed_args = parser.parse_args(args)
     configure_logging(verbose=parsed_args.verbose, debug=parsed_args.debug, log_file=parsed_args.log_file)
     logger.debug("Executing command: %s", parsed_args.command)
 
     try:
-        if parsed_args.command == "decompile":
-            return cmd_decompile(parsed_args.source, parsed_args.output_dir, preserve_ids=parsed_args.preserve_ids)
-        elif parsed_args.command == "compile":
-            return cmd_compile(parsed_args.source, parsed_args.output_file)
-        elif parsed_args.command == "unbundle":
-            return cmd_unbundle(parsed_args.archive, parsed_args.output_dir)
-        elif parsed_args.command == "bundle":
-            return cmd_bundle(parsed_args.xml_file, parsed_args.output_archive, parsed_args.assets)
-        elif parsed_args.command == "bundle-datasources":
-            return cmd_bundle_datasources(parsed_args.source, parsed_args.output_dir, parsed_args.assets)
-        elif parsed_args.command == "clean":
-            return cmd_clean(parsed_args.source, parsed_args.output)
-        elif parsed_args.command == "diff":
-            return cmd_diff(parsed_args.dir_a, parsed_args.dir_b)
+        if parsed_args.command == "init":
+            return cmd_init(parsed_args.name, single=parsed_args.single)
         elif parsed_args.command == "validate":
             return cmd_validate(parsed_args.path)
+        elif parsed_args.command == "compile":
+            return cmd_compile(parsed_args.source, parsed_args.output_file)
+        elif parsed_args.command == "decompile":
+            return cmd_decompile(parsed_args.source, parsed_args.output_dir, preserve_ids=parsed_args.preserve_ids, single=parsed_args.single)
+        elif parsed_args.command == "bundle":
+            return cmd_bundle(parsed_args.xml_file, parsed_args.output_archive, parsed_args.assets)
+        elif parsed_args.command == "unbundle":
+            return cmd_unbundle(parsed_args.archive, parsed_args.output_dir)
     except Exception as err:
         logger.debug("Command failed with exception", exc_info=True)
         print(f"Error: {err}", file=sys.stderr)
@@ -100,17 +81,50 @@ def main(args: List[str] = None) -> int:
     return 0
 
 
-def cmd_decompile(source: str, output_dir: str, preserve_ids: bool = False) -> int:
-    if not os.path.exists(source):
-        print(f"Error: Source file '{source}' not found.", file=sys.stderr)
-        return 1
+def cmd_validate(path: str) -> int:
+    from .dsl.validator import validate_datasource
+    from .decompiler import WorkbookDecompiler, ir_to_dsl
 
-    print(f"Decompiling {source} -> {output_dir}/")
-    decompiler = TableauDecompiler.from_file(source, preserve_ids=preserve_ids)
-    res = decompiler.decompile(output_dir)
-    print(f"Successfully decompiled {len(res['files'])} modular specs ({res['type']}):")
-    for f in res["files"]:
-        print(f"  ✓ {f}")
+    lower_path = path.lower()
+    if lower_path.endswith((".tds", ".tdsx")):
+        try:
+            data = DatasourceDecompiler.from_file(path).to_dict()
+            results = {path: validate_datasource(data)}
+        except Exception as e:
+            results = {path: [f"Failed to decompile/validate .tds: {e}"]}
+    elif lower_path.endswith((".twb", ".twbx")):
+        try:
+            wb_ir = WorkbookDecompiler.from_file(path).to_ir()
+            errs: List[str] = []
+            workbook_params = {}
+            if wb_ir.parameters_data:
+                workbook_params = wb_ir.parameters_data.get("parameters", {})
+                errs.extend(validate_datasource(wb_ir.parameters_data))
+            for ds_ir in wb_ir.datasources:
+                ds_data = ir_to_dsl(ds_ir, workbook_params=workbook_params)
+                errs.extend(validate_datasource(ds_data))
+            results = {path: errs}
+        except Exception as e:
+            results = {path: [f"Failed to decompile/validate .twb: {e}"]}
+    else:
+        results = validate_spec_path(path)
+    total_errors = 0
+    total_files = len(results)
+
+    print(f"Validating {path} ({total_files} file(s) checked):")
+    for f_path, errs in results.items():
+        if not errs:
+            print(f"  ✓ {f_path}: VALID")
+        else:
+            total_errors += len(errs)
+            print(f"  ✗ {f_path}: {len(errs)} error(s)")
+            for e in errs:
+                print(f"      - {e}")
+
+    if total_errors > 0:
+        print(f"\nValidation failed with {total_errors} error(s).", file=sys.stderr)
+        return 1
+    print("\nAll specs passed validation successfully.")
     return 0
 
 
@@ -142,6 +156,102 @@ def cmd_compile(source: str, output_file: str) -> int:
     return 0
 
 
+def cmd_init(name: str, single: bool = False) -> int:
+    from .utils.naming import slugify
+
+    ds_slug = slugify(os.path.basename(name.rstrip("/")))
+    if single:
+        out_path = name if name.endswith(".yaml") else f"{name}.yaml"
+        if os.path.exists(out_path):
+            print(f"Error: '{out_path}' already exists.", file=sys.stderr)
+            return 1
+        os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+        with open(out_path, "w", encoding="utf-8") as f:
+            f.write(
+                f"name: {ds_slug}\n"
+                "version: \"18.1\"\n"
+                "connection:\n"
+                "  type: snowflake\n"
+                "  server: account.snowflakecomputing.com\n"
+                "  database: ANALYTICS\n"
+                "  schema: MARTS\n"
+                "  warehouse: REPORTING_WH\n"
+                "tables:\n"
+                "  main:\n"
+                "    model: fct_example\n"
+                "models:\n"
+                "  fct_example:\n"
+                "    type: source_table\n"
+                "    table_name: fct_example\n"
+                "columns:\n"
+                "  id:\n"
+                "    data_type: string\n"
+                "    role: dimension\n"
+            )
+        print(f"Initialized {out_path}")
+        return 0
+
+    if os.path.exists(name):
+        print(f"Error: '{name}' already exists.", file=sys.stderr)
+        return 1
+    os.makedirs(name, exist_ok=True)
+    sources_path = os.path.join(name, "sources.yaml")
+    sem_path = os.path.join(name, "semantics.yaml")
+    with open(sources_path, "w", encoding="utf-8") as f:
+        f.write(
+            "connections:\n"
+            "  main:\n"
+            "    type: snowflake\n"
+            "    server: account.snowflakecomputing.com\n"
+            "    database: ANALYTICS\n"
+            "    schema: MARTS\n"
+            "    warehouse: REPORTING_WH\n"
+            "models:\n"
+            "  fct_example:\n"
+            "    type: source_table\n"
+            "    table_name: fct_example\n"
+        )
+    with open(sem_path, "w", encoding="utf-8") as f:
+        f.write(
+            f"name: {ds_slug}\n"
+            "version: \"18.1\"\n"
+            "tables:\n"
+            "  main:\n"
+            "    model: fct_example\n"
+            "columns:\n"
+            "  id:\n"
+            "    data_type: string\n"
+            "    role: dimension\n"
+        )
+    print(f"Initialized {name}/ (sources.yaml + semantics.yaml)")
+    return 0
+
+
+def cmd_decompile(source: str, output_dir: str, preserve_ids: bool = False, single: bool = False) -> int:
+    if not os.path.exists(source):
+        print(f"Error: Source file '{source}' not found.", file=sys.stderr)
+        return 1
+
+    print(f"Decompiling {source} -> {output_dir}/")
+    decompiler = TableauDecompiler.from_file(source, preserve_ids=preserve_ids)
+    res = decompiler.decompile(output_dir, single=single) if isinstance(decompiler, DatasourceDecompiler) else decompiler.decompile(output_dir)
+    print(f"Successfully decompiled {len(res['files'])} spec(s) ({res['type']}):")
+    for f in res["files"]:
+        print(f"  ✓ {f}")
+    return 0
+
+
+def cmd_bundle(xml_file: str, output_archive: str, assets_dir: Optional[str] = None) -> int:
+    if not os.path.exists(xml_file):
+        print(f"Error: Path '{xml_file}' not found.", file=sys.stderr)
+        return 1
+
+    print(f"Bundling {xml_file} -> {output_archive}")
+    archive_path = ArchiveHelper.bundle(xml_file, output_archive, assets_dir=assets_dir)
+    print(f"Successfully created archive: {archive_path}")
+    return 0
+
+
 def cmd_unbundle(archive_path: str, output_dir: str) -> int:
     if not os.path.exists(archive_path):
         print(f"Error: Archive '{archive_path}' not found.", file=sys.stderr)
@@ -155,136 +265,5 @@ def cmd_unbundle(archive_path: str, output_dir: str) -> int:
     return 0
 
 
-def cmd_bundle(xml_file: str, output_archive: str, assets_dir: str = None) -> int:
-    if not os.path.exists(xml_file):
-        print(f"Error: Path '{xml_file}' not found.", file=sys.stderr)
-        return 1
-
-    # If source is a directory with multiple datasources, route to bundle_datasources
-    if os.path.isdir(xml_file) and (os.path.isdir(os.path.join(xml_file, "datasources")) or os.path.isfile(os.path.join(xml_file, "datasource.yaml"))):
-        return cmd_bundle_datasources(xml_file, output_archive, assets_dir=assets_dir)
-
-    print(f"Bundling {xml_file} -> {output_archive}")
-    archive_path = ArchiveHelper.bundle(xml_file, output_archive, assets_dir=assets_dir)
-    print(f"Successfully created archive: {archive_path}")
-    return 0
-
-
-def cmd_bundle_datasources(source: str, output_dir: str, assets_dir: str = None) -> int:
-    if not os.path.exists(source):
-        print(f"Error: Source directory '{source}' not found.", file=sys.stderr)
-        return 1
-
-    print(f"Bundling individual datasources from {source} -> {output_dir}/")
-    archives = ArchiveHelper.bundle_datasources(source, output_dir, assets_dir=assets_dir)
-    print(f"Successfully generated {len(archives)} datasource archive(s):")
-    for arc in archives:
-        print(f"  ✓ {arc}")
-    return 0
-
-
-def cmd_clean(source: str, output: str = None) -> int:
-    out_path = output or source
-    with open(source, "r", encoding="utf-8") as f:
-        root = ET.fromstring(f.read())
-
-    stripped = strip_thumbnails(root)
-    normalize_windows(root)
-    clean_xml = to_canonical_xml_string(root)
-
-    out_dir = os.path.dirname(os.path.abspath(out_path)) or "."
-    tmp_path = None
-    try:
-        with tempfile.NamedTemporaryFile("w", dir=out_dir, delete=False, encoding="utf-8") as tmp:
-            tmp.write(clean_xml)
-            tmp_path = tmp.name
-        os.replace(tmp_path, out_path)
-    except Exception:
-        if tmp_path and os.path.exists(tmp_path):
-            os.remove(tmp_path)
-        raise
-
-    status = "stripped thumbnails & normalized windows" if stripped else "normalized windows"
-    print(f"Cleaned {out_path} ({status})")
-    return 0
-
-
-def cmd_diff(dir_a: str, dir_b: str) -> int:
-    print(f"Comparing {dir_a} vs {dir_b}:")
-    diff_found = False
-
-    # 1. Compare top-level specs (datasource.yaml, workbook.yaml)
-    top_files = ["datasource.yaml", "workbook.yaml"]
-    for tf in top_files:
-        fa_path = os.path.join(dir_a, tf)
-        fb_path = os.path.join(dir_b, tf)
-        exists_a = os.path.isfile(fa_path)
-        exists_b = os.path.isfile(fb_path)
-        if exists_a and not exists_b:
-            diff_found = True
-            print(f"  - Removed {tf}")
-        elif not exists_a and exists_b:
-            diff_found = True
-            print(f"  + Added {tf}")
-        elif exists_a and exists_b:
-            with open(fa_path, "r", encoding="utf-8") as fa, open(fb_path, "r", encoding="utf-8") as fb:
-                if fa.read() != fb.read():
-                    diff_found = True
-                    print(f"  ~ Modified {tf}")
-
-    # 2. Scan modular subdirectories (datasources, worksheets, dashboards)
-    categories = ["datasources", "worksheets", "dashboards"]
-    for cat in categories:
-        path_a = os.path.join(dir_a, cat)
-        path_b = os.path.join(dir_b, cat)
-        files_a = set(os.listdir(path_a)) if os.path.exists(path_a) else set()
-        files_b = set(os.listdir(path_b)) if os.path.exists(path_b) else set()
-
-        added = files_b - files_a
-        removed = files_a - files_b
-        common = files_a & files_b
-
-        for f in added:
-            diff_found = True
-            print(f"  + Added {cat}/{f}")
-        for f in removed:
-            diff_found = True
-            print(f"  - Removed {cat}/{f}")
-        for f in common:
-            with open(os.path.join(path_a, f), "r") as fa, open(os.path.join(path_b, f), "r") as fb:
-                content_a = fa.read()
-                content_b = fb.read()
-                if content_a != content_b:
-                    diff_found = True
-                    print(f"  ~ Modified {cat}/{f}")
-
-    if not diff_found:
-        print("  Identical modular components. No diff detected.")
-    return 0
-
-
-def cmd_validate(path: str) -> int:
-    results = validate_spec_path(path)
-    total_errors = 0
-    total_files = len(results)
-
-    print(f"Validating {path} ({total_files} file(s) checked):")
-    for f_path, errs in results.items():
-        if not errs:
-            print(f"  ✓ {f_path}: VALID")
-        else:
-            total_errors += len(errs)
-            print(f"  ✗ {f_path}: {len(errs)} error(s)")
-            for e in errs:
-                print(f"      - {e}")
-
-    if total_errors > 0:
-        print(f"\nValidation failed with {total_errors} error(s).", file=sys.stderr)
-        return 1
-    print("\nAll specs passed validation successfully.")
-    return 0
-
-
 if __name__ == "__main__":
     sys.exit(main())
-

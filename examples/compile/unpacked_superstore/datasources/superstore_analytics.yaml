@@ -1,0 +1,57 @@
+name: superstore_analytics
+caption: Superstore Analytics
+id: federated.0superstore
+version: "18.1"
+connection:
+  type: postgres
+  server: dw.internal.corp
+  database: analytics_prod
+  username: tableau_svc
+tables:
+  fact_orders:
+    model: fact_orders
+    label: fact_orders
+models:
+  fact_orders:
+    table_name: fact_orders
+    schema: public
+    type: source_table
+columns:
+  order_id:
+    data_type: string
+    role: dimension
+    type: nominal
+    label: Order ID
+  profit:
+    data_type: real
+    role: measure
+    type: quantitative
+    label: Profit
+  region:
+    data_type: string
+    role: dimension
+    type: nominal
+    label: Region
+    aliases:
+      EMEA: "Europe & Middle East"
+      NA: North America
+  sales:
+    data_type: real
+    role: measure
+    type: quantitative
+    label: Sales
+calculations:
+  high_value_order:
+    id: "[Calculation_HighValue]"
+    formula: "IF [sales] > 1000 THEN TRUE ELSE FALSE END"
+    data_type: boolean
+    role: dimension
+    type: nominal
+    label: High Value Order
+  profit_ratio:
+    id: "[Calculation_ProfitRatio]"
+    formula: "SUM([profit]) / SUM([sales])"
+    data_type: real
+    role: measure
+    type: quantitative
+    label: Profit Ratio

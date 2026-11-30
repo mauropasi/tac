@@ -1,0 +1,245 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<datasource caption="Snowflake Revenue Model" formatted-name="Snowflake Revenue Model" inline="true" name="retail_sales_analytics" source-platform="mac" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelRelationshipPerfOptions />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+  </document-format-change-manifest>
+  <connection class="federated" dbname="PROD_EDW" server="acme-corp.snowflakecomputing.com">
+    <named-connections>
+      <named-connection caption="Snowflake Connection" name="snowflake.main">
+        <connection class="snowflake" dbname="PROD_EDW" initial-sql="ALTER SESSION SET TIMEZONE = 'UTC';" schema="CORE_MARTS" server="acme-corp.snowflakecomputing.com" username="tableau_svc" warehouse="ANALYTICS_WH" />
+      </named-connection>
+    </named-connections>
+    <relation name="collection" type="collection">
+      <relation connection="snowflake.main" name="orders" table="[CORE_MARTS].[FACT_ORDERS]" type="table" />
+      <relation connection="snowflake.main" name="customers" table="[CORE_MARTS].[DIM_CUSTOMERS]" type="table" />
+    </relation>
+    <cols>
+      <map key="[city]" value="[customers].[city]" />
+      <map key="[country]" value="[customers].[country]" />
+      <map key="[customer_id]" value="[customers].[customer_id]" />
+      <map key="[customer_name]" value="[customers].[customer_name]" />
+      <map key="[order_date]" value="[orders].[order_date]" />
+      <map key="[order_id]" value="[orders].[order_id]" />
+      <map key="[profit]" value="[orders].[profit]" />
+      <map key="[sales]" value="[orders].[sales]" />
+      <map key="[state]" value="[customers].[state]" />
+    </cols>
+    <metadata-records>
+      <metadata-record class="column">
+        <remote-name>city</remote-name>
+        <remote-type>129</remote-type>
+        <local-name>[city]</local-name>
+        <parent-name>[customers]</parent-name>
+        <remote-alias>city</remote-alias>
+        <ordinal>0</ordinal>
+        <local-type>string</local-type>
+        <aggregation>Count</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[customers]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>country</remote-name>
+        <remote-type>129</remote-type>
+        <local-name>[country]</local-name>
+        <parent-name>[customers]</parent-name>
+        <remote-alias>country</remote-alias>
+        <ordinal>1</ordinal>
+        <local-type>string</local-type>
+        <aggregation>Count</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[customers]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>customer_id</remote-name>
+        <remote-type>129</remote-type>
+        <local-name>[customer_id]</local-name>
+        <parent-name>[customers]</parent-name>
+        <remote-alias>customer_id</remote-alias>
+        <ordinal>2</ordinal>
+        <local-type>string</local-type>
+        <aggregation>Count</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[customers]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>customer_name</remote-name>
+        <remote-type>129</remote-type>
+        <local-name>[customer_name]</local-name>
+        <parent-name>[customers]</parent-name>
+        <remote-alias>customer_name</remote-alias>
+        <ordinal>3</ordinal>
+        <local-type>string</local-type>
+        <aggregation>Count</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[customers]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>order_date</remote-name>
+        <remote-type>7</remote-type>
+        <local-name>[order_date]</local-name>
+        <parent-name>[orders]</parent-name>
+        <remote-alias>order_date</remote-alias>
+        <ordinal>4</ordinal>
+        <local-type>date</local-type>
+        <aggregation>Year</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[orders]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>order_id</remote-name>
+        <remote-type>129</remote-type>
+        <local-name>[order_id]</local-name>
+        <parent-name>[orders]</parent-name>
+        <remote-alias>order_id</remote-alias>
+        <ordinal>5</ordinal>
+        <local-type>string</local-type>
+        <aggregation>Count</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[orders]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>profit</remote-name>
+        <remote-type>5</remote-type>
+        <local-name>[profit]</local-name>
+        <parent-name>[orders]</parent-name>
+        <remote-alias>profit</remote-alias>
+        <ordinal>6</ordinal>
+        <local-type>real</local-type>
+        <aggregation>Sum</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[orders]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>sales</remote-name>
+        <remote-type>5</remote-type>
+        <local-name>[sales]</local-name>
+        <parent-name>[orders]</parent-name>
+        <remote-alias>sales</remote-alias>
+        <ordinal>7</ordinal>
+        <local-type>real</local-type>
+        <aggregation>Sum</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[orders]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>state</remote-name>
+        <remote-type>129</remote-type>
+        <local-name>[state]</local-name>
+        <parent-name>[customers]</parent-name>
+        <remote-alias>state</remote-alias>
+        <ordinal>8</ordinal>
+        <local-type>string</local-type>
+        <aggregation>Count</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[customers]</object-id>
+      </metadata-record>
+    </metadata-records>
+  </connection>
+  <column datatype="string" name="[order_id]" role="dimension" type="nominal" />
+  <column datatype="date" name="[order_date]" role="dimension" type="nominal" />
+  <column datatype="real" default-format="$#,##0.00" name="[sales]" role="measure" type="quantitative" />
+  <column datatype="real" default-format="$#,##0.00" name="[profit]" role="measure" type="quantitative" />
+  <column datatype="string" name="[customer_id]" role="dimension" type="nominal" />
+  <column datatype="string" name="[customer_name]" role="dimension" type="nominal" />
+  <column datatype="string" name="[country]" role="dimension" semantic-role="[Country].[Name]" type="nominal" />
+  <column datatype="string" name="[state]" role="dimension" semantic-role="[State].[Name]" type="nominal" />
+  <column datatype="string" name="[city]" role="dimension" semantic-role="[City].[Name]" type="nominal" />
+  <column caption="Profit Ratio" datatype="real" default-format="0.0%" name="[Calculation_profit_ratio]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="SUM([profit]) / SUM([sales])" />
+  </column>
+  <column caption="Customer Lifetime Orders" datatype="integer" name="[Calculation_customer_lifetime_orders]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="{FIXED [customer_id] : COUNTD([order_id])}" />
+  </column>
+  <group caption="Sales Territory" name="[sales_territory]">
+    <groupfilter function="union">
+      <groupfilter function="member" level="[country]" member="&quot;United States&quot;" user:ui-group-bucket="North America" />
+      <groupfilter function="member" level="[country]" member="&quot;Canada&quot;" user:ui-group-bucket="North America" />
+      <groupfilter function="member" level="[country]" member="&quot;Mexico&quot;" user:ui-group-bucket="North America" />
+      <groupfilter function="member" level="[country]" member="&quot;United Kingdom&quot;" user:ui-group-bucket="Europe" />
+      <groupfilter function="member" level="[country]" member="&quot;Germany&quot;" user:ui-group-bucket="Europe" />
+      <groupfilter function="member" level="[country]" member="&quot;France&quot;" user:ui-group-bucket="Europe" />
+      <groupfilter function="member" level="[country]" member="&quot;Spain&quot;" user:ui-group-bucket="Europe" />
+    </groupfilter>
+  </group>
+  <group caption="High Value Customers" name="[High Value Customers]" user:ui-builder="filter-group">
+    <groupfilter expression="SUM([sales]) &gt; 10000" function="filter" user:ui-filter-by-field="true" user:ui-marker="filter-by">
+      <groupfilter function="level-members" level="[customer_id]" user:ui-enumeration="all" user:ui-marker="enumerate" />
+    </groupfilter>
+  </group>
+  <drill-paths>
+    <drill-path name="Customer Location">
+      <field>[country]</field>
+      <field>[state]</field>
+      <field>[city]</field>
+    </drill-path>
+  </drill-paths>
+  <folders-common>
+    <folder name="Financials">
+      <folder-item name="[sales]" type="field" />
+      <folder-item name="[profit]" type="field" />
+      <folder-item name="[Calculation_profit_ratio]" type="field" />
+    </folder>
+    <folder name="Order Details">
+      <folder-item name="[order_id]" type="field" />
+      <folder-item name="[order_date]" type="field" />
+    </folder>
+    <folder name="Customer Info">
+      <folder-item name="[customer_id]" type="field" />
+      <folder-item name="[customer_name]" type="field" />
+      <folder-item name="[Calculation_customer_lifetime_orders]" type="field" />
+    </folder>
+    <folder name="Geography">
+      <folder-item name="[country]" type="field" />
+      <folder-item name="[state]" type="field" />
+      <folder-item name="[city]" type="field" />
+    </folder>
+  </folders-common>
+  <extract count="-1" enabled="true" object-id="" units="records">
+    <refresh increment-key="[order_date]" />
+  </extract>
+  <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="false" />
+  <date-options fiscal-year-start="april" start-of-week="monday" />
+  <datasource-dependencies datasource="Parameters">
+    <column caption="Target Profit Margin" datatype="real" name="[target_profit_margin]" param-domain-type="range" role="measure" type="quantitative" value="0.15">
+      <calculation class="tableau" formula="0.15" />
+      <range granularity="0.01" max="0.5" min="0.05" />
+    </column>
+  </datasource-dependencies>
+  <filter class="quantitative" column="[order_date]" included-values="in-range">
+    <min>2024-01-01</min>
+  </filter>
+  <object-graph>
+    <objects>
+      <object caption="Orders" id="orders">
+        <properties context="">
+          <relation connection="snowflake.main" name="orders" table="[CORE_MARTS].[FACT_ORDERS]" type="table" />
+        </properties>
+        <properties context="extract">
+          <relation name="orders" table="[Extract].[orders]" type="table" />
+        </properties>
+      </object>
+      <object caption="Customers" id="customers">
+        <properties context="">
+          <relation connection="snowflake.main" name="customers" table="[CORE_MARTS].[DIM_CUSTOMERS]" type="table" />
+        </properties>
+        <properties context="extract">
+          <relation name="customers" table="[Extract].[customers]" type="table" />
+        </properties>
+      </object>
+    </objects>
+    <relationships>
+      <relationship>
+        <expression op="=">
+          <expression op="[customer_id]" />
+          <expression op="[customer_id]" />
+        </expression>
+        <first-end-point object-id="orders" />
+        <second-end-point object-id="customers" unique-key="true" />
+      </relationship>
+    </relationships>
+  </object-graph>
+</datasource>

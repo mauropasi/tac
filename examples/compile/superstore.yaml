@@ -1,0 +1,148 @@
+name: superstore_orders
+caption: Sample - Superstore
+version: "18.1"
+description: "Generic Superstore retail analytical model with orders, sales, profit, and customer dimensions."
+connection:
+  type: hyper
+  database: Data/Extracts/superstore.hyper
+tables:
+  orders:
+    model: orders
+    label: Orders
+models:
+  orders:
+    table_name: orders
+    type: source_table
+columns:
+  category:
+    data_type: string
+    folder: "Sales & Margin"
+    label: Category
+    remote_name: Category
+  city:
+    data_type: string
+    geographic_role: city
+    folder: "Customer & Geography"
+    label: City
+    remote_name: City
+  country:
+    data_type: string
+    geographic_role: country
+    folder: "Customer & Geography"
+    label: Country
+    remote_name: Country
+  customer_id:
+    data_type: string
+    folder: "Customer & Geography"
+    label: Customer ID
+    remote_name: Customer ID
+  customer_name:
+    data_type: string
+    folder: "Customer & Geography"
+    label: Customer Name
+    remote_name: Customer Name
+  discount:
+    data_type: real
+    role: measure
+    aggregation: avg
+    format: "p0.0%"
+    folder: "Sales & Margin"
+    label: Discount
+    remote_name: Discount
+  order_date:
+    data_type: date
+    folder: Order Details
+    label: Order Date
+    remote_name: Order Date
+  order_id:
+    data_type: string
+    folder: Order Details
+    label: Order ID
+    remote_name: Order ID
+  profit:
+    data_type: real
+    role: measure
+    aggregation: sum
+    format: "c\"$\"#,##0;(\"$\"#,##0)"
+    folder: "Sales & Margin"
+    label: Profit
+    remote_name: Profit
+  quantity:
+    data_type: integer
+    role: measure
+    aggregation: sum
+    folder: "Sales & Margin"
+    label: Quantity
+    remote_name: Quantity
+  region:
+    data_type: string
+    folder: "Customer & Geography"
+    label: Region
+    remote_name: Region
+  sales:
+    data_type: real
+    role: measure
+    aggregation: sum
+    format: "c\"$\"#,##0;(\"$\"#,##0)"
+    folder: "Sales & Margin"
+    label: Sales
+    remote_name: Sales
+  segment:
+    data_type: string
+    folder: "Customer & Geography"
+    label: Segment
+    remote_name: Segment
+  ship_mode:
+    data_type: string
+    folder: Order Details
+    label: Ship Mode
+    remote_name: Ship Mode
+  state:
+    data_type: string
+    geographic_role: state
+    folder: "Customer & Geography"
+    label: State
+    remote_name: State
+  sub_category:
+    data_type: string
+    folder: "Sales & Margin"
+    label: Sub-Category
+    remote_name: Sub-Category
+folders:
+  - "Sales & Margin"
+  - "Customer & Geography"
+  - Order Details
+  - KPIs
+hierarchies:
+  location:
+    label: Location Hierarchy
+    levels:
+      - country
+      - region
+      - state
+      - city
+calculations:
+  is_profitable:
+    formula: "IF SUM([profit]) > 0 THEN 'Profitable' ELSE 'Loss' END"
+    data_type: string
+    role: dimension
+    folder: KPIs
+    label: Profitability Status
+  profit_ratio:
+    formula: "SUM([profit]) / SUM([sales])"
+    data_type: real
+    role: measure
+    format: "p0.0%"
+    folder: KPIs
+    label: Profit Ratio
+parameters:
+  growth_target:
+    data_type: real
+    value: 0.1
+    domain_type: range
+    range:
+      min: 0.01
+      max: 0.5
+      granularity: 0.01
+    format: "p0%"
+    label: Growth Target

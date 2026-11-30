@@ -1,0 +1,27 @@
+name: Profit Overview
+cols: "[federated.0superstore].[none:order_id:nk]"
+encodings:
+  color: "[federated.0superstore].[Calculation_ProfitRatio]"
+mark: line
+panes:
+  - attrib:
+      id: "0"
+    children:
+      - attrib: {}
+        children:
+          - attrib:
+              value: auto
+            tag: breakdown
+        tag: view
+      - attrib:
+          class: line
+        tag: mark
+      - attrib: {}
+        children:
+          - attrib:
+              column: "[federated.0superstore].[Calculation_ProfitRatio]"
+            tag: color
+        tag: encodings
+    tag: pane
+rows: "[federated.0superstore].[sum:profit:qk]"
+simple_id: "{2bf82a50-9554-5f30-aa64-71a942d759dc}"

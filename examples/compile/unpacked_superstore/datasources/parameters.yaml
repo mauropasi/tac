@@ -1,0 +1,11 @@
+parameters:
+  growth_target:
+    id: "[Parameter_Growth]"
+    data_type: real
+    domain_type: range
+    label: Growth Target
+    range:
+      granularity: 0.05
+      max: 2.0
+      min: 0.5
+    value: 1.15

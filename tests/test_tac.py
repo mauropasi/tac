@@ -1,4 +1,4 @@
-"""Comprehensive test suite for Tableau as Code (tac) compiler and decompiler."""
+"""Comprehensive test suite for Tableau as Code (tac) compiler, decompiler, schema, and validator."""
 
 import os
 import shutil
@@ -6,18 +6,22 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
-from tac import TableauDecompiler, TableauCompiler
-from tac.xml_normalizer import strip_thumbnails, normalize_windows
-from tac.yaml_codec import dump_yaml, load_yaml, parse_yaml
+from tac.compiler import DatasourceCompiler, TableauCompiler
+from tac.decompiler import DatasourceDecompiler, TableauDecompiler
+from tac.utils.xml_utils import strip_thumbnails, normalize_windows
+from tac.dsl.codec import dump_yaml, load_yaml, parse_yaml
 from tac.cli import main as cli_main
+
+
+TAC_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 class TestTac(unittest.TestCase):
 
     def setUp(self):
         self.test_dir = tempfile.mkdtemp()
-        self.sample_twb = os.path.abspath("examples/sample_superstore.twb")
-        self.sample_tds = os.path.abspath("examples/sample_datasource.tds")
+        self.sample_twb = os.path.join(TAC_ROOT, "examples", "decompile", "sample_superstore.twb")
+        self.sample_tds = os.path.join(TAC_ROOT, "examples", "decompile", "sample_datasource.tds")
 
     def tearDown(self):
         shutil.rmtree(self.test_dir, ignore_errors=True)
@@ -36,14 +40,12 @@ class TestTac(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(decompiled_dir, "worksheets", "profit_overview.yaml")))
         self.assertTrue(os.path.exists(os.path.join(decompiled_dir, "dashboards", "executive_summary.yaml")))
 
-        # Verify content of calculations
+        # Verify content of calculations and canonical tables structure
         with open(os.path.join(decompiled_dir, "datasources", "superstore_analytics.yaml")) as f:
             ds_data = load_yaml(f.read())
             self.assertEqual(ds_data["caption"], "Superstore Analytics")
-            if isinstance(ds_data["calculations"], dict):
-                calcs = {c.get("label") or c.get("name") or k: c for k, c in ds_data["calculations"].items()}
-            else:
-                calcs = {c.get("label", c.get("caption", c.get("name"))): c for c in ds_data["calculations"]}
+            self.assertIn("models", ds_data)
+            calcs = {c.get("label") or c.get("name") or k: c for k, c in ds_data["calculations"].items()}
             self.assertIn("Profit Ratio", calcs)
             self.assertEqual(calcs["Profit Ratio"]["formula"], "SUM([profit]) / SUM([sales])")
 
@@ -51,7 +53,7 @@ class TestTac(unittest.TestCase):
         with open(os.path.join(decompiled_dir, "datasources", "parameters.yaml")) as f:
             p_data = load_yaml(f.read())
             self.assertEqual(len(p_data["parameters"]), 1)
-            p_entry = p_data["parameters"]["growth_target"] if isinstance(p_data["parameters"], dict) else p_data["parameters"][0]
+            p_entry = p_data["parameters"]["growth_target"]
             self.assertEqual(p_entry.get("label") or p_entry.get("caption"), "Growth Target")
 
         # Verify worksheet shelves and marks
@@ -122,12 +124,12 @@ class TestTac(unittest.TestCase):
 
     def test_standalone_datasource(self):
         """Verify decompiling and compiling a standalone .tds file."""
-        from tac.datasources import DatasourceCompiler, DatasourceDecompiler, DataSource
         decompiled_tds_dir = os.path.join(self.test_dir, "decompiled_tds")
 
         # Decompile .tds using DatasourceDecompiler
         DatasourceDecompiler.from_file(self.sample_tds).decompile(decompiled_tds_dir)
-        self.assertTrue(os.path.exists(os.path.join(decompiled_tds_dir, "datasource.yaml")))
+        self.assertTrue(os.path.exists(os.path.join(decompiled_tds_dir, "sources.yaml")))
+        self.assertTrue(os.path.exists(os.path.join(decompiled_tds_dir, "semantics.yaml")))
 
         # Compile .tds using DatasourceCompiler
         compiler = DatasourceCompiler(decompiled_tds_dir)
@@ -137,38 +139,55 @@ class TestTac(unittest.TestCase):
         self.assertEqual(root.get("formatted-name"), "Snowflake Revenue Model")
 
     def test_cli_commands(self):
-        """Verify CLI decompile, compile, clean, and diff subcommands."""
+        """Verify CLI validate, compile, decompile, bundle, and unbundle subcommands."""
         cli_out_dir = os.path.join(self.test_dir, "cli_decompiled")
-        cli_compiled = os.path.join(self.test_dir, "cli_compiled.twb")
-        cli_cleaned = os.path.join(self.test_dir, "cli_cleaned.twb")
+        cli_compiled = os.path.join(self.test_dir, "cli_compiled.tds")
+        cli_bundled = os.path.join(self.test_dir, "cli_bundled.tdsx")
+        cli_unbundled = os.path.join(self.test_dir, "cli_unbundled")
 
-        # CLI decompile
-        ret = cli_main(["decompile", self.sample_twb, cli_out_dir])
+        # Prepare dummy local asset directory
+        assets_in = os.path.join(self.test_dir, "local_assets")
+        os.makedirs(os.path.join(assets_in, "Data", "Extracts"), exist_ok=True)
+        with open(os.path.join(assets_in, "Data", "Extracts", "sample.hyper"), "wb") as f:
+            f.write(b"HYPER_STUB")
+
+        # 1. CLI decompile (.tds -> YAML)
+        ret = cli_main(["decompile", self.sample_tds, cli_out_dir])
         self.assertEqual(ret, 0)
-        self.assertTrue(os.path.exists(os.path.join(cli_out_dir, "workbook.yaml")))
+        self.assertTrue(os.path.exists(os.path.join(cli_out_dir, "sources.yaml")))
+        self.assertTrue(os.path.exists(os.path.join(cli_out_dir, "semantics.yaml")))
 
-        # CLI compile
+        # 2. CLI validate
+        ret = cli_main(["validate", cli_out_dir])
+        self.assertEqual(ret, 0)
+
+        # 3. CLI compile (YAML -> .tds)
         ret = cli_main(["compile", cli_out_dir, cli_compiled])
         self.assertEqual(ret, 0)
         self.assertTrue(os.path.exists(cli_compiled))
 
-        # CLI clean
-        ret = cli_main(["clean", self.sample_twb, "--output", cli_cleaned])
+        # 4. CLI bundle (.tds + assets -> .tdsx)
+        ret = cli_main(["bundle", cli_compiled, cli_bundled, "--assets", assets_in])
         self.assertEqual(ret, 0)
-        with open(cli_cleaned) as f:
-            self.assertNotIn("<thumbnails>", f.read())
+        self.assertTrue(os.path.exists(cli_bundled))
 
-        # CLI diff
-        ret = cli_main(["diff", cli_out_dir, cli_out_dir])
+        # 5. CLI unbundle (.tdsx -> original.tds + assets/)
+        ret = cli_main(["unbundle", cli_bundled, cli_unbundled])
         self.assertEqual(ret, 0)
+        self.assertTrue(os.path.exists(os.path.join(cli_unbundled, "original.tds")))
+        self.assertTrue(os.path.exists(os.path.join(cli_unbundled, "assets", "Data", "Extracts", "sample.hyper")))
 
-        # CLI validate
-        ret = cli_main(["validate", cli_out_dir])
+        # 6. CLI decompile directly on .tdsx with directory entries
+        cli_tdsx_decomp = os.path.join(self.test_dir, "cli_tdsx_decomp")
+        ret = cli_main(["decompile", cli_bundled, cli_tdsx_decomp])
         self.assertEqual(ret, 0)
+        self.assertTrue(os.path.exists(os.path.join(cli_tdsx_decomp, "sources.yaml")))
+        self.assertTrue(os.path.exists(os.path.join(cli_tdsx_decomp, "semantics.yaml")))
+        self.assertTrue(os.path.exists(os.path.join(cli_tdsx_decomp, "assets", "Data", "Extracts", "sample.hyper")))
 
     def test_archive_helper_unbundle_bundle(self):
         """Verify ArchiveHelper unbundle and bundle operations."""
-        from tac.archive_helper import ArchiveHelper
+        from tac.bundler import ArchiveHelper
 
         # 1. Bundle sample into a temporary .twbx
         test_archive = os.path.join(self.test_dir, "test_bundle.twbx")
@@ -181,7 +200,6 @@ class TestTac(unittest.TestCase):
         self.assertEqual(res["xml_type"], "twb")
         self.assertTrue(os.path.exists(res["xml_path"]))
         self.assertTrue(res["xml_path"].endswith("original.twb"))
-
 
     def test_yaml_flow_sequences(self):
         """Inline flow sequences parse as lists; bracketed identifiers stay strings."""
@@ -200,7 +218,6 @@ class TestTac(unittest.TestCase):
         original = {"ref": "[Calculation_123]", "items": ["a", "b"]}
         self.assertEqual(load_yaml(dump_yaml(original)), original)
 
-
     def test_preserve_ids(self):
         """Verify that preserve_ids preserves exact XML column IDs on calculations."""
         decompiled_dir = os.path.join(self.test_dir, "decompiled_preserved")
@@ -208,54 +225,61 @@ class TestTac(unittest.TestCase):
         res = decompiler.decompile(decompiled_dir)
         self.assertEqual(res["type"], "datasource")
 
-        with open(os.path.join(decompiled_dir, "datasource.yaml")) as f:
+        with open(os.path.join(decompiled_dir, "semantics.yaml")) as f:
             ds_data = load_yaml(f.read())
 
         self.assertIn("calculations", ds_data)
-        # Check that calculations have an explicit 'id' preserved
         for calc_key, calc_val in ds_data["calculations"].items():
             self.assertIn("id", calc_val)
             self.assertTrue(calc_val["id"].startswith("[") and calc_val["id"].endswith("]"))
-
 
     def test_multi_table_and_metadata_records(self):
         """Verify that multi-table models synthesize <object-graph> and <metadata-records>."""
         multi_table_yaml = os.path.join(self.test_dir, "multi_table.yaml")
         spec = {
             "name": "multi_table_model",
-            "version": "1.0",
+            "version": "18.1",
             "connection": {
                 "type": "snowflake",
                 "database": "EDW",
                 "schema": "ANALYTICS",
             },
-            "model": {
-                "tables": {
-                    "orders": {
-                        "label": "Orders",
-                        "physical_structure": {"type": "table", "table_name": "FACT_ORDERS"},
-                    },
-                    "customers": {
-                        "label": "Customers",
-                        "physical_structure": {"type": "table", "table_name": "DIM_CUSTOMERS"},
-                    },
+            "tables": {
+                "orders": {
+                    "model": "orders",
+                    "label": "Orders",
                 },
-                "relationships": [
-                    {
-                        "left_table": "orders",
-                        "right_table": "customers",
-                        "on_left": "customer_id",
-                        "operator": "=",
-                        "on_right": "customer_id",
-                        "cardinality": "many_to_one",
-                    }
-                ],
+                "customers": {
+                    "model": "customers",
+                    "label": "Customers",
+                },
+            },
+            "models": {
+                "orders": {
+                    "type": "source_table",
+                    "table_name": "FACT_ORDERS",
+                },
+                "customers": {
+                    "type": "source_table",
+                    "table_name": "DIM_CUSTOMERS",
+                },
             },
             "columns": {
-                "order_id": {"data_type": "string", "role": "dimension", "table": "orders"},
-                "sales": {"data_type": "real", "role": "measure", "table": "orders"},
-                "customer_name": {"data_type": "string", "role": "dimension", "table": "customers"},
+                "order_id": {"table": "orders", "data_type": "string"},
+                "sales": {"table": "orders", "data_type": "real", "role": "measure"},
+                "customer_id": {"table": "customers", "data_type": "string"},
+                "customer_name": {"table": "customers", "data_type": "string"},
             },
+            "relationships": [
+                {
+                    "left_table": "orders",
+                    "right_table": "customers",
+                    "on_left": "customer_id",
+                    "operator": "=",
+                    "on_right": "customer_id",
+                    "cardinality": "many_to_one",
+                }
+            ],
         }
         with open(multi_table_yaml, "w") as f:
             f.write(dump_yaml(spec))
@@ -264,7 +288,6 @@ class TestTac(unittest.TestCase):
         xml_content = compiler.compile()
 
         root = ET.fromstring(xml_content)
-        # Verify object-graph exists
         og = root.find("object-graph")
         self.assertIsNotNone(og, "<object-graph> must be generated for multi-table models")
         objs = og.find("objects").findall("object")
@@ -272,38 +295,37 @@ class TestTac(unittest.TestCase):
         rels = og.find("relationships").findall("relationship")
         self.assertEqual(len(rels), 1)
 
-        # Verify metadata-records synthesized
         mr = root.find(".//metadata-records")
         self.assertIsNotNone(mr, "<metadata-records> must be synthesized for offline column introspection")
         records = mr.findall("metadata-record")
-        self.assertEqual(len(records), 3)
+        self.assertEqual(len(records), 4)
 
     def test_physical_join_compilation(self):
         """Verify that physical join structures synthesize nested <relation type='join'> elements."""
         join_yaml = os.path.join(self.test_dir, "join_table.yaml")
         spec = {
             "name": "physical_join_model",
-            "version": "1.0",
+            "version": "18.1",
             "connection": {"type": "postgres", "database": "analytics"},
-            "model": {
-                "tables": {
-                    "combined_orders": {
-                        "label": "Orders with Customers",
-                        "physical_structure": {
-                            "type": "join",
-                            "join_type": "inner",
-                            "on_left": "customer_id",
-                            "operator": "=",
-                            "on_right": "customer_id",
-                            "left": {"type": "table", "table_name": "orders"},
-                            "right": {"type": "table", "table_name": "customers"},
-                        },
-                    }
+            "tables": {
+                "combined_orders": {
+                    "model": "combined_orders",
+                    "label": "Orders with Customers",
                 }
             },
+            "models": {
+                "orders": {"type": "source_table", "table_name": "orders"},
+                "customers": {"type": "source_table", "table_name": "customers"},
+                "combined_orders": {
+                    "type": "inner_join",
+                    "left": "orders",
+                    "right": "customers",
+                    "using": "customer_id",
+                },
+            },
             "columns": {
-                "order_id": {"data_type": "string", "role": "dimension"},
-                "customer_id": {"data_type": "string", "role": "dimension"},
+                "order_id": {"data_type": "string"},
+                "customer_id": {"data_type": "string"},
             },
         }
         with open(join_yaml, "w") as f:
@@ -331,47 +353,42 @@ class TestTac(unittest.TestCase):
         }
         formula = "IF [region] = '[profit]' THEN 'Sales: [sales]' ELSE 'Standard' END + [profit]"
         resolved = resolve_formula_references(formula, slug_to_id)
-        # '[profit]' inside quotes must NOT be replaced
         self.assertIn("'[profit]'", resolved)
-        # '[sales]' inside quotes must NOT be replaced
         self.assertIn("'Sales: [sales]'", resolved)
-        # Active identifiers must be replaced
         self.assertIn("[Calculation_R]", resolved)
         self.assertIn("[Calculation_P]", resolved)
 
     def test_cli_logging_flags(self):
-        """Verify CLI executes cleanly with --verbose and --debug flags."""
+        """Verify CLI executes cleanly with --verbose and --debug flags on both .tds and .twb."""
         ret = cli_main(["--verbose", "validate", self.sample_tds])
         self.assertEqual(ret, 0)
         ret = cli_main(["--debug", "validate", self.sample_tds])
+        self.assertEqual(ret, 0)
+        ret = cli_main(["validate", self.sample_twb])
         self.assertEqual(ret, 0)
 
     def test_formula_comments_and_lods(self):
         """Verify formula resolution and validation correctly handle comments with apostrophes and LOD curly braces."""
         from tac.compiler import resolve_formula_references
-        from tac.validator import validate_calculations
+        from tac.dsl.validator import validate_calculations
 
         slug_to_id = {"category": "[Calculation_Cat]", "sales": "[Calculation_Sales]"}
         formula = "// Don't modify: user's custom calc\n{FIXED [category] : SUM([sales])} /* comment with 'quote' and [bracket] */"
         resolved = resolve_formula_references(formula, slug_to_id)
-        # Identifiers in comment must NOT be replaced
         self.assertIn("// Don't modify: user's custom calc", resolved)
         self.assertIn("/* comment with 'quote' and [bracket] */", resolved)
-        # Active identifiers must be replaced
         self.assertIn("{FIXED [Calculation_Cat] : SUM([Calculation_Sales])}", resolved)
 
-        # Validator should recognize balanced formula despite comments
         calcs = {"lod_sales": {"formula": formula, "role": "measure", "data_type": "real"}}
         errs = validate_calculations(calcs)
         self.assertEqual(errs, [])
 
-        # Validator should catch unclosed LOD brace
         broken_lod = "{FIXED [category] : SUM([sales])"
         errs_broken = validate_calculations({"broken": {"formula": broken_lod}})
         self.assertTrue(any("unclosed" in e for e in errs_broken))
 
     def test_decompiler_object_graph_and_joins(self):
-        """Verify decompiler parses object-graph and physical joins into clean YAML DSL."""
+        """Verify decompiler parses object-graph and physical joins into canonical YAML DSL."""
         xml_source = """<?xml version='1.0' encoding='utf-8' ?>
 <datasource formatted-name='MultiTable DS' inline='true' version='18.1'>
   <connection class='federated'>
@@ -415,17 +432,15 @@ class TestTac(unittest.TestCase):
         with open(res["files"][0]) as f:
             data = load_yaml(f.read())
 
-        self.assertIn("model", data)
-        self.assertIn("tables", data["model"])
-        self.assertIn("orders", data["model"]["tables"])
-        ps = data["model"]["tables"]["orders"]["physical_structure"]
-        self.assertEqual(ps["type"], "join")
-        self.assertEqual(ps["join_type"], "inner")
-        self.assertEqual(ps["on_left"], "cust_id")
-        self.assertEqual(ps["on_right"], "cust_id")
+        self.assertIn("models", data)
+        self.assertIn("orders", data["models"])
+        join_info = data["models"]["orders"]
+        self.assertEqual(join_info["type"], "inner_join")
+        self.assertEqual(join_info["using"], "cust_id")
 
-        # Verify formula was rewritten using human-readable slug instead of [Calculation_Profit]
-        pr_calc = data["calculations"]["profit_ratio"]
+        with open(res["files"][1]) as f:
+            sem_data = load_yaml(f.read())
+        pr_calc = sem_data["calculations"]["profit_ratio"]
         self.assertEqual(pr_calc["formula"], "[profit] / [sales]")
 
     def test_cli_error_boundary(self):
@@ -435,7 +450,7 @@ class TestTac(unittest.TestCase):
 
     def test_empty_spec_validation(self):
         """Verify pre-flight validator rejects empty files."""
-        from tac.validator import validate_spec_path
+        from tac.dsl.validator import validate_spec_path
         empty_yaml = os.path.join(self.test_dir, "empty.yaml")
         with open(empty_yaml, "w") as f:
             f.write("")
@@ -443,39 +458,38 @@ class TestTac(unittest.TestCase):
         self.assertTrue(len(results[empty_yaml]) > 0)
         self.assertIn("non-empty", results[empty_yaml][0])
 
-    def test_bundle_datasources(self):
-        """Verify ArchiveHelper.bundle_datasources bundles individual datasources into .tdsx archives."""
-        from tac.archive_helper import ArchiveHelper
-        spec_dir = os.path.join(self.test_dir, "multi_ds_spec")
-        ds_dir = os.path.join(spec_dir, "datasources")
-        os.makedirs(ds_dir, exist_ok=True)
-        with open(os.path.join(ds_dir, "ds_alpha.yaml"), "w") as f:
-            f.write("name: ds_alpha\ncolumns:\n  id: {data_type: int}\n")
-        with open(os.path.join(ds_dir, "parameters.yaml"), "w") as f:
-            f.write("parameters:\n  p1: {data_type: int, value: 1}\n")
+    def test_standalone_datasource_parameters(self):
+        """Verify DatasourceCompiler emits Parameters datasource-dependencies for standalone datasources."""
+        spec_path = os.path.join(self.test_dir, "ds_with_params.yaml")
+        with open(spec_path, "w") as f:
+            f.write(
+                "name: ds_alpha\n"
+                "connection:\n"
+                "  type: hyper\n"
+                "tables:\n"
+                "  main:\n"
+                "    model: main\n"
+                "models:\n"
+                "  main:\n"
+                "    type: source_table\n"
+                "    table_name: main\n"
+                "columns:\n"
+                "  id: {data_type: integer, role: dimension}\n"
+                "parameters:\n"
+                "  p1: {data_type: integer, default: 1}\n"
+            )
 
-        out_bundle_dir = os.path.join(self.test_dir, "bundled_datasources")
-        archives = ArchiveHelper.bundle_datasources(spec_dir, out_bundle_dir)
-        self.assertEqual(len(archives), 1)
-        self.assertTrue(archives[0].endswith("ds_alpha_reconstructed.tdsx"))
-        self.assertTrue(os.path.exists(archives[0]))
-
-        # Verify parameter dependencies are compiled into the standalone .tds
-        import zipfile
-        import xml.etree.ElementTree as ET
-        with zipfile.ZipFile(archives[0], "r") as zf:
-            tds_name = [n for n in zf.namelist() if n.endswith(".tds")][0]
-            root = ET.fromstring(zf.read(tds_name).decode("utf-8"))
-            dep = root.find(".//datasource-dependencies[@datasource='Parameters']")
-            self.assertIsNotNone(dep, "Parameters datasource-dependencies should be emitted in standalone datasource")
-            p_col = dep.find("column[@name='[p1]']")
-            self.assertIsNotNone(p_col, "Parameter column [p1] should be present in dependencies")
-            self.assertEqual(p_col.get("value"), "1")
-
+        xml_str = DatasourceCompiler(spec_path).compile()
+        root = ET.fromstring(xml_str)
+        dep = root.find(".//datasource-dependencies[@datasource='Parameters']")
+        self.assertIsNotNone(dep, "Parameters datasource-dependencies should be emitted in standalone datasource")
+        p_col = dep.find("column[@name='[p1]']")
+        self.assertIsNotNone(p_col, "Parameter column [p1] should be present in dependencies")
+        self.assertEqual(p_col.get("value"), "1")
 
     def test_aggregation_enumeration_normalization(self):
         """Verify that column aggregations are normalized to Tableau C++ enums (Avg, Sum, CountD)."""
-        from tac.naming import normalize_slug_to_aggregation, normalize_aggregation_to_slug
+        from tac.utils.naming import normalize_slug_to_aggregation, normalize_aggregation_to_slug
 
         self.assertEqual(normalize_slug_to_aggregation("avg"), "Avg")
         self.assertEqual(normalize_slug_to_aggregation("countd"), "CountD")
@@ -483,12 +497,23 @@ class TestTac(unittest.TestCase):
         self.assertEqual(normalize_aggregation_to_slug("Avg"), "avg")
         self.assertEqual(normalize_aggregation_to_slug("CountD"), "countd")
 
-        # Compile datasource with aggregation: avg
         spec = {
             "name": "agg_test",
+            "connection": {"type": "hyper"},
+            "tables": {
+                "orders": {
+                    "model": "orders",
+                }
+            },
+            "models": {
+                "orders": {
+                    "type": "source_table",
+                    "table_name": "orders",
+                }
+            },
             "columns": {
                 "discount": {"data_type": "real", "role": "measure", "aggregation": "avg"}
-            }
+            },
         }
         spec_file = os.path.join(self.test_dir, "agg_test.yaml")
         with open(spec_file, "w") as f:
@@ -504,6 +529,18 @@ class TestTac(unittest.TestCase):
         """Verify that categorical-bin column references and empty-level set members resolve properly."""
         spec = {
             "name": "set_bin_test",
+            "connection": {"type": "hyper"},
+            "tables": {
+                "products": {
+                    "model": "products",
+                }
+            },
+            "models": {
+                "products": {
+                    "type": "source_table",
+                    "table_name": "products",
+                }
+            },
             "columns": {
                 "product_name": {
                     "data_type": "string",
@@ -540,12 +577,10 @@ class TestTac(unittest.TestCase):
         xml_str = TableauCompiler(spec_file).compile()
         root = ET.fromstring(xml_str)
 
-        # Check bin calculation
         bin_calc = root.find(".//column[@name='[Product Name (group)]']/calculation")
         self.assertIsNotNone(bin_calc)
         self.assertEqual(bin_calc.get("column"), "[Product Name]", "categorical-bin must reference compiled column ID")
 
-        # Check set
         grp = root.find(".//group[@name='[Category set]']")
         self.assertIsNotNone(grp)
         gf = grp.find("groupfilter")
@@ -556,7 +591,7 @@ class TestTac(unittest.TestCase):
     def test_zip_slip_prevention(self):
         """Verify that ArchiveHelper.unbundle rejects malicious archive entries attempting path traversal."""
         import zipfile
-        from tac.archive_helper import ArchiveHelper
+        from tac.bundler import ArchiveHelper
 
         malicious_zip = os.path.join(self.test_dir, "malicious.tdsx")
         with zipfile.ZipFile(malicious_zip, "w") as z:
@@ -568,7 +603,295 @@ class TestTac(unittest.TestCase):
             ArchiveHelper.unbundle(malicious_zip, out_dir)
         self.assertIn("path traversal", str(ctx.exception))
 
+    def test_canonical_schema_and_semantic_validator(self):
+        """Verify strict schema validation and all Tier 2 semantic rules."""
+        from tac.dsl.schema import DataSource
+        from tac.dsl.validator import validate_datasource
+
+        with open(os.path.join(TAC_ROOT, "examples", "compile", "sample_datasource.yaml"), "r", encoding="utf-8") as f:
+            valid_spec = load_yaml(f.read())
+
+        self.assertEqual(validate_datasource(valid_spec), [])
+        model = DataSource.model_validate(valid_spec)
+        self.assertEqual(model.name, "retail_sales_analytics")
+        self.assertEqual(model.caption, "Snowflake Revenue Model")
+        self.assertEqual(model.columns["order_id"].role, "dimension")
+        self.assertEqual(model.columns["order_id"].table, "orders")
+        self.assertEqual(model.columns["sales"].type, "quantitative")
+        self.assertEqual(model.hierarchies["geography"].levels, ["country", "state", "city"])
+        self.assertEqual(model.parameters["target_profit_margin"].range.granularity, 0.01)
+
+        # 1. Undeclared formula reference in calculation (SEM-REF-003)
+        bad_calc = load_yaml(dump_yaml(valid_spec))
+        bad_calc["calculations"]["profit_ratio"]["formula"] = "SUM([nonexistent_col]) / SUM([sales])"
+        errs = validate_datasource(bad_calc)
+        self.assertTrue(any("SEM-REF-003" in e and "nonexistent_col" in e for e in errs))
+
+        # 2. Undeclared column in relationship (SEM-REL-002)
+        bad_rel = load_yaml(dump_yaml(valid_spec))
+        bad_rel["relationships"][0]["on_left"] = "missing_fk"
+        errs = validate_datasource(bad_rel)
+        self.assertTrue(any("SEM-REL-002" in e and "missing_fk" in e for e in errs))
+
+        # 3. Undeclared extract increment_key (SEM-EXT-001)
+        bad_ext = load_yaml(dump_yaml(valid_spec))
+        bad_ext["extract"]["refresh"]["increment_key"] = "missing_date"
+        errs = validate_datasource(bad_ext)
+        self.assertTrue(any("SEM-EXT-001" in e and "missing_date" in e for e in errs))
+
+        # 4. Unlisted folder when top-level folders is specified (SEM-FLD-001)
+        bad_folder = load_yaml(dump_yaml(valid_spec))
+        bad_folder["columns"]["order_id"]["folder"] = "Unlisted Folder"
+        errs = validate_datasource(bad_folder)
+        self.assertTrue(any("SEM-FLD-001" in e and "Unlisted Folder" in e for e in errs))
+
+        # 5. Unknown key rejected by strict schema (extra="forbid")
+        bad_extra = load_yaml(dump_yaml(valid_spec))
+        bad_extra["unknown_top_key"] = True
+        errs = validate_datasource(bad_extra)
+        self.assertTrue(any("Schema validation error" in e for e in errs))
+
+        # 6. Multi-table column missing 'table' attribute fails validation
+        bad_missing_tbl = load_yaml(dump_yaml(valid_spec))
+        bad_missing_tbl["columns"]["order_id"].pop("table")
+        errs = validate_datasource(bad_missing_tbl)
+        self.assertTrue(
+            any("must specify 'table' when datasource defines multiple tables" in e for e in errs),
+            f"Got errors: {errs}",
+        )
+
+        # 7. Column referencing unknown table fails validation
+        bad_unknown_tbl = load_yaml(dump_yaml(valid_spec))
+        bad_unknown_tbl["columns"]["order_id"]["table"] = "nonexistent_table"
+        errs = validate_datasource(bad_unknown_tbl)
+        self.assertTrue(any("references unknown table 'nonexistent_table'" in e for e in errs), f"Got errors: {errs}")
+
+        # 8. Duplicate slug across columns and calculations fails SEM-ID-001
+        bad_dup_slug = load_yaml(dump_yaml(valid_spec))
+        bad_dup_slug["calculations"]["order_id"] = {
+            "formula": "[sales] * 2",
+            "data_type": "real",
+            "role": "measure",
+        }
+        errs = validate_datasource(bad_dup_slug)
+        self.assertTrue(any("SEM-ID-001" in e and "order_id" in e for e in errs), f"Got errors: {errs}")
+
+        # 9. Duplicate field within the same hierarchy fails SEM-HIE-001
+        bad_dup_in_h = load_yaml(dump_yaml(valid_spec))
+        bad_dup_in_h["hierarchies"]["geography"]["levels"] = ["country", "state", "country"]
+        errs = validate_datasource(bad_dup_in_h)
+        self.assertTrue(any("SEM-HIE-001" in e and "country" in e for e in errs), f"Got errors: {errs}")
+
+        # 10. Field appearing across multiple hierarchies fails SEM-HIE-001 (even via label/alias)
+        bad_cross_h = load_yaml(dump_yaml(valid_spec))
+        bad_cross_h["columns"]["country"]["label"] = "Country Name"
+        bad_cross_h["hierarchies"]["sales_geo"] = {
+            "label": "Sales Geography",
+            "levels": ["Country Name", "customer_id"],
+        }
+        errs = validate_datasource(bad_cross_h)
+        self.assertTrue(
+            any("SEM-HIE-001" in e and "geography" in e and "sales_geo" in e for e in errs),
+            f"Got errors: {errs}",
+        )
+
+        # 11. Hierarchy may include a declared group (validated after sets/groups registration)
+        valid_group_h = load_yaml(dump_yaml(valid_spec))
+        valid_group_h["hierarchies"]["geography"]["levels"] = ["sales_territory", "country", "state", "city"]
+        self.assertEqual(validate_datasource(valid_group_h), [])
+
+    def test_workbook_window_normalization(self):
+        """Verify workbook decompiler normalizes transient window attributes and XSD child sequence."""
+        from tac.decompiler import WorkbookDecompiler
+
+        raw_twb = """<?xml version='1.0' encoding='utf-8' ?>
+<workbook version='18.1'>
+  <datasources />
+  <worksheets>
+    <worksheet name='Sheet 1'>
+      <table><view /><style /><panes /><rows /><cols /></table>
+    </worksheet>
+  </worksheets>
+  <windows>
+    <window class='worksheet' name='Sheet 1' x='120' y='45'>
+      <active id='1' />
+      <selection-transient />
+    </window>
+    <window class='source-data' name='Data Source' />
+  </windows>
+</workbook>"""
+        wb_ir = WorkbookDecompiler(raw_twb).to_ir()
+        self.assertEqual(len(wb_ir.windows), 1)
+        win = wb_ir.windows[0]
+        self.assertNotIn("x", win["attrib"])
+        self.assertNotIn("y", win["attrib"])
+        child_tags = [c["tag"] for c in win.get("children", [])]
+        self.assertEqual(child_tags, ["cards", "active"])
+
+    def test_calculation_geographic_role_and_aliases_roundtrip(self):
+        """Verify Calculation inherits BaseField and round-trips geographic_role and aliases."""
+        import xml.etree.ElementTree as ET
+        from tac.compiler.datasource import dsl_to_ir, emit_datasource_ir
+        from tac.decompiler.datasource import xml_to_ir, ir_to_dsl
+
+        spec = {
+            "name": "calc_parity",
+            "connection": {"type": "postgres", "server": "localhost", "database": "db"},
+            "models": {"orders": {"type": "source_table", "table_name": "FACT_ORDERS"}},
+            "tables": {"orders": {"model": "orders"}},
+            "columns": {
+                "raw_country": {"data_type": "string", "role": "dimension"}
+            },
+            "calculations": {
+                "clean_country": {
+                    "label": "Clean Country",
+                    "formula": "UPPER([raw_country])",
+                    "data_type": "string",
+                    "role": "dimension",
+                    "geographic_role": "country",
+                    "aliases": {"US": "United States", "UK": "United Kingdom"},
+                }
+            },
+        }
+        ds_ir = dsl_to_ir(spec)
+        ds_elem = emit_datasource_ir(ds_ir)
+        xml_str = ET.tostring(ds_elem, encoding="unicode")
+        self.assertIn('semantic-role="[Country].[Name]"', xml_str)
+        self.assertIn('<alias key="&quot;US&quot;" value="United States"', xml_str)
+        self.assertLess(xml_str.index("<calculation"), xml_str.index("<aliases>"))
+
+        ir_back = xml_to_ir(ds_elem)
+        dsl_out = ir_to_dsl(ir_back)
+        calc = dsl_out["calculations"]["clean_country"]
+        self.assertEqual(calc["geographic_role"], "country")
+        self.assertEqual(calc["aliases"], {"US": "United States", "UK": "United Kingdom"})
+
+    def test_multi_connection_roundtrip_and_validation(self):
+        """Verify multi-connection datasources compile, decompile, and validate Model.connection."""
+        import xml.etree.ElementTree as ET
+        from tac.compiler.datasource import dsl_to_ir, emit_datasource_ir
+        from tac.decompiler.datasource import xml_to_ir, ir_to_dsl
+        from tac.dsl.validator import validate_datasource
+
+        spec = {
+            "name": "multi_conn_ds",
+            "connections": {
+                "warehouse": {
+                    "type": "postgres",
+                    "server": "db.internal",
+                    "database": "analytics",
+                },
+                "targets_csv": {
+                    "type": "csv",
+                    "filename": "targets.csv",
+                },
+            },
+            "models": {
+                "orders": {
+                    "type": "source_table",
+                    "connection": "warehouse",
+                    "table_name": "FACT_ORDERS",
+                },
+                "targets": {
+                    "type": "source_table",
+                    "connection": "targets_csv",
+                    "table_name": "TARGETS",
+                },
+                "orders_with_targets": {
+                    "type": "left_join",
+                    "left": "orders",
+                    "right": "targets",
+                    "using": "region",
+                },
+            },
+            "tables": {
+                "orders_with_targets": {"model": "orders_with_targets"}
+            },
+            "columns": {
+                "region": {"data_type": "string", "role": "dimension"},
+                "sales": {"data_type": "real", "role": "measure"},
+            },
+        }
+        self.assertEqual(validate_datasource(spec), [])
+
+        ds_ir = dsl_to_ir(spec)
+        ds_elem = emit_datasource_ir(ds_ir)
+        xml_str = ET.tostring(ds_elem, encoding="unicode")
+        self.assertIn('name="postgres.warehouse"', xml_str)
+        self.assertIn('name="textscan.targets_csv"', xml_str)
+        self.assertIn('connection="postgres.warehouse"', xml_str)
+        self.assertIn('connection="textscan.targets_csv"', xml_str)
+
+        dsl_out = ir_to_dsl(xml_to_ir(ds_elem))
+        self.assertIn("warehouse", dsl_out["connections"])
+        self.assertIn("targets_csv", dsl_out["connections"])
+        self.assertEqual(dsl_out["models"]["fact_orders"]["connection"], "warehouse")
+        self.assertEqual(dsl_out["models"]["targets"]["connection"], "targets_csv")
+        self.assertEqual(validate_datasource(dsl_out), [])
+
+        # Omitting connection when len(connections) > 1 must fail validation
+        bad_spec = dict(spec)
+        bad_spec["models"] = dict(spec["models"])
+        bad_spec["models"]["orders"] = {"type": "source_table", "table_name": "FACT_ORDERS"}
+        errs = validate_datasource(bad_spec)
+        self.assertTrue(any("must specify 'connection'" in e for e in errs))
+
+    def test_documentation_yaml_examples_validate(self):
+        """Verify documented YAML examples pass validation, schema __all__ is intact, and column checks run."""
+        import re
+        from tac.dsl import schema
+        from tac.dsl.schema import DataSource, DataSourceSources, DataSourceSemantics
+        from tac.dsl.validator import validate_datasource
+
+        # Verify DataSourceSources and DataSourceSemantics cleanly partition DataSource
+        src_fields = set(DataSourceSources.field_names())
+        sem_fields = set(DataSourceSemantics.field_names())
+        all_fields = set(DataSource.field_names())
+        self.assertEqual(src_fields & sem_fields, set())
+        self.assertEqual(src_fields | sem_fields, all_fields)
+
+        doc_targets = [
+            (os.path.join(TAC_ROOT, "README.md"), None),
+            (os.path.join(TAC_ROOT, "docs", "datasources.md"), "## 2. Complete Canonical Example"),
+            (os.path.join(TAC_ROOT, "docs", "architecture.md"), "### 3.1 Standalone or Embedded Data Source"),
+        ]
+        for doc_path, section_marker in doc_targets:
+            with open(doc_path, "r", encoding="utf-8") as f:
+                content = f.read()
+            if section_marker:
+                self.assertIn(section_marker, content)
+                content = content.split(section_marker, 1)[1]
+            match = re.search(r"```yaml\r?\n(.*?)\r?\n```", content, re.DOTALL)
+            self.assertIsNotNone(match, f"Missing YAML code block in {doc_path}")
+            spec = load_yaml(match.group(1))
+            self.assertIsInstance(spec, dict, f"Parsed YAML must be a dict in {doc_path}")
+            self.assertEqual(validate_datasource(spec), [], f"Validation failed for {doc_path}")
+            model = DataSource.model_validate(spec)
+            self.assertTrue(model.name)
+
+        # Verify every symbol listed in tac.dsl.schema.__all__ resolves cleanly
+        for sym in schema.__all__:
+            self.assertTrue(hasattr(schema, sym), f"tac.dsl.schema missing exported symbol '{sym}'")
+        star_ns = {}
+        exec("from tac.dsl.schema import *", star_ns)
+        for sym in schema.__all__:
+            self.assertIn(sym, star_ns)
+
+        # Verify semantic validator checks column data_type and role even without Pydantic schema pass
+        bad_col_spec = {
+            "name": "bad_col_types",
+            "connection": {"type": "postgres", "database": "analytics"},
+            "models": {"orders": {"type": "source_table", "table_name": "orders"}},
+            "tables": {"orders": {"model": "orders"}},
+            "columns": {
+                "col_bad_dt": {"data_type": "varchar", "role": "dimension"},
+                "col_bad_role": {"data_type": "integer", "role": "metric"},
+            },
+        }
+        errs = validate_datasource(bad_col_spec, run_schema_model=False)
+        self.assertTrue(any("invalid data_type 'varchar'" in e for e in errs), f"Got errors: {errs}")
+        self.assertTrue(any("invalid role 'metric'" in e for e in errs), f"Got errors: {errs}")
+
 
 if __name__ == "__main__":
     unittest.main()
-

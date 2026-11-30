@@ -1,0 +1,52 @@
+name: snowflake_revenue_model
+caption: Snowflake Revenue Model
+version: "18.1"
+connection:
+  type: snowflake
+  server: acme.snowflakecomputing.com
+  warehouse: REPORTING_WH
+  database: FINANCE_DB
+  schema: ANALYTICS
+  username: dbt_user
+tables:
+  fct_mrr:
+    model: fct_mrr
+    label: fct_mrr
+models:
+  fct_mrr:
+    table_name: fct_monthly_recurring_revenue
+    schema: ANALYTICS
+    type: source_table
+columns:
+  annual_recurring_revenue:
+    data_type: real
+    role: measure
+    type: quantitative
+    label: Annual Recurring Revenue
+    remote_name: arr
+  customer_id:
+    data_type: string
+    role: dimension
+    type: nominal
+    label: Customer ID
+  monthly_recurring_revenue:
+    data_type: real
+    role: measure
+    type: quantitative
+    label: Monthly Recurring Revenue
+    remote_name: mrr
+  plan_tier:
+    data_type: string
+    role: dimension
+    type: nominal
+    label: Plan Tier
+    aliases:
+      ENT: Enterprise Tier
+      SMB: "Small & Medium Business"
+calculations:
+  arrratio:
+    formula: "SUM([annual_recurring_revenue]) / SUM([monthly_recurring_revenue])"
+    data_type: real
+    role: measure
+    type: quantitative
+    label: ARR to MRR Ratio

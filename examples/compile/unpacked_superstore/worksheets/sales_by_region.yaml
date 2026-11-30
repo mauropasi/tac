@@ -1,0 +1,41 @@
+name: Sales by Region
+cols: "[federated.0superstore].[none:region:nk]"
+encodings:
+  color: "[federated.0superstore].[region]"
+  tooltip: "[federated.0superstore].[sales]"
+filters:
+  - attrib:
+      class: categorical
+      column: "[federated.0superstore].[region]"
+    children:
+      - attrib:
+          function: member
+          member: "\"North America\""
+        tag: groupfilter
+    tag: filter
+mark: bar
+panes:
+  - attrib:
+      id: "0"
+    children:
+      - attrib: {}
+        children:
+          - attrib:
+              value: auto
+            tag: breakdown
+        tag: view
+      - attrib:
+          class: bar
+        tag: mark
+      - attrib: {}
+        children:
+          - attrib:
+              column: "[federated.0superstore].[region]"
+            tag: color
+          - attrib:
+              column: "[federated.0superstore].[sales]"
+            tag: tooltip
+        tag: encodings
+    tag: pane
+rows: "[federated.0superstore].[sum:sales:qk]"
+simple_id: "{55acab61-83be-5016-89f1-117e4ee1c822}"

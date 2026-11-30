@@ -1,12 +1,12 @@
 # tac: Tableau as Code
 
-[![CI](https://github.com/a-g-y/tac/actions/workflows/ci.yml/badge.svg)](https://github.com/a-g-y/tac/actions)
+[![CI](https://github.com/mauropasi/tac/actions/workflows/ci.yml/badge.svg)](https://github.com/mauropasi/tac/actions)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> Define Tableau data sources as clean, human-readable YAML. Validate them, review them in Git, and compile them into `.tds` files deterministically.
+> Define Tableau data sources as clean, human-readable YAML. Validate them in CI, review them in Git, and compile them into native Tableau XML deterministically.
 
-`tac` turns a Tableau data source (`.tds`) into a small set of readable, diffable YAML specs and back. Workbook support (`.twb`) is planned and will build on the same foundation.
+`tac` treats YAML as the source of truth for Tableau: author connections, tables, relationships, and calculations declaratively, enforce semantic and schema rules automatically, and compile canonical `.tds` artifacts. Workbook support (`.twb`) is a work in progress on the same foundation.
 
 ---
 
@@ -22,25 +22,40 @@ With `tac`, a data source is a YAML file keyed by clean slugs:
 
 ```yaml
 name: snowflake_revenue_model
+caption: Snowflake Revenue Model
+version: "18.1"
 connection:
   type: snowflake
   database: FINANCE_DB
   schema: ANALYTICS
   server: acme.snowflakecomputing.com
   warehouse: REPORTING_WH
+tables:
+  fct_mrr:
+    model: fct_mrr
+models:
+  fct_mrr:
+    type: source_table
+    table_name: fct_monthly_recurring_revenue
+    schema: ANALYTICS
 columns:
   customer_id:
-    type: nominal
-    role: dimension
     data_type: string
     label: Customer ID
-calculations:
-  arrratio:
-    type: quantitative
-    role: measure
+  arr_amount:
     data_type: real
-    label: ARR to MRR Ratio
+    role: measure
+    label: Annual Recurring Revenue
+  mrr_amount:
+    data_type: real
+    role: measure
+    label: Monthly Recurring Revenue
+calculations:
+  arr_ratio:
     formula: "SUM([arr_amount]) / SUM([mrr_amount])"
+    data_type: real
+    role: measure
+    label: ARR to MRR Ratio
 ```
 
 Changing a formula is a one-line diff:
@@ -54,148 +69,89 @@ Changing a formula is a one-line diff:
 
 ## Installation
 
+Requires **Python 3.10+**. Core runtime has zero external dependencies.
+
 ```bash
-pip install .            # from a checkout; installs the `tac` command
-pip install ".[schema]"  # also installs pydantic for strict schema validation
+git clone https://github.com/mauropasi/tac.git
+cd tac
+
+pip install .            # zero-dependency core; installs the `tac` CLI
+pip install ".[schema]"  # adds pydantic v2 for strict closed-schema validation
+pip install ".[all]"     # adds pydantic v2 + ruamel.yaml
 ```
 
-No runtime dependencies are required. You can also run from a checkout without installing: `PYTHONPATH=src python3 -m tac --help`.
+You can also run from a checkout without installing: `PYTHONPATH=src python3 -m tac --help`.
 
 ---
 
-## Quickstart with Examples
+## Quickstart
 
-The repository includes a ready-to-use, IP-safe example based on generic Superstore data:
-- `examples/superstore.yaml`: Clean, human-authored datasource specification
-- `examples/superstore.tds`: Compiled standalone Tableau Data Source XML
-- `examples/superstore.tdsx`: Packaged Tableau Data Source bundle with embedded extract
-
-### 1. Author and Compile
+[`examples/`](examples/README.md) is organized by workflow:
+- [`examples/compile/`](examples/compile/): YAML specs to read and compile, e.g. [`sample_datasource.yaml`](examples/compile/sample_datasource.yaml) (multi-table Snowflake model with relationships, an incremental extract, LODs, sets, groups, and filters) and [`superstore.yaml`](examples/compile/superstore.yaml) (single-table retail model with formats, folders, parameters, and hierarchies).
+- [`examples/decompile/`](examples/decompile/): existing Tableau files to decompile into YAML.
 
 ```bash
-# Validate your YAML specification
-tac validate examples/superstore.yaml
+# 1. Validate your YAML specification (ideal for pre-commit and CI/CD gates)
+tac validate examples/compile/superstore.yaml
 
-# Compile YAML directly into a standalone .tds file
-tac compile examples/superstore.yaml ./output/superstore.tds
+# 2. Compile YAML into a standalone, deterministic .tds file
+tac compile examples/compile/superstore.yaml ./output/superstore.tds
+
+# 3. Round trip an existing .tds (no database needed)
+tac decompile examples/decompile/sample_datasource.tds ./output/spec
+tac compile ./output/spec ./output/roundtrip.tds
 ```
 
-### 2. Decompile Existing Tableau Sources
+> [!NOTE]
+> The example specs point to databases that don't exist on your machine, so Tableau Desktop will ask for credentials when you open the compiled `.tds`. They show what authoring looks like; the round trip in step 3 is the quickest way to try `tac` end-to-end.
 
-```bash
-# Decompile a .tds into clean YAML specs
-tac decompile examples/superstore.tds ./specs
-
-# Or preserve Tableau's exact internal calculation IDs (e.g. [Calculation_...])
-tac decompile examples/superstore.tds ./specs --preserve-ids
-```
-
-`tac compile` runs semantic validation first and aborts on critical errors (duplicate or invalid slugs). `tac validate` reports every finding standalone, which is ideal for CI/CD gates.
-
----
-
-## Working with Packaged Data Sources (`.tdsx`) and the Bundler
-
-### Why the Bundler Matters for Extract-Based Sources
-
-A standalone `.tds` file only stores metadata and connection parameters. When a data source connects to a local Tableau Hyper extract (`.hyper`), the `.tds` references a relative file path (e.g. `Data/Extracts/superstore.hyper`).
-
-If the `.hyper` extract file is missing from that exact relative location, or if the data source connects to an asset that **cannot be refreshed** (such as static extracts or production databases inaccessible from local machines), Tableau Desktop cannot open the `.tds` and errors out immediately.
-
-`tac unbundle` and `tac bundle` solve this by treating `.tdsx` archives as first-class citizens:
-
-1. **Unbundle**: Extracts the primary `.tds` XML and packages all embedded assets (`.hyper` extracts, shapes, images) into an `assets/` directory.
-2. **Decompile & Iterate**: Modify calculations, folders, descriptions, or metadata cleanly in YAML.
-3. **Compile & Re-bundle**: Re-packages the generated `.tds` together with the `assets/` directory back into a `.tdsx`.
-
-This lets you test your compiled data sources directly in Tableau Desktop offline, even when the data cannot be refreshed.
-
-### End-to-End Walkthrough
-
-```bash
-# 1. Unbundle the packaged archive into XML and assets
-tac unbundle examples/superstore.tdsx ./extracted_superstore
-
-# 2. Decompile the extracted TDS into human-readable YAML
-tac decompile ./extracted_superstore/original.tds ./specs
-
-# 3. Edit ./specs/datasource.yaml (e.g. update formulas or add KPIs), then validate
-tac validate ./specs
-
-# 4. Compile the updated YAML spec into a new TDS
-tac compile ./specs ./output/superstore.tds
-
-# 5. Re-bundle into a self-contained TDSX with the original .hyper extract asset
-tac bundle ./output/superstore.tds ./output/superstore.tdsx --assets ./extracted_superstore/assets
-```
-
-The resulting `output/superstore.tdsx` can be opened immediately in Tableau Desktop with all data intact.
-
----
-
-### Commands
-
-| Command | Description |
-| :--- | :--- |
-| `tac decompile <source> <output_dir> [--preserve-ids]` | Decompile a `.tds` into modular YAML specs. Use `--preserve-ids` to retain internal XML calculation IDs. |
-| `tac compile <source> <output_file>` | Compile modular YAML specs (or a single `.yaml` file) into a `.tds`. |
-| `tac validate <path>` | Validate a spec file or directory (semantic rules, plus strict schema checks when `pydantic` is installed). |
-| `tac unbundle <archive> <output_dir>` | Extract a packaged archive (`.tdsx`, `.twbx`) into XML and `assets/`. |
-| `tac bundle <xml_file> <output_archive> [--assets DIR]` | Package a `.tds` and assets into a `.tdsx` container for testing. |
-| `tac clean <source> [-o OUT]` | Strip noise (thumbnails, window state) from a `.twb`. |
-| `tac diff <dir_a> <dir_b>` | Compare two decompiled spec directories. |
+> **Starting from existing `.tds` or `.tdsx` files?** You don't have to write YAML from scratch—see **[Migrating & Packaged Archives](docs/migrating.md)** to bootstrap specs with `tac decompile` and package local `.hyper` extracts with `tac bundle`.
 
 ---
 
 ## Validation
 
-`tac validate` checks, among other things:
+`tac validate` enforces semantic and structural correctness:
 
-- Unique, well-formed calculation slugs and display names
-- No slug collisions between columns and calculations
-- Balanced brackets and parentheses in formulas
-- Hierarchies, sets, and groups referencing declared fields only
-- At most one filter per field
+- Unique, well-formed slugs and display names
+- No slug collisions between physical columns and calculations
+- Balanced `()`, `[]`, and `{}` (LOD) delimiters and resolved `[field]` references in formulas
+- Referential integrity across relationships, hierarchies, sets, groups, and incremental extract keys
+- At most one filter per field and one hierarchy per field
+- Strict closed-schema validation against `pydantic` models (`pip install ".[schema]"`)
 
-`compile` runs these checks automatically and stops on critical errors.
+`tac compile` runs semantic validation automatically and stops on errors.
+
+---
+
+## Commands
+
+| Command | Description |
+| :--- | :--- |
+| `tac init <name> [--single]` | Scaffold a new data source spec directory (`sources.yaml` + `semantics.yaml`, or a single `.yaml` file with `--single`). |
+| `tac validate <path>` | Validate a YAML spec file or directory (semantic rules, plus strict `pydantic` schema checks when installed). |
+| `tac compile <source> <output_file>` | Compile a YAML spec (or modular spec directory) into a deterministic `.tds`. |
+| `tac decompile <source> <output_dir> [--preserve-ids] [--single]` | Bootstrap YAML specs (`sources.yaml` + `semantics.yaml`, or `datasource.yaml` with `--single`) from an existing `.tds` or `.tdsx`. |
+| `tac bundle <xml_file> <output_archive> [--assets DIR]` | Zip a compiled `.tds` and local assets (e.g. `.hyper` extracts) into a `.tdsx` archive. |
+| `tac unbundle <archive> <output_dir>` | Extract a `.tdsx` archive into raw XML and `assets/`. |
+
+Global flags `-v` / `--verbose`, `--debug`, and `--log-file <path>` are available on all commands.
 
 ---
 
 ## Documentation
 
-- **[Data Source Schema Reference](docs/schema_reference.md)**: Syntax reference for database connections, tables, columns, calculations, and extracts.
-- **[Architecture & Design](docs/architecture.md)**: Deep dive into the compiler, normalizer, and AST pipeline.
+- **[Data Sources Guide](docs/datasources.md)**: Directory layout (`sources.yaml` + `semantics.yaml`), complete canonical example, and semantic validation rules.
+- **[YAML Schema Reference](docs/schema/README.md)**: Browsable section-by-section field, type, default, alias, and enum reference for connections, models, tables, calculations, parameters, sets, groups, hierarchies, filters, and extracts.
+- **[Migrating & Packaged Archives](docs/migrating.md)**: Avoiding cold starts with `tac decompile`, plus working with `.tdsx` archives and local `.hyper` extracts (`tac bundle` / `tac unbundle`).
+- **[Workbooks (WIP)](docs/workbooks.md)**: Work-in-progress `.twb` design (worksheets, dashboards, parameters).
+- **[Architecture & Design](docs/architecture.md)**: Internals of the compiler, validator, XML normalizer, and determinism guarantees.
 
 ---
 
-## Python API
+## Status & Roadmap
 
-```python
-from tac import DatasourceDecompiler, DatasourceCompiler, validate_spec_path
-from tac.schema import DataSource  # typed models for the datasource spec
+- **v0.1 — Data Sources (`.tds` / `.tdsx`)**: Supported with a 5-section semantic DSL, multi-table logical relationships, physical joins, Custom SQL, Hyper extracts, and cloud warehouse connectors (Snowflake, BigQuery, PostgreSQL, MySQL, Google Drive).
+- **WIP — Workbooks (`.twb` / `.twbx`)**: Modular decomposition (`datasources/`, `worksheets/`, `dashboards/`) is in active development; typed YAML schema models for visual marks, encodings, and dashboard containers are planned for `v0.2` (see [Workbooks (WIP)](docs/workbooks.md)).
 
-# Decompile (optionally pass preserve_ids=True)
-DatasourceDecompiler.from_file("my_datasource.tds", preserve_ids=True).decompile("specs")
-
-# Validate (returns {file: [errors]})
-results = validate_spec_path("specs")
-
-# Compile
-xml = DatasourceCompiler("specs").compile()
-with open("my_datasource.tds", "w", encoding="utf-8") as f:
-    f.write(xml)
-```
-
-`tac.datasources` re-exports the datasource-focused API in one place.
-
----
-
-## Status
-
-- **v0.1**: data sources (`.tds` / `.tdsx`).
-- **Planned**: workbooks, worksheets, and dashboards, built on the same schema package (`tac.schema`).
-
-## Requirements
-
-- Python 3.10+
-- Optional: `pydantic` v2 for strict schema validation in `tac validate` (`pip install ".[schema]"`)
+Run the test suite locally with `make test`. Licensed under the [MIT License](LICENSE).

@@ -32,7 +32,6 @@ dev = [
     "pydantic>=2",
     "ruamel.yaml>=0.17",
     "pytest>=7.0",
-    "pre-commit>=3.0",
 ]
 all = [
     "pydantic>=2",
@@ -40,9 +39,9 @@ all = [
 ]
 
 [project.urls]
-Repository = "https://github.com/a-g-y/tac"
-Issues = "https://github.com/a-g-y/tac/issues"
-Changelog = "https://github.com/a-g-y/tac/blob/main/CHANGELOG.md"
+Repository = "https://github.com/mauropasi/tac"
+Issues = "https://github.com/mauropasi/tac/issues"
+Changelog = "https://github.com/mauropasi/tac/blob/main/CHANGELOG.md"
 
 [project.scripts]
 tac = "tac.cli:main"

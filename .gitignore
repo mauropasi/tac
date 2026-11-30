@@ -10,16 +10,12 @@ dist/
 .venv/
 venv/
 
-# Staging inspection caches
-catalog/tableau_public/inspected/
-catalog/unpacked/
-catalog/capabilities/**/runs/
-catalog/capabilities/runs/
-catalog/runs/
-
 # Tableau Desktop lock and recovery files
 .~*
 *.twbr
+
+# Local build outputs (e.g. from the examples/ quickstart)
+output/
 
 # OS generated files
 .DS_Store
@@ -27,14 +23,8 @@ catalog/runs/
 ._*
 .Spotlight-V100
 .Trashes
-# External reference repositories (read-only)
-external/*
-!external/README.md
 
-# Credentials & secrets
-tableau_cloud.yaml
-tableau_credentials.yaml
+# Local environment secrets
 .env
 .env.*
 !.env.example
-!tableau_cloud.example.yaml

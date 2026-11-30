@@ -1,0 +1,81 @@
+type: tableau_workbook
+version: "18.1"
+original_version: "18.1"
+source_build: 2024.1.0 (20241.24.0208.0337)
+change_manifest:
+  - SheetIdentifierTracking
+  - WindowsPersistSimpleIdentifiers
+preferences:
+  attrib: {}
+  tag: preferences
+source_platform: mac
+windows:
+  - attrib:
+      name: Profit Overview
+      class: worksheet
+    children:
+      - attrib: {}
+        children:
+          - attrib:
+              name: left
+            children:
+              - attrib:
+                  size: "160"
+                children:
+                  - attrib:
+                      type: pages
+                    tag: card
+                  - attrib:
+                      type: filters
+                    tag: card
+                tag: strip
+            tag: edge
+        tag: cards
+    tag: window
+  - attrib:
+      name: Sales by Region
+      class: worksheet
+    children:
+      - attrib: {}
+        children:
+          - attrib:
+              name: left
+            children:
+              - attrib:
+                  size: "160"
+                children:
+                  - attrib:
+                      type: pages
+                    tag: card
+                  - attrib:
+                      type: filters
+                    tag: card
+                tag: strip
+            tag: edge
+        tag: cards
+    tag: window
+  - attrib:
+      name: Executive Summary
+      class: dashboard
+    children:
+      - attrib: {}
+        children:
+          - attrib:
+              name: Sales by Region
+            children:
+              - attrib:
+                  type: entire-view
+                tag: zoom
+            tag: viewpoint
+          - attrib:
+              name: Profit Overview
+            children:
+              - attrib:
+                  type: entire-view
+                tag: zoom
+            tag: viewpoint
+        tag: viewpoints
+      - attrib:
+          id: "-1"
+        tag: active
+    tag: window

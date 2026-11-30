@@ -37,7 +37,7 @@ jobs:
       - name: Run validation tests with schema extras
         run: |
           PYTHONPATH=src python -m unittest discover tests
-          python -m tac validate examples/superstore.yaml
-          python -m tac validate examples/sample_datasource.yaml
-          python -m tac validate examples/unpacked_datasource/
-          python -m tac validate examples/unpacked_superstore/
+          python -m tac validate examples/compile/superstore.yaml
+          python -m tac validate examples/compile/sample_datasource.yaml
+          python -m tac validate examples/compile/unpacked_datasource/
+          python -m tac validate examples/compile/unpacked_superstore/
