@@ -1,24 +1,24 @@
 # Migrating Existing Sources & Packaged Archives
 
-`tac` is **YAML-first**: in normal operation, you edit YAML in Git, validate in CI (`tac validate`), and compile `.tds` artifacts (`tac compile`).
+`tac` is **YAML-first**: in normal operation, you edit YAML in Git, validate in CI (`tacc validate`), and compile `.tds` artifacts (`tacc compile`).
 
 When adopting `tac` on an existing Tableau estate—or when testing data sources backed by local `.hyper` extracts—`tac` provides helpers to avoid cold starts and handle packaged ZIP containers.
 
 ---
 
-## 1. Avoiding Cold Starts (`tac decompile`)
+## 1. Avoiding Cold Starts (`tacc decompile`)
 
-If you already have `.tds` or `.tdsx` files in production, you do not need to write YAML specifications from scratch. Run `tac decompile` once to generate a clean, slug-keyed YAML spec, commit the YAML to Git, and maintain the YAML going forward.
+If you already have `.tds` or `.tdsx` files in production, you do not need to write YAML specifications from scratch. Run `tacc decompile` once to generate a clean, slug-keyed YAML spec, commit the YAML to Git, and maintain the YAML going forward.
 
 ```bash
 # Bootstrap a clean YAML spec directory from an existing .tds (or .tdsx) file
-tac decompile existing_source.tds ./specs
+tacc decompile existing_source.tds ./specs
 
 # Or write a single combined datasource.yaml file instead
-tac decompile existing_source.tds ./specs --single
+tacc decompile existing_source.tds ./specs --single
 ```
 
-By default, this writes `./specs/sources.yaml` (physical connections, extract, and models) and `./specs/semantics.yaml` (logical tables, relationships, columns, calculations, parameters, sets, groups, hierarchies, and filters) with normalized slugs, readable formulas, and volatile XML attributes stripped. Passing `--single` emits a single `./specs/datasource.yaml` instead. If `existing_source` is a packaged `.tdsx` containing embedded files (such as `Data/Extracts/*.hyper`), `tac decompile` also extracts them into `./specs/assets/`.
+By default, this writes `./specs/sources.yaml` (physical connections, extract, and models) and `./specs/semantics.yaml` (logical tables, relationships, columns, calculations, parameters, sets, groups, hierarchies, and filters) with normalized slugs, readable formulas, and volatile XML attributes stripped. Passing `--single` emits a single `./specs/datasource.yaml` instead. If `existing_source` is a packaged `.tdsx` containing embedded files (such as `Data/Extracts/*.hyper`), `tacc decompile` also extracts them into `./specs/assets/`.
 
 ### Preserving Internal Calculation IDs (`--preserve-ids`)
 
@@ -27,10 +27,10 @@ When Tableau Desktop creates a calculated field, it assigns a random internal XM
 If you plan to **compile and overwrite an existing published data source** that live workbooks already depend on, pass `--preserve-ids` when bootstrapping:
 
 ```bash
-tac decompile existing_source.tds ./specs --preserve-ids
+tacc decompile existing_source.tds ./specs --preserve-ids
 ```
 
-This records `id: "[Calculation_...]"` on each calculation in YAML while still giving you clean YAML slugs to author against. On `tac compile`, those exact internal XML IDs are emitted so downstream workbooks do not break.
+This records `id: "[Calculation_...]"` on each calculation in YAML while still giving you clean YAML slugs to author against. On `tacc compile`, those exact internal XML IDs are emitted so downstream workbooks do not break.
 
 ---
 
@@ -38,7 +38,7 @@ This records `id: "[Calculation_...]"` on each calculation in YAML while still g
 
 A `.tdsx` file is simply a standard ZIP archive containing a `.tds` XML document alongside local binary assets—most commonly a Tableau Hyper extract (`Data/Extracts/*.hyper`), custom shapes, or images.
 
-`tac bundle` and `tac unbundle` do nothing magical: they are thin ZIP helpers that keep binary `.hyper` assets separate from your text-based YAML specs.
+`tacc bundle` and `tacc unbundle` do nothing magical: they are thin ZIP helpers that keep binary `.hyper` assets separate from your text-based YAML specs.
 
 ### Why Packaging Matters for Extract-Backed Sources
 
@@ -49,18 +49,18 @@ A standalone `.tds` file only stores XML metadata and relative file paths (for e
 If you compile a YAML spec that uses a local `.hyper` extract and want a self-contained `.tdsx` to open in Tableau Desktop:
 
 ```bash
-tac compile ./specs ./output/orders.tds
-tac bundle ./output/orders.tds ./output/orders.tdsx --assets ./specs/assets
+tacc compile ./specs ./output/orders.tds
+tacc bundle ./output/orders.tds ./output/orders.tdsx --assets ./specs/assets
 ```
 
 Where `--assets` points to the directory mirroring the archive's internal asset paths (e.g. `Data/Extracts/orders.hyper`).
 
-### Inspecting Raw Archive Contents (`tac unbundle`)
+### Inspecting Raw Archive Contents (`tacc unbundle`)
 
 If you want to inspect the raw `.tds` XML inside a `.tdsx` archive prior to decompiling:
 
 ```bash
-tac unbundle existing_orders.tdsx ./extracted
+tacc unbundle existing_orders.tdsx ./extracted
 # Writes ./extracted/original.tds and ./extracted/assets/...
 ```
 

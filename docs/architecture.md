@@ -6,7 +6,7 @@
 1. **Author** data sources (connections, logical/physical tables, columns, calculations, parameters, filters) in clean, slug-keyed YAML.
 2. **Validate** specifications before compilation via `pydantic` closed-schema validation and semantic/referential checks.
 3. **Compile** YAML specifications deterministically into canonical, XSD-compliant Tableau XML (`.tds`), free of volatile GUID or attribute-order churn.
-4. **Bootstrap** existing `.tds` / `.tdsx` assets into YAML (`tac decompile`) as a one-time onboarding path so teams never start from a blank file.
+4. **Bootstrap** existing `.tds` / `.tdsx` assets into YAML (`tacc decompile`) as a one-time onboarding path so teams never start from a blank file.
 
 ---
 
@@ -16,7 +16,7 @@
   ┌─────────────────────────────────────────┐     ┌─────────────────────────┐
   │       Declarative YAML Spec(s)          │◄────┤  Existing .tds / .tdsx  │
   │  (Git PRs, AI agents, dbt / CI hooks)   │     │   (One-time bootstrap   │
-  └────────────────────┬────────────────────┘     │    via `tac decompile`) │
+  └────────────────────┬────────────────────┘     │    via `tacc decompile`) │
                        │                          └────────────┬────────────┘
                        ▼                                       │
   ┌─────────────────────────────────────────┐                  │
@@ -45,7 +45,7 @@
                        ▼
   ┌─────────────────────────────────────────┐
   │         Canonical `.tds` XML            │
-  │  (Optional `.tdsx` ZIP via `tac bundle` │
+  │  (Optional `.tdsx` ZIP via `tacc bundle` │
   │   or publish via Tableau REST API)      │
   └─────────────────────────────────────────┘
 ```
@@ -154,7 +154,7 @@ Compiler and decompiler workbook pipeline modules (`src/tac/{compiler,decompiler
 
 ### 5.1 What is Public (SemVer Guaranteed)
 1. **The YAML Specification**: The syntax, schema keys, and semantic rules for `.yaml` data sources (and future workbook/dashboard specs).
-2. **The Command Line Interface**: Command names, flags, exit codes (`0` for success, non-zero for validation/compile errors), and stdout/stderr behavior for `tac validate`, `tac compile`, `tac decompile`, `tac bundle`, `tac unbundle`.
+2. **The Command Line Interface**: Command names, flags, exit codes (`0` for success, non-zero for validation/compile errors), and stdout/stderr behavior for `tacc validate`, `tacc compile`, `tacc decompile`, `tacc bundle`, `tacc unbundle`.
 
 ### 5.2 What is Internal (No Public Python SDK)
 - All Python modules under `src/tac/` exist strictly to implement the CLI and compiler pipeline.
@@ -164,5 +164,5 @@ Compiler and decompiler workbook pipeline modules (`src/tac/{compiler,decompiler
 ### 5.3 Engineering Invariant for Future Features
 When adding new capabilities (e.g., worksheets, dashboards, project manifests):
 1. **Start with the YAML**: Design the cleanest, most diff-friendly declarative syntax.
-2. **Expose via CLI**: Wire the feature into `tac validate`, `tac compile`, and `tac decompile`.
+2. **Expose via CLI**: Wire the feature into `tacc validate`, `tacc compile`, and `tacc decompile`.
 3. **Do not build fluent Python builders**: Do not spend engineering effort designing programmatic Python builder APIs (e.g., `WorkbookBuilder()`). The YAML file *is* the source of truth.

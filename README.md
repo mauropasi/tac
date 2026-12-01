@@ -72,9 +72,15 @@ Changing a formula is a one-line diff:
 Requires **Python 3.10+**.
 
 ```bash
+pip install tac-cli
+```
+
+Or from source:
+
+```bash
 git clone https://github.com/mauropasi/tac.git
 cd tac
-pip install .            # installs `tac` CLI with pydantic & ruamel.yaml
+pip install .            # installs the `tacc` CLI with pydantic & ruamel.yaml
 ```
 
 You can also run from a checkout without installing: `PYTHONPATH=src python3 -m tac --help`.
@@ -89,26 +95,26 @@ You can also run from a checkout without installing: `PYTHONPATH=src python3 -m 
 
 ```bash
 # 1. Validate your YAML specification (ideal for pre-commit and CI/CD gates)
-tac validate examples/compile/superstore.yaml
+tacc validate examples/compile/superstore.yaml
 
 # 2. Compile YAML into a standalone, deterministic .tds file
-tac compile examples/compile/superstore.yaml ./output/superstore.tds
+tacc compile examples/compile/superstore.yaml ./output/superstore.tds
 
 # 3. Round trip an existing .tds (no database needed)
-tac decompile examples/decompile/sample_datasource.tds ./output/spec
-tac compile ./output/spec ./output/roundtrip.tds
+tacc decompile examples/decompile/sample_datasource.tds ./output/spec
+tacc compile ./output/spec ./output/roundtrip.tds
 ```
 
 > [!NOTE]
 > The example specs point to databases that don't exist on your machine, so Tableau Desktop will ask for credentials when you open the compiled `.tds`. They show what authoring looks like; the round trip in step 3 is the quickest way to try `tac` end-to-end.
 
-> **Starting from existing `.tds` or `.tdsx` files?** You don't have to write YAML from scratch—see **[Migrating & Packaged Archives](docs/migrating.md)** to bootstrap specs with `tac decompile` and package local `.hyper` extracts with `tac bundle`.
+> **Starting from existing `.tds` or `.tdsx` files?** You don't have to write YAML from scratch—see **[Migrating & Packaged Archives](docs/migrating.md)** to bootstrap specs with `tacc decompile` and package local `.hyper` extracts with `tacc bundle`.
 
 ---
 
 ## Validation
 
-`tac validate` enforces semantic and structural correctness:
+`tacc validate` enforces semantic and structural correctness:
 
 - Unique, well-formed slugs and display names
 - No slug collisions between physical columns and calculations
@@ -117,7 +123,7 @@ tac compile ./output/spec ./output/roundtrip.tds
 - At most one filter per field and one hierarchy per field
 - Strict closed-schema validation against `pydantic` models
 
-`tac compile` runs semantic validation automatically and stops on errors.
+`tacc compile` runs semantic validation automatically and stops on errors.
 
 ---
 
@@ -125,12 +131,12 @@ tac compile ./output/spec ./output/roundtrip.tds
 
 | Command | Description |
 | :--- | :--- |
-| `tac init <name> [--single]` | Scaffold a new data source spec directory (`sources.yaml` + `semantics.yaml`, or a single `.yaml` file with `--single`). |
-| `tac validate <path>` | Validate a YAML spec file or directory (semantic rules and strict `pydantic` schema checks). |
-| `tac compile <source> <output_file>` | Compile a YAML spec (or modular spec directory) into a deterministic `.tds`. |
-| `tac decompile <source> <output_dir> [--preserve-ids] [--single]` | Bootstrap YAML specs (`sources.yaml` + `semantics.yaml`, or `datasource.yaml` with `--single`) from an existing `.tds` or `.tdsx`. |
-| `tac bundle <xml_file> <output_archive> [--assets DIR]` | Zip a compiled `.tds` and local assets (e.g. `.hyper` extracts) into a `.tdsx` archive. |
-| `tac unbundle <archive> <output_dir>` | Extract a `.tdsx` archive into raw XML and `assets/`. |
+| `tacc init <name> [--single]` | Scaffold a new data source spec directory (`sources.yaml` + `semantics.yaml`, or a single `.yaml` file with `--single`). |
+| `tacc validate <path>` | Validate a YAML spec file or directory (semantic rules and strict `pydantic` schema checks). |
+| `tacc compile <source> <output_file>` | Compile a YAML spec (or modular spec directory) into a deterministic `.tds`. |
+| `tacc decompile <source> <output_dir> [--preserve-ids] [--single]` | Bootstrap YAML specs (`sources.yaml` + `semantics.yaml`, or `datasource.yaml` with `--single`) from an existing `.tds` or `.tdsx`. |
+| `tacc bundle <xml_file> <output_archive> [--assets DIR]` | Zip a compiled `.tds` and local assets (e.g. `.hyper` extracts) into a `.tdsx` archive. |
+| `tacc unbundle <archive> <output_dir>` | Extract a `.tdsx` archive into raw XML and `assets/`. |
 
 Global flags `-v` / `--verbose`, `--debug`, and `--log-file <path>` are available on all commands.
 
@@ -140,7 +146,7 @@ Global flags `-v` / `--verbose`, `--debug`, and `--log-file <path>` are availabl
 
 - **[Data Sources Guide](docs/datasources.md)**: Directory layout (`sources.yaml` + `semantics.yaml`), complete canonical example, and semantic validation rules.
 - **[YAML Schema Reference](docs/schema/README.md)**: Browsable section-by-section field, type, default, alias, and enum reference for connections, models, tables, calculations, parameters, sets, groups, hierarchies, filters, and extracts.
-- **[Migrating & Packaged Archives](docs/migrating.md)**: Avoiding cold starts with `tac decompile`, plus working with `.tdsx` archives and local `.hyper` extracts (`tac bundle` / `tac unbundle`).
+- **[Migrating & Packaged Archives](docs/migrating.md)**: Avoiding cold starts with `tacc decompile`, plus working with `.tdsx` archives and local `.hyper` extracts (`tacc bundle` / `tacc unbundle`).
 - **[Workbooks (WIP)](docs/workbooks.md)**: Work-in-progress `.twb` design (worksheets, dashboards, parameters).
 - **[Architecture & Design](docs/architecture.md)**: Internals of the compiler, validator, XML normalizer, and determinism guarantees.
 

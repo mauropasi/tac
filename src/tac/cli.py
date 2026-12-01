@@ -1,4 +1,4 @@
-"""Command-line interface for Tableau as Code (tac)."""
+"""Command-line interface for the tac compiler (tacc)."""
 
 import argparse
 import os
@@ -16,8 +16,8 @@ logger = get_logger()
 
 def main(args: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="tac",
-        description="Tableau as Code (tac): define Tableau data sources (.tds) as YAML, validate them, and compile them deterministically.",
+        prog="tacc",
+        description="tacc: declarative YAML compiler and validator for Tableau data sources (.tds).",
     )
     parser.add_argument("-v", "--verbose", action="store_true", help="Enable verbose progress logging")
     parser.add_argument("--debug", action="store_true", help="Enable detailed diagnostic debug logging (includes timestamps and line numbers)")
@@ -136,10 +136,10 @@ def cmd_compile(source: str, output_file: str) -> int:
     if output_file.lower().endswith((".tdsx", ".twbx")):
         xml_ext = ".tds" if output_file.lower().endswith(".tdsx") else ".twb"
         print(
-            f"Error: 'tac compile' generates Tableau XML ({xml_ext}).\n"
+            f"Error: 'tacc compile' generates Tableau XML ({xml_ext}).\n"
             f"To package into a compressed archive with assets ({output_file}), run:\n"
-            f"  1. tac compile {source} <output{xml_ext}>\n"
-            f"  2. tac bundle <output{xml_ext}> {output_file} [--assets <assets_dir>]",
+            f"  1. tacc compile {source} <output{xml_ext}>\n"
+            f"  2. tacc bundle <output{xml_ext}> {output_file} [--assets <assets_dir>]",
             file=sys.stderr,
         )
         return 1

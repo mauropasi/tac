@@ -29,5 +29,5 @@ An early prototype of this directory structure is available in [`examples/compil
 ## Remaining Work Before Stable Release
 
 1. **Typed YAML schema models** (`Workbook`, `Worksheet`, `Dashboard`, shelves, encodings, and layout zones) with strict closed-schema validation.
-2. **Cross-file semantic validation** in `tac validate` (verifying that worksheet shelves, encodings, and filters only reference declared datasource fields and parameters, and that dashboards only reference declared worksheets).
+2. **Cross-file semantic validation** in `tacc validate` (verifying that worksheet shelves, encodings, and filters only reference declared datasource fields and parameters, and that dashboards only reference declared worksheets).
 3. **Human-authored worksheet & dashboard DSL refinement** so common visual and layout changes produce minimal, readable diffs without leaking internal Tableau shelf tokens.
