@@ -1,10 +1,10 @@
-# Architecture & Technical Design: Tableau as Code (`tac`)
+# Architecture & Technical Design (`tac`)
 
 ## 1. System Objective
 
 `tac` treats declarative YAML as the source of truth for Tableau:
 1. **Author** data sources (connections, logical/physical tables, columns, calculations, parameters, filters) in clean, slug-keyed YAML.
-2. **Validate** specifications before compilation via zero-dependency semantic/referential checks and optional `pydantic` closed-schema validation.
+2. **Validate** specifications before compilation via `pydantic` closed-schema validation and semantic/referential checks.
 3. **Compile** YAML specifications deterministically into canonical, XSD-compliant Tableau XML (`.tds`), free of volatile GUID or attribute-order churn.
 4. **Bootstrap** existing `.tds` / `.tdsx` assets into YAML (`tac decompile`) as a one-time onboarding path so teams never start from a blank file.
 
@@ -144,7 +144,7 @@ Compiler and decompiler workbook pipeline modules (`src/tac/{compiler,decompiler
 | **Deterministic Compilation** | Compiling the same YAML spec always produces byte-for-byte identical XML. | Sorted XML attributes, sorted metadata records, canonical XSD sequence. |
 | **Bootstrap Idempotence** | `decompile(compile(decompile(src))) == decompile(src)` | Verified via `test_roundtrip_idempotence` in `tests/test_tac.py`. |
 | **Desktop Compatibility** | Compiled `.tds` artifacts conform to Tableau's strict element ordering (`<connection>`, `<aliases>`, `<column>`, `<group>`, `<drill-paths>`, `<folders-common>`, `<extract>`, `<layout>`). | Validated against Tableau 2020.2+ `<object-graph>` & `<metadata-records>` rules. |
-| **Zero Core Dependencies** | Built on Python's standard library (`xml.etree.ElementTree`, `zipfile`, `json`, `re`). | Runs out of the box in restricted CI runners; `pydantic` and `ruamel.yaml` are optional extras. |
+| **Minimal Dependencies** | Core XML, ZIP, and CLI logic uses Python's standard library (`xml.etree.ElementTree`, `zipfile`, `json`, `re`); only `pydantic` and `ruamel.yaml` are required. | Fast, predictable installs in CI containers without custom parser/validator drift. |
 
 ---
 

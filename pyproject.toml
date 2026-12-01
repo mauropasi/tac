@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tac"
 dynamic = ["version"]
-description = "Tableau as Code: define Tableau data sources as clean YAML, validate them, and compile them deterministically."
+description = "Declarative YAML compiler and validator for Tableau data sources."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -20,22 +20,14 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Software Development :: Build Tools",
 ]
-# Runtime core has zero required dependencies.
-dependencies = []
+dependencies = [
+    "pydantic>=2",
+    "ruamel.yaml>=0.17",
+]
 
 [project.optional-dependencies]
-# Enables strict schema validation in `tac validate`.
-schema = ["pydantic>=2"]
-# Enables standard YAML parser with comment preservation.
-yaml = ["ruamel.yaml>=0.17"]
 dev = [
-    "pydantic>=2",
-    "ruamel.yaml>=0.17",
     "pytest>=7.0",
-]
-all = [
-    "pydantic>=2",
-    "ruamel.yaml>=0.17",
 ]
 
 [project.urls]

@@ -1,4 +1,4 @@
-# tac: Tableau as Code
+# tac
 
 [![CI](https://github.com/mauropasi/tac/actions/workflows/ci.yml/badge.svg)](https://github.com/mauropasi/tac/actions)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
@@ -69,15 +69,12 @@ Changing a formula is a one-line diff:
 
 ## Installation
 
-Requires **Python 3.10+**. Core runtime has zero external dependencies.
+Requires **Python 3.10+**.
 
 ```bash
 git clone https://github.com/mauropasi/tac.git
 cd tac
-
-pip install .            # zero-dependency core; installs the `tac` CLI
-pip install ".[schema]"  # adds pydantic v2 for strict closed-schema validation
-pip install ".[all]"     # adds pydantic v2 + ruamel.yaml
+pip install .            # installs `tac` CLI with pydantic & ruamel.yaml
 ```
 
 You can also run from a checkout without installing: `PYTHONPATH=src python3 -m tac --help`.
@@ -118,7 +115,7 @@ tac compile ./output/spec ./output/roundtrip.tds
 - Balanced `()`, `[]`, and `{}` (LOD) delimiters and resolved `[field]` references in formulas
 - Referential integrity across relationships, hierarchies, sets, groups, and incremental extract keys
 - At most one filter per field and one hierarchy per field
-- Strict closed-schema validation against `pydantic` models (`pip install ".[schema]"`)
+- Strict closed-schema validation against `pydantic` models
 
 `tac compile` runs semantic validation automatically and stops on errors.
 
@@ -129,7 +126,7 @@ tac compile ./output/spec ./output/roundtrip.tds
 | Command | Description |
 | :--- | :--- |
 | `tac init <name> [--single]` | Scaffold a new data source spec directory (`sources.yaml` + `semantics.yaml`, or a single `.yaml` file with `--single`). |
-| `tac validate <path>` | Validate a YAML spec file or directory (semantic rules, plus strict `pydantic` schema checks when installed). |
+| `tac validate <path>` | Validate a YAML spec file or directory (semantic rules and strict `pydantic` schema checks). |
 | `tac compile <source> <output_file>` | Compile a YAML spec (or modular spec directory) into a deterministic `.tds`. |
 | `tac decompile <source> <output_dir> [--preserve-ids] [--single]` | Bootstrap YAML specs (`sources.yaml` + `semantics.yaml`, or `datasource.yaml` with `--single`) from an existing `.tds` or `.tdsx`. |
 | `tac bundle <xml_file> <output_archive> [--assets DIR]` | Zip a compiled `.tds` and local assets (e.g. `.hyper` extracts) into a `.tdsx` archive. |
@@ -155,3 +152,7 @@ Global flags `-v` / `--verbose`, `--debug`, and `--log-file <path>` are availabl
 - **WIP — Workbooks (`.twb` / `.twbx`)**: Modular decomposition (`datasources/`, `worksheets/`, `dashboards/`) is in active development; typed YAML schema models for visual marks, encodings, and dashboard containers are planned for `v0.2` (see [Workbooks (WIP)](docs/workbooks.md)).
 
 Run the test suite locally with `make test`. Licensed under the [MIT License](LICENSE).
+
+---
+
+*`tac` is an independent open-source project and is not affiliated with, endorsed by, or sponsored by Tableau Software, LLC or Salesforce, Inc. Tableau is a registered trademark of Salesforce, Inc.*

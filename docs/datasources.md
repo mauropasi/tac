@@ -246,7 +246,7 @@ See the **[YAML Schema Reference](schema/README.md)** or jump straight into eith
 
 | Rule ID | Enforcement |
 | :--- | :--- |
-| **Strict Schema** | Closed schema (`extra="forbid"`): rejects any unknown keys, invalid enums, or malformed structures out of the box (using `pydantic` v2 when installed via `pip install ".[schema]"` or `tac`'s built-in strict schema engine). |
+| **Strict Schema** | Closed schema (`extra="forbid"`): rejects any unknown keys, invalid enums, or malformed structures via `pydantic` v2. |
 | **`SEM-ID-000`** | All slugs (`connections`, `models`, `tables`, `columns`, `parameters`, `hierarchies`, `sets`, `groups`, `filters`) must match `^[a-zA-Z0-9_]+$`. |
 | **`SEM-ID-001`** | Physical columns have unique top-level slugs, and column display names and calculation slugs share a flat namespace (override `label` on colliding remote names to disambiguate). |
 | **`SEM-REL-001`** | Relationship `left_table` and `right_table` must exist in `tables` (or non-consumed `models`). |

@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- Promoted `pydantic>=2` and `ruamel.yaml>=0.17` to required runtime dependencies and removed the custom fallback YAML parser and stdlib schema shim.
+
 ## [0.1.0]
 
 First release, focused on Tableau data sources (`.tds` / `.tdsx`).

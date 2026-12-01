@@ -5,6 +5,6 @@ are internal implementation details powering the `tac` CLI. The public,
 SemVer-stable contracts are the declarative YAML specification and the CLI interface.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.0a1"
 
 __all__ = ["__version__"]

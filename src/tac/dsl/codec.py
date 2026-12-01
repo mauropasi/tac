@@ -1,13 +1,15 @@
 """YAML serialization and deserialization engine.
 
-Designed to output clean, deterministic, human-readable YAML with support
-for multiline literal block scalars (e.g. for calculated field formulas)
-without requiring external third-party dependencies (zero-dependency).
+Uses ruamel.yaml for parsing and outputs clean, deterministic, human-readable YAML
+with support for multiline literal block scalars (e.g. for calculated field formulas).
 """
 
+import datetime
 import json
 import re
 from typing import Any, Dict, List, Union
+
+from ruamel.yaml import YAML
 
 
 _SLUG_MAP_CONTAINERS = frozenset({
@@ -256,7 +258,7 @@ def _dump_string(s: str, indent_level: int) -> str:
     # Escape if special YAML characters are present or string looks like a number/bool
     needs_quotes = (
         not s or
-        s in ("true", "false", "null", "~", "yes", "no", "on", "off") or
+        s in ("true", "false", "null", "~", "yes", "no", "on", "off", "=") or
         re.match(r"^[-+]?[0-9]+(\.[0-9]*)?$", s) or
         s.startswith('"') or s.startswith("'") or s.endswith('"') or s.endswith("'") or
         any(c in s for c in ['"', "'", ":", "#", "[", "]", "{", "}", ",", "&", "*", "?", "|", ">", "!", "%", "@", "`", "^"]) or
@@ -267,21 +269,8 @@ def _dump_string(s: str, indent_level: int) -> str:
     return s
 
 
-try:
-    import ruamel.yaml as _ruamel_yaml
-except ImportError:
-    _ruamel_yaml = None
-
-try:
-    import yaml as _pyyaml
-except ImportError:
-    _pyyaml = None
-
-
 def _normalize_yaml_scalars(obj: Any) -> Any:
-    """Convert YAML-1.1 date/datetime scalars to ISO-8601 strings to match built-in parser."""
-    import datetime
-
+    """Convert YAML-1.1 date/datetime scalars to ISO-8601 strings."""
     if isinstance(obj, (datetime.datetime, datetime.date)):
         return obj.isoformat()
     if isinstance(obj, list):
@@ -292,365 +281,24 @@ def _normalize_yaml_scalars(obj: Any) -> Any:
 
 
 def load_yaml(yaml_str: str) -> Any:
-    """Parse YAML / JSON string into Python objects.
-    
-    If ruamel.yaml or PyYAML is installed, delegates to standard parser.
-    Otherwise uses built-in zero-dependency parser with block scalar (|) support.
-    """
+    """Parse YAML / JSON string into Python objects using ruamel.yaml."""
     cleaned = yaml_str.strip()
     if not cleaned:
         return None
-    
+
     # Fast-path: try standard JSON
     try:
         return json.loads(yaml_str)
     except Exception:
         pass
 
-    # Try standard ruamel.yaml / PyYAML if installed
-    if _ruamel_yaml is not None:
-        try:
-            ryaml = _ruamel_yaml.YAML(typ="safe")
-            res = ryaml.load(yaml_str)
-            if res is not None:
-                return _normalize_yaml_scalars(res)
-        except Exception:
-            pass
-    elif _pyyaml is not None:
-        try:
-            res = _pyyaml.safe_load(yaml_str)
-            if res is not None:
-                return _normalize_yaml_scalars(res)
-        except Exception:
-            pass
-
-    # Built-in zero-dependency line parser
-    lines = yaml_str.split("\n")
-    return _parse_yaml_lines(lines, 0)[0]
+    ryaml = YAML(typ="safe")
+    ryaml.constructor.add_constructor(
+        "tag:yaml.org,2002:value",
+        lambda loader, node: loader.construct_scalar(node),
+    )
+    res = ryaml.load(yaml_str)
+    return _normalize_yaml_scalars(res)
 
 
 parse_yaml = load_yaml
-
-
-def _parse_yaml_lines(lines: List[str], current_indent: int) -> tuple[Any, int]:
-    """Recursive line parser for standard YAML structures."""
-    i = 0
-    result_dict: Dict[str, Any] = {}
-    result_list: List[Any] = []
-    mode = None  # 'dict' or 'list'
-
-    while i < len(lines):
-        raw_line = lines[i]
-        stripped = raw_line.strip()
-        
-        # Skip empty lines and comments
-        if not stripped or stripped.startswith("#"):
-            i += 1
-            continue
-
-        indent = len(raw_line) - len(raw_line.lstrip(" "))
-        if indent < current_indent:
-            break
-
-        if stripped.startswith("- "):
-            if mode is None:
-                mode = "list"
-            val_part = stripped[2:].strip()
-            if not val_part:
-                # Sub-block under list item
-                sub_val, consumed = _parse_yaml_lines(lines[i+1:], indent + 2)
-                result_list.append(sub_val)
-                i += 1 + consumed
-                continue
-            k, v = _split_key_value(val_part)
-            if v or val_part.endswith(":"):
-                # Inline dict starting on list item
-                k = _clean_key(k)
-                item_dict = {}
-                i += 1
-                if v == "|":
-                    block_lines = []
-                    block_indent = None
-                    while i < len(lines):
-                        next_raw = lines[i]
-                        if not next_raw.strip():
-                            block_lines.append("")
-                            i += 1
-                            continue
-                        next_indent = len(next_raw) - len(next_raw.lstrip(" "))
-                        if block_indent is None:
-                            if next_indent <= indent:
-                                break
-                            block_indent = next_indent
-                        elif next_indent < block_indent:
-                            break
-                        block_lines.append(next_raw[block_indent:].rstrip() if next_raw.strip() else "")
-                        i += 1
-                    item_dict[k] = "\n".join(block_lines)
-                elif not v:
-                    next_indent = None
-                    for line in lines[i:]:
-                        if line.strip() and not line.strip().startswith("#"):
-                            next_indent = len(line) - len(line.lstrip(" "))
-                            break
-                    if next_indent is not None and next_indent > indent:
-                        sub_val, consumed = _parse_yaml_lines(lines[i:], next_indent)
-                        item_dict[k] = sub_val
-                        i += consumed
-                    else:
-                        item_dict[k] = None
-                else:
-                    item_dict[k] = _parse_scalar(v)
-
-                # Parse subsequent sibling keys belonging to this dict item
-                while i < len(lines):
-                    next_raw = lines[i]
-                    next_stripped = next_raw.strip()
-                    if not next_stripped or next_stripped.startswith("#"):
-                        i += 1
-                        continue
-                    next_indent = len(next_raw) - len(next_raw.lstrip(" "))
-                    if next_indent <= indent or next_stripped.startswith("- "):
-                        break
-                    # Parse next keys
-                    sub_dict, consumed = _parse_yaml_lines(lines[i:], next_indent)
-                    if isinstance(sub_dict, dict):
-                        item_dict.update(sub_dict)
-                    i += consumed
-
-                result_list.append(item_dict)
-                continue
-            else:
-                result_list.append(_parse_scalar(val_part))
-                i += 1
-                continue
-        elif ":" in stripped:
-            if mode is None:
-                mode = "dict"
-            # Key-value pair
-            key_part, val_part = _split_key_value(stripped)
-            key = _clean_key(key_part)
-            
-            if val_part == "|":
-                # Multiline block scalar
-                block_lines = []
-                block_indent = None
-                j = i + 1
-                while j < len(lines):
-                    next_raw = lines[j]
-                    if not next_raw.strip():
-                        block_lines.append("")
-                        j += 1
-                        continue
-                    next_indent = len(next_raw) - len(next_raw.lstrip(" "))
-                    if block_indent is None:
-                        if next_indent <= indent:
-                            break
-                        block_indent = next_indent
-                    elif next_indent < block_indent:
-                        break
-                    block_lines.append(next_raw[block_indent:].rstrip() if next_raw.strip() else "")
-                    j += 1
-                result_dict[key] = "\n".join(block_lines)
-                i = j
-                continue
-            elif not val_part:
-                # Nested dict or list
-                next_indent = None
-                for line in lines[i+1:]:
-                    if line.strip() and not line.strip().startswith("#"):
-                        next_indent = len(line) - len(line.lstrip(" "))
-                        break
-                if next_indent is not None and next_indent > indent:
-                    sub_val, consumed = _parse_yaml_lines(lines[i+1:], next_indent)
-                    result_dict[key] = sub_val
-                    i += 1 + consumed
-                    continue
-                else:
-                    result_dict[key] = None
-                    i += 1
-                    continue
-            else:
-                result_dict[key] = _parse_scalar(val_part)
-                i += 1
-                continue
-        else:
-            i += 1
-
-    if mode == "list":
-        return result_list, i
-    return result_dict, i
-
-
-def _split_key_value(line: str) -> tuple[str, str]:
-    """Split YAML line into key and value, respecting quoted keys that contain colons."""
-    line = line.strip()
-    if line.startswith('"'):
-        idx = 1
-        while idx < len(line):
-            if line[idx] == '"' and line[idx - 1] != '\\':
-                break
-            idx += 1
-        colon_idx = line.find(":", idx)
-        if colon_idx != -1:
-            return line[:colon_idx].strip(), line[colon_idx + 1:].strip()
-        return line, ""
-    elif line.startswith("'"):
-        idx = 1
-        while idx < len(line):
-            if line[idx] == "'":
-                break
-            idx += 1
-        colon_idx = line.find(":", idx)
-        if colon_idx != -1:
-            return line[:colon_idx].strip(), line[colon_idx + 1:].strip()
-        return line, ""
-    
-    if ": " in line or line.endswith(":"):
-        k, v = line.split(":", 1)
-        return k.strip(), v.strip()
-    return line, ""
-
-
-def _clean_key(k: str) -> str:
-    k = k.strip()
-    if (k.startswith('"') and k.endswith('"')) or (k.startswith("'") and k.endswith("'")):
-        try:
-            return json.loads(k) if k.startswith('"') else k[1:-1]
-        except Exception:
-            return k[1:-1]
-    return k
-
-
-def _strip_inline_comment(val: str) -> str:
-    val = val.strip()
-    if not val:
-        return val
-    if val.startswith('"'):
-        end_idx = val.find('"', 1)
-        while end_idx != -1 and val[end_idx - 1] == '\\':
-            end_idx = val.find('"', end_idx + 1)
-        if end_idx != -1 and " #" in val[end_idx:]:
-            return val[:end_idx + 1].strip()
-    elif val.startswith("'"):
-        end_idx = val.find("'", 1)
-        if end_idx != -1 and " #" in val[end_idx:]:
-            return val[:end_idx + 1].strip()
-    elif " #" in val:
-        val = val.split(" #", 1)[0].strip()
-    return val
-
-
-def _parse_scalar(val: str) -> Any:
-    val = _strip_inline_comment(val)
-    if val == "null" or val == "~":
-        return None
-    elif val == "true":
-        return True
-    elif val == "false":
-        return False
-    elif (val.startswith('"') and val.endswith('"')) or (val.startswith("'") and val.endswith("'")):
-        try:
-            return json.loads(val) if val.startswith('"') else val[1:-1]
-        except Exception:
-            return val[1:-1]
-    elif val == "[]":
-        return []
-    elif val == "{}":
-        return {}
-    elif val.startswith("{") and val.endswith("}"):
-        return _parse_flow_mapping(val)
-    elif val.startswith("[") and val.endswith("]"):
-        return _parse_flow_sequence(val)
-    try:
-        if "." in val:
-            return float(val)
-        return int(val)
-    except ValueError:
-        return val
-
-
-def _parse_flow_mapping(val: str) -> Any:
-    """Parse an inline YAML flow mapping such as {data_type: int, role: measure}."""
-    try:
-        parsed = json.loads(val)
-        if isinstance(parsed, dict):
-            return parsed
-    except ValueError:
-        pass
-
-    inner = val[1:-1].strip()
-    if not inner:
-        return {}
-
-    items: List[str] = []
-    buf: List[str] = []
-    quote = None
-    depth = 0
-    for ch in inner:
-        if quote:
-            buf.append(ch)
-            if ch == quote:
-                quote = None
-        elif ch in (chr(34), chr(39)):
-            quote = ch
-            buf.append(ch)
-        elif ch in ("{", "["):
-            depth += 1
-            buf.append(ch)
-        elif ch in ("}", "]"):
-            depth -= 1
-            buf.append(ch)
-        elif ch == "," and depth == 0:
-            items.append("".join(buf).strip())
-            buf = []
-        else:
-            buf.append(ch)
-    if buf:
-        items.append("".join(buf).strip())
-
-    result = {}
-    for pair in items:
-        if ":" in pair:
-            k, v = pair.split(":", 1)
-            result[_clean_key(k.strip())] = _parse_scalar(v.strip())
-    return result
-
-
-def _parse_flow_sequence(val: str) -> Any:
-    """Parse an inline YAML flow sequence such as ["a", "b"] or [a, b, 1].
-
-    Falls back to the raw string if the value is not a well-formed sequence
-    (for example an unquoted bracketed identifier like [Calculation_123]).
-    """
-    try:
-        parsed = json.loads(val)
-        if isinstance(parsed, list):
-            return parsed
-    except ValueError:
-        pass
-
-    inner = val[1:-1]
-    items: List[str] = []
-    buf: List[str] = []
-    quote = None
-    for ch in inner:
-        if quote:
-            buf.append(ch)
-            if ch == quote:
-                quote = None
-        elif ch in (chr(34), chr(39)):
-            quote = ch
-            buf.append(ch)
-        elif ch == ",":
-            items.append("".join(buf))
-            buf = []
-        else:
-            buf.append(ch)
-    items.append("".join(buf))
-
-    # An unquoted single token starting with Calculation_ or Parameter_ is a Tableau internal identifier
-    if len(items) == 1 and items[0].strip().startswith(("Calculation_", "Parameter_")):
-        return val
-
-    return [_parse_scalar(item.strip()) for item in items if item.strip()]

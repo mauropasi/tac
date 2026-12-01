@@ -214,12 +214,6 @@ class TestTac(unittest.TestCase):
         self.assertEqual(data["c"], [])
         self.assertEqual(data["d"], "[Calculation_123]")
 
-        # Built-in zero-dependency fallback also preserves unquoted [Identifier] strings
-        from tac.dsl.codec import _parse_yaml_lines
-
-        fallback_data, _ = _parse_yaml_lines(["d: [Calculation_123]"], 0)
-        self.assertEqual(fallback_data["d"], "[Calculation_123]")
-
         # Strings containing brackets round-trip because dump_yaml quotes them.
         original = {"ref": "[Calculation_123]", "items": ["a", "b"]}
         self.assertEqual(load_yaml(dump_yaml(original)), original)
