@@ -233,6 +233,7 @@ def validate_and_load_datasource(
     _validate_sets_and_groups(ds_data, all_field_slugs, all_param_slugs, table_slugs, errors)
     _validate_hierarchies(ds_data, all_field_slugs, errors)
     _validate_calculation_formulas(ds_data, all_field_slugs, all_param_slugs, table_slugs, errors)
+    _validate_calculation_cycles(ds_data, calc_slugs, errors)
     _validate_filters(ds_data, all_field_slugs, all_param_slugs, table_slugs, errors)
 
     model: Optional[DataSource] = None
@@ -313,7 +314,7 @@ def _validate_root_and_connection(
             if c_type and c_type not in _VALID_CONNECTOR_TYPES:
                 errors.append(
                     f"Invalid connection type '{conn.get('type')}' on connection '{conn_slug}'. Supported types are: "
-                    "snowflake, postgres, bigquery, hyper, excel, csv, google_sheets."
+                    "snowflake, postgres, bigquery, mysql, hyper, excel, csv, google_drive, google_sheets."
                 )
             auth = conn.get("authentication")
             if auth and str(auth).lower() not in _VALID_AUTH_MODES:
@@ -845,6 +846,53 @@ def _validate_calculation_formulas(
                     table_slugs,
                 )
             )
+
+
+def _validate_calculation_cycles(
+    ds_data: Dict[str, Any],
+    calc_slugs: Set[str],
+    errors: List[str],
+) -> None:
+    """Detect circular references among calculations (e.g. a -> b -> a)."""
+    calcs = ds_data.get("calculations")
+    if not isinstance(calcs, dict) or not calc_slugs:
+        return
+
+    deps: Dict[str, List[str]] = {}
+    for c_slug, c_info in calcs.items():
+        if not isinstance(c_info, dict) or not c_info.get("formula"):
+            continue
+        refs: List[str] = []
+        for qual, field_ref in extract_formula_references(str(c_info["formula"])):
+            if qual and qual.lower() == "parameters":
+                continue
+            if field_ref in calc_slugs and field_ref not in refs:
+                refs.append(field_ref)
+        deps[str(c_slug)] = refs
+
+    state: Dict[str, int] = {}  # 0/absent=unvisited, 1=visiting, 2=visited
+    reported_cycles: Set[Tuple[str, ...]] = set()
+
+    def dfs(node: str, path: List[str]) -> None:
+        state[node] = 1
+        for nxt in deps.get(node, []):
+            nxt_state = state.get(nxt, 0)
+            if nxt_state == 1:
+                idx = path.index(nxt)
+                cycle = path[idx:] + [nxt]
+                canonical = tuple(sorted(cycle[:-1]))
+                if canonical not in reported_cycles:
+                    reported_cycles.add(canonical)
+                    errors.append(
+                        f"SEM-CYC-001 Circular calculation reference detected: {' -> '.join(cycle)}."
+                    )
+            elif nxt_state == 0:
+                dfs(nxt, path + [nxt])
+        state[node] = 2
+
+    for c_slug in deps:
+        if state.get(c_slug, 0) == 0:
+            dfs(c_slug, [c_slug])
 
 
 def _validate_filters(

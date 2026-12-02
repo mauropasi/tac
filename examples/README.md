@@ -25,13 +25,13 @@ YAML is the source of truth. `.tds` files are build artifacts: write them to `./
 
 ```bash
 # Validate (fast; good for pre-commit and CI)
-tacc validate examples/compile/sample_datasource.yaml
+tac-cli validate examples/compile/sample_datasource.yaml
 
 # Compile a single-file spec
-tacc compile examples/compile/sample_datasource.yaml ./output/sample_datasource.tds
+tac-cli compile examples/compile/sample_datasource.yaml ./output/sample_datasource.tds
 
 # Compile a spec directory
-tacc compile examples/compile/unpacked_datasource ./output/unpacked_datasource.tds
+tac-cli compile examples/compile/unpacked_datasource ./output/unpacked_datasource.tds
 ```
 
 An extract is just configuration on the data source (`extract: {enabled: true, refresh: …}`). `tac` compiles it into the `.tds`; it does not produce or package `.hyper` data. Packaging data files into a `.tdsx` is a separate, advanced step; see [Migrating & Packaged Archives](../docs/migrating.md).
@@ -44,7 +44,7 @@ An extract is just configuration on the data source (`extract: {enabled: true, r
 
 ## Decompile
 
-Start from an existing Tableau file and get YAML back. `tacc decompile` accepts `.tds`, `.tdsx`, `.twb`, and `.twbx`; for packaged archives, embedded files (e.g. `.hyper` extracts) are written to `assets/`.
+Start from an existing Tableau file and get YAML back. `tac-cli decompile` accepts `.tds`, `.tdsx`, `.twb`, and `.twbx`; for packaged archives, embedded files (e.g. `.hyper` extracts) are written to `assets/`.
 
 | File | What it demonstrates |
 | :--- | :--- |
@@ -54,15 +54,15 @@ Start from an existing Tableau file and get YAML back. `tacc decompile` accepts 
 ### Round trip (no database or Tableau install needed)
 
 ```bash
-tacc decompile examples/decompile/sample_datasource.tds ./output/spec
-tacc compile   ./output/spec ./output/roundtrip.tds
+tac-cli decompile examples/decompile/sample_datasource.tds ./output/spec
+tac-cli compile   ./output/spec ./output/roundtrip.tds
 ```
 
 `roundtrip.tds` is semantically identical to the input. `tac` writes elements in a canonical order, so the first comparison may show reordered lines; running the cycle a second time produces a byte-identical file:
 
 ```bash
-tacc decompile ./output/roundtrip.tds ./output/spec2
-tacc compile   ./output/spec2 ./output/roundtrip2.tds
+tac-cli decompile ./output/roundtrip.tds ./output/spec2
+tac-cli compile   ./output/spec2 ./output/roundtrip2.tds
 cmp ./output/roundtrip.tds ./output/roundtrip2.tds && echo "byte-identical"
 ```
 

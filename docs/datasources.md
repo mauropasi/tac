@@ -9,16 +9,16 @@ This document introduces the canonical YAML specification for Tableau Data Sourc
 
 ## 1. Directory Structure
 
-A Tableau data source can be represented either as a single YAML document or as a modular directory (deep-merged automatically by `tacc validate` and `tacc compile`):
+A Tableau data source can be represented either as a single YAML document or as a modular directory (deep-merged automatically by `tac-cli validate` and `tac-cli compile`):
 
 ### 1.1 Single-File Data Source Spec (`<slug>.yaml`)
-Created with `tacc init my_datasource --single`:
+Created with `tac-cli init my_datasource --single`:
 ```text
 my_datasource.yaml
 ```
 
 ### 1.2 Modular Data Source Directory (`<dir>/`)
-Default layout created by `tacc init <name>` and `tacc decompile`:
+Default layout created by `tac-cli init <name>` and `tac-cli decompile`:
 ```text
 <spec_dir>/
 ├── sources.yaml                      # Physical layer: connections, extract, models
@@ -28,7 +28,7 @@ Default layout created by `tacc init <name>` and `tacc decompile`:
     └── Data/Extracts/*.hyper         # Local Hyper extracts
 ```
 
-When using `--single` with `tacc decompile`, a single combined file is emitted instead:
+When using `--single` with `tac-cli decompile`, a single combined file is emitted instead:
 ```text
 <spec_dir>/
 ├── datasource.yaml                   # Complete canonical data source specification
@@ -242,7 +242,7 @@ See the **[YAML Schema Reference](schema/README.md)** or jump straight into eith
 
 ---
 
-## 4. Validation Rules (`tacc validate`)
+## 4. Validation Rules (`tac-cli validate`)
 
 | Rule ID | Enforcement |
 | :--- | :--- |

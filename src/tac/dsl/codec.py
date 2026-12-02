@@ -10,6 +10,7 @@ import re
 from typing import Any, Dict, List, Union
 
 from ruamel.yaml import YAML
+from ruamel.yaml.nodes import MappingNode, ScalarNode, SequenceNode
 
 
 _SLUG_MAP_CONTAINERS = frozenset({
@@ -24,6 +25,30 @@ _SLUG_MAP_CONTAINERS = frozenset({
     "filters",
     "aliases",
     "bins",
+    "connections",
+})
+
+_PASSTHROUGH_STRING_KEYS = frozenset({
+    "formula",
+    "sql",
+    "label",
+    "caption",
+    "description",
+    "table_name",
+    "schema",
+    "database",
+    "server",
+    "warehouse",
+    "format",
+    "id",
+    "name",
+    "version",
+    "original_version",
+})
+
+_YAML11_KEYWORDS = frozenset({
+    "true", "false", "null", "~", "yes", "no", "on", "off", "y", "n",
+    ".inf", "+.inf", "-.inf", ".nan", "=",
 })
 
 
@@ -83,7 +108,7 @@ def dump_yaml(data: Any, indent_level: int = 0, parent_key: str = "") -> str:
     elif isinstance(data, (int, float)):
         return str(data)
     elif isinstance(data, str):
-        return _dump_string(data, indent_level)
+        return _dump_string(data, indent_level, force_quote=(parent_key == "formula"))
     elif isinstance(data, list):
         if not data:
             return "[]"
@@ -120,8 +145,8 @@ def dump_yaml(data: Any, indent_level: int = 0, parent_key: str = "") -> str:
                 else:
                     child_dump = dump_yaml(val, indent_level + 1, parent_key=str(key))
                     lines.append(f"{indent}{key_str}:\n{child_dump}")
-            elif isinstance(val, str) and "\n" in val:
-                lines.append(f"{indent}{key_str}: {_dump_string(val, indent_level)}")
+            elif isinstance(val, str) and "\n" in val and "\r" not in val and "\t" not in val:
+                lines.append(f"{indent}{key_str}: {_dump_string(val, indent_level, force_quote=(str(key) == 'formula'))}")
             else:
                 lines.append(f"{indent}{key_str}: {dump_yaml(val, indent_level + 1, parent_key=str(key))}")
         return "\n".join(lines)
@@ -242,27 +267,34 @@ def _sort_dict_keys(keys: List[str], parent_key: str = "") -> List[str]:
 
 def _format_key(key: str) -> str:
     """Format dictionary key, adding quotes if necessary."""
-    if re.match(r"^[a-zA-Z0-9_-]+$", key):
+    if re.match(r"^[a-zA-Z_][a-zA-Z0-9_-]*$", key) and key.lower() not in _YAML11_KEYWORDS:
         return key
     return json.dumps(key, ensure_ascii=False)
 
 
-def _dump_string(s: str, indent_level: int) -> str:
+def _dump_string(s: str, indent_level: int, force_quote: bool = False) -> str:
     """Format string, using literal block scalar '|' for multiline strings."""
-    if "\n" in s:
+    if "\n" in s and "\r" not in s and "\t" not in s:
         child_indent = "  " * (indent_level + 1)
         cleaned = s.rstrip("\n")
-        indented_lines = [f"{child_indent}{line.rstrip()}" if line.strip() else "" for line in cleaned.split("\n")]
-        return "|\n" + "\n".join(indented_lines)
-    
-    # Escape if special YAML characters are present or string looks like a number/bool
+        # Keep block scalar clean; if first line has leading spaces, emit explicit |2 indicator
+        lines_list = cleaned.split("\n")
+        first_has_indent = bool(lines_list and lines_list[0].startswith(" "))
+        indented_lines = [f"{child_indent}{line.rstrip()}" if line.strip() else "" for line in lines_list]
+        header = "|2\n" if first_has_indent else "|\n"
+        return header + "\n".join(indented_lines)
+
+    # Always quote passthrough formulas (single-line) or any string that YAML 1.1 could misparse
     needs_quotes = (
-        not s or
-        s in ("true", "false", "null", "~", "yes", "no", "on", "off", "=") or
-        re.match(r"^[-+]?[0-9]+(\.[0-9]*)?$", s) or
-        s.startswith('"') or s.startswith("'") or s.endswith('"') or s.endswith("'") or
-        any(c in s for c in ['"', "'", ":", "#", "[", "]", "{", "}", ",", "&", "*", "?", "|", ">", "!", "%", "@", "`", "^"]) or
-        s.startswith(" ") or s.endswith(" ")
+        force_quote
+        or not s
+        or s.lower() in _YAML11_KEYWORDS
+        or bool(re.match(r"^[-+]?([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][-+]?[0-9]+)?$", s))
+        or bool(re.match(r"^[-+]?0[xXoObB][0-9a-fA-F_]+$", s))
+        or bool(re.match(r"^\d{4}-\d{1,2}-\d{1,2}", s))
+        or s[0] in ("-", "?", ":", "#", "[", "]", "{", "}", ",", "&", "*", "!", "|", ">", "%", "@", "`", "'", '"', " ", "\t")
+        or s[-1] in (" ", "\t", "'", '"', ":")
+        or any(c in s for c in ['"', "'", ":", "#", "[", "]", "{", "}", ",", "&", "*", "?", "|", ">", "!", "%", "@", "`", "^", "\t", "\r"])
     )
     if needs_quotes:
         return json.dumps(s, ensure_ascii=False)
@@ -278,6 +310,23 @@ def _normalize_yaml_scalars(obj: Any) -> Any:
     if isinstance(obj, dict):
         return {k: _normalize_yaml_scalars(v) for k, v in obj.items()}
     return obj
+
+
+def _preserve_passthrough_strings(node: Any, parent_key: str = "") -> None:
+    """Force YAML ScalarNodes to string tags for passthrough keys and slug map keys."""
+    if isinstance(node, MappingNode):
+        is_slug_map = parent_key in _SLUG_MAP_CONTAINERS
+        for k_node, v_node in node.value:
+            key_str = k_node.value if isinstance(k_node, ScalarNode) else ""
+            if is_slug_map and isinstance(k_node, ScalarNode):
+                k_node.tag = "tag:yaml.org,2002:str"
+            if key_str in _PASSTHROUGH_STRING_KEYS and isinstance(v_node, ScalarNode):
+                v_node.tag = "tag:yaml.org,2002:str"
+            else:
+                _preserve_passthrough_strings(v_node, parent_key=key_str)
+    elif isinstance(node, SequenceNode):
+        for item in node.value:
+            _preserve_passthrough_strings(item, parent_key=parent_key)
 
 
 def load_yaml(yaml_str: str) -> Any:
@@ -297,7 +346,11 @@ def load_yaml(yaml_str: str) -> Any:
         "tag:yaml.org,2002:value",
         lambda loader, node: loader.construct_scalar(node),
     )
-    res = ryaml.load(yaml_str)
+    root = ryaml.compose(yaml_str)
+    if root is None:
+        return None
+    _preserve_passthrough_strings(root)
+    res = ryaml.constructor.construct_document(root)
     return _normalize_yaml_scalars(res)
 
 

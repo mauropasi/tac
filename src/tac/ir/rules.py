@@ -323,6 +323,16 @@ def _resolve_references(ir: TableauDataSourceIR) -> None:
             slug_to_id.setdefault(p.slug, target_ref)
             slug_to_id.setdefault(f"[{p.slug}]", target_ref)
 
+    for s in ir.sets:
+        if s.slug:
+            slug_to_id.setdefault(s.slug, s.id)
+            slug_to_id.setdefault(f"[{s.slug}]", s.id)
+
+    for g in ir.groups:
+        if g.slug:
+            slug_to_id.setdefault(g.slug, g.id)
+            slug_to_id.setdefault(f"[{g.slug}]", g.id)
+
     # 1. Calculations & Bins
     for f in ir.fields:
         if not f.is_calculation:

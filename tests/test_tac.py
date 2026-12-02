@@ -892,6 +892,110 @@ class TestTac(unittest.TestCase):
         self.assertTrue(any("invalid data_type 'varchar'" in e for e in errs), f"Got errors: {errs}")
         self.assertTrue(any("invalid role 'metric'" in e for e in errs), f"Got errors: {errs}")
 
+    def test_yaml_passthrough_quoting_and_set_reference_roundtrip(self):
+        """Verify YAML-1.1 keywords/numbers/leading-indent formulas and set IDs round-trip cleanly."""
+        import xml.etree.ElementTree as ET
+        from tac.dsl.codec import dump_yaml, load_yaml
+        from tac.compiler.datasource import DatasourceCompiler
+        from tac.decompiler.datasource import DatasourceDecompiler
+
+        # 1. Emitter quotes single-line formulas and YAML-1.1 keywords/numbers/keys
+        cases = {
+            "TRUE": "TRUE",
+            "false": "FALSE",
+            "1e3": "1e3",
+            "0x1F": "0x1F",
+            "lead": "   IF [a] THEN 1\nEND",
+            "dash": "- x",
+            "tab": "a\tb",
+        }
+        for k, v in cases.items():
+            dumped = dump_yaml({"calculations": {k: {"formula": v}}})
+            loaded = load_yaml(dumped)
+            self.assertEqual(loaded["calculations"][k]["formula"], v)
+
+        # 2. Hand-authored unquoted passthrough strings stay strings, while control flags stay typed
+        raw_yaml = (
+            "calculations:\n"
+            "  false:\n"
+            "    formula: TRUE\n"
+            "    hidden: true\n"
+            "  sci:\n"
+            "    formula: 1e3\n"
+        )
+        parsed = load_yaml(raw_yaml)
+        self.assertEqual(parsed["calculations"]["false"]["formula"], "TRUE")
+        self.assertIs(parsed["calculations"]["false"]["hidden"], True)
+        self.assertEqual(parsed["calculations"]["sci"]["formula"], "1e3")
+
+        # 3. Set reference in calculation resolves back to explicit XML set ID on compile
+        spec = {
+            "name": "set_ref_ds",
+            "connection": {"type": "postgres", "database": "analytics"},
+            "models": {"orders": {"type": "source_table", "table_name": "orders"}},
+            "tables": {"orders": {"model": "orders"}},
+            "columns": {
+                "customer_name": {"data_type": "string", "role": "dimension"},
+            },
+            "sets": {
+                "customer_name_set": {
+                    "id": "[Customer Name Set]",
+                    "field": "customer_name",
+                    "label": "Customer Name Set",
+                    "members": ["Alice"],
+                }
+            },
+            "calculations": {
+                "in_set_label": {
+                    "formula": "IF [customer_name_set] THEN 'Yes' ELSE 'No' END",
+                    "data_type": "string",
+                    "role": "dimension",
+                }
+            },
+        }
+        xml_str = DatasourceCompiler.from_dict(spec)
+        root = ET.fromstring(xml_str)
+        calc_elem = root.find("column[@name='[Calculation_in_set_label]']/calculation")
+        self.assertIsNotNone(calc_elem)
+        self.assertEqual(calc_elem.get("formula"), "IF [Customer Name Set] THEN 'Yes' ELSE 'No' END")
+
+        # And decompile -> compile keeps the set reference intact
+        dsl_back = DatasourceDecompiler(xml_str).to_dict()
+        self.assertEqual(
+            dsl_back["calculations"]["in_set_label"]["formula"],
+            "IF [customer_name_set] THEN 'Yes' ELSE 'No' END",
+        )
+
+    def test_validator_circular_calculations_and_connection_error_message(self):
+        """Verify circular calculation references and updated connector error message are caught."""
+        from tac.dsl.validator import validate_datasource
+
+        spec = {
+            "name": "cyc_test",
+            "connection": {"type": "postgres", "database": "analytics"},
+            "models": {"orders": {"type": "source_table", "table_name": "orders"}},
+            "tables": {"orders": {"model": "orders"}},
+            "columns": {"sales": {"data_type": "real", "role": "measure"}},
+            "calculations": {
+                "a": {"formula": "[b] + 1", "data_type": "real", "role": "measure"},
+                "b": {"formula": "[a] + 1", "data_type": "real", "role": "measure"},
+                "self_ref": {"formula": "[self_ref] + 1", "data_type": "real", "role": "measure"},
+            },
+        }
+        errs = validate_datasource(spec, run_schema_model=False)
+        self.assertTrue(any("SEM-CYC-001" in e and "a -> b -> a" in e for e in errs), f"Got: {errs}")
+        self.assertTrue(any("SEM-CYC-001" in e and "self_ref -> self_ref" in e for e in errs), f"Got: {errs}")
+
+        bad_conn = {
+            "name": "bad_conn",
+            "connection": {"type": "invalid_db", "database": "analytics"},
+            "models": {"orders": {"type": "source_table", "table_name": "orders"}},
+            "tables": {"orders": {"model": "orders"}},
+            "columns": {"sales": {"data_type": "real", "role": "measure"}},
+        }
+        conn_errs = validate_datasource(bad_conn, run_schema_model=False)
+        self.assertTrue(any("mysql" in e and "google_drive" in e for e in conn_errs), f"Got: {conn_errs}")
+
 
 if __name__ == "__main__":
     unittest.main()

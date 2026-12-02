@@ -7,6 +7,7 @@ name = "tac-cli"
 dynamic = ["version"]
 description = "Declarative YAML compiler and validator for Tableau data sources."
 readme = "README.md"
+authors = [{ name = "Mauro Pasi" }]
 requires-python = ">=3.10"
 license = { text = "MIT" }
 keywords = ["tableau", "bi-as-code", "tds", "yaml", "analytics-engineering"]
@@ -36,7 +37,8 @@ Issues = "https://github.com/mauropasi/tac/issues"
 Changelog = "https://github.com/mauropasi/tac/blob/main/CHANGELOG.md"
 
 [project.scripts]
-tacc = "tac.cli:main"
+tac-cli = "tac.cli:main"
+tac = "tac.cli:main"
 
 [tool.setuptools.dynamic]
 version = { attr = "tac.__version__" }
